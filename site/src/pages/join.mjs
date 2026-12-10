@@ -5,10 +5,17 @@
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
-const fig = (ctx, p, sizes, eager = false) => `<figure class="out-fig">
+// --ar 要留在 figure 上：一列照片是「等高、寬度照比例分配」（.page--out .out-photos 用 flex-grow 吃 --ar）
+const fig = (ctx, p, sizes, eager = false) => `<figure class="out-fig" style="--ar:${shape(ctx, p.slug).ar}">
           <div class="out-fig__pic" style="aspect-ratio:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes, eager })}</div>
           ${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}
         </figure>`;
+// 一列照片等高、寬度照各自的比例分配（.page--out .out-photos），sizes 照同一個比例算，和 /outreach/ 一致
+const rowSizes = (ctx, list, p) => {
+  const sum = list.map(x => shape(ctx, x.slug).ar).reduce((a, b) => a + b, 0);
+  const share = shape(ctx, p.slug).ar / sum;
+  return `(min-width:1024px) ${Math.round(90 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
+};
 const list = entries => `<ol class="out-list span-7 start-6">
           ${entries.map(e => `<li><span class="out-list__k"${/^[A-Za-z]/.test(e.k) ? ' lang="en"' : ''}>${esc(e.k)}</span><div><h3>${esc(e.h3)}</h3><p>${esc(e.p)}</p></div></li>`).join('\n          ')}
         </ol>`;
@@ -23,9 +30,9 @@ export function render(ctx) {
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h1 id="join-h">${ph(t.h1)}</h1>
           <p class="t-lead">${ph(t.lead)}</p>
-          <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
+          <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.btn || ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
         </header>
-        <div class="span-6 start-7 out-hero__shot">${fig(ctx, t.hero, '(min-width:1440px) 640px, (min-width:1024px) 48vw, 100vw', true)}</div>
+        <div class="span-6 start-7 out-hero__shot">${fig(ctx, t.hero, '(min-width:1440px) 640px, (min-width:1024px) 48vw, calc(100vw - 48px)', true)}</div>
       </div>
     </div>
   </section>
@@ -44,7 +51,7 @@ export function render(ctx) {
         ${list(t.roles.entries)}
       </div>
       <div class="out-photos out-photos--3">
-        ${t.photos.map(p => fig(ctx, p, '(min-width:1024px) 30vw, 100vw')).join('\n        ')}
+        ${t.photos.map(p => fig(ctx, p, rowSizes(ctx, t.photos, p))).join('\n        ')}
       </div>
     </div>
   </section>

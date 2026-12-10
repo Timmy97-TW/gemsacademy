@@ -119,7 +119,7 @@ const whoLinks = ctx => links(ctx, [
 ]);
 const whatLinks = ctx => links(ctx, [
   sub(ctx, 'research', 'igem'), sub(ctx, 'research', 'research'), sub(ctx, 'research', 'works'), sub(ctx, 'research', 'outreach'),
-  ctx.t.collaborate?.navLabel && ['collaborate', ctx.t.collaborate.navLabel, 'collaborate'],
+  sub(ctx, 'research', 'collaborate'), sub(ctx, 'research', 'teachers'), sub(ctx, 'research', 'safety'),
 ]);
 const startLinks = ctx => links(ctx, [
   ['programs', navItem(ctx, 'programs')?.label, 'programs'],
@@ -154,19 +154,6 @@ function footerLinks(ctx) {
     </div>`;
 }
 
-// A strip of photographs: one row at one height, each frame cut to its photograph's own shape (so nothing is
-// cropped), running edge to edge. Without script it is a row to swipe or scroll; site.js lets it drift slowly
-// where there is a pointer and motion is welcome, with a pause button (it moves for longer than five seconds).
-// photos: [{ slug, alt }]
-// speed: 照片帶每秒移動的像素（預設 36，js/site.js）；首頁給得快一些
-export function strip(ctx, photos, { eager = 0, label = '', cls = '', speed = 0 } = {}) {
-  return `<div class="strip hero__fill${cls ? ' ' + cls : ''}" data-strip${speed ? ` data-strip-speed="${speed}"` : ''} data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
-        <ul class="strip__track">
-          ${photos.map((p, i) => { const m = ctx.manifest[p.slug]; return `<li style="--ar:${(m.w / m.h).toFixed(4)}">${img(ctx, p.slug, { alt: p.alt, sizes: `(min-width:1024px) ${Math.round(40 * m.w / m.h)}vh, ${Math.round(26 * m.w / m.h)}vh`, eager: i < eager })}</li>`; }).join('\n          ')}
-        </ul>
-      </div>`;
-}
-
 // cta: false 拿掉大按鈕（2026-12-10 首頁，使用者要求；其他頁照舊）
 // blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
 export function closing(ctx, { cta = true, blend = null } = {}) {
@@ -178,7 +165,7 @@ export function closing(ctx, { cta = true, blend = null } = {}) {
         <h2 id="close-h">${ph(t.close.h2)}</h2>
         <p>${ph(t.close.p)}</p>
       </div>
-      ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.cta)}${arrow}</a>` : ''}
+      ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
       ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1024px) 60vw, 100vw' })}</figure>` : ''}
       ${t.close.photo ? `<figure class="closing__photo">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 620px, (min-width:1024px) 45vw, 100vw' })}</figure>` : ''}
     </div>

@@ -12,6 +12,8 @@ import { render as join } from './join.mjs';
 import { render as works } from './works.mjs';
 import { render as collaborate } from './collaborate.mjs';
 import { render as admissions } from './admissions.mjs';
+import { render as teachers } from './teachers.mjs';
+import { render as safety } from './safety.mjs';
 import { redirect } from './redirect.mjs';
 
 // path is the folder under the language root; '' is the home page.
@@ -31,8 +33,12 @@ export const pages = [
   { id: 'research', path: 'research', render: research },
   { id: 'works', nav: 'research', path: 'works', render: works },
   { id: 'outreach', nav: 'research', path: 'outreach', render: outreach },
+  // 2026-12-11：給學校老師，學生做的教材（提案 S2）
+  { id: 'teachers', nav: 'research', path: 'teachers', render: teachers },
   { id: 'join', nav: 'research', path: 'join', render: join },
-  { id: 'collaborate', path: 'collaborate', render: collaborate },
+  { id: 'collaborate', nav: 'research', path: 'collaborate', render: collaborate },
+  // 2026-12-11：實驗安全與研究倫理（提案 S1）。家長看安不安全，學者看懂不懂規矩；不進主選單由共用檔決定
+  { id: 'safety', nav: 'research', path: 'safety', render: safety },
   { id: 'programs', path: 'programs', render: programs },
   { id: 'questions', nav: 'faq', path: 'faq', render: questions },
   { id: 'news', path: 'news', render: news },

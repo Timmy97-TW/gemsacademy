@@ -4,8 +4,8 @@
 export default {
   zh: {
     meta: {
-      title: '最新消息｜GEMS Academy',
-      description: 'GEMS Academy 的消息與紀錄：2026 年 iGEM Grand Jamboree 的金牌、Top 10 與高中組三個獎項、學術研討會的研究海報，以及 2021 年以來每一年的 iGEM 題目。',
+      title: '最新消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
+      description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇，以及每一年 iGEM 的題目與成績。',
     },
     kicker: '最新消息',
     h1: '比賽、報告|與活動',
@@ -14,17 +14,23 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10|與三個獎項',
-        p: '第六年的隊伍拿到金牌、進入 Top 10，並在 Grand Jamboree 高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器，過程中訪問了 31 位產官學專家。另有三項提名：Best Presentation、Best Wiki、Best Village。',
+        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器，過程中訪問了 31 位產官學專家。另有三項提名：Best Presentation、Best Wiki、Best Village。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
-        photo: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座',
+        photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
         href: 'igem', link: '看 iGEM 的六年',
       },
       {
         date: '2026.09', tag: '研討會',
-        title: '學術研討會：|研究海報，向教授報告',
-        p: '學生把研究做成一張海報，在學術研討會上向教授報告。',
+        title: '中興大學的國際研討會：|研究海報，向教授報告',
+        p: '學生把研究做成一張海報，在中興大學的 Living Systems Design Research 國際研討會上向教授報告。',
         photo: 'poster-professor-2', alt: '研討會上，一位教授從身後看學生的研究海報',
         href: 'research', link: '看研究怎麼做',
+      },
+      {
+        date: '2026', tag: '走出實驗室',
+        title: '到五所學校上課：|三所國小、一所國中、一所高中',
+        p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。',
+        href: 'teachers', link: '看這些課用的教材',
       },
       {
         date: '2026', tag: '論壇',
@@ -34,11 +40,17 @@ export default {
         href: 'igem', link: '看 2026 的題目',
       },
       {
+        date: '2026.05', tag: '走出實驗室',
+        title: '花博農民市集：|向三十多位有機小農請教',
+        p: '隊伍到花博農民市集訪問三十多位有機小農。農民最常提到的是病蟲害，隊伍因此把病蟲害也放進考量。',
+        href: 'outreach', link: '看學生見了誰',
+      },
+      {
         date: '2025.11', tag: 'iGEM',
         title: 'iGEM 2025：|金牌、Top 10|與五項提名',
         p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
-        photo: 'igem25-booth', alt: '2025 年的隊員在市集攤位向民眾解說看板',
+        photo: 'igem25-clothes', alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
         href: 'igem', link: '看 iGEM 的六年',
       },
       {
@@ -77,7 +89,7 @@ export default {
     ],
     archive: {
       h2: '更早的紀錄',
-      p: '2021 到 2025，每一年一支隊伍、一個題目，每一年都拿到金牌。',
+      p: '2021 到 2025，每一年一支隊伍、一個題目，每一年都拿到金牌。每一年的研究都寫在隊伍自己的公開網站（wiki）上。',
       link: '看 wiki', all: '看 iGEM 的六年',
     },
     close: {
@@ -87,8 +99,8 @@ export default {
   },
   en: {
     meta: {
-      title: 'News | GEMS Academy',
-      description: 'News and the record at GEMS Academy: a gold medal, the Top 10 and three High School awards at the 2026 iGEM Grand Jamboree, research posters at an academic symposium, and every iGEM project since 2021.',
+      title: 'News: student research, teaching and competitions | GEMS Academy',
+      description: 'What GEMS students have been doing: presenting research posters at a symposium at National Chung Hsing University, teaching in five schools, asking organic smallholders at a farmers’ market, holding a public forum, and each year’s iGEM project and results.',
     },
     kicker: 'News',
     h1: 'Competitions, talks and events',
@@ -97,31 +109,43 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards',
-        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field, and they interviewed 31 experts from industry, government and academia along the way. It was also nominated for Best Presentation, Best Wiki and Best Village.',
+        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field, and they interviewed 31 experts from industry, government and academia along the way. It was also nominated for Best Presentation, Best Wiki and Best Village.',
         awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
-        photo: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table',
+        photo: 'trophies-close', alt: 'A close view of three iGEM 2026 trophies',
         href: 'igem', link: 'See six years of iGEM',
       },
       {
         date: '2026.09', tag: 'Symposium',
-        title: 'Academic symposium: research posters, presented to professors',
-        p: 'Students turned their research into a poster and presented it to professors at an academic symposium.',
+        title: 'A symposium at National Chung Hsing University: research posters, presented to professors',
+        p: 'Students turned their research into a poster and presented it to professors at the Living Systems Design Research symposium at National Chung Hsing University.',
         photo: 'poster-professor-2', alt: 'At the symposium, a professor reading a student research poster, seen from behind',
         href: 'research', link: 'See how research is done',
       },
       {
+        date: '2026', tag: 'Outside the lab',
+        title: 'Lessons in five schools: three primary, one junior high, one high school',
+        p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the teachers’ feedback.',
+        href: 'teachers', link: 'The materials used in these lessons',
+      },
+      {
         date: '2026', tag: 'Forum',
         title: 'A public forum in the GEMS classroom',
-        p: 'The 2026 team held a public forum. Their design was revised after visiting farmers and after that forum.',
+        p: 'The 2026 team held a public forum. They revised their design after visiting farmers and holding the forum.',
         photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front',
         href: 'igem', link: 'See the 2026 project',
+      },
+      {
+        date: '2026.05', tag: 'Outside the lab',
+        title: 'Taipei Expo Farmers Market: asking more than thirty organic smallholders',
+        p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team added them to what it considers.',
+        href: 'outreach', link: 'Who the students went to see',
       },
       {
         date: '2025.11', tag: 'iGEM',
         title: 'iGEM 2025: Gold Medal, Top 10 and five nominations',
         p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village.',
         awards: [['Gold Medal'], ['Top 10']],
-        photo: 'igem25-booth', alt: 'Members of the 2025 team explaining their display board to visitors at a market stall',
+        photo: 'igem25-clothes', alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
         href: 'igem', link: 'See six years of iGEM',
       },
       {

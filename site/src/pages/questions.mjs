@@ -50,7 +50,7 @@ export function render(ctx) {
       <div class="grid grid--top">
         <div class="span-4 qa__side">
           <h2 id="${g.id}-h">${esc(g.h2)}</h2>
-          ${g.photo ? `<figure class="qa__shot" style="aspect-ratio:${shape(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1440px) 400px, (min-width:1024px) 30vw, 60vw' })}</figure>` : ''}
+          ${g.photo ? `<figure class="qa__shot" style="aspect-ratio:${shape(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1440px) 412px, (min-width:1024px) 28vw, 100vw' })}</figure>` : ''}
         </div>
         <div class="qa__list span-7 start-6">
           ${g.items.map(i => item(ctx, i)).join('\n          ')}

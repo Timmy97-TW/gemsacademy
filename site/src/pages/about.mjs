@@ -14,6 +14,32 @@ import { layout, closing } from '../lib/layout.mjs';
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 const ext = '<svg class="ab-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>';
 
+// 探究與實作（一個題目做滿一年）：業主還沒決定要不要放，預設不顯示。
+// 本機預覽：SHOW_INQUIRY=1 ~/.local/bin/node build.mjs，就會出現在 Passion·Vision·Mission 和「成績」之間。
+// 四行文案與每一行的出處在 ops/about/探究與實作-來源.md。
+const SHOW_INQUIRY = process.env.SHOW_INQUIRY === '1';
+// 「有幾件事，我們不做」（ops/scout/升學機構的好做法.md 第三節第 3 項）：四句都是站上已有的話，
+// 出處記在 ops/about/不做的事-出處.md。業主還沒看過，預設不顯示；本機預覽：SHOW_NOTDO=1 node build.mjs。
+// 位置在創辦人那一段下面，不搶它的位置。
+const SHOW_NOTDO = process.env.SHOW_NOTDO === '1';
+
+function notdo(ctx) {
+  const t = ctx.t.about.notdo;
+  return `<section class="section section--flow ab-notdo" id="notdo" aria-labelledby="notdo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+          <div class="section-head"><h2 id="notdo-h">${ph(t.h2)}</h2></div>
+        </div>
+        <ul class="ab-nots span-7 start-6">
+          ${t.rows.map(r => `<li><p class="ab-nots__k">${esc(r.k)}</p><p class="ab-nots__v">${esc(r.v)}</p></li>`).join('\n          ')}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
 function hero(ctx) {
   const t = ctx.t.about.hero, s = 'incubator-two-backs';
   return `<section class="hero hero--split ab-hero" data-enter aria-labelledby="hero-h">
@@ -22,7 +48,7 @@ function hero(ctx) {
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="hero-h">${ph(t.h1)}</h1>
         <p class="hero__lead">${ph(t.lead)}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
       </div>
       <div class="hero__media span-6 start-7" style="--ar:${ratio(ctx, s).ar}">
         ${img(ctx, s, { alt: t.alt, sizes: HALF, eager: true })}
@@ -40,7 +66,7 @@ function founder(ctx) {
     <div class="wrap">
       <div class="grid founder__grid">
         <figure class="span-4 start-2 founder__shot">
-          <div class="founder__img" style="--ar:${ratio(ctx, 'jason-forum').ar}">${img(ctx, 'jason-forum', { alt: t.alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, 100vw' })}</div>
+          <div class="founder__img" style="--ar:${ratio(ctx, 'jason-forum').ar}">${img(ctx, 'jason-forum', { alt: t.alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, (min-width:640px) 420px, calc(100vw - 48px)' })}</div>
         </figure>
         <div class="span-5 start-7 founder__text">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
@@ -58,17 +84,20 @@ function founder(ctx) {
 // inquiry and practice: one year of one question as a ledger. What the students went through and left behind;
 // no equipment, no course plan, no method.
 function inquiry(ctx) {
-  const t = ctx.t.about.inquiry, s = 'about-soil-scoop';
+  const t = ctx.t.about.inquiry;
+  // 照片：內容檔的 shot 有值、而且圖庫裡有這張，才會出現。原本那張 about-soil-scoop 的檔案
+  // 不在這台機器的圖庫裡（manifest 有、src/img/ 沒有），候選清單在 ops/about/探究與實作-來源.md。
+  const s = t.shot && ctx.manifest[t.shot] ? t.shot : '';
   return `<section class="section section--flow plate plate--mist ab-inq" id="inquiry" aria-labelledby="inquiry-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-4 ab-inq__head">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <div class="section-head"><h2 id="inquiry-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          <figure class="ab-inq__shot">
+          ${s ? `<figure class="ab-inq__shot">
             <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt: t.alt, sizes: '(min-width:1440px) 400px, (min-width:1024px) 30vw, 100vw' })}</div>
-            <figcaption class="t-small muted">${esc(t.caption)}</figcaption>
-          </figure>
+            ${t.caption ? `<figcaption class="t-small muted">${esc(t.caption)}</figcaption>` : ''}
+          </figure>` : ''}
         </div>
         <div class="span-7 start-6">
           <ol class="ab-ledger">
@@ -88,17 +117,30 @@ function inquiry(ctx) {
 // Vision · Passion · Mission: one photograph for each word, at its own shape, sides alternating
 function motto(ctx) {
   const t = ctx.t.about.motto;
+  // a fact marked native keeps its photograph's own shape (nothing cut off); the columns are then weighted by shape so the three stay one height
+  const ars = t.facts.map(f => f.native ? ratio(ctx, f.slug).ar : +(4 / 3).toFixed(4));
+  const cols = ars.some((a, i) => t.facts[i].native) ? ` style="--cols:${ars.map(a => `minmax(0,${a}fr)`).join(' ')}"` : '';
   return `<section class="section section--flow ab-vpm" id="motto" aria-labelledby="motto-h">
     <div class="wrap">
       <div class="ab-vpm__head"><h2 id="motto-h" lang="en">${ph(t.h2)}</h2></div>
-      <ol class="ab-vpm__list">
+      <ol class="ab-vpm__list"${cols}>
         ${t.facts.map((f, i) => `<li class="ab-vpm__item">
-          <figure class="ab-vpm__shot">${img(ctx, f.slug, { alt: f.alt, sizes: '(min-width:1440px) 420px, (min-width:900px) 31vw, 40vw' })}</figure>
+          <figure class="ab-vpm__shot${f.native ? ' ab-vpm__shot--native' : ''}"${f.native ? ` style="--ar:${ars[i]}"` : ''}>${img(ctx, f.slug, { alt: f.alt, sizes: '(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)' })}</figure>
           <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">0${i + 1}</span><h3 lang="en">${esc(f.k)}</h3><p>${esc(f.v)}</p></div>
         </li>`).join('\n        ')}
       </ol>
+      ${attrib(ctx.t.about.motto.attrib)}
     </div>
   </section>`;
+}
+
+// 各年 wiki 的 Attributions 頁：只給連結，不摘錄上面的名字（頁上不寫學生姓名）。
+// 2026-12-11 每一年都實際打開確認過，只有 2021、2022、2025 的頁上真的寫了分工，見 content/pages/about.mjs 的 ATTRIB。
+function attrib(t) {
+  return `<div class="ab-attrib">
+    <p>${esc(t.label)}</p>
+    <ul>${t.years.map(([y, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(y + ' ' + t.aria)}">${esc(y)}${ext}</a></li>`).join('')}</ul>
+  </div>`;
 }
 
 // results: one sentence of record and the two ways on (iGEM, admissions). No photograph; existing classes only.
@@ -127,7 +169,7 @@ function days(ctx) {
         <div class="section-head"><h2 id="days-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
       </div>
       <div class="ab-scatter ab-scatter--${t.items.length}">
-        ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: '(min-width:1024px) 40vw, 80vw' })}</div></figure>`).join('\n        ')}
+        ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: '(min-width:1024px) 40vw, (min-width:640px) 34vw, 55vw' })}</div></figure>`).join('\n        ')}
       </div>
     </div>
   </section>`;
@@ -146,9 +188,11 @@ export function render(ctx) {
   ${hero(ctx)}
 
   ${founder(ctx)}
-
+${SHOW_NOTDO ? `\n  ${notdo(ctx)}\n` : ''}
   ${motto(ctx)}
-
+${SHOW_INQUIRY ? `
+  ${inquiry(ctx)}
+` : ''}
   ${results(ctx)}
 
   ${days(ctx)}
@@ -159,8 +203,28 @@ export function render(ctx) {
 
 // /about/team/: its own header with one photograph of the place (no portraits: none are cleared for publication),
 // three groups of name and role, and the way back to About. A person's own line shows only when it has been given.
+// team/ 方案 A（ops/about/團隊頁-需要的資料.md）：整體介紹、教職員合照、每個人的背景與一句話、
+// 歷年協助的老師與單位，全部是「內容檔有值才出現」。業主給資料前欄位留空，畫面和現在完全一樣。
+function person(p) {
+  const rich = !!(p.bg || p.line);
+  return `<li class="person${rich ? ' person--rich' : ''}">
+    <span class="person__name" lang="en">${esc(p.name)}</span>
+    <span class="person__role">${esc(p.role)}</span>
+    ${p.bg ? `<span class="person__bg">${esc(p.bg)}</span>` : ''}
+    ${p.line ? `<p class="person__line">${esc(p.line)}</p>` : ''}
+  </li>`;
+}
+
+function helpers(t, href) {
+  if (!t || !t.p) return '';
+  return `<p class="team__helpers">${esc(t.p)}${t.link ? ` <a class="link" href="${href}">${esc(t.link)}${arrow}</a>` : ''}</p>`;
+}
+
 export function renderTeam(ctx) {
-  const t = ctx.t.about.team, s = 'labcoats-wall';
+  const t = ctx.t.about.team;
+  // 合照（方案 A 的第 1 點）有就用，沒有就維持牆上那排實驗衣
+  const s = t.photo && ctx.manifest[t.photo] ? t.photo : 'labcoats-wall';
+  const alt = s === t.photo ? (t.photoAlt || t.alt) : t.alt;
   const main = `<main id="top" class="page page--team">
   <section class="section section--flow team-hero" aria-labelledby="hero-h">
     <div class="wrap">
@@ -169,9 +233,10 @@ export function renderTeam(ctx) {
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h1 id="hero-h">${ph(t.h1)}</h1>
           <p class="t-lead">${ph(t.lead)}</p>
+          ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}
         </header>
         <figure class="span-4 start-9 ab-teamhead__shot">
-          <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt: t.alt, sizes: '(min-width:1440px) 400px, (min-width:1024px) 30vw, 100vw', eager: true })}</div>
+          <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, 100vw', eager: true })}</div>
         </figure>
       </div>
     </div>
@@ -182,10 +247,10 @@ export function renderTeam(ctx) {
       <div class="grid grid--top">
         <div class="span-4"><div class="section-head team__head"><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
         <ul class="team__list span-7 start-6">
-          ${g.people.map(p => `<li class="person"><span class="person__name" lang="en">${esc(p.name)}</span><span class="person__role">${esc(p.role)}</span>${p.line ? `<span class="person__line">${esc(p.line)}</span>` : ''}</li>`).join('\n          ')}
+          ${g.people.map(person).join('\n          ')}
         </ul>
       </div>
-      ${i === t.groups.length - 1 ? across(t.back, ctx.href('about')) : ''}
+      ${i === t.groups.length - 1 ? helpers(t.helpers, ctx.href('collaborate')) + attrib(t.attrib) + across(t.back, ctx.href('about')) : ''}
     </div>
   </section>`).join('\n\n  ')}
 </main>`;

@@ -4,22 +4,22 @@
 const groups = {
   zh: [
     {
-      id: 'research', href: 'research', title: '研究與專題', grades: 'G7–G11',
-      line: '從讀文獻、做實驗，到寫成論文投稿。',
+      id: 'research', href: 'research', title: '研究與專題', grades: 'G7–G11（國一到高二）',
+      line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: 'GEMS 的重心。學生從自己的問題出發，學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
       link: '看研究怎麼做', photo: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒',
     },
     {
-      id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: 'G5–G12',
+      id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: 'G5–G12（小五到高三）',
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
       p: '在內湖自己的生物實驗室上課，先把基本功練穩。',
-      link: '預約諮詢', linkTo: 'enquire', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上',
+      link: '先和我們談一次', linkTo: 'enquire', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上',
     },
     {
-      id: 'clubs', href: 'igem', title: '學科競賽', grades: 'G7–G12',
-      line: 'GEMS Clubs：在一個學科裡走深。',
+      id: 'clubs', href: 'igem', title: '學科競賽', grades: 'G7–G12（國一到高三）',
+      line: 'GEMS Clubs（學科競賽社團）：在一個學科裡走深。',
       h2: '學科競賽',
       p: 'GEMS Clubs 給對單一學科著迷的學生：挑一個學科往課本後面走，讀原文、做難的題目、彼此講解，講到清楚為止，再到國際的場合上比一次。',
       facts: [
@@ -31,7 +31,7 @@ const groups = {
       link: '看 iGEM 的六年', more: { href: 'admissions', label: '看其他學科的競賽成績' }, photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
     },
     {
-      id: 'tests', href: 'faq', title: '升學考試與學科', grades: 'G6–G12',
+      id: 'tests', href: 'faq', title: '升學考試與學科', grades: 'G6–G12（小六到高三）',
       line: '申請要過的考試，和學校的課內。',
       h2: '升學考試與學科',
       p: '國際課程的學科內容，和申請要用的測驗。一對一或小班。課本上的名詞，在實驗室裡親手量過一次，就不再只是名詞。',
@@ -46,43 +46,43 @@ const groups = {
   ],
   en: [
     {
-      id: 'research', href: 'research', title: 'Research & projects', grades: 'G7–G11',
-      line: 'From reading papers and bench work to a submitted manuscript.',
+      id: 'research', href: 'research', title: 'Research & projects', grades: 'Grades 7–11',
+      line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
       p: 'The centre of GEMS. Students start from a question of their own, learn the methods, work in the lab, analyse the data, then write it up and present it.',
       link: 'See how research is done', photo: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers',
     },
     {
-      id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: 'G5–G12',
-      line: 'Into the lab: get the hands steady first.',
+      id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: 'Grades 5–12',
+      line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
       p: 'Taught in our own biology lab in Neihu, where the basics come first.',
-      link: 'Book a consultation', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
+      link: 'Talk with us first', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
     },
     {
-      id: 'clubs', href: 'igem', title: 'Academic competitions', grades: 'G7–G12',
+      id: 'clubs', href: 'igem', title: 'Academic competitions', grades: 'Grades 7–12',
       line: 'GEMS Clubs: going deep in one subject.',
       h2: 'Academic competitions',
-      p: 'GEMS Clubs are for students caught by a single subject: a small group goes past the textbook, reads the primary literature, works the hard problems and explains them to each other until they are clear, then competes once on an international stage.',
+      p: 'GEMS Clubs are for students captivated by a single subject: a small group goes past the textbook, reads the primary literature, works the hard problems and explains them to each other until they are clear, then competes once on an international stage.',
       facts: [
-        { k: 'Depth', v: 'One subject, taken slowly into deeper water.' },
-        { k: 'Company', v: 'Students caught by the same subject, carrying each other forward.' },
-        { k: 'The stage', v: 'After the practice, one competition. What they bring back goes into their growth record.' },
+        { k: 'Depth', v: 'One subject, explored slowly and deeply.' },
+        { k: 'Companions', v: 'Students captivated by the same subject, carrying each other forward.' },
+        { k: 'The stage', v: 'After the practice, one competition. What they bring back goes into their portfolio.' },
       ],
-      p2: 'Which competition suits a student depends on the subject, the grade and where they are now, and we work that out when we meet. The results anyone can check are on the iGEM page.',
+      p2: 'Which competition suits a student depends on the subject, the student’s year and where they are now, and we work that out when we meet. Publicly verifiable results are on the iGEM page.',
       link: 'Six years of iGEM', more: { href: 'admissions', label: 'Results in other subject competitions' }, photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook',
     },
     {
-      id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: 'G6–G12',
-      line: 'The tests an application asks for, and schoolwork.',
+      id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: 'Grades 6–12',
+      line: 'The tests university applications require, and school subjects.',
       h2: 'Tests & school subjects',
-      p: 'The subjects of the international curricula, and the tests an application asks for. One-to-one or small group. A term in a textbook stops being only a term once a student has measured it at the bench.',
+      p: 'The subjects of the international curricula, and the tests university applications require. One-to-one or small group. A term in a textbook stops being only a term once a student has measured it at the bench.',
       facts: [
-        { k: 'For the application', v: 'Every test is prepared against the application the student will actually send.' },
+        { k: 'For the application', v: 'Each test is prepared with the student’s actual application in mind.' },
         { k: 'In order', v: 'What to sit first and what can wait follows the application timeline.' },
-        { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a subject going wrong shows up before the report card does.' },
+        { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a subject that is slipping shows up before the report card does.' },
       ],
-      p2: 'Which subjects, and how often a week, we arrange when we meet.',
+      p2: 'When we meet, we’ll arrange which subjects and how many sessions a week.',
       link: 'Read the FAQ', photo: 'classroom-lecture', alt: 'A class in session in the large classroom, students at wooden desks',
     },
   ],
@@ -91,14 +91,24 @@ const groups = {
 export default {
   zh: {
     meta: {
-      title: '培訓課程｜GEMS Academy',
-      description: 'GEMS Academy 的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，各類適合的年級都列在這一頁。',
+      title: '課程：研究專題、生物實驗、學科競賽與升學考試｜GEMS Academy',
+      description: 'GEMS Academy 在台北內湖的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，適合小五到高三（G5–G12），各類的年級都列在這一頁。',
     },
     hero: {
       kicker: '培訓課程・G5–G12',
       h1: '四類課程，|研究放在中間',
       lead: '研究與專題是重心。|實驗課把手練穩，|學科競賽讓一科走深，|考試與課內我們也一起顧。',
       foot: '從哪裡開始，諮詢時依孩子的情況一起看。',
+    },
+    // 2026-12-11（升學機構的好做法 G2）：三格只由上面四類的年級範圍推出（研究與專題 G7–G11、實驗課程 G5–G12、
+    // 學科競賽 G7–G12、升學考試與學科 G6–G12），加上 faq/ 已寫的「每年組隊參加 iGEM 高中組」。不寫越早越好、來不及。
+    stages: {
+      h2: '孩子現在幾年級，可以從哪裡開始',
+      items: [
+        { k: '小五、小六', v: '從實驗課程開始，在實驗室把基本功練穩。小六起，也可以上升學考試與學科。', to: 'lab', link: '看實驗課程' },
+        { k: '國中', v: '四類都可以：研究與專題、實驗課程、學科競賽，以及升學考試與學科。', to: 'research', link: '看研究與專題' },
+        { k: '高中', v: '四類都可以，研究與專題到高二。每年的 iGEM 隊伍，參加的是高中組。', to: 'clubs', link: '看學科競賽' },
+      ],
     },
     gradesLabel: '適合年級',
     close: {
@@ -109,19 +119,27 @@ export default {
   },
   en: {
     meta: {
-      title: 'Programs | GEMS Academy',
-      description: 'GEMS Academy teaches in four groups: research and projects, lab courses, academic competitions, and tests and school subjects, each listed with the grades it is for.',
+      title: 'Programmes: research projects, lab courses, competitions and tests | GEMS Academy',
+      description: 'GEMS Academy in Neihu, Taipei teaches students in Grades 5 to 12 four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, each listed with the grades it suits.',
     },
     hero: {
-      kicker: 'Programs · G5–G12',
-      h1: 'Four groups, with research in the middle',
+      kicker: 'Programmes · Grades 5–12',
+      h1: 'Four kinds of programme, with research at the centre',
       lead: 'Research and projects are the centre. Lab courses steady the hands, competitions take one subject deep, and we look after tests and schoolwork too.',
-      foot: 'Where to begin, we work out with you.',
+      foot: 'We’ll work out with you where to begin.',
     },
-    gradesLabel: 'Grades',
+    stages: {
+      h2: 'Where to start, by the grade your child is in',
+      items: [
+        { k: 'Grades 5–6', v: 'Lab courses come first, getting the basics steady in the lab. From Grade 6, tests and school subjects too.', to: 'lab', link: 'Lab courses' },
+        { k: 'Grades 7–9', v: 'All four: research and projects, lab courses, academic competitions, and tests and school subjects.', to: 'research', link: 'Research & projects' },
+        { k: 'Grades 10–12', v: 'All four, with research and projects running to Grade 11. Each year’s iGEM team enters the high-school section.', to: 'clubs', link: 'Academic competitions' },
+      ],
+    },
+    gradesLabel: '',
     close: {
-      h2: 'Not sure which group to start with?',
-      p: 'Tell us your child’s grade and what they enjoy.',
+      h2: 'Not sure which programme to start with?',
+      p: 'Tell us what grade your child is in and what they enjoy.',
     },
     groups: groups.en,
   },

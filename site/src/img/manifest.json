@@ -848,9 +848,9 @@
    2000
   ],
   "fallback": 1200,
-  "desc": "老師站在學生身後，看著學生在生物安全櫃裡操作，兩人都是背影（橫幅 16:9）",
+  "desc": "老師站在學生身後，看著學生在生物安全櫃裡操作，兩人都是背影（橫幅 16:9）；櫃體上的廠牌字樣已模糊，2026-12-11）",
   "color": "rgb(184,184,184)",
-  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoUAAsALsGAwGAjqysrCwDASxgGN6G2CXy0+0WBqIAA/e/B0HWRRD7RN2a48LfMmvittYoTSO/1Mbei6yyrZrf48hNKZWUGAAA="
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoUAAsAPwFIu1grIqckmAFgIAllAMTYWmb2gMAnAAD+aGDaN2RwypOewP17GApT4Y4QFEI3ycKtYqv+T5Mc9WsuDmVHoGqm7tfhbAAA"
  },
  "mentor-whiteboard": {
   "w": 3626,
@@ -3676,5 +3676,74 @@
   "desc": "戴手套的手把培養皿舉到光前面看，手是剪影（直幅 3:4；首頁輪播，manager 代業主選定 2026-12-10）",
   "color": "rgb(40,40,40)",
   "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUABsAPwFusE6rJqUiMAgBYCAJZwAAW+tBu8mfZ2PVqMStNa9AIAAA/uLd/9uQ+TI0plMYTcw/DsNaLtIt4twr89b9XTeU0bPQ9H5nCX3NCj+E4buZAAAA"
+ },
+ "tc-cards26": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 國小版鹼基配對卡牌：木桌上攤開的一疊牌，牌面是 A、T、G、C 與花（直幅 3:4，沒有人；teachers/ 首屏，巡檢 2026-12-11 指定）",
+  "color": "rgb(120,88,56)"
+ },
+ "tc-planters26": {
+  "w": 1280,
+  "h": 721,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2026 國小課堂：桌上四個寶特瓶做的自動澆水盆栽，後面是學童的手（沒有臉；來源 2026 wiki；teachers/「用過的地方」，巡檢 2026-12-11 指定）",
+  "color": "rgb(152,152,152)"
+ },
+ "seedling-phone": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "學生的背影，戴手套用手機拍一排小苗的罐子（2026-09-22，直幅 3:4，備用 #114）",
+  "color": "rgb(232,232,232)"
+ },
+ "jam-walk-in-backs": {
+  "w": 9504,
+  "h": 6336,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 Grand Jamboree 第一天：全隊走進會場的背影，中間那位隊服背後是 ReLEAF（橫幅 3:2；備用 #148；join/ 首屏，巡檢 2026-12-11 指定）",
+  "color": "rgb(8,8,8)"
+ },
+ "plate-tray-cabinet": {
+  "w": 5760,
+  "h": 3840,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "穿實驗衣、戴手套的學生背對鏡頭，雙手捧著一盒透明培養盤，送進玻璃門的櫃子（橫幅，巡檢備用 #153）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUAA0APwFssE+rJiSiMAgBYCAJZwAAWQzemH9/tKF0AADdUEH0jww8iD9NoDGkuaeE7j5K346DdeoP/unST9PMH+Dl5j1+AAA="
  }
 }
