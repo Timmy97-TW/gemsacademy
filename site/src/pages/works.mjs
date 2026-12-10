@@ -27,7 +27,7 @@ const PLAN = {
   bench: { kind: 'side', tiles: [0, 1] },
   teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 18], fold: true, flip: true, band: 'sage' },
   film: { kind: 'strip' },
-  ask: { kind: 'side', tiles: [7] },
+  ask: { kind: 'side', tiles: [1] },
 };
 
 const SIZES = {
