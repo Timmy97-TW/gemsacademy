@@ -40,14 +40,14 @@ const groups = {
       items: [
         { label: 'Biology DNA 合成分子生物實驗', grades: 'G7–G12', note: '分子生物的實驗能力，理論與操作一起練。' },
         { label: 'Science Literature & Lab Report', grades: 'G7–G9', note: '學會讀科學論文，再透過實驗實作，寫出自己的 Science Essay。' },
-        { label: 'Hands-on 實驗探索', grades: 'G4–G6', note: '從小接觸生物與化學實驗，先培養興趣。' },
+        { label: 'Hands-on 實驗探索', grades: 'G5–G6', note: '從小接觸生物與化學實驗，先培養興趣。' },
       ],
     },
     {
       id: 'clubs', href: 'clubs', title: '學科競賽',
       line: 'GEMS Clubs：在一個學科裡走深。',
       h2: '學科競賽',
-      p: 'GEMS Clubs 給對單一學科著迷的學生：一小群人往課本後面走，再到國際的場合上比一次。比賽名稱不寫在網站上，見面時依學科與年級談。',
+      p: 'GEMS Clubs 給對單一學科著迷的學生：一小群人往課本後面走，再到國際的場合上比一次。',
       link: '看 GEMS Clubs', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
       items: [
         { label: 'Biology Club 生物', grades: 'G7–G12' },
@@ -111,14 +111,14 @@ const groups = {
       items: [
         { label: 'Biology DNA: molecular biology lab', grades: 'G7–G12', note: 'Molecular biology bench skills, theory and practice together.' },
         { label: 'Science Literature & Lab Report', grades: 'G7–G9', note: 'Learn to read scientific papers, then write a science essay from hands-on experiments.' },
-        { label: 'Hands-on experiments', grades: 'G4–G6', note: 'An early start with biology and chemistry experiments, to build interest.' },
+        { label: 'Hands-on experiments', grades: 'G5–G6', note: 'An early start with biology and chemistry experiments, to build interest.' },
       ],
     },
     {
       id: 'clubs', href: 'clubs', title: 'Academic competitions',
       line: 'GEMS Clubs: going deep in one subject.',
       h2: 'Academic competitions',
-      p: 'GEMS Clubs are for students caught by a single subject: a small group goes past the textbook, then competes once on an international stage. We do not name competitions on the site; we talk it through by subject and grade when we meet.',
+      p: 'GEMS Clubs are for students caught by a single subject: a small group goes past the textbook, then competes once on an international stage.',
       link: 'See GEMS Clubs', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook',
       items: [
         { label: 'Biology Club', grades: 'G7–G12' },
@@ -154,15 +154,15 @@ export default {
       description: 'GEMS Academy 的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科。每一項適合的年級都列在這一頁。',
     },
     hero: {
-      kicker: '培訓課程・G4–G12',
+      kicker: '培訓課程・G5–G12',
       h1: '四類課程，|研究放在中間',
       lead: '研究與專題是重心。|實驗課把手練穩，|學科競賽讓一科走深，|考試與課內我們也一起顧。',
-      foot: '每一項後面是適合的年級。從哪裡開始，諮詢時依孩子的情況談。',
+      foot: '從哪裡開始，諮詢時依孩子的情況一起看。',
     },
     gradesLabel: '適合年級',
     close: {
       h2: '不確定|從哪一類開始？',
-      p: '表單裡有「請給建議」的選項，|我們依年級一起排。',
+      p: '先說說孩子|現在的年級和興趣。',
     },
     groups: groups.zh,
   },
@@ -172,15 +172,15 @@ export default {
       description: 'GEMS Academy teaches in four groups: research and projects, lab courses, academic competitions, and tests and school subjects. Each offering is listed with the grades it is for.',
     },
     hero: {
-      kicker: 'Programs · G4–G12',
+      kicker: 'Programs · G5–G12',
       h1: 'Four groups, with research in the middle',
       lead: 'Research and projects are the centre. Lab courses steady the hands, competitions take one subject deep, and we look after tests and schoolwork too.',
-      foot: 'Each offering is followed by the grades it suits. Where to begin is something we work out with you.',
+      foot: 'Where to begin, we work out with you.',
     },
     gradesLabel: 'Grades',
     close: {
       h2: 'Not sure which group to start with?',
-      p: 'The form has a “please advise” option; we plan it by grade together.',
+      p: 'Tell us your child’s grade and what they enjoy.',
     },
     groups: groups.en,
   },

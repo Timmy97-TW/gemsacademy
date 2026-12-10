@@ -252,53 +252,7 @@ main > .section .proof__head .section-head { margin-bottom: 0; }
 }
 .proof__verify { margin: calc(-1 * var(--s-5)) 0 var(--s-5); }
 
-/* ------------------------------------------------------------------ portfolio: a notebook page, a poster, a wall of nine
-   Three real things, each filling its frame: no board, no ground behind them. The wall is a picture of nine
-   tiles with the page's white between them, so it is shown whole (contain) on the page itself. */
-main > .section .mo-pc__text .section-head { margin-bottom: 0; }
-#portfolio .mo-pc__visuals.frame { border: 0; background: none; }
-#portfolio .mo-pc__visual { background: none; }
-#portfolio .mo-pc__visual--wall { background: none; border-radius: 0; }
-#portfolio:not(.is-live) .mo-pc__visual > img { width: 100%; height: auto; aspect-ratio: auto; max-height: none; object-fit: contain; }
-#portfolio .mo-pc__step h3 { font-size: var(--t-card); }
-.portfolio__go { margin: 0; }
-/* live: the stage starts on the page's top line like every other section, and the frame is as tall as the stage
-   allows; a photograph fills it, the wall sits whole inside it */
-main #portfolio[data-moment].is-live > .mo-pc__grid { padding-top: var(--padt); padding-bottom: var(--padb); align-content: stretch; align-items: stretch; grid-template-rows: minmax(0, 1fr); flex: none; }
-#portfolio.is-live .mo-pc__text { grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; }
-#portfolio.is-live .portfolio__go { align-self: end; }
-#portfolio.is-live .mo-pc__visuals { aspect-ratio: auto; height: 100%; max-height: none; }
-/* on the stage each picture stands whole on the page's own white: a page, a poster, a wall of nine */
-#portfolio.is-live .mo-pc__visual > img { object-fit: contain; object-position: 50% 50%; }
-#portfolio.is-live .mo-pc__visual--wall > img { object-position: 50% 0; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  main > #portfolio[data-moment]:not(.is-live) { display: flex; flex-direction: column; }
-  main #portfolio[data-moment]:not(.is-live) > .mo-pc__grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
-  #portfolio:not(.is-live) .mo-pc__text { grid-template-rows: auto minmax(0, 1fr) auto; }
-  #portfolio:not(.is-live) .mo-pc__steps { align-content: space-between; }
-}
-/* a tablet: the three pictures beside their words, each as tall as a fifth of the screen and as wide as
-   its own shape makes it */
-@media (min-width: 640px) and (max-width: 1023px) {
-  #portfolio:not(.is-live) .mo-pc__visual { display: grid; justify-items: start; }
-  #portfolio:not(.is-live) .mo-pc__visual > img { width: auto; max-width: 100%; height: auto; max-height: 19svh; }
-}
-/* the square wall is a phone's and the desktop stage's (both are taller than wide); a tablet's frame takes the 4:3 one */
-#portfolio .mo-pc__visual > .pf-sq { display: none; }
-#portfolio.is-live .mo-pc__visual > .pf-wide { display: none; }
-#portfolio.is-live .mo-pc__visual > .pf-sq { display: block; }
-@media (max-width: 639px) {
-  #portfolio:not(.is-live) .mo-pc__visual > .pf-wide { display: none; }
-  #portfolio:not(.is-live) .mo-pc__visual > .pf-sq { display: block; }
-  #portfolio .pf-mark { margin-bottom: 0; font-size: 26px; }
-}
-/* a phone: two screens, the three pictures whole (a page, a poster, a wall), the steps spread over the height */
-@media (max-width: 639px) {
-  main > #portfolio[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200lvh; display: flex; flex-direction: column; }
-  main #portfolio[data-moment]:not(.is-live) > .mo-pc__grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
-  #portfolio:not(.is-live) .mo-pc__text { grid-template-rows: auto minmax(0, 1fr) auto; }
-  #portfolio:not(.is-live) .mo-pc__steps { align-content: space-between; }
-}
+/* (the portfolio, 點・線・面, is styled at the end of this file) */
 
 /* ------------------------------------------------------------------ the lab: three photographs, each whole
    A justified row (.jrow): one landscape and two uprights at one height, from the left line to the right one.
@@ -351,7 +305,7 @@ main > .section .door__text > .section-head { margin-bottom: 0; }
   .door__grid > * { grid-column: auto; }
   .door__text { height: 100%; }
   .door__grid > .door { align-self: start; padding: var(--s-5) var(--s-4); gap: var(--s-4); }
-  .door .chips__row--grades { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .door .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* the photograph sits under the steps in the left column, whole, ending near the card's foot
      (under both columns at page width it ran past the screen) */
   #enquire .door__text { display: contents; }
@@ -384,9 +338,9 @@ main > .section .door__text > .section-head { margin-bottom: 0; }
 fieldset.chips { display: block; min-width: 0; margin: 0; padding: 0; border: 0; }
 .chips > legend { display: block; width: 100%; padding: 0; margin-bottom: var(--s-3); font-weight: 500; font-size: var(--t-body); line-height: 1.5; }
 .chips__row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.chips__row--grades { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.chips__row--grades { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .chips__row--grades .chip { padding-inline: 0; }
-@media (max-width: 639px) { .chips__row--grades { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .req, .opt { margin-left: var(--s-2); font-size: var(--t-label); font-weight: 400; color: var(--muted); }
 
 /* a chip: a label around a real radio or checkbox that fills it, so the whole chip is the target and
@@ -1128,3 +1082,117 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
 
 /* ---------- footer: the contact column carries a street address ---------- */
 .footer__col--contact li { overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ the portfolio: 點・線・面 (#portfolio)
+   One stage of photographs (js/growth.js): one dated photograph, then the row of one study's five dates with
+   the line drawn under it, then the year's twenty in date order, the line threaded through its five. The
+   section is pinned while it plays (.is-live, set before paint where motion is welcome); otherwise each step
+   stands with a still of its own (.gr__still). Every frame is its photograph's own shape. */
+main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: block; }
+.growth .gr__pin { box-sizing: border-box; padding: var(--padt) 0 calc(var(--padb) + var(--bar)); }
+.growth .gr__head { margin-bottom: 0; }
+.gr__steps { list-style: none; margin: 0; padding: 0; }
+.gr__step h3 { display: flex; align-items: baseline; gap: var(--s-3); margin: 0; font-size: var(--t-card); line-height: 1.4; }
+.gr__mark { font: var(--display-weight) clamp(34px, 1.2vw + 24px, 46px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.gr__more p { margin: var(--s-2) 0 0; max-width: 30em; }
+.gr__more .gr__note { color: var(--muted); font-size: var(--t-small); }
+.gr__go { margin: 0; }
+/* a date: the mono face of the record in #proof */
+.gr__date, .gr__chip, .gr__legend { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* the stills */
+.gr__still { margin-top: var(--s-5); }
+.gr__f { margin: 0; }
+.gr__f > img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: var(--r-md); background: var(--surface); }
+.gr__f > figcaption { display: flex; gap: var(--s-2); align-items: baseline; margin-top: var(--s-2); font-size: 13px; line-height: 1.4; }
+.gr__f .gr__date { color: var(--muted); font-size: 12px; }
+.gr__still--dot > .gr__f { width: min(100%, 360px); }
+.gr__still--line { display: flex; gap: var(--s-3); align-items: start; }
+.gr__still--line > .gr__f { flex: var(--ar) 1 0; min-width: 0; }
+.gr__still--line > .gr__f > figcaption { display: grid; gap: 0; }
+.gr__still--plane { display: flex; flex-wrap: wrap; gap: 6px; }
+.gr__still--plane > .gr__f { flex: var(--ar) 1 calc(var(--ar) * 120px); position: relative; }
+.gr__still--plane > .gr__f > figcaption { position: absolute; left: 6px; bottom: 6px; margin: 0; padding: 3px 6px; border-radius: 4px; background: rgb(255 255 255 / .9); }
+.gr__still--plane > .gr__f .gr__stop { display: none; }
+.gr__still--plane > i { flex: 10 1 0; }
+.growth:not(.is-live) .gr__stage { display: none; }
+.growth:not(.is-live) .gr__step { padding-top: var(--s-8); }
+.growth:not(.is-live) .gr__go { margin-top: var(--s-8); }
+@media (min-width: 1024px) {
+  .growth:not(.is-live) .gr__step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .growth:not(.is-live) .gr__step > :is(h3, .gr__more) { grid-column: 1 / span 4; }
+  .growth:not(.is-live) .gr__step > .gr__still { grid-column: 6 / -1; grid-row: 1 / span 2; margin: 0; }
+}
+@media (max-width: 639px) { .gr__still--plane > .gr__f { flex-basis: calc(var(--ar) * 84px); } }
+
+/* ---- live: the pinned stage */
+.growth.is-live .gr__still { display: none; }
+main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
+.growth.is-live .gr__pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.growth.is-live .gr { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.growth.is-live .gr__text { grid-column: 1 / span 4; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--s-6); min-height: 0; }
+.growth.is-live .gr__stage { grid-column: 5 / -1; }
+.growth.is-live .gr__go { align-self: end; }
+/* the steps on a rail: the line between the three marks fills as the page plays */
+.growth.is-live .gr__steps { position: relative; align-self: center; display: grid; gap: var(--s-6); padding-left: var(--s-6); }
+.growth.is-live .gr__steps::before, .growth.is-live .gr__steps::after { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--line); }
+.growth.is-live .gr__steps::after { background: var(--accent); transform-origin: 50% 0; transform: scaleY(var(--gp, 0)); }
+.growth.is-live .gr__step { cursor: pointer; }
+.growth.is-live .gr__step h3 { color: var(--muted); transition: color .4s var(--ease); }
+.growth.is-live .gr__step .gr__mark { transition: color .4s var(--ease); }
+.growth.is-live .gr__step.is-on h3 { color: var(--ink); }
+.growth.is-live .gr__step.is-on .gr__mark { color: var(--accent); }
+.growth.is-live .gr__more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--ease), opacity .4s var(--ease); }
+.growth.is-live .gr__more > div { overflow: hidden; min-height: 0; }
+.growth.is-live .gr__step.is-on .gr__more { grid-template-rows: 1fr; opacity: 1; }
+
+.gr__stage { position: relative; min-height: 0; }
+.gr__legend { position: absolute; left: 0; top: 0; right: 0; display: grid; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.gr__legend-row { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin: 0; opacity: 0; transition: opacity .4s var(--ease); }
+.gr__legend-row > span:first-child { color: var(--ink); }
+.growth:not([data-step]) .gr__legend-row[data-for="0"], .growth[data-step="0"] .gr__legend-row[data-for="0"],
+.growth[data-step="1"] .gr__legend-row[data-for="1"], .growth[data-step="2"] .gr__legend-row[data-for="2"] { opacity: 1; }
+.gr__tile { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; opacity: 0; overflow: hidden; border-radius: calc(var(--r-md) * var(--k, 1)); background: var(--surface); }
+.gr__stage.is-moving .gr__tile { will-change: transform, opacity; }
+.gr__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* on the wall: the study's five carry a ring in the accent; every photograph wide enough carries its date */
+.gr__tile.is-stop::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 calc(3px * var(--k, 1)) var(--accent); opacity: var(--ring, 0); pointer-events: none; }
+.gr__chip { position: absolute; left: calc(6px * var(--k, 1)); bottom: calc(6px * var(--k, 1)); padding: 3px 6px; border-radius: 4px; background: rgb(255 255 255 / .9); color: var(--ink); font-size: 11px; line-height: 1.3; transform-origin: 0 100%; transform: scale(var(--k, 1)); opacity: var(--chip, 0); pointer-events: none; }
+.gr__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.gr__thread polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gr__halo { stroke: #fff; stroke-width: 6; }
+.gr__line { stroke: var(--accent); stroke-width: 2; }
+.gr__thread circle { fill: var(--accent); stroke: #fff; stroke-width: 2.5; }
+.gr__label { position: absolute; left: 0; top: 0; z-index: 2; display: grid; justify-items: center; margin: 0; font-size: 14px; line-height: 1.35; white-space: nowrap; opacity: 0; pointer-events: none; }
+.gr__label .gr__date { font-size: 12px; color: var(--muted); }
+/* before the script has laid the stage out, nothing of it shows */
+.growth.is-live:not(.is-ready) .gr__stage > :not(.gr__legend) { visibility: hidden; }
+
+/* a tablet and a phone: the words over the stage; the three marks in a row, the open step's words under them */
+@media (max-width: 1023px) {
+  .growth.is-live .gr__pin { padding: calc(var(--nav) + var(--s-5)) 0 calc(var(--s-5) + var(--bar)); }
+  .growth.is-live .gr { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; row-gap: var(--s-4); }
+  .growth.is-live .gr__text { display: contents; }
+  .growth.is-live .gr__head { grid-row: 1; }
+  .growth.is-live .gr__steps { grid-row: 2; }
+  .growth.is-live .gr__stage { grid-row: 3; grid-column: 1; }
+  .growth.is-live .gr__go { grid-row: 4; }
+  .growth.is-live .gr__steps { align-self: start; grid-template-columns: repeat(3, max-content) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s-5); row-gap: var(--s-3); padding: 0; }
+  .growth.is-live .gr__step { display: contents; }
+  .growth.is-live .gr__step > h3 { grid-row: 1; padding-bottom: var(--s-2); }
+  .growth.is-live .gr__step:nth-child(1) > h3 { grid-column: 1; }
+  .growth.is-live .gr__step:nth-child(2) > h3 { grid-column: 2; }
+  .growth.is-live .gr__step:nth-child(3) > h3 { grid-column: 3; }
+  .growth.is-live .gr__step > .gr__more { grid-row: 2; grid-column: 1 / -1; }
+  .growth.is-live .gr__step > h3 .gr__name { display: none; }
+  .growth.is-live .gr__step.is-on > h3 .gr__name { display: inline; }
+  .growth.is-live .gr__steps::before, .growth.is-live .gr__steps::after { left: 0; right: 0; top: auto; bottom: auto; grid-row: 1; grid-column: 1 / -1; align-self: end; position: relative; width: auto; height: 2px; }
+  .growth.is-live .gr__steps::after { transform-origin: 0 50%; transform: scaleX(var(--gp, 0)); }
+  .growth.is-live .gr__mark { font-size: 30px; }
+  .growth.is-live .gr__more p { margin-top: 0; }
+}
+@media (max-width: 639px) {
+  .growth.is-live .gr__head p { display: none; }
+  .growth.is-live .gr__head h2 { font-size: 28px; }
+  .growth.is-live .gr__more .gr__note { display: none; }
+}

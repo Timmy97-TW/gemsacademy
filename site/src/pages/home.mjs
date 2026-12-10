@@ -1,6 +1,6 @@
 // The home page. Section order, parts and moments follow the dealt plan (kind: service):
 // deal: hero split, nav split, close type, footer dark, rhythm space, buttons tonal, mark the client's logo
-// moments: word-highlight (the statement in #field), pinned-chapters (#portfolio)
+// moments: word-highlight (the statement in #field); #portfolio moves on its own script (js/growth.js)
 // photographs: every frame is cut to its own photograph's shape (shape() from the manifest), so no
 // photograph on this page is cropped; where a frame has to fill what a screen leaves, the photograph
 // keeps its shape and gives up width instead
@@ -120,26 +120,56 @@ function proof(ctx) {
   </section>`;
 }
 
+// 點・線・面 (#portfolio, on the home page and on /research/): one dated photograph is a dot; the four dates of
+// the same study it belongs to draw a line from it; the line's photographs then settle among the year's others,
+// in date order, into a plane, with the line still threaded through them. js/growth.js moves one stage of the
+// photographs through the three as the page scrolls (the section is pinned for its length). Without script, or
+// with reduced motion, each step stands as a still of its own beside its words: one photograph, a row of five,
+// a wall of the year. The dates are the photographs' own (src/content/pages/growth.mjs).
+// photographs: every frame is its photograph's own shape (shape() from the manifest), so none is cropped
 export function portfolio(ctx) {
-  const t = ctx.t.portfolio;
-  return `<section class="section" id="portfolio" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="portfolio-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <div class="section-head"><h2 id="portfolio-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-        <ol class="mo-pc__steps">
-          ${t.steps.map(s => `<li class="mo-pc__step">
-            <h3><span class="pf-mark">${esc(s.mark)}</span> <span>${esc(s.h3)}</span></h3>
-            <p>${esc(s.p)}</p>
-            <figure class="mo-pc__visual${s.wall ? ' mo-pc__visual--wall' : ''}">${s.wall
-              ? img(ctx, s.photo, { cls: 'pf-wide', alt: s.alt, sizes: '(min-width:1024px) 1px, (min-width:640px) 90vw, 1px', lqip: false }) + img(ctx, s.photo + '-sq', { cls: 'pf-sq', alt: s.alt, sizes: '(min-width:1024px) 45vw, (min-width:640px) 1px, 90vw', lqip: false })
-              : img(ctx, s.photo, { alt: s.alt, sizes: HALF })}</figure>
+  const t = ctx.t.portfolio, g = ctx.t.growth;
+  const tiles = g.tiles.map(x => ({ ...x, ar: shape(ctx, x.slug).ar }));
+  const stops = tiles.filter(x => x.stop);
+  const dot = stops[0];
+  const md = d => d.slice(5).replace('-', '.');
+  const ymd = d => d.replace(/-/g, '.');
+  const time = (d, s = md(d)) => `<time datetime="${d}">${s}</time>`;
+  const range = list => list.length === 1 ? ymd(list[0].date) : `${ymd(list[0].date)} – ${md(list[list.length - 1].date)}`;
+  const legend = [[dot], stops, tiles].map((list, i) => `<p class="gr__legend-row" data-for="${i}"><span>${range(list)}</span><span>${esc(g.legend[i].replace('{n}', list.length))}</span></p>`).join('');
+  const label = x => `<span class="gr__date">${time(x.date)}</span>${x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : ''}`;
+  // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
+  const fig = (x, sizes, extra = '') => `<figure class="gr__f" style="--ar:${x.ar}"${extra}>${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
+  const stills = [
+    `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
+    `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
+    `<div class="gr__still gr__still--plane">${tiles.map(x => fig(x, '(min-width:1024px) 200px, 33vw')).join('')}<i aria-hidden="true"></i></div>`,
+  ];
+  // the stage: every photograph once; the dot is the largest it is ever shown, the line's next, the rest a tile of the wall
+  const tileSizes = x => x === dot ? '(min-width:1024px) 460px, 70vw' : x.stop ? '(min-width:1024px) 280px, 40vw' : '(min-width:1024px) 220px, 30vw';
+  const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}">
+          <div class="gr__legend" aria-hidden="true">${legend}</div>
+          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, sizes: tileSizes(x) })}<figcaption class="gr__chip">${time(x.date)}</figcaption></figure>`).join('\n          ')}
+          <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__halo"/><polyline class="gr__line"/>${stops.map(() => '<circle r="4.5"/>').join('')}</svg>
+          ${stops.map(x => `<p class="gr__label" aria-hidden="true">${label(x)}</p>`).join('\n          ')}
+        </div>`;
+  return `<section class="section growth" id="portfolio" data-growth aria-labelledby="portfolio-h">
+    <div class="gr__pin"><div class="wrap gr">
+      <div class="gr__text">
+        <div class="section-head gr__head"><h2 id="portfolio-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+        <ol class="gr__steps">
+          ${t.steps.map((s, i) => `<li class="gr__step${i ? '' : ' is-on'}" data-step="${i}">
+            <h3><span class="gr__mark">${esc(s.mark)}</span><span class="gr__name">${esc(s.h3)}</span></h3>
+            <div class="gr__more"><div><p>${esc(s.p)}</p><p class="gr__note">${esc(s.note)}</p></div></div>
+            ${stills[i]}
           </li>`).join('\n          ')}
         </ol>
-        <p class="portfolio__go"><a class="link" href="${ctx.href('enquire')}">${esc(t.link)}${arrow}</a></p>
+        <p class="gr__go"><a class="link" href="${ctx.href('enquire')}">${esc(t.link)}${arrow}</a></p>
       </div>
-      <div class="mo-pc__visuals frame"></div>
-    </div>
-  </section>`;
+      ${stage}
+    </div></div>
+  </section>
+  <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>`;
 }
 
 function faq(ctx) {
@@ -178,7 +208,7 @@ function door(ctx) {
             <div class="chips__row">${f.role.options.map(o => chip('role', o)).join('')}</div>
           </fieldset>
           <fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
-            <div class="chips__row chips__row--grades">${[4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
+            <div class="chips__row chips__row--grades">${[5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
           </fieldset>
           <div class="door__go"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.next)}${arrow}</a><p class="t-small muted">${esc(t.note)}</p></div>
         </div>
@@ -214,6 +244,6 @@ export function render(ctx) {
   };
   return layout(ctx, {
     title: t.meta.title, description: t.meta.description, main, foot: closing(ctx),
-    moments: ['pinned-chapters', 'word-highlight'], enter: true, jsonld,
+    moments: ['word-highlight'], scripts: ['js/growth.js'], enter: true, jsonld,
   });
 }

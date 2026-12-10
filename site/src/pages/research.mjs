@@ -57,5 +57,5 @@ export function render(ctx) {
   ${record(ctx)}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
-  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, moments: ['pinned-chapters', 'word-highlight'], enter: true, styles: ['pages.css'] });
+  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, moments: ['word-highlight'], scripts: ['js/growth.js'], enter: true, styles: ['pages.css'] });
 }

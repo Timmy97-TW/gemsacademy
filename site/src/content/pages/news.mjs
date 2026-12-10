@@ -8,8 +8,8 @@ export default {
       description: 'GEMS Academy 的消息與紀錄：2026 年 iGEM Grand Jamboree 高中組三個獎項、學術研討會的研究海報，以及 2021 年以來每一年的 iGEM 題目。',
     },
     kicker: '最新消息',
-    h1: '有日期、|查得到的事',
-    lead: '比賽、報告與活動，|發生過的記在這一頁。',
+    h1: '比賽、報告|與活動',
+    lead: 'GEMS 學生最近做的事。',
     items: [
       {
         date: '2026.11', tag: 'iGEM',
@@ -50,8 +50,8 @@ export default {
       description: 'News and the record at GEMS Academy: three High School awards at the 2026 iGEM Grand Jamboree, research posters at an academic symposium, and every iGEM project since 2021.',
     },
     kicker: 'News',
-    h1: 'Things with a date, that can be checked',
-    lead: 'Competitions, talks and events: what has happened is kept on this page.',
+    h1: 'Competitions, talks and events',
+    lead: 'What GEMS students have been doing lately.',
     items: [
       {
         date: '2026.11', tag: 'iGEM',

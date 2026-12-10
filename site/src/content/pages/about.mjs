@@ -13,7 +13,7 @@ export default {
       kicker: '關於 GEMS',
       h1: 'GEMS Academy，|把研究|放在中心',
       lead: '一間自己的生物實驗室。|不同學校的孩子|在這裡提問、動手，|再把做出來的東西|講給外面的人聽。',
-      foot: 'G4–G12・台北內湖・深耕教育近十年',
+      foot: 'G5–G12・台北內湖・深耕教育近十年',
       alt: '學生與老師的背影，一起看大螢幕上的手寫筆記，旁邊是寫滿的白板',
     },
     belief: {
@@ -28,11 +28,11 @@ export default {
       p: '這幾件事不寫在課表上，但每天都在發生。',
       items: [
         { k: '實驗室是中心', v: '平日課後，實驗室開著。學生放學就來，把手上的實驗接著做。' },
-        { k: '老師一起做', v: '老師不站在旁邊監督。他們留下來，和學生一起把實驗做完。' },
+        { k: '老師一起做', v: '老師留下來，和學生一起把實驗做完。' },
         { k: '同伴帶著走', v: '不同學校、不同年級的學生在同一個題目裡。往前走的力氣，多半來自旁邊那個人。' },
         { k: '做完要交代', v: '每做完一輪，就對校外的人報告一次：寫成公開的紀錄，講給教授和評審聽。' },
       ],
-      note: '我們看的不是孩子最後進了哪一所學校，是他有沒有變成一個會推自己一把、也會把下一個人帶進來的人。',
+      note: '我們在意的，是孩子有沒有慢慢成為一個會推自己一把、也願意把下一個人帶進來的人。',
     },
     founder: {
       kicker: '創辦人',
@@ -58,11 +58,11 @@ export default {
       h2: '誰適合|來這裡',
       p: '不同學校、不同年級的孩子，在同一個研究裡一起做。',
       facts: [
-        { k: 'G4–G12', v: '小學四年級到高中三年級；每一項課程適合的年級不同。' },
-        { k: '不同學校', v: '來自台北、新北、新竹的不同學校，也有海外線上的學生。' },
+        { k: 'G5–G12', v: '小學五年級到高中三年級。' },
+        { k: '不同學校', v: '台北、新北、新竹的學校，也有在海外線上上課的學生。' },
         { k: '還不確定', v: '沒做過實驗、還不知道喜歡什麼，也可以。' },
       ],
-      note: '做法是近十年累積下來的，所以不全放在網路上。見面時依孩子的情況說清楚。',
+      note: '細節見面時，依孩子的情況慢慢說。',
       alt: '牆上掛著一排實驗衣，有幾件寫著字',
     },
     close: {
@@ -76,7 +76,7 @@ export default {
       },
       kicker: '關於・研究團隊',
       h1: '帶研究的人，|和每天|在這裡的人',
-      lead: '學生在實驗室裡遇到的，就是這些人。',
+      lead: '孩子在 GEMS 遇到的，就是這些人。',
       groups: [
         { h2: '經營與規劃', p: '決定 GEMS 往哪裡走，和每一年的研究怎麼排。', people: [
           { name: 'Jason', role: '創辦人' },
@@ -89,7 +89,7 @@ export default {
           { name: 'Gabriel', role: '研究員' },
           { name: 'Gina', role: '研究員' },
         ] },
-        { h2: '行政團隊', p: '排課、聯絡與日常大小事。您打電話或加 LINE，接起來的就是他們。', people: [
+        { h2: '行政團隊', p: '排課、聯絡與日常大小事。您打電話或傳 LINE，回覆您的就是他們。', people: [
           { name: 'Akie', role: '行政人員' },
           { name: 'Vivian', role: '行政人員' },
           { name: 'Mona', role: '行政人員' },
@@ -97,7 +97,7 @@ export default {
           { name: 'Elyeen', role: '行政人員' },
         ] },
       ],
-      close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或加 LINE 都可以。' },
+      close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或傳 LINE 都可以。' },
     },
   },
   en: {
@@ -110,7 +110,7 @@ export default {
       kicker: 'About GEMS',
       h1: 'GEMS Academy puts research at the centre',
       lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside.',
-      foot: 'G4–G12 · Neihu, Taipei · close to ten years of teaching',
+      foot: 'G5–G12 · Neihu, Taipei · close to ten years of teaching',
       alt: 'A student and a teacher from behind, reading handwritten notes on the big screen beside a full whiteboard',
     },
     belief: {
@@ -125,11 +125,11 @@ export default {
       p: 'None of this is on a timetable, and all of it happens every day.',
       items: [
         { k: 'The lab is the centre', v: 'On weekdays after class the lab is open. Students come straight from school and pick up where they left off.' },
-        { k: 'Teachers work alongside', v: 'Teachers do not stand and supervise. They stay and finish the experiment with the students.' },
+        { k: 'Teachers work alongside', v: 'Teachers stay and finish the experiment with the students.' },
         { k: 'Peers pull each other', v: 'Students from different schools and grades share one project. Most of the push comes from the person next to them.' },
         { k: 'Finished work is reported', v: 'After each round they report to people outside: a public record, and a talk to professors and judges.' },
       ],
-      note: 'What we look at is not which school a student ends up in, but whether they have become someone who pushes themselves and brings the next person in.',
+      note: 'What we care about is whether a child slowly becomes someone who pushes themselves, and brings the next person in.',
     },
     founder: {
       kicker: 'Founder',
@@ -155,11 +155,11 @@ export default {
       h2: 'Who this is for',
       p: 'Students from different schools and grades, working on the same research.',
       facts: [
-        { k: 'G4–G12', v: 'Grade 4 to grade 12; each program suits different grades.' },
-        { k: 'Different schools', v: 'From schools across Taipei, New Taipei and Hsinchu, and students overseas who join online.' },
+        { k: 'G5–G12', v: 'Grade 5 to grade 12.' },
+        { k: 'Different schools', v: 'Schools across Taipei, New Taipei and Hsinchu, and students overseas who join online.' },
         { k: 'Not sure yet', v: 'No lab experience, or no idea yet what they like: that is fine.' },
       ],
-      note: 'The method was built over close to ten years, so not all of it is online. We explain it when we meet.',
+      note: 'The details we go through when we meet, for your child.',
       alt: 'A row of lab coats on wall hooks, some with handwriting on them',
     },
     close: {
@@ -173,7 +173,7 @@ export default {
       },
       kicker: 'About · Research team',
       h1: 'The people who lead research, and the people here every day',
-      lead: 'These are the people students meet in the lab.',
+      lead: 'These are the people your child meets at GEMS.',
       groups: [
         { h2: 'Direction and planning', p: 'Where GEMS is going, and how each year of research is planned.', people: [
           { name: 'Jason', role: 'Founder' },
@@ -186,7 +186,7 @@ export default {
           { name: 'Gabriel', role: 'Researcher' },
           { name: 'Gina', role: 'Researcher' },
         ] },
-        { h2: 'Administration', p: 'Scheduling, contact and everything day to day. When you call or message on LINE, they answer.', people: [
+        { h2: 'Administration', p: 'Scheduling, contact and everything day to day. When you call or message on LINE, they are the ones who reply.', people: [
           { name: 'Akie', role: 'Administration' },
           { name: 'Vivian', role: 'Administration' },
           { name: 'Mona', role: 'Administration' },

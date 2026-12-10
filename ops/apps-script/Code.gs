@@ -24,7 +24,7 @@ const OPEN = ['新進', '未接通'];   // 還沒聯絡上的：會列進每日�
 
 // 欄位：[程式用的名字, 試算表上的標題, 欄寬]
 const COLS = [
-  ['ref_id', '預約編號', 150], ['submitted_at', '送出時間', 140], ['status', '狀態', 80], ['tries', '已聯絡幾次', 80],
+  ['ref_id', '表單代碼', 150], ['submitted_at', '送出時間', 140], ['status', '狀態', 80], ['tries', '已聯絡幾次', 80],
   ['owner', '負責人', 90], ['urgency', '優先度', 70], ['tags', '標籤', 200], ['summary', '一行摘要', 260],
   ['student_name', '學生', 90], ['grade', '年級', 60], ['school_type', '學校', 150], ['curriculum', '課程體系', 100],
   ['interests', '想了解的方向', 220], ['research_topic', '想研究的主題', 200], ['competition', '競賽學科', 120],
@@ -100,7 +100,7 @@ function saveEnquiry(d) {
   const errors = [];
   if (!/^GEMS-\d{6}-[A-Z2-9]{4}$/.test(String(d.ref_id || ''))) errors.push('ref_id');
   if (!L.role[d.role]) errors.push('role');
-  if (!/^(4|5|6|7|8|9|10|11|12)$/.test(grade)) errors.push('grade');
+  if (!/^(5|6|7|8|9|10|11|12)$/.test(grade)) errors.push('grade');
   if (!L.school[d.school]) errors.push('school');
   const schoolName = d.school === 'other' ? clean(d.school_other, 80) : one(L.school, d.school);
   if (d.school === 'other' && !schoolName) errors.push('school_other');
@@ -309,7 +309,7 @@ function notify(row, ownerEmail, siblingOf) {
       row.filler_role === '學生本人' ? '學生自己填的：先聯絡家長，並告訴家長這份資料是孩子填的。' : '',
       '標籤：' + row.tags,
     ],
-    ['聯絡時請先報出預約編號 ' + row.ref_id + '（網站已告訴家長我們會這樣做）。', '打開試算表：' + url],
+    ['打開試算表：' + url],
   ];
   const lines = blocks.map(b => b.filter(Boolean).join('\n'));
   MailApp.sendEmail({ to: to, subject: subject, body: lines.join('\n\n') });

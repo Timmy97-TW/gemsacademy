@@ -278,18 +278,18 @@ function init() {
   // ------------------------------------------------------------ confirmation
   const DONE = 'gems.enquiry.done';
   function finish(ref, payload, preview, again = false) {
-    // a reload of this screen shows the reference code again (kept for this tab only)
+    // a reload of this screen shows it again (kept for this tab only). The ref is internal: it keys the
+    // spreadsheet row and the "how did you hear of us" answer, and is never shown to the parent (owner, 2026-12-10).
     // what a second child's form can start from: who is asking and how to reach them, nothing about the first child
     const contact = payload.contact || Object.fromEntries(['role', 'parent_name', 'phone', 'email', 'channel', 'times'].map(n => [n, payload[n]]));
     if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, summary: payload.summary, contact })); } catch {} }
     form.hidden = true; done.hidden = false;
     // the page's opening line ("three steps, about three minutes") is over once the form is sent
     document.querySelector('.enq__side .t-lead')?.setAttribute('hidden', '');
-    done.querySelector('[data-ref]').textContent = ref;
     done.querySelector('[data-preview]').hidden = !preview;
     const line = done.querySelector('[data-line]');
     if (line && cfg.lineId) {
-      const text = T.lineText.replace('{ref}', ref).replace('{summary}', payload.summary);
+      const text = T.lineText.replace('{summary}', payload.summary);
       // an Official Account (@id) opens with the message written; a personal LINE ID opens its add-friend page,
       // and the message is put on the clipboard so the parent only has to paste it
       if (cfg.lineId.startsWith('@')) line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
@@ -304,19 +304,11 @@ function init() {
     done.querySelector('h2').focus({ preventScroll: true });
     window.scrollTo({ top: Math.max(0, window.scrollY + done.getBoundingClientRect().top - 96), behavior: 'auto' });
 
-    // a receipt the parent keeps: the code and one line, sent to a chat of their own choosing (no account of ours needed)
-    const keep = done.querySelector('[data-keep]');
-    if (keep) keep.href = 'https://line.me/R/share?text=' + encodeURIComponent(T.keepText.replace('{ref}', ref).replace('{summary}', payload.summary));
     done.querySelector('[data-another]')?.addEventListener('click', () => {
       try { localStorage.setItem(KEY, JSON.stringify({ values: contact, step: 1, ts: Date.now() })); sessionStorage.removeItem(DONE); } catch {}
       location.assign(location.pathname);
     });
-    const copy = done.querySelector('[data-copy]'), label = copy.firstElementChild;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(ref); label.textContent = T.copied; setTimeout(() => { label.textContent = T.copy; }, 1500); }
-      catch { getSelection().selectAllChildren(done.querySelector('[data-ref]')); } // some in-app browsers refuse: select it, ready to copy by hand
-    });
-    // "how did you hear of us" is asked after sending, so it never delays the reference code
+    // "how did you hear of us" is asked after sending, so it never holds up the form
     const heard = done.querySelector('[data-heard]');
     heard.addEventListener('change', e => {
       done.querySelector('[data-heard-line]').textContent = T.heardThanks;
