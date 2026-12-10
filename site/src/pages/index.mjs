@@ -9,6 +9,9 @@ import { render as privacy } from './privacy.mjs';
 import { render as research } from './research.mjs';
 import { render as news } from './news.mjs';
 import { render as blog, renderPost } from './blog.mjs';
+import { render as questions } from './questions.mjs';
+import { render as outreach } from './outreach.mjs';
+import { render as join } from './join.mjs';
 
 // path is the folder under the language root; '' is the home page
 export const pages = [
@@ -24,6 +27,10 @@ export const pages = [
   { id: 'research', path: 'research', render: research },
   { id: 'news', path: 'news', render: news },
   { id: 'blog', path: 'blog', render: blog },
+  // 2026-12-10 new pages (ops/new-pages/提案.md); reached from the footer's 更多 column
+  { id: 'questions', path: 'faq', render: questions },
+  { id: 'outreach', nav: 'research', path: 'outreach', render: outreach },
+  { id: 'join', nav: 'igem', path: 'join', render: join },
 ];
 // pages that come from the copy itself: one per blog post (src/content/pages/blog.mjs). `nav` is the menu
 // item a page belongs to, where that is not its own id.
