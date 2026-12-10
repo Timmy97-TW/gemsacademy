@@ -12,7 +12,7 @@
 //
 // 文案與來源：src/content/pages/works.mjs（圖的對應表 IM 也在那裡，和 items 同順序）。
 // 樣式用 .wk- 前綴，在 pages.css 的「研究成果 /works/」那一段。
-import { esc, ph, img, arrow } from '../lib/h.mjs';
+import { esc, ph, plain, img, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
@@ -74,7 +74,7 @@ function row(ctx, g, i) {
   const t = ctx.t.works;
   return `<li class="wk-row"${markOf(g, i)}>${linkOpen(i, 'wk-row__a')}
             <span class="wk-y">${esc(i.y)}</span>
-            <span class="wk-row__b"><h3 class="wk-row__h">${esc(i.h3)}</h3>${tagOf(t, i)}${i.p ? `<span class="wk-row__p">${esc(i.p)}</span>` : ''}</span>
+            <span class="wk-row__b"><h3 class="wk-row__h">${ph(i.h3)}</h3>${tagOf(t, i)}${i.p ? `<span class="wk-row__p">${esc(i.p)}</span>` : ''}</span>
             <span class="wk-row__go">${kindOf(t, i)}${ext}</span>${newTab(t)}</a></li>`;
 }
 
@@ -114,7 +114,7 @@ const BODY = {
         ${g.items.map(i => `<li class="wk-num"${markOf(g, i)}>${linkOpen(i, 'wk-num__a')}
             <span class="wk-num__n">${i.n}</span>
             <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}</span>
-            <h3 class="wk-sr">${esc(i.h3)}</h3>
+            <h3 class="wk-sr">${esc(plain(i.h3))}</h3>
             ${i.p ? `<span class="wk-num__p">${esc(i.p)}</span>` : ''}
             <span class="wk-num__go">${esc(t.ui[i.kind] || '')}${ext}</span>
             ${newTab(t)}</a></li>`).join('\n        ')}

@@ -264,6 +264,29 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 @media (min-width: 640px) and (max-width: 1023px) {
   main.page--research > .hero--split .hero__media { margin-top: auto; }
 }
+/* 2026-12-11（複查第六批 2，第二次）：直立的平板（1024 寬以上、長比寬高）首屏改成單欄，
+   而且不撐滿一屏——照內容決定高度。
+   1024 以上本來是左文字右照片兩欄、兩欄各自垂直置中，照片受欄寬限制長不大，空白全留在照片下面。
+   先試過「照片貼第一屏的底」，但首屏只要還撐滿一屏，螢幕愈高，文字和照片之間的洞就愈大
+   （1024×1366 空 382px，1200×1600 空 615px，1440×2560 空 1572px，看起來像頁面沒載完），
+   所以這一版讓首屏跟著內容走：文字、按鈕、照片依正常間距接著排，照片下面就是段落自己的下內距。
+   判斷用長寬比，不用寬度：橫放的 1024×768 與桌機（1440×900）都不受影響；1023 以下也不受影響，
+   走的是上面那一條（照片貼第一屏的底）。
+   照片寬度用和 site.css 在 1023 以下同一種寫法，上限放寬成 40svh 封頂 480px 再乘自己的比例；
+   src/pages/research.mjs 的 sizes 跟著加了同一個條件，兩處要一起改。 */
+@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
+  main.page--research > .hero--split { height: auto; min-height: 0; }
+  main.page--research > .hero--split > .wrap,
+  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
+  main.page--research > .hero--split .hero__grid { display: flex; flex-direction: column; }
+  main.page--research > .hero--split .hero__text { width: 100%; height: auto; justify-content: start; }
+  main.page--research > .hero--split .hero__text > .hero__foot { display: none; }
+  main.page--research > .hero--split .hero__media {
+    width: min(100%, calc(min(40svh, 480px) * var(--ar, 1.3333)));
+    height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
+  }
+  main.page--research > .hero--split .hero__media > img { object-fit: contain; }
+}
 
 main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom: var(--s-7); }
 .rs-intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }

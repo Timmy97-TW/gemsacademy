@@ -32,7 +32,9 @@ function hero(ctx) {
         <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
       </div>
       <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'field-line-walk').ar}">
-        ${img(ctx, 'field-line-walk', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
+        ${/* 直立的平板（1024 以上、長比寬高）首屏改成單欄、照片貼底，寬度是 40svh×比例、封頂 480px×比例＝720px；
+             這個條件要排在 1440 前面，不然 1440 寬的直立螢幕會拿到 760px。版面在 css/pages.css 的同一條件裡。 */''}
+        ${img(ctx, 'field-line-walk', { alt: t.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) 740px, (min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
       </div>
     </div></div>
   </section>`;
