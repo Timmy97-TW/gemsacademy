@@ -5,7 +5,7 @@ export default {
   zh: {
     meta: {
       title: '最新消息｜GEMS Academy',
-      description: 'GEMS Academy 的消息與紀錄：2026 年 iGEM Grand Jamboree 高中組三個獎項、學術研討會的研究海報，以及 2021 年以來每一年的 iGEM 題目。',
+      description: 'GEMS Academy 的消息與紀錄：2026 年 iGEM Grand Jamboree 的金牌、Top 10 與高中組三個獎項、學術研討會的研究海報，以及 2021 年以來每一年的 iGEM 題目。',
     },
     kicker: '最新消息',
     h1: '比賽、報告|與活動',
@@ -13,9 +13,9 @@ export default {
     items: [
       {
         date: '2026.11', tag: 'iGEM',
-        title: 'iGEM Grand Jamboree・巴黎：|高中組三個獎項',
-        p: '第六年的隊伍在 Grand Jamboree 高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。',
-        awards: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
+        title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10|與三個獎項',
+        p: '第六年的隊伍拿到金牌、進入 Top 10，並在 Grand Jamboree 高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器，過程中訪問了 31 位產官學專家。另有三項提名：Best Presentation、Best Wiki、Best Village。',
+        awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座',
         href: 'igem', link: '看 iGEM 的六年',
       },
@@ -23,7 +23,7 @@ export default {
         date: '2026.09', tag: '研討會',
         title: '學術研討會：|研究海報，向教授報告',
         p: '學生把研究做成一張海報，在學術研討會上向教授報告。',
-        photo: 'poster-backs', alt: '三位學生的背影站在研究海報前，一人指著圖表講解',
+        photo: 'poster-professor-2', alt: '研討會上，一位教授從身後看學生的研究海報',
         href: 'research', link: '看研究怎麼做',
       },
       {
@@ -33,10 +33,51 @@ export default {
         photo: 'forum-hall', alt: '講廳裡聽眾的背影，台上的學生正在報告',
         href: 'igem', link: '看 2026 的題目',
       },
+      {
+        date: '2025.11', tag: 'iGEM',
+        title: 'iGEM 2025：|金牌、Top 10|與五項提名',
+        p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village。',
+        awards: [['Gold Medal', '金牌'], ['Top 10']],
+        photo: 'igem25-booth', alt: '2025 年的隊員在市集攤位向民眾解說看板',
+        href: 'igem', link: '看 iGEM 的六年',
+      },
+      {
+        date: '2024.11', tag: 'iGEM',
+        title: 'iGEM 2024：|高中組 Grand Prize',
+        p: 'GEMS-Taiwan 在 10 月進入決賽前二，最後拿下 iGEM 2024 高中組的 Grand Prize。另有三項提名：Best Model、Best Education、Best Presentation。',
+        awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal', '金牌'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
+        photo: 'igem24-grand-prize', alt: '2024 Grand Jamboree 的舞台，螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上',
+        href: 'igem', link: '看 iGEM 的六年',
+      },
+      {
+        date: '2024.03', tag: '永續競賽',
+        title: 'The Earth Prize 2024：|SDGs 隊伍獲選 Scholars',
+        p: 'GEMS 的 SDGs 隊伍在 2024 年 2 月的世界賽拿到 Scholars Award。',
+      },
+      {
+        date: '2023.11', tag: 'iGEM',
+        title: 'iGEM 2023：|金牌、Top 10|與 iGEMers Prize',
+        p: '11 月 5 日的 Grand Jamboree，GEMS-Taiwan 拿到金牌、全球高中組 Top 10 與 iGEMers Prize。這一年的隊員來自六所學校。',
+        awards: [['Gold Medal', '金牌'], ['Top 10'], ['iGEMers Prize']],
+        href: 'igem', link: '看 iGEM 的六年',
+      },
+      {
+        date: '2022.11', tag: 'iGEM',
+        title: 'iGEM 2022：|金牌與兩個高中組獎項',
+        p: '2022 年 10 月在巴黎的 Grand Jamboree，GEMS-Taiwan 拿到金牌，以及高中組的 Best Supporting Entrepreneurship 與 Best Model。',
+        awards: [['Gold Medal', '金牌'], ['Best Supporting Entrepreneurship'], ['Best Model']],
+        photo: 'fb-igem22-trophy', alt: '2022 Grand Jamboree 的玻璃獎座，刻著 Best Supporting Entrepreneurship, High School',
+        href: 'igem', link: '看 iGEM 的六年',
+      },
+      {
+        date: '2022.10', tag: '永續競賽',
+        title: 'The Earth Prize 2022：|Big GEMS 隊拿到 Runners-up',
+        p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up，參賽的是全球數百支高中隊伍。',
+      },
     ],
     archive: {
       h2: '更早的紀錄',
-      p: '2021 到 2025，每一年一支隊伍、一個題目。',
+      p: '2021 到 2025，每一年一支隊伍、一個題目，每一年都拿到金牌。',
       link: '看 wiki', all: '看 iGEM 的六年',
     },
     close: {
@@ -47,7 +88,7 @@ export default {
   en: {
     meta: {
       title: 'News | GEMS Academy',
-      description: 'News and the record at GEMS Academy: three High School awards at the 2026 iGEM Grand Jamboree, research posters at an academic symposium, and every iGEM project since 2021.',
+      description: 'News and the record at GEMS Academy: a gold medal, the Top 10 and three High School awards at the 2026 iGEM Grand Jamboree, research posters at an academic symposium, and every iGEM project since 2021.',
     },
     kicker: 'News',
     h1: 'Competitions, talks and events',
@@ -55,9 +96,9 @@ export default {
     items: [
       {
         date: '2026.11', tag: 'iGEM',
-        title: 'iGEM Grand Jamboree, Paris: three High School awards',
-        p: 'The sixth-year team took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people.',
-        awards: [['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
+        title: 'iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards',
+        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field, and they interviewed 31 experts from industry, government and academia along the way. It was also nominated for Best Presentation, Best Wiki and Best Village.',
+        awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
         photo: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table',
         href: 'igem', link: 'See six years of iGEM',
       },
@@ -65,7 +106,7 @@ export default {
         date: '2026.09', tag: 'Symposium',
         title: 'Academic symposium: research posters, presented to professors',
         p: 'Students turned their research into a poster and presented it to professors at an academic symposium.',
-        photo: 'poster-backs', alt: 'Three students from behind at their research poster, one pointing at a chart',
+        photo: 'poster-professor-2', alt: 'At the symposium, a professor reading a student research poster, seen from behind',
         href: 'research', link: 'See how research is done',
       },
       {
@@ -75,10 +116,51 @@ export default {
         photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front',
         href: 'igem', link: 'See the 2026 project',
       },
+      {
+        date: '2025.11', tag: 'iGEM',
+        title: 'iGEM 2025: Gold Medal, Top 10 and five nominations',
+        p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village.',
+        awards: [['Gold Medal'], ['Top 10']],
+        photo: 'igem25-booth', alt: 'Members of the 2025 team explaining their display board to visitors at a market stall',
+        href: 'igem', link: 'See six years of iGEM',
+      },
+      {
+        date: '2024.11', tag: 'iGEM',
+        title: 'iGEM 2024: the High School Grand Prize',
+        p: 'GEMS-Taiwan reached the final two in October and went on to win the High School Grand Prize at iGEM 2024. The team was also nominated for Best Model, Best Education and Best Presentation.',
+        awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
+        photo: 'igem24-grand-prize', alt: 'The 2024 Grand Jamboree stage, the screen naming GEMS-Taiwan as High School Grand Prize winner, the team on stage',
+        href: 'igem', link: 'See six years of iGEM',
+      },
+      {
+        date: '2024.03', tag: 'Sustainability',
+        title: 'The Earth Prize 2024: the SDGs team named Scholars',
+        p: 'The GEMS SDGs team received a Scholars Award at the global competition in February 2024.',
+      },
+      {
+        date: '2023.11', tag: 'iGEM',
+        title: 'iGEM 2023: Gold Medal, Top 10 and the iGEMers Prize',
+        p: 'At the Grand Jamboree on 5 November, GEMS-Taiwan won a gold medal, a place in the High School Top 10 and the iGEMers Prize. That year’s team came from six schools.',
+        awards: [['Gold Medal'], ['Top 10'], ['iGEMers Prize']],
+        href: 'igem', link: 'See six years of iGEM',
+      },
+      {
+        date: '2022.11', tag: 'iGEM',
+        title: 'iGEM 2022: Gold Medal and two High School awards',
+        p: 'At the Grand Jamboree in Paris in October 2022, GEMS-Taiwan won a gold medal and the High School awards for Best Supporting Entrepreneurship and Best Model.',
+        awards: [['Gold Medal'], ['Best Supporting Entrepreneurship'], ['Best Model']],
+        photo: 'fb-igem22-trophy', alt: 'The glass trophy from the 2022 Grand Jamboree, engraved Best Supporting Entrepreneurship, High School',
+        href: 'igem', link: 'See six years of iGEM',
+      },
+      {
+        date: '2022.10', tag: 'Sustainability',
+        title: 'The Earth Prize 2022: team Big GEMS among the runners-up',
+        p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022, in a field of hundreds of high school teams from around the world.',
+      },
     ],
     archive: {
       h2: 'Earlier years',
-      p: 'From 2021 to 2025: one team and one project each year.',
+      p: 'From 2021 to 2025: one team and one project each year, and a gold medal each year.',
       link: 'Read the wiki', all: 'See six years of iGEM',
     },
     close: {

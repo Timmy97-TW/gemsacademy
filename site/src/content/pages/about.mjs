@@ -14,10 +14,10 @@ export default {
       h1: 'GEMS Academy，|把研究|放在中心',
       lead: '一間自己的生物實驗室。|不同學校的孩子|在這裡提問、動手，|再把做出來的東西|講給外面的人聽。',
       foot: 'G5–G12・台北內湖・深耕教育近十年',
-      alt: '學生與老師的背影，一起看大螢幕上的手寫筆記，旁邊是寫滿的白板',
+      alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管',
     },
     belief: {
-      h2: '研究，|不是履歷上|的一行',
+      h2: '研究，|不是履歷上的一行',
       p: '很多地方把研究當成加分項目。對我們，它是孩子認識世界、也認識自己的方式。',
       p2: '一個問題問出來，|做不出來就改，|改到做出來，|再講給別人聽。|這一輪走完，|孩子看自己的眼光|會不一樣。',
       link: '看研究怎麼做',
@@ -25,7 +25,7 @@ export default {
     },
     spirit: {
       h2: '我們|怎麼做事',
-      p: '這幾件事不寫在課表上，但每天都在發生。',
+      p: '這幾件事不寫在課表上，|但每天都在發生。',
       items: [
         { k: '實驗室是中心', v: '平日課後，實驗室開著。學生放學就來，把手上的實驗接著做。' },
         { k: '老師一起做', v: '老師留下來，和學生一起把實驗做完。' },
@@ -111,7 +111,7 @@ export default {
       h1: 'GEMS Academy puts research at the centre',
       lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside.',
       foot: 'G5–G12 · Neihu, Taipei · close to ten years of teaching',
-      alt: 'A student and a teacher from behind, reading handwritten notes on the big screen beside a full whiteboard',
+      alt: 'Two students in lab coats seen from behind, reaching together for tubes glowing green',
     },
     belief: {
       h2: 'Research is not a line on a résumé',

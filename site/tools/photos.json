@@ -491,5 +491,135 @@
   "data-science-flyer": {
     "src": "/Users/timmylin/Downloads/GEMS Data Science.jpg",
     "desc": "GEMS Data Science Program 的英文簡介單張：The Language of the Future（直幅）"
+  },
+  "igem22-class-talk": {
+    "src": "src/img/_wiki-igem22-class-talk.webp",
+    "desc": "2022 兩位隊員在教室講台前向學生介紹香蕉黃葉病（來源：2022 wiki）"
+  },
+  "igem22-street-survey": {
+    "src": "src/img/_wiki-igem22-street-survey.webp",
+    "desc": "2022 隊員在公園拿著心形問卷板向路人說明（來源：2022 wiki）"
+  },
+  "igem23-beach-cleanup": {
+    "src": "src/img/_wiki-igem23-beach-cleanup.webp",
+    "desc": "2023 沙崙海灘淨灘後，參加者在沙灘上與一袋袋垃圾合影（來源：2023 wiki）"
+  },
+  "igem23-expert-screen": {
+    "src": "src/img/_wiki-igem23-expert-screen.webp",
+    "desc": "2023 兩位隊員與一位受訪者站在投影幕前討論珊瑚圖解（來源：2023 wiki）"
+  },
+  "igem23-workshop": {
+    "src": "src/img/_wiki-igem23-workshop.webp",
+    "desc": "2023 夏令營教室裡，學生分組坐在長桌前討論（來源：2023 wiki）"
+  },
+  "igem24-grand-prize": {
+    "src": "src/img/_wiki-igem24-grand-prize.webp",
+    "desc": "2024 Grand Jamboree 舞台，螢幕顯示 Grand Prize, High School Winner: GEMS-Taiwan，全隊在台上合影（本機照片池）"
+  },
+  "igem24-dna-model": {
+    "src": "src/img/_wiki-igem24-dna-model.webp",
+    "desc": "2024 隊員與視障學校學生一起用手摸 DNA 模型（來源：2024 wiki）"
+  },
+  "igem24-trap-fold": {
+    "src": "src/img/_wiki-igem24-trap-fold.webp",
+    "desc": "2024 兩位國中生動手摺紙製誘捕器（來源：2024 wiki）"
+  },
+  "igem25-recycler": {
+    "src": "src/img/_wiki-igem25-recycler.webp",
+    "desc": "2025 隊員站在回收廠堆成小山的舊衣前（來源：2025 wiki）"
+  },
+  "igem25-booth": {
+    "src": "src/img/_wiki-igem25-booth.webp",
+    "desc": "2025 隊員在市集攤位向民眾解說看板（來源：2025 wiki）"
+  },
+  "igem25-kids-textile": {
+    "src": "src/img/_wiki-igem25-kids-textile.webp",
+    "desc": "2025 隊員在國小教室帶學生處理布料（來源：2025 wiki）"
+  },
+  "igem26-hardware-stage": {
+    "src": "src/img/_wiki-igem26-hardware-stage.webp",
+    "desc": "2026 巴黎頒獎台，Best Hardware 得獎螢幕下隊員舉起獎座（來源：2026 wiki Jamboree 頁）"
+  },
+  "igem26-group-prizes": {
+    "src": "src/img/_wiki-igem26-group-prizes.webp",
+    "desc": "2026 頒獎後全隊在會場與獎座合影（來源：2026 wiki Jamboree 頁）"
+  },
+  "igem26-booth-crowd": {
+    "src": "src/img/_wiki-igem26-booth-crowd.webp",
+    "desc": "2026 巴黎會場，人群圍著 ReLEAF 攤位的螢幕（來源：2026 wiki Jamboree 頁）"
+  },
+  "igem26-reveal": {
+    "src": "src/img/_wiki-igem26-reveal.webp",
+    "desc": "2026 頒獎典禮觀眾席，聽到隊名的學生跳起來（來源：2026 wiki Jamboree 頁）"
+  },
+  "igem22-tbri-visit": {
+    "src": "src/img/_wiki-igem22-tbri-visit.webp",
+    "desc": "2022 隊員參訪香蕉研究所，一行人在園區草地上合影（來源：2022 wiki）"
+  },
+  "igem24-class-talk": {
+    "src": "src/img/_wiki-igem24-class-talk.webp",
+    "desc": "2024 兩位隊員在國中教室講台前介紹合成生物學，台下學生背對鏡頭（來源：2024 wiki）"
+  },
+  "igem21-gel": {
+    "src": "src/img/_wiki-igem21-gel.webp",
+    "desc": "2021 隊伍的電泳膠片：菌落 PCR 結果，多數樣本在同一位置出現亮帶（來源：2021 wiki Engineering 頁 Figure 6）"
+  },
+  "fb-igem22-trophy": {
+    "src": "src/img/_fb-igem22-trophy.jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.88
+    ],
+    "desc": "2022 Grand Jamboree 的玻璃獎座，刻著 Best Supporting Entrepreneurship, High School（來源：粉專 2023-02-04 貼文）"
+  },
+  "out-nchu-museum": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-08/HP/W35  8_2-8_9/20260806_HP_Photo_Outreach_NCHU黃介成_ProfessorShowingStudentsAroundTheMuseumInLifeScienceDepartment_GreatPhoto.jpg",
+    "crop": [
+      0.42,
+      0.04,
+      1,
+      1
+    ],
+    "desc": "2026-08-06 中興大學：教授帶學生看生命科學院的標本陳列，學生背影"
+  },
+  "out-chbio-showroom": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_outreach - 正瀚/IMG_9350-bcbc2080985f8921.jpeg",
+    "crop": [
+      0,
+      0,
+      0.8,
+      1
+    ],
+    "desc": "2026 參訪正瀚生技：兩位學生的背影看展示區"
+  },
+  "out-forum-dadaocheng": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/01_往年Wiki照片/2025/Dr. Nai-Yun Liang_9bcdfe5331e9.webp",
+    "desc": "2025 大稻埕永續活動的座談會，聽眾背影"
+  },
+  "out-school-luzhou": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/01_往年Wiki照片/2025/新北市蘆洲區蘆洲國民小學_5c152e521fcf.webp",
+    "desc": "2025 蘆洲國小：隊員在教室前面講解，小學生背影"
+  },
+  "igem21-class-talk": {
+    "src": "src/img/_wiki-igem21-class-talk.webp",
+    "desc": "2021 隊員在教室前面用投影片介紹維生素 D 不足，學生坐在桌前聽（來源：2021 wiki Education 頁）"
+  },
+  "igem24-stage-talk": {
+    "src": "src/img/_wiki-igem24-stage-talk.webp",
+    "desc": "2024 Grand Jamboree 舞台上，隊伍對滿場觀眾報告，螢幕是產卵實驗的結果（來源：2024 wiki Awards 頁）"
+  },
+  "igem24-stage-cheer": {
+    "src": "src/img/_wiki-igem24-stage-cheer.webp",
+    "desc": "2024 Grand Jamboree 舞台上，全隊高舉雙手歡呼（來源：2024 wiki Awards 頁）"
+  },
+  "igem22-park-survey": {
+    "src": "src/img/_wiki-igem22-park-survey.webp",
+    "desc": "2022 公園裡的問卷：兩位隊員拿著心形看板站著說明，受訪的長者坐在長椅上背對鏡頭（來源：2022 wiki Human Practices 頁）"
+  },
+  "igem25-school-class": {
+    "src": "src/img/_wiki-igem25-school-class.webp",
+    "desc": "2025 國小教室的廣角：隊員站在前面的螢幕旁，穿黃色制服的學童坐在座位上背對鏡頭（來源：2025 wiki Education 頁）"
   }
 }

@@ -1113,6 +1113,7 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 .gr__still--line > .gr__f > figcaption { display: grid; gap: 0; }
 .gr__still--plane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; aspect-ratio: 4 / 3; }
 .gr__still--plane > .gr__f { grid-area: var(--at); position: relative; min-height: 0; }
+@media (min-width: 640px) { .gr__still--plane > .gr__f.is-narrow { display: none; } }
 .gr__still--plane > .gr__f > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .gr__still--plane > .gr__f > figcaption, .gr__chip { position: absolute; left: 10px; bottom: 10px; right: auto; display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 4px 8px; border-radius: 5px; background: rgb(255 255 255 / .92); color: var(--ink); font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { color: var(--ink); font-size: 12px; }
@@ -1218,4 +1219,143 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
   .growth.is-live .gr__head p { display: none; }
   .growth.is-live .gr__head h2 { font-size: 28px; }
   .growth.is-live .gr__more .gr__note { display: none; }
+}
+
+/* iGEM results (2026-12-10): a year's results sit on the year's own lines; nominations a step quieter */
+.year__prize > span[lang] { font-family: var(--font-display); }
+.year__noms { font-size: var(--t-small); color: var(--muted); }
+.awards__noms { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.awards__noms-label { margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ #proof on the home page (2026-12-10): the six
+   years as one row, a gold disc for each year's medal. 2024, the Grand Prize, is the widest column and the only
+   words in the display face; 2026's three awards make the second widest. A phone reads it as a list, year by year. */
+#proof { --gold: #e3c36a; }
+.proof__lead { margin: 0; max-width: 34em; color: var(--muted); line-height: 1.7; align-self: end; }
+.medals { list-style: none; margin: 0 0 var(--s-6); padding: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr 2fr 1fr 1.75fr; }
+.medals__y { min-width: 0; padding: var(--s-4) var(--s-4) 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.medals__y + .medals__y { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+.medals__y p { margin: 0; }
+.medals__n { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.medals__medal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s-2); font-weight: 500; line-height: 1.4; }
+.medals__medal > i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 3px rgb(0 0 0 / .14); }
+.medals__top { padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 400; white-space: nowrap; opacity: .85; }
+.medals__lead { order: -1; color: var(--gold); font: var(--display-weight) clamp(30px, 2.4vw + 6px, 44px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+.medals__y.is-lead .medals__n { order: -2; color: var(--gold); }
+.medals__more { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: grid; gap: 2px; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.medals__more > li { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); }
+.medals__gloss { opacity: .8; }
+#proof .proof__verify { margin: calc(-1 * var(--s-4)) 0 var(--s-5); }
+@media (max-width: 1023px) {
+  .proof__lead { align-self: start; }
+  .medals { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-5); }
+  .medals__y, .medals__y + .medals__y { display: grid; grid-template-columns: 3.75em minmax(0, 1fr); gap: 2px var(--s-3); align-items: baseline; padding: var(--s-3) 0; border-left: 0; }
+  .medals__y > :not(.medals__n) { grid-column: 2; }
+  .medals__n { grid-row: 1 / span 3; }
+  .medals__medal > i { align-self: center; }
+  .medals__lead { font-size: 30px; }
+  .medals__more { margin-top: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+
+/* the portfolio's three tabs on a phone, in English (QA 2026-12-10, item 1): "Dot One lab experiment · Line · Plane"
+   at their own widths ran 60px past the screen and widened the page. The tabs may now shrink to the row, the open
+   tab's name is set smaller and may take two lines, and the words under them never measure wider than the row. */
+@media (max-width: 639px) {
+  html:lang(en) .growth.is-live .gr__steps { grid-template-columns: repeat(3, minmax(0, max-content)) minmax(0, 1fr); column-gap: var(--s-4); }
+  html:lang(en) .growth.is-live .gr__step > h3 { min-width: 0; gap: var(--s-2); }
+  html:lang(en) .growth.is-live .gr__mark { font-size: 26px; }
+  html:lang(en) .growth.is-live .gr__name { font-size: 15px; line-height: 1.25; }
+  .growth.is-live .gr__step > .gr__more { min-width: 0; }
+}
+
+/* ------------------------------------------------------------------ QA 2026-12-10 修正（ops/qa-1210/報告.md）
+   #5 選單下拉的組名：設計套件的 .menu-col a { display: grid } 蓋過了 inline-flex，「›」被擠到下一行 */
+.menu-col a.menu-col__title { display: inline-flex; }
+/* #8 頁尾電話整串不換行（聯絡欄為了地址設了 overflow-wrap: anywhere） */
+.footer__col--contact a[href^="tel:"] { white-space: nowrap; overflow-wrap: normal; }
+/* 手機上三欄各約 100px，15px 的整串電話要 107px：字級隨螢幕寬縮一點，才不會撐出欄外 */
+@media (max-width: 639px) { .footer__col--contact a[href^="tel:"] { font-size: clamp(11px, 3.6vw, 15px); } }
+/* #7 /programs/ 課程名稱：中文詞不從中間切開，只在空格處換行；真的放不下才斷 */
+html:lang(zh) .offer__name { word-break: keep-all; overflow-wrap: anywhere; }
+/* #6 /clubs/ 走深的路：手機與平板上照片靠上，拿掉模糊底圖，照片上方不再有灰色色帶 */
+@media (max-width: 1023px) {
+  #path .mo-ph__stage { background: none; }
+  #path .mo-ph__pic > img { object-position: center top; background: var(--bg, #fff) !important; }  /* 不透明底：照片疊在同一格，上層要蓋住下層 */
+}
+
+/* the home page on a phone (2026-12-10): the field, the questions and the doorway end where their content ends.
+   Held to whole screens (the doorway to two), they left 150 to 540px of empty ground before the next section. */
+@media (max-width: 639px) {
+  main > #proof ~ :is(#field, #faq, #enquire) { min-height: 0; }
+}
+
+/* #lab on the home page, on a desktop (2026-12-10): the section ends under its row of photographs. Held to a whole
+   screen, it left about 200px of white under the row. */
+@media (min-width: 1024px) {
+  main > #proof ~ #lab { height: auto; min-height: 0; }
+}
+
+/* ------------------------------------------------------------------ #programmes on the home page (2026-12-10):
+   research leads on the left as a wide photograph with its name in the display face; the other three are a list
+   on the right, each a small photograph, a number, a name and one line. Each entry is a link to its page. */
+.prog { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+.prog a { color: inherit; text-decoration: none; }
+.prog figure { margin: 0; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+.prog figure img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease, ease); }
+.prog__no { font: 400 13px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog__name { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.3; }
+.prog__name > svg { flex: none; opacity: .55; transition: transform .25s var(--ease, ease), opacity .25s var(--ease, ease); }
+.prog__line { color: var(--muted); line-height: 1.65; }
+.prog__lead { grid-column: 1 / span 7; display: grid; grid-template-columns: 3.25em minmax(0, 1fr); align-content: start; column-gap: var(--s-3); }
+.prog__lead > .prog__shot { grid-column: 1 / -1; margin-bottom: var(--s-5); }
+.prog__lead > .prog__no { grid-row: 2 / span 2; padding-top: .9em; }
+.prog__lead > .prog__name { font-size: var(--t-h3); }
+.prog__lead > .prog__line { grid-column: 2; margin-top: var(--s-1); max-width: none; text-wrap: pretty; }
+.prog__list { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; border-top: 1px solid var(--line); }
+.prog__list > li { display: grid; border-bottom: 1px solid var(--line); }
+.prog__item { display: grid; grid-template-columns: 168px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: var(--s-5); padding-block: var(--s-4); }
+.prog__item > .prog__thumb { grid-row: 1 / -1; align-self: center; aspect-ratio: 4 / 3; border-radius: var(--r-md); }
+.prog__item > .prog__name { font-size: var(--t-card); }
+.prog__item > .prog__line { font-size: var(--t-small); margin-top: 2px; }
+.prog a:focus-visible { outline-offset: 4px; border-radius: var(--r-md); }
+@media (hover: hover) and (pointer: fine) {
+  .prog a:hover figure img { transform: scale(1.03); }
+  .prog a:hover .prog__name > svg { transform: translateX(4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .prog figure img, .prog__name > svg { transition: none; } }
+main > #programmes .programmes__go { margin-top: var(--s-5); }
+@media (max-width: 1023px) {
+  .prog { display: block; }
+  .prog__lead > .prog__shot { margin-bottom: var(--s-4); border-radius: var(--r-md); }
+  .prog__list { margin-top: var(--s-5); }
+  .prog__item { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--s-3); }
+}
+@media (max-width: 639px) {
+  .prog__lead { grid-template-columns: minmax(0, 1fr); }
+  .prog__lead > .prog__no { grid-row: auto; padding-top: 0; }
+  .prog__lead > .prog__line { grid-column: 1; }
+  .prog__lead > .prog__name { font-size: 24px; }
+  .prog__item { grid-template-columns: 96px minmax(0, 1fr); }
+  .prog__item > .prog__name { font-size: 18px; }
+}
+
+/* ------------------------------------------------------------------ #field「走出實驗室」(2026-12-10): five places in
+   two justified rows (each photograph at its own ratio), a two-part caption under each. */
+.out { gap: var(--s-5); }
+.out__row { display: flex; gap: var(--gutter); min-width: 0; }
+.out__item { flex: var(--ar) 1 0%; min-width: 0; margin: 0; }
+.out__shot { aspect-ratio: var(--ar); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+.out__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.out__item > figcaption { display: flex; flex-wrap: wrap; column-gap: var(--s-2); margin-top: var(--s-2); font-size: var(--t-small); line-height: 1.5; }
+.out__item > figcaption > b { font-weight: 500; }
+.out__item > figcaption > span { color: var(--muted); }
+@media (max-width: 1023px) {
+  .out { gap: var(--s-4); }
+  .out__row { gap: var(--s-3); flex-wrap: wrap; row-gap: var(--s-4); }
+  .out__item { flex: var(--ar) 1 calc(var(--ar) * 108px); }
+  .out__shot { border-radius: var(--r-md); }
+  .out__item > figcaption { font-size: 13px; }
 }

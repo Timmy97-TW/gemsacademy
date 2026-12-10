@@ -1,7 +1,6 @@
-// Programs (/programs/): the menu's second item and the page its four columns lead from. The owner's printed
-// flyer (2026-12-10) lists 22 offerings; here they stand in four groups, each offering with the grades it is
-// for. The copy and the groups live in src/content/pages/programs.mjs, which the menu reads too.
-// The owner's rules: tests are one group and may be named (AP, SAT, TOEFL …); competitions are not named.
+// Programs (/programs/): the menu's second item and the page its four columns lead from. Four groups only,
+// each with one sentence, the grades it is for and a photograph (2026-12-10: the individual offerings are not
+// listed). The copy and the groups live in src/content/pages/programs.mjs, which the menu reads too.
 // grounds: white page; the second and fourth groups are plates (mist, sage), so two never touch
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
@@ -25,23 +24,8 @@ function hero(ctx) {
   </section>`;
 }
 
-// one offering told at length inside its group: the Data Science program, with its own flyer (2026-12-10)
-function feature(ctx, f) {
-  return `<article class="feat grid" id="${f.id}" aria-labelledby="${f.id}-h">
-        <figure class="feat__shot span-4" style="--ar:${ratio(ctx, f.photo).ar}">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1024px) 400px, 80vw' })}</figure>
-        <div class="feat__text span-7 start-6">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(f.kicker)}</p>
-          <h3 id="${f.id}-h">${ph(f.h3)}</h3>
-          <p class="feat__p">${esc(f.p)}</p>
-          <p class="feat__p">${esc(f.p2)}</p>
-          <dl class="facts">
-            ${f.facts.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('\n            ')}
-          </dl>
-          <p><a class="link" href="${ctx.href('enquire')}">${esc(f.link)}${arrow}</a></p>
-        </div>
-      </article>`;
-}
-
+// one group: its name, one sentence at the level of the group, the grades it is for and a photograph.
+// The individual offerings are not listed (2026-12-10, the owner: nothing a peer could copy line by line).
 function group(ctx, g, i) {
   const t = ctx.t.programs;
   const plate = i === 1 ? ' plate plate--mist' : i === 3 ? ' plate plate--sage' : '';
@@ -49,20 +33,14 @@ function group(ctx, g, i) {
   return `<section class="section section--flow prog${plate}" id="${g.id}" aria-labelledby="${g.id}-h">
     <div class="wrap">
       <div class="grid grid--top prog__grid">
-        <div class="span-4 prog__side">
+        <div class="span-5 prog__side">
           <p class="prog__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
           <div class="section-head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
+          <p class="prog__grades"><span class="offer__g"><span class="sr-only">${esc(t.gradesLabel)} </span>${esc(g.grades)}</span></p>
           <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
-          <figure class="prog__shot" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>
         </div>
-        <ul class="offers span-7 start-6" aria-label="${esc(g.title)}">
-          ${g.items.map(o => `<li class="offer">
-            <div class="offer__head"><h3 class="offer__name">${esc(o.label)}</h3><span class="offer__g"><span class="sr-only">${esc(t.gradesLabel)} </span>${esc(o.grades)}</span></div>
-            ${o.note ? `<p class="offer__note">${esc(o.note)}</p>` : ''}
-          </li>`).join('\n          ')}
-        </ul>
+        <figure class="prog__media span-6 start-7" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>
       </div>
-      ${g.feature ? feature(ctx, g.feature) : ''}
     </div>
   </section>`;
 }

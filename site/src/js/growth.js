@@ -14,7 +14,7 @@ function init(sec) {
   const stage = sec.querySelector('.gr__stage');
   const tiles = [...stage.querySelectorAll('.gr__tile')].map((el, i) => ({
     el, i, ar: +el.dataset.ar, stop: el.dataset.stop == null ? -1 : +el.dataset.stop,
-    at: el.dataset.at.split(',').map(Number), atm: el.dataset.atm ? el.dataset.atm.split(',').map(Number) : null,
+    at: el.dataset.at ? el.dataset.at.split(',').map(Number) : null, atm: el.dataset.atm ? el.dataset.atm.split(',').map(Number) : null,
     cap: !!el.querySelector('.gr__chip'),
   }));
   const stops = tiles.filter(t => t.stop >= 0).sort((a, b) => a.stop - b.stop);

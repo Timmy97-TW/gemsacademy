@@ -1,5 +1,6 @@
-// News (/news/): the menu's second item. A dated record, newest first: each entry is a date, what happened, one
-// photograph shown whole, and where to read more. Under it, the earlier iGEM years as a plain list (the same
+// News (/news/): the menu's second item. A dated record, newest first, a year at a time: the year stands in the
+// left column (as on the iGEM page) and its entries run beside it. Each entry is a date, what happened, one
+// photograph in a shared 3:2 frame, and where to read more. Under it, the earlier iGEM years as a plain list (the same
 // facts as the iGEM page, t.igem.years). Nothing here is written that the owner has not given
 // (src/content/pages/news.mjs). The page runs at its natural height: it is a list, and it will grow.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
@@ -7,16 +8,28 @@ import { layout, closing } from '../lib/layout.mjs';
 
 const iso = d => d.replace(/\./g, '-');
 
+// Entries grouped by year (the first four characters of the date), in the order given: newest first.
+function byYear(items) {
+  const groups = [];
+  items.forEach((e, i) => { const y = e.date.slice(0, 4); const g = groups[groups.length - 1]; if (g && g[0] === y) g[1].push([e, i]); else groups.push([y, [[e, i]]]); });
+  return groups;
+}
+
+// One entry: a line of date and kind, the title, what happened, the awards as a row of small labels (a gold disc
+// on a medal or a Grand Prize, the mark the home page's #proof uses), the link; beside it, where there is one,
+// a photograph cut to the same 3:2 frame as every other; a square or upright one keeps a square frame of the
+// same height instead, so it is shown whole rather than cut across. The first entry of the page is the lead: a larger frame.
+const GOLD = /^(Gold Medal|Grand Prize)/;
 function entry(ctx, e, i) {
-  return `<li class="news__item">
-          <div class="news__when"><time datetime="${iso(e.date)}">${esc(e.date)}</time><span class="news__tag">${esc(e.tag)}</span></div>
+  return `<li class="news__item${e.photo ? ' has-shot' : ''}${i === 0 ? ' is-lead' : ''}">
           <div class="news__body">
-            <h2>${ph(e.title)}</h2>
+            <p class="news__when"><time datetime="${iso(e.date)}">${esc(e.date)}</time><span class="news__tag">${esc(e.tag)}</span></p>
+            <h3>${ph(e.title)}</h3>
             <p>${esc(e.p)}</p>
-            ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-            <p class="news__more"><a class="link" href="${ctx.href(e.href)}">${esc(e.link)}${arrow}</a></p>
+            ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+            ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          <figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 38vw, 100vw', eager: i === 0 })}</figure>
+          ${e.photo ? `<figure class="news__shot${shape(ctx, e.photo).ar < 1.2 ? ' is-tall' : ''}">${img(ctx, e.photo, { alt: e.alt, sizes: i === 0 ? '(min-width:1024px) 440px, 100vw' : '(min-width:1024px) 340px, 100vw', eager: i === 0 })}</figure>` : ''}
         </li>`;
 }
 
@@ -30,9 +43,12 @@ export function render(ctx) {
         <h1 id="news-h">${ph(t.h1)}</h1>
         <p class="t-lead">${ph(t.lead)}</p>
       </header>
-      <ol class="news__list">
-        ${t.items.map((e, i) => entry(ctx, e, i)).join('\n        ')}
-      </ol>
+      ${byYear(t.items).map(([year, list]) => `<section class="news__group" aria-labelledby="y${year}">
+        <h2 class="news__year" id="y${year}">${year}</h2>
+        <ol class="news__list">
+        ${list.map(([e, i]) => entry(ctx, e, i)).join('\n        ')}
+        </ol>
+      </section>`).join('\n      ')}
     </div>
   </section>
 
