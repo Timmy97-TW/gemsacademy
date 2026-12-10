@@ -106,7 +106,7 @@ export default {
         p: '學到的東西要講得出去。這五年裡隊伍進了國小、國中與高中的教室，也到街頭、海邊與公園向大眾說明、向大眾打聽。',
         link: { to: 'teachers', text: '這些課用的教材' },
         entries: [
-          { k: '2026・6 月至 9 月', h3: '到五所學校上課', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。' },
+          { k: '2026・6 月至 9 月', h3: '到五所學校上課', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。' },
           { k: '2025・6 月 26 日', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。隊伍量了上課前後的答對率：認出人造纖維的從約四成到全對；認出聚酯製品的只從約 33% 到約 48%。' },
           { k: '2025・6 月 12 日', h3: '一所高中的前後測', p: '上課前後各做一次問卷。隊伍自己寫下的結論是影響中等：合成生物學的用途、DNA 的基本觀念，答對的人變多；RNA 配對那一題反而變少；態度幾乎沒變，因為學生原本就持正面看法。隊伍記下：題目可能太難或沒講清楚，之後要改寫或補上說明。' },
           { k: '2025', h3: '國中、高中、偏鄉國小與育幼院', p: '同一年也到一所國中與一所高中上課，到瑞芳的義方國小教約 38 位五、六年級學生，並為育幼院的孩子改寫了一堂課。' },
@@ -222,7 +222,7 @@ export default {
         p: 'What they learn has to be carried out again. Over these five years the teams taught in primary, junior high and high school classrooms, and went to the street, the shore and the park both to explain and to ask.',
         link: { to: 'teachers', text: 'The materials used in these lessons' },
         entries: [
-          { k: '2026 · June–September', h3: 'Lessons in five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the teachers’ feedback.' },
+          { k: '2026 · June–September', h3: 'Lessons in five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.' },
           { k: '2025 · 26 June', h3: 'Luzhou Elementary School', p: 'A workshop for grades 4 to 6: a story, a recycling game and upcycling old cloth. The team measured answers before and after: identifying man-made fibres went from about 40% correct to 100%; identifying polyester products only from about 33% to about 48%.' },
           { k: '2025 · 12 June', h3: 'Before-and-after surveys at a high school', p: 'Students answered a survey before and after the session. The team’s own verdict was a moderate overall impact: more students got the questions on the use of synthetic biology and on basic DNA right, fewer got the RNA base-pairing question right, and attitudes barely moved, because the students already held positive views. The team noted that the question may have been too complex or not clearly explained, and should be revised or given more context.' },
           { k: '2025', h3: 'A junior high, a high school, a rural school and a children’s home', p: 'The same year they taught at a junior high and a high school, taught about 38 fifth and sixth graders at Yifang Elementary in Ruifang, and adapted a lesson for a children’s home.' },

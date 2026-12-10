@@ -175,6 +175,29 @@ html:lang(en) .ig-year__text > p { line-height: 1.6; }
 .record__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-5); }
 
 /* 每一年底下的那一列對外連結：換行時各自成行，不加分隔線 */
+/* 六個題目的跳轉：年份一行，白話題目一行。家長記得的是「做登革熱的那一年」。 */
+.ig-jump__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; list-style: none; }
+.ig-jump__list a { display: block; color: inherit; text-decoration: none; }
+.ig-jump__y { display: block; font-family: var(--face-display, inherit); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.01em; }
+.ig-jump__t { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.ig-jump__list a:hover .ig-jump__t, .ig-jump__list a:focus-visible .ig-jump__t { color: var(--action); }
+
+/* 牆的提示：整格是連結，這一句說點了會到哪裡 */
+.co-wall__hint { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+
+/* 一年一個題目之外的那條線：三句，每一句一個連結 */
+.ig-threads__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; list-style: none; }
+.ig-threads__list > li > p { margin: 0 0 var(--s-5); }
+.ig-threads__list .link { font-size: var(--t-small); }
+
+@media (max-width: 1023px) {
+  .ig-jump__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-threads__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+}
+@media (max-width: 519px) {
+  .ig-jump__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+}
+
 .ig-year__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: clamp(28px, 3vw, 44px) 0 0; }
 .ig-year__link { margin: var(--s-2) 0 0; }
 .ig-photos { display: grid; gap: 14px; margin-top: var(--s-7); }
@@ -462,7 +485,7 @@ main.page--works > :is(section.wk-hero, section.wk-sec, section.wk-note) { displ
    與最後的說明段內容都不滿一個螢幕，下面各空了好幾百像素。這一頁的段落高度一律照內容走，
    所以上面那條選擇器寫到 section.wk-*，比 site.css 的 `main > :is(section, .section):not(...)` 更明確。 */
 main.page--works > section > .wrap { display: block; height: auto; min-height: 0; }
-.wk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.wk-sr, .ig-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .page--works [hidden] { display: none !important; }
 .page--works a { color: inherit; text-decoration: none; }
 .page--works a:focus-visible, .page--works button:focus-visible, .wk-strip:focus-visible, .wk-fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-sm, 8px); }
@@ -489,7 +512,9 @@ html:lang(zh) .page--works .wk-hero h1 { line-height: 1.3; }
 .wk-map thead td:first-child { width: 30%; }
 .wk-map thead td:last-child { width: 2.4em; }
 .wk-map tbody th { padding-right: var(--s-4); font-size: 14px; line-height: 1.4; }
-.wk-map tbody th a { display: inline-block; padding: 3px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 220ms var(--ease, ease); }
+/* 總表的列名連到那一節：不用底線，名字後面一個小箭頭（和元件數字那六格同一個做法） */
+.wk-map tbody th a { display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; text-decoration: none; transition: color 160ms var(--ease, ease); }
+.wk-map tbody th a:hover, .wk-map tbody th a:focus-visible { color: var(--action); }
 .wk-map__sum { text-align: right !important; font: 400 12px/1.6 var(--wk-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .wk-dots { display: grid; grid-template-columns: repeat(5, 10px); gap: 4px; }
 .wk-dots i, .wk-map__key i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--wk-dot); }
@@ -509,7 +534,6 @@ html:lang(zh) .page--works .wk-hero h1 { line-height: 1.3; }
 .wk-yr[aria-pressed="true"] { background: var(--ink); color: var(--bg, #fff); }
 @media (hover: hover) and (pointer: fine) {
   .wk-yr:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
-  .wk-map tbody th a:hover { background-size: 100% 1px; }
 }
 
 /* 一節 */
@@ -581,6 +605,7 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 .wk-num__a { display: grid; gap: 4px; align-content: start; }
 .wk-num__n { font: var(--display-weight) clamp(54px, 5.4vw, 84px)/.95 var(--font-display); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
 .wk-num__p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.wk-num__go { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-3); font-size: 13px; color: var(--muted); }
 .wk-num .wk-meta { margin-top: var(--s-2); }
 
 /* 照片在左、清單在右 */
@@ -726,7 +751,9 @@ html:lang(zh) .co-group__head h3 { line-height: 1.4; }
    某一個還是不對時，在文案檔那一筆加 k（預設 1）。 */
 .co-cell__mark { display: block; width: auto; max-width: 70%; height: calc(72px * var(--k, 1)); margin-bottom: var(--s-3); object-fit: contain; object-position: left center; }
 .co-cell__name { font: 500 17px/1.5 var(--font-text); letter-spacing: 0; }
-.co-cell__a:hover .co-cell__name { text-decoration: underline; text-underline-offset: 3px; }
+.co-cell__a:hover .co-cell__name, .co-cell__a:focus-visible .co-cell__name { color: var(--action); }
+/* 名字看不出是什麼的那幾個，底下一句四五個字的說明（出處在文案檔的註解） */
+.co-cell__note { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
 .co-cell__yrs { font: 400 12px/1.5 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* 只線上請教過一次的那幾所：收成一行字，牆上每一個名字後面才都撐得起一段紀錄 */
 .co-also { margin: clamp(32px, 3.4vw, 56px) 0 0; font-size: var(--t-small); line-height: 1.9; color: var(--muted); max-width: 52em; }

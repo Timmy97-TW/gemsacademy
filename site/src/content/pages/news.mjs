@@ -29,7 +29,7 @@ export default {
       {
         date: '2026', tag: '走出實驗室',
         title: '到五所學校上課：|三所國小、一所國中、一所高中',
-        p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。',
+        p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。',
         href: 'teachers', link: '看這些課用的教材',
       },
       {
@@ -124,7 +124,7 @@ export default {
       {
         date: '2026', tag: 'Outside the lab',
         title: 'Lessons in five schools: three primary, one junior high, one high school',
-        p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the teachers’ feedback.',
+        p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.',
         href: 'teachers', link: 'The materials used in these lessons',
       },
       {

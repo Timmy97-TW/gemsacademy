@@ -151,6 +151,7 @@ function chapter(ctx, y) {
       <div class="ig-year__grid">
         <div class="ig-year__text">
           <p><span class="ig-label">${esc(g.qLabel)}</span>${esc(y.q)}</p>
+          ${y.u ? `<p><span class="ig-label">${esc(g.uLabel)}</span>${esc(y.u)}</p>` : ''}
           <p><span class="ig-label">${esc(g.dLabel)}</span>${esc(y.d)}</p>
         </div>
         <div class="ig-year__result">
@@ -172,11 +173,43 @@ function chapter(ctx, y) {
   </section>`;
 }
 
+// 六個年份的跳轉：寫年份加白話題目，家長記得的是「做登革熱的那一年」。
+// works/ 首屏那張表的六個年份也連到這裡的同一個錨點。
+function jump(ctx, all) {
+  const s = ctx.t.igem.story;
+  return `<nav class="ig-jump" aria-label="${esc(s.jump)}">
+      <h2 class="ig-sr">${esc(s.jumpH)}</h2>
+      <ul class="ig-jump__list">
+        ${all.map(y => `<li><a href="#ig-${y.year}"><span class="ig-jump__y">${y.year}</span><span class="ig-jump__t">${esc(y.name.replace(/^[^：:]*[：:]\s*/, ''))}${arrow}</span></a></li>`).join('\n        ')}
+      </ul>
+    </nav>`;
+}
+
+// 一年一個題目之外的那條線。三句都只寫站上已經有的事（出處寫在文案檔的註解裡）。
+function threads(ctx) {
+  const t = ctx.t.igem.story.threads;
+  return `<section class="section section--flow ig-threads" id="threads" aria-labelledby="threads-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="threads-h">${ph(t.h2)}</h2></div>
+      <ul class="ig-threads__list">
+        ${t.items.map(i => `<li><p>${esc(i.p)}</p><a class="link" href="${ctx.href(i.to)}">${esc(i.text)}${arrow}</a></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </section>`;
+}
+
 function years(ctx) {
   const g = ctx.t.igem;
   const now = { ...g.now, awards: g.awards.list, noms: g.awards.noms };
   const all = [...g.years.items, now].sort((a, b) => b.year - a.year);
-  return all.map(y => chapter(ctx, y)).join('\n\n  ');
+  return `<section class="section section--flow ig-intro" id="six" aria-labelledby="six-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="six-h">${ph(g.story.h2)}</h2><p>${ph(g.story.p)}</p></div>
+      ${jump(ctx, all)}
+    </div>
+  </section>
+
+  ${all.map(y => chapter(ctx, y)).join('\n\n  ')}`;
 }
 
 // Not rendered since 2026-12-10: the owner asked that the site not spell out how a year is run.
@@ -207,6 +240,8 @@ export function render(ctx) {
   ${what(ctx)}
 
   ${years(ctx)}
+
+  ${threads(ctx)}
 </main>`;
   // the closing screen says what this page's last word is, not the home page's
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
