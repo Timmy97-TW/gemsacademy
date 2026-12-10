@@ -16,3 +16,7 @@ site/.taste-skill/
 # 截圖與預覽
 preview/
 site/preview/
+
+# 各 session 的工作紀錄與截圖（留在本機）；表單後端與已進 git 的成長檔案截圖照舊追蹤
+ops/*
+!ops/apps-script/
