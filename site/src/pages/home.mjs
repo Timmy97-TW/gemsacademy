@@ -122,11 +122,11 @@ function proof(ctx) {
 
 // 點・線・面 (#portfolio, on the home page and on /research/): one dated photograph is a dot; the four dates of
 // the same study it belongs to draw a line from it; the line's photographs then settle among the year's others,
-// in date order, into a plane, with the line still threaded through them. js/growth.js moves one stage of the
+// in date order, into a plane: a regular grid with two lead photographs, the study's five each keeping its point. js/growth.js moves one stage of the
 // photographs through the three as the page scrolls (the section is pinned for its length). Without script, or
 // with reduced motion, each step stands as a still of its own beside its words: one photograph, a row of five,
 // a wall of the year. The dates are the photographs' own (src/content/pages/growth.mjs).
-// photographs: every frame is its photograph's own shape (shape() from the manifest), so none is cropped
+// photographs: the dot and the line show each photograph's own shape (shape() from the manifest); the wall cuts them to its cells
 export function portfolio(ctx) {
   const t = ctx.t.portfolio, g = ctx.t.growth;
   const tiles = g.tiles.map(x => ({ ...x, ar: shape(ctx, x.slug).ar }));
@@ -134,23 +134,29 @@ export function portfolio(ctx) {
   const dot = stops[0];
   const md = d => d.slice(5).replace('-', '.');
   const ymd = d => d.replace(/-/g, '.');
+  const ym = d => d.slice(0, 7).replace('-', '.');
   const time = (d, s = md(d)) => `<time datetime="${d}">${s}</time>`;
-  const range = list => list.length === 1 ? ymd(list[0].date) : `${ymd(list[0].date)} – ${md(list[list.length - 1].date)}`;
-  const legend = [[dot], stops, tiles].map((list, i) => `<p class="gr__legend-row" data-for="${i}"><span>${range(list)}</span><span>${esc(g.legend[i].replace('{n}', list.length))}</span></p>`).join('');
+  // the year is told in months: the wall carries no day
+  const ranges = [ymd(dot.date), `${ymd(stops[0].date)} – ${md(stops[stops.length - 1].date)}`, `${ym(tiles[0].date)} – ${tiles[tiles.length - 1].date.slice(5, 7)}`];
+  const legend = [[dot], stops, tiles].map((list, i) => `<p class="gr__legend-row" data-for="${i}"><span>${ranges[i]}</span><span>${esc(g.legend[i].replace('{n}', list.length))}</span>${i === 2 ? `<span class="gr__key">${esc(g.key)}</span>` : ''}</p>`).join('');
   const label = x => `<span class="gr__date">${time(x.date)}</span>${x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : ''}`;
+  // a lead photograph's one line on the wall: its month and what it is
+  const cap = x => `<span class="gr__date"><time datetime="${x.date.slice(0, 7)}">${esc(g.month(+x.date.slice(5, 7)))}</time></span><span>${esc(x.cap)}</span>`;
+  const area = a => a ? `${a[1] + 1}/${a[0] + 1}/span ${a[3]}/span ${a[2]}` : 'auto';
   // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
-  const fig = (x, sizes, extra = '') => `<figure class="gr__f" style="--ar:${x.ar}"${extra}>${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
+  const fig = (x, sizes) => `<figure class="gr__f" style="--ar:${x.ar}">${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
+  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}${x.cap ? `<figcaption>${cap(x)}</figcaption>` : ''}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
     `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
-    `<div class="gr__still gr__still--plane">${tiles.map(x => fig(x, '(min-width:1024px) 200px, 33vw')).join('')}<i aria-hidden="true"></i></div>`,
+    `<div class="gr__still gr__still--plane">${tiles.map(cell).join('')}</div>`,
   ];
-  // the stage: every photograph once; the dot is the largest it is ever shown, the line's next, the rest a tile of the wall
-  const tileSizes = x => x === dot ? '(min-width:1024px) 460px, 70vw' : x.stop ? '(min-width:1024px) 280px, 40vw' : '(min-width:1024px) 220px, 30vw';
+  // the stage: every photograph once; the dot is the largest it is ever shown, the leads and the line's next, the rest a cell of the wall
+  const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : '(min-width:1024px) 210px, 33vw';
   const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}">
           <div class="gr__legend" aria-hidden="true">${legend}</div>
-          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, sizes: tileSizes(x) })}<figcaption class="gr__chip">${time(x.date)}</figcaption></figure>`).join('\n          ')}
-          <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__halo"/><polyline class="gr__line"/>${stops.map(() => '<circle r="4.5"/>').join('')}</svg>
+          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}" data-at="${x.at}"${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}${x.cap ? `<figcaption class="gr__chip">${cap(x)}</figcaption>` : ''}</figure>`).join('\n          ')}
+          <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__line"/>${stops.map(() => '<circle r="5"/>').join('')}</svg>
           ${stops.map(x => `<p class="gr__label" aria-hidden="true">${label(x)}</p>`).join('\n          ')}
         </div>`;
   return `<section class="section growth" id="portfolio" data-growth aria-labelledby="portfolio-h">

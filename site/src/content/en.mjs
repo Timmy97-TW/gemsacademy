@@ -100,8 +100,8 @@ export default {
     p: 'We record each student’s growth: a dot, then a line, then a plane.',
     steps: [
       { mark: 'Dot', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
-      { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', note: 'From a design drawn on a whiteboard in May to a poster at a symposium in September.' },
-      { mark: 'Plane', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.', note: 'April to November: the lab, the field, a symposium, then the stage in Paris. Every photograph carries its date.' },
+      { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
+      { mark: 'Plane', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.', note: 'May to November: the lab, the field, a symposium, then the hall in Paris.' },
     ],
   },
   faq: {
