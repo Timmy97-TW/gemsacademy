@@ -1,6 +1,6 @@
 // The page shell: <head>, the fixed nav, and the footer (the closing screen on the home page, a plain
 // dark footer on inner pages). Built on the design kit in /assets: its classes, tokens and scripts.
-import { esc, ph, plain, img, arrow } from './h.mjs';
+import { esc, ph, plain, img, arrow, lineUrl } from './h.mjs';
 
 // Palette: the owner asked for a white ground (2026-12-07), then for other colours between sections so the page
 // reads in layers. The page stays white; a light colour is a panel laid on it (--g-mist from the lab's cool
@@ -50,16 +50,25 @@ export function nav(ctx) {
             </a>`;
   // an item leads to a section of the home page, or (with href) to a page of its own
   const to = n => n.href ? ctx.href(n.href) : `${home}#${n.id}`;
-  const item = n => n.menu
+  const here = n => (ctx.page.nav || ctx.page.id) === n.href || ctx.page.id === n.href;
+  const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // a menu of columns (2026-12-10, the owner's flyer): each column is one group of what is taught, its name
+  // a link to the group's page, and under it the offerings as plain words with the grades they are for
+  const col = (c, n) => `<div class="menu-col span-${Math.floor(12 / n)}">
+              <a class="menu-col__title" href="${ctx.href(c.href)}${c.hash ? '#' + c.hash : ''}"${ctx.page.id === c.id ? ' aria-current="page"' : ''}>${esc(c.title)}${arrow}</a>
+              ${c.line ? `<p class="menu-col__line">${esc(c.line)}</p>` : ''}
+              ${c.items ? `<ul class="menu-col__list">${c.items.map(i => `<li><span>${esc(i.label)}</span>${i.grades ? `<span class="menu-col__g">${esc(i.grades)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+            </div>`;
+  const item = n => (n.menu || n.cols)
     ? `<div class="nav__item">
-        <a class="nav__link" href="${to(n)}">${esc(n.label)} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
+        <a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${here(n) ? 'page' : 'false'}"` : ''}>${esc(n.label)} ${chev}</a>
+        <div class="nav__menu${n.cols ? ' nav__menu--cols' : ''}">
           <div class="wrap grid">
-            ${n.menu.map(card).join('\n            ')}
+            ${n.cols ? n.cols.map(c => col(c, n.cols.length)).join('\n            ') : n.menu.map(card).join('\n            ')}
           </div>
         </div>
       </div>`
-    : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${(ctx.page.nav || ctx.page.id) === n.href ? 'page' : 'false'}"` : ''}>${esc(n.label)}</a></div>`;
+    : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${here(n) ? 'page' : 'false'}"` : ''}>${esc(n.label)}</a></div>`;
   return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
@@ -84,7 +93,7 @@ export function nav(ctx) {
 function contactItems(ctx) {
   const { t, config, lang } = ctx; const c = config.contact; const out = [];
   out.push(`<li><a href="${ctx.href('enquire')}">${esc(t.cta)}</a></li>`);
-  if (c.lineId) out.push(`<li><a href="https://line.me/R/ti/p/${encodeURIComponent(c.lineId)}" rel="noopener">LINE ${esc(c.lineId)}</a></li>`);
+  if (c.lineId) out.push(`<li><a href="${lineUrl(c.lineId)}" rel="noopener">LINE ID ${esc(c.lineId)}</a></li>`);
   if (c.phone) out.push(`<li><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
   if (c.email) out.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
   const where = c.address?.[lang.code] || c.district[lang.code];
@@ -106,8 +115,8 @@ function footerLinks(ctx) {
           <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">${ph(t.footer.lede)}</p>
         </div>
-        <div class="span-2 ${reach ? 'start-7' : 'start-9'} footer__col"><h3>${esc(t.footer.site)}</h3><ul>${[...t.nav.items, { href: 'courses', label: t.nav.courses }, { href: 'enquire', label: t.nav.contact }].map(n => `<li><a href="${ctx.href(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></div>
-        ${reach ? `<div class="span-2 footer__col"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
+        <div class="span-2 ${reach ? 'start-6' : 'start-9'} footer__col"><h3>${esc(t.footer.site)}</h3><ul>${[...t.nav.items, { href: 'enquire', label: t.nav.contact }].map(n => `<li><a href="${ctx.href(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></div>
+        ${reach ? `<div class="span-3 footer__col footer__col--contact"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
         <div class="span-2 footer__col"><h3>${esc(t.footer.more)}</h3><ul><li><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a></li><li><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a></li><li hidden><a data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></li></ul></div>
       </div>
       <div class="footer__legal">

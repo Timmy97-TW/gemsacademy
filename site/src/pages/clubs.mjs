@@ -23,8 +23,8 @@ function hero(ctx) {
         <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
         <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
       </div>
-      <div class="hero__media span-7 start-6" style="--ar:${ratio(ctx, 'poster-practice').ar}">
-        ${img(ctx, 'poster-practice', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
+      <div class="hero__media span-7 start-6" style="--ar:${ratio(ctx, 'judging-practice').ar}">
+        ${img(ctx, 'judging-practice', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
       </div>
     </div></div>
   </section>`;
@@ -41,8 +41,8 @@ function depth(ctx) {
             ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
-        <div class="span-7 start-6 frame frame--photo depth__shot" style="--ratio:${ratio(ctx, 'cabinet-three-backs').pct}%;--ar:${ratio(ctx, 'cabinet-three-backs').ar}">
-          ${img(ctx, 'cabinet-three-backs', { cls: 'frame__img', alt: t.alt, sizes: HALF })}
+        <div class="span-7 start-6 frame frame--photo depth__shot" style="--ratio:${ratio(ctx, 'pair-laptop-backs').pct}%;--ar:${ratio(ctx, 'pair-laptop-backs').ar}">
+          ${img(ctx, 'pair-laptop-backs', { cls: 'frame__img', alt: t.alt, sizes: HALF })}
         </div>
       </div>
     </div>

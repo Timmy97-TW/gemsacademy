@@ -13,11 +13,13 @@ export default {
 
   contact: {
     district: { zh: '台北市內湖區', en: 'Neihu, Taipei' },
-    address: null,   // { zh: '…路…號…樓', en: '…' }
-    mapUrl: null,    // a Google Maps link to the door
-    phone: null,     // '02-xxxx-xxxx'
+    address: { zh: '台北市內湖區成功路三段174巷15號2樓之1', en: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei' },
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('台北市內湖區成功路三段174巷15號'),
+    phone: '02-8792-4755',
     email: null,     // 'hello@…'
-    lineId: null,    // LINE Official Account ID with the @, e.g. '@gemsacademy'
+    // the academy's LINE ID (2026-12-10: a personal ID, the mobile number on the printed flyer). An ID that starts
+    // with @ is an Official Account; any other is a personal ID, opened with line.me/ti/p/~<id>.
+    lineId: '0931050195',
     hours: null,     // { zh: '週二至週日 10:00–20:00', en: 'Tue–Sun 10:00–20:00' }
     replyDays: null, // working days until the first reply, e.g. 2 — only shown when set
     instagram: null,

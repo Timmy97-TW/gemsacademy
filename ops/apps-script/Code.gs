@@ -26,7 +26,7 @@ const OPEN = ['新進', '未接通'];   // 還沒聯絡上的：會列進每日�
 const COLS = [
   ['ref_id', '預約編號', 150], ['submitted_at', '送出時間', 140], ['status', '狀態', 80], ['tries', '已聯絡幾次', 80],
   ['owner', '負責人', 90], ['urgency', '優先度', 70], ['tags', '標籤', 200], ['summary', '一行摘要', 260],
-  ['student_name', '學生', 90], ['grade', '年級', 60], ['school_type', '學校類型', 110], ['curriculum', '課程體系', 100],
+  ['student_name', '學生', 90], ['grade', '年級', 60], ['school_type', '學校', 150], ['curriculum', '課程體系', 100],
   ['interests', '想了解的方向', 220], ['research_topic', '想研究的主題', 200], ['competition', '競賽學科', 120],
   ['test_target', '考試', 110], ['subjects', '學科', 130], ['start_when', '希望開始', 90], ['message', '留言', 260],
   ['filler_role', '填表人', 80], ['parent_name', '聯絡人姓名', 100], ['phone', '手機', 120], ['email', 'Email', 200],
@@ -41,11 +41,18 @@ const col = key => KEYS.indexOf(key) + 1;
 // 表單選項 → 試算表上顯示的中文。網站改了選項，這裡要跟著改。
 const L = {
   role: { parent: '家長', student: '學生本人', other: '其他' },
-  school: { international: '國際學校', bilingual: '雙語學校／雙語部', local: '本地學校', overseas: '海外就學', homeschool: '自學' },
+  // 學校選擇題（2026-12-10）。網站的選項在 site/src/content/zh.mjs 的 form.school.groups，兩邊代碼要一致。
+  // 選「其他」時，家長打的校名在 d.school_other，寫進同一欄。
+  school: {
+    tas: 'TAS', tes: 'TES', 'kcis-xiugang': 'KCIS 秀岡', 'kcis-linkou': 'KCIS 林口', 'kcis-qingshan': 'KCIS 青山', aaia: 'AAIA', dis: 'DIS', fhjh: 'FHJH 復興', wego: 'WEGO 薇閣',
+    tsaihsing: '再興', chingshin: '靜心', lihjen: '立人', kss: '奎山 KSS', gca: 'GCA 恩慈', morrison: 'Morrison', nanshan: '南山',
+    'kcis-hsinchu': 'KCIS 新竹', ibsh: 'IBSH', nehs: 'NEHS 竹科實中', pas: 'PAS', his: 'HIS', hcas: 'HCAS',
+    public: '公立國中／高中', overseas: '海外（線上）', homeschool: '自學', other: '其他',
+  },
   curriculum: { ap: 'AP', ib: 'IB', igcse: 'IGCSE／A-Level', tw108: '108 課綱', other: '其他／不確定' },
-  interests: { research: '研究專案', lab: '實驗與研究課程', competition: '國際學科競賽', tests: '標準化測驗', subjects: '學校學科', advise: '請給建議' },
+  interests: { research: '研究與專題', lab: '實驗課程', competition: '學科競賽', tests: '升學考試', subjects: '學校學科與英文', advise: '請給建議' },
   competition: { biology: '生物', chemistry: '化學', physics: '物理', math: '數學', humanities: '人文', economics: '經濟' },
-  tests: { sat: 'SAT', psat: 'PSAT', toefl: 'TOEFL', ielts: 'IELTS', ssat: 'SSAT', isee: 'ISEE' },
+  tests: { ap: 'AP', ib: 'IB', igcse: 'IGCSE／A-Level', sat: 'SAT', psat: 'PSAT', toefl: 'TOEFL', ielts: 'IELTS', ssat: 'SSAT', isee: 'ISEE' },
   subjects: { math: '數學', science: '自然', social: '社會', english: '英文閱讀與寫作' },
   start: { asap: '盡快', month: '一個月內', term: '下學期', summer: '暑假', exploring: '還在了解' },
   channel: { line: 'LINE', phone: '電話', email: 'Email' },
@@ -93,8 +100,10 @@ function saveEnquiry(d) {
   const errors = [];
   if (!/^GEMS-\d{6}-[A-Z2-9]{4}$/.test(String(d.ref_id || ''))) errors.push('ref_id');
   if (!L.role[d.role]) errors.push('role');
-  if (!/^(5|6|7|8|9|10|11|12)$/.test(grade)) errors.push('grade');
+  if (!/^(4|5|6|7|8|9|10|11|12)$/.test(grade)) errors.push('grade');
   if (!L.school[d.school]) errors.push('school');
+  const schoolName = d.school === 'other' ? clean(d.school_other, 80) : one(L.school, d.school);
+  if (d.school === 'other' && !schoolName) errors.push('school_other');
   if (!many(L.interests, d.interests)) errors.push('interests');
   if (!L.start[d.start]) errors.push('start');
   if (!clean(d.parent_name)) errors.push('parent_name');
@@ -127,7 +136,7 @@ function saveEnquiry(d) {
   if (seen.sibling) tags.push('手足');
   const owner = suggestOwner(grade, interests);
   const urgency = makeUrgency(grade, d.start, interests, tests);
-  const summary = ['G' + grade, one(L.school, d.school), many(L.interests, interests), one(L.start, d.start)].filter(Boolean).join('・');
+  const summary = ['G' + grade, schoolName, many(L.interests, interests), one(L.start, d.start)].filter(Boolean).join('・');
 
   const row = {
     ref_id: d.ref_id,
@@ -140,7 +149,7 @@ function saveEnquiry(d) {
     summary: summary,
     student_name: clean(d.student_name, 60),
     grade: 'G' + grade,
-    school_type: one(L.school, d.school),
+    school_type: schoolName,
     curriculum: one(L.curriculum, d.curriculum),
     interests: many(L.interests, interests),
     research_topic: clean(d.topic, 300),
@@ -403,7 +412,7 @@ function installTriggers() {
 // 選用：自己測一筆（不經過網站），確認試算表和通知信都正常。測完把那一列刪掉
 function testOnce() {
   const out = saveEnquiry({
-    action: 'enquiry', ref_id: 'GEMS-000000-TEST', lang: 'zh', role: 'parent', grade: '9', school: 'international', curriculum: 'ib',
+    action: 'enquiry', ref_id: 'GEMS-000000-TEST', lang: 'zh', role: 'parent', grade: '9', school: 'tas', curriculum: 'ib',
     interests: ['research', 'tests'], tests: ['sat'], topic: '（測試）', start: 'month', message: '這是一筆測試資料，可以刪除。',
     parent_name: '測試家長', student_name: '測試學生', phone: '0900000000', email: 'test@example.com', channel: 'email',
     consent: 'yes', consent_version: 'test', consent_at: new Date().toISOString(), elapsed_s: 99, website: '',

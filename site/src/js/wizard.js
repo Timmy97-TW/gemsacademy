@@ -31,7 +31,7 @@ function init() {
     if (els[0].type === 'radio' || els[0].type === 'checkbox') { const a = [].concat(v); els.forEach(e => { e.checked = a.includes(e.value); }); }
     else els[0].value = v;
   }
-  const NAMES = ['role', 'grade', 'school', 'curriculum', 'interests', 'topic', 'competition', 'tests', 'subjects', 'start', 'message',
+  const NAMES = ['role', 'grade', 'school', 'school_other', 'curriculum', 'interests', 'topic', 'competition', 'tests', 'subjects', 'start', 'message',
     'parent_name', 'student_name', 'phone', 'email', 'channel', 'times', 'marketing'];
   const values = () => Object.fromEntries(NAMES.map(n => [n, get(n)]));
   // what is sent: a follow-up that is not on screen sends nothing (its answer stays in the form, so a mistaken tap loses nothing)
@@ -88,7 +88,9 @@ function init() {
     const v = values();
     need('phone', v.channel !== 'email');
     need('email', v.channel === 'email');
-    show('curriculum', !!v.school && v.school !== 'local', animate);
+    // the name is typed only when the school is not one of the chips; the curriculum question follows any answer
+    show('school_other', v.school === 'other', animate);
+    show('curriculum', !!v.school, animate);
     show('topic', v.interests.includes('research'), animate);
     show('competition', v.interests.includes('competition'), animate);
     show('tests', v.interests.includes('tests'), animate);
@@ -230,7 +232,7 @@ function init() {
   }
   function summary(v) {
     const S = T.summary, L = T.labels;
-    return [S.grade.replace('{g}', v.grade), L.school[v.school], S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
+    return [S.grade.replace('{g}', v.grade), (v.school === 'other' && v.school_other) || L.school[v.school], S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
   }
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -288,8 +290,11 @@ function init() {
     const line = done.querySelector('[data-line]');
     if (line && cfg.lineId) {
       const text = T.lineText.replace('{ref}', ref).replace('{summary}', payload.summary);
-      line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
-      // a LINE Official Account cannot write first: for a parent who chose LINE the button is the way in, so it comes before the rest and says so
+      // an Official Account (@id) opens with the message written; a personal LINE ID opens its add-friend page,
+      // and the message is put on the clipboard so the parent only has to paste it
+      if (cfg.lineId.startsWith('@')) line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
+      else line.addEventListener('click', () => { try { navigator.clipboard.writeText(text); } catch {} });
+      // for a parent who chose LINE the button is the way in, so it comes before the rest and says so
       if (contact.channel === 'line') {
         const box = line.closest('.done__line'), next = done.querySelector('.done__next');
         box.firstElementChild.textContent = T.lineChosen; next.textContent = T.nextLine; next.before(box);

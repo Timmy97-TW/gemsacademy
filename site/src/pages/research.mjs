@@ -18,8 +18,8 @@ function hero(ctx) {
         <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
         <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
       </div>
-      <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'present-to-mentors').ar}">
-        ${img(ctx, 'present-to-mentors', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
+      <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'gel-imager-screen').ar}">
+        ${img(ctx, 'gel-imager-screen', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
       </div>
     </div></div>
   </section>`;

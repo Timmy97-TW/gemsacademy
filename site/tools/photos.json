@@ -61,7 +61,13 @@
   },
   "field-walk-in": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GoodPics/GreatPhoto_student walking into the farm.JPG",
-    "desc": "學生們走進樹林間的田地，背影（橫幅）"
+    "desc": "學生們走進樹林間的田地，背影（橫幅）",
+    "crop": [
+      0.15,
+      0,
+      1,
+      1
+    ]
   },
   "lab-bench-work": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GoodPics/IMG_1356.jpg",
@@ -104,17 +110,23 @@
     "desc": "教授托腮細讀學生的研究海報（橫幅）",
     "soften": [
       [
-        0.352,
+        0.0743,
         0.1255,
-        0.53,
+        0.3286,
         0.172
       ],
       [
-        0.5,
+        0.2857,
         0.132,
-        0.678,
+        0.54,
         0.181
       ]
+    ],
+    "crop": [
+      0.3,
+      0,
+      1,
+      1
     ]
   },
   "plantlets-hand": {
@@ -127,7 +139,13 @@
   },
   "classroom-lecture": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/02_GEMS環境_教室與實驗室/GEMS_104公司環境照片/01_大教室_上課.jpg",
-    "desc": "大教室上課，學生坐在木桌前聽講（橫幅）"
+    "desc": "大教室上課，學生坐在木桌前聽講（橫幅）",
+    "crop": [
+      0.43,
+      0.33,
+      1,
+      1
+    ]
   },
   "poster-practice": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/02_GEMS環境_教室與實驗室/GEMS_104公司環境照片/新候選/04_小教室_海報討論.jpg",
@@ -250,7 +268,7 @@
   },
   "gel-bluelight": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-06/Wetlab/W27  6_7-6_14/20260610_Wetlab_Photo_GelElectroporation.jpg",
-    "desc": "戴口罩與手套的學生在藍光箱上看發亮的電泳膠（橫幅）"
+    "desc": "藍光箱上的電泳膠，戴手套的手在旁（橫幅）"
   },
   "tubing-hands": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/DSC05214-7e9467eeb6817a82.jpg",
@@ -319,7 +337,13 @@
   },
   "jam-cheer-backs": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/04_Jamboree巴黎/Downloads_Hallway確定/202611170103_DSC02036.jpg",
-    "desc": "Grand Jamboree 觀眾席裡，穿隊服的團隊站起來高舉雙手，背對鏡頭（橫幅 3:2）"
+    "desc": "Grand Jamboree 觀眾席裡，穿隊服的團隊站起來高舉雙手，背對鏡頭（橫幅 3:2）",
+    "crop": [
+      0,
+      0,
+      0.55,
+      1
+    ]
   },
   "seedling-rack": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_Phase2 - plant-model-establishing/IMG_20261016_210034_HDR-b86897ee49b2b6b3.jpg",
@@ -330,8 +354,14 @@
     "desc": "一隻手拿手機在攝影箱上方拍培養盤（橫幅）"
   },
   "bench-rig-laptop": {
-    "src": "/Users/timmy/Documents/GEMS Website/Photos/owner-picks-1208/DSC01182.JPG",
-    "desc": "木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據，後面有人在白板前討論（橫幅 16:9，業主指定）"
+    "src": "src/img/_orig-bench-rig-laptop.webp",
+    "desc": "木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據，後面有人在白板前討論（橫幅 16:9，業主指定）",
+    "crop": [
+      0.22,
+      0,
+      1,
+      1
+    ]
   },
   "window-monstera": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/owner-picks-1208/DSC01433.JPG",
@@ -352,5 +382,114 @@
   "pipette-hands": {
     "src": "/Users/timmy/Documents/GEMS Website/Photos/owner-picks-1208/DSC05633.JPG",
     "desc": "戴手套的手拿微量吸管，把樣本點到另一隻手上的試紙（橫幅 16:9，業主指定）"
+  },
+  "cabinet-pipette-back": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/20260929_230041-794a855d2189a035.jpg",
+    "desc": "學生在生物安全櫃裡用微量吸管操作，從身後拍（橫幅）"
+  },
+  "plates-colonies": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_Teams - wetlab/IMG_4266-e6d828f9abfb651d.jpg",
+    "desc": "兩片轉形後的培養盤，手寫標著電壓與菌落（橫幅）"
+  },
+  "membrane-tray": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_9144-d1e942d27e23ec32.jpg",
+    "desc": "從上方看戴手套的雙手在紅色托盤裡處理轉漬膜（直幅）"
+  },
+  "lightplate-glow": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_2859-51c206270f5e113b.jpg",
+    "desc": "培養箱裡的光照盤，試管發著綠光與紅光（直幅）"
+  },
+  "reactor-incubator": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/A8B0C895-35FC-482B-A006-E2BD1D8FCD2D-14699a3fc1174881.jpg",
+    "desc": "培養箱裡接好線路的生物反應器原型，上面是蠕動幫浦（橫幅）"
+  },
+  "reactor-booth": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Selected Photos/02 Main Events/35 2026-11-14 Booth days at H17/01_The-ReLEAF-bioreactor-glowing-green-at-booth-H17.jpg",
+    "desc": "Jamboree 攤位上發著綠光的 ReLEAF 生物反應器（直幅）"
+  },
+  "gel-imager-screen": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_4564-2295c13eaa5f3701.jpg",
+    "desc": "從學生肩後看凝膠影像儀，螢幕上是電泳結果（橫幅）"
+  },
+  "whiteboard-flow": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_Phase2 - dry-bioreactor/IMG_4620-da90f5809375a764.jpg",
+    "desc": "白板上的生物反應器流程圖（橫幅）"
+  },
+  "notes-bigscreen": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-06/Drylab/W30  6_28-7_5/20260702_Drylab_Photo_StudentAndInstructorLookingAtTheHandWrittenNotesOnScreen.jpg",
+    "desc": "學生與老師的背影，一起看大螢幕上的手寫筆記（橫幅）"
+  },
+  "dashboard-screen": {
+    "src": "/Users/timmylin/Documents/Claude/Projects/Releaf_Wiki/01-jamboree/prize-answer/img/s01.webp",
+    "desc": "螢幕上的生物反應器監控畫面：OD600、壓力與 pH 曲線（橫幅）"
+  },
+  "poster-backs": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/08_論壇與研討會/20260911 Symposium/IMG_8704.JPG",
+    "desc": "三位學生的背影站在研究海報前，一人指著圖表（橫幅）"
+  },
+  "root-plate": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/09_其他專案素材/2026 iGEM Project Plant Stress_02_WetLab_Data/1 tre.JPG",
+    "desc": "影像箱裡直立的根系生長培養盤（橫幅）"
+  },
+  "judging-practice": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/DSC09163-5b23e6765430a8f2.jpg",
+    "desc": "三位學生的背影面對牆上的大螢幕練習答題，老師在旁（橫幅）"
+  },
+  "pair-laptop-backs": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-05/Drylab/W25  5_24-5_31/20260528_Drylab_Photo_Hardware_LPA_Assembly_TroubleShooting.jpg",
+    "desc": "兩位學生的背影，一人拿著零件、一人看筆電上的程式（橫幅）"
+  },
+  "study-alone": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_5991-2c73952c8b55a133.jpg",
+    "desc": "一位學生的背影，獨自在教室面對白板與螢幕（直幅）"
+  },
+  "classroom-empty": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/07_其他_Downloads散檔/photo update/IMG_1914.jpg",
+    "desc": "空的教室：木桌、白板與實驗室的窗（橫幅）"
+  },
+  "labcoats-wall": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-09/Wetlab/W40  9_6-9_13/20260912_Wetlab_Photo_LabSafetyLabCoats.jpg",
+    "desc": "牆上掛著一排實驗衣，有些寫著字（直幅）"
+  },
+  "jam-audience-blue": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/04_Jamboree巴黎/Jamboree good photos/202611170014_DSC09455.jpg",
+    "desc": "Grand Jamboree 觀眾席的背影，藍色舞台光（橫幅）"
+  },
+  "jam-stage-talk": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/04_Jamboree巴黎/Jamboree good photos/202611152147_DSC01635.jpg",
+    "desc": "團隊在 Jamboree 的舞台上報告，螢幕是生物反應器（橫幅，人很小）",
+    "max": 1200
+  },
+  "forum-hall": {
+    "src": "/Users/timmylin/Downloads/Photo Picking Task/謝師宴照片_上傳雲端/07_暑假與論壇精選/31_論壇講廳的ReLEAF演講.jpg",
+    "desc": "論壇講廳：聽眾的背影，台上是 ReLEAF 的投影（橫幅）"
+  },
+  "jason-forum": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-09/HP/W40  9_6-9_13/DSC-25.jpg",
+    "desc": "創辦人 Jason 在 2026 年 9 月的公開論壇上拿著麥克風致詞（裁成直幅）",
+    "crop": [
+      0.14,
+      0.0,
+      0.674,
+      1.0
+    ]
+  },
+  "field-trellis-backs": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/02_GEMS環境_教室與實驗室/GoodPics/DSC02833.JPG",
+    "desc": "五位學生與提著籃子的農民，在竹棚前的背影（橫幅）"
+  },
+  "labcoat-protocol": {
+    "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_6352-7ecf09ecc6a60dc5.jpg",
+    "desc": "學生的背影，實驗衣背後寫滿整份實驗步驟（直幅）",
+    "crop": [
+      0,
+      0,
+      0.76,
+      1
+    ]
+  },
+  "data-science-flyer": {
+    "src": "/Users/timmylin/Downloads/GEMS Data Science.jpg",
+    "desc": "GEMS Data Science Program 的英文簡介單張：The Language of the Future（直幅）"
   }
 }

@@ -65,6 +65,7 @@ function programmes(ctx) {
           ${t.rows.map((r, i) => img(ctx, r.photo, { alt: r.alt, sizes: HALF_TALL, attrs: `data-peek-for="${r.key}"${i ? ' hidden' : ''}` })).join('\n          ')}
         </div>
       </div>
+      <p class="programmes__go"><a class="link" href="${ctx.href('programs')}">${esc(t.link)}${arrow}</a></p>
       <script>(function(g){if(matchMedia('(max-width:1023px)').matches)g.removeAttribute('data-peek');else g.querySelectorAll('[data-peek-to]').forEach(function(r){r.tabIndex=0})})(document.currentScript.previousElementSibling)</script>
     </div>
   </section>`;
@@ -177,10 +178,7 @@ function door(ctx) {
             <div class="chips__row">${f.role.options.map(o => chip('role', o)).join('')}</div>
           </fieldset>
           <fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
-            <div class="chips__row chips__row--grades">${[5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
-          </fieldset>
-          <fieldset class="chips"><legend>${esc(f.school.label)}</legend>
-            <div class="chips__row">${f.school.options.map(o => chip('school', o)).join('')}</div>
+            <div class="chips__row chips__row--grades">${[4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
           </fieldset>
           <div class="door__go"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.next)}${arrow}</a><p class="t-small muted">${esc(t.note)}</p></div>
         </div>

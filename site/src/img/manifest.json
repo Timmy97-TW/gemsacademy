@@ -223,7 +223,7 @@
   "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAsAPwFqrk6rJiQiMAgBYCAJZQDE2B6M2yI7HuaMygAA/q8jflv+7mVkWEI39CSQeO5Wx22fnIqFIRjbIAAA"
  },
  "field-walk-in": {
-  "w": 6192,
+  "w": 5263,
   "h": 4128,
   "widths": [
    480,
@@ -235,7 +235,7 @@
   "fallback": 1200,
   "desc": "學生們走進樹林間的田地，背影（橫幅）",
   "color": "rgb(24,24,8)",
-  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASoUAA0APwFqrE6rJiQiMAgBYCAJYwC7ABjumVvb+34L0/ZYAAD+2Vijd5EPWZblY5IDxDtSUcYHaZ0ZumryGjXrgAA="
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUABAAPwFqrU8rJiQiMAgBYCAJYwAAYcxHTLjf9L7HfEUkAP7QWwDKpIrsMNDTLaO8sC8pz8xI/Pe9J91Ju4EAAAA="
  },
  "lab-bench-work": {
   "w": 5712,
@@ -373,7 +373,7 @@
   "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA0APwFsrE6rJiQiMAgBYCAJZQAAQfLEnO54ZmqsAAD72PJIdNkiyDPnOnUaVcDDkh2CWfZ5YZpWXvcQ4FP9guVQ5sAA"
  },
  "poster-professor-2": {
-  "w": 5712,
+  "w": 3998,
   "h": 4284,
   "widths": [
    480,
@@ -385,7 +385,7 @@
   "fallback": 1200,
   "desc": "教授托腮細讀學生的研究海報（橫幅）",
   "color": "rgb(232,216,200)",
-  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA8APwFsrU8rJiQiMAgBYCAJQBOmUABdx/Ra0ZMPDksAAPnNjAIbcb96MAK1XWK2uKNSksUB7pQCSvuNTDetigHw3mGiVGcPuL2SYgA="
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoUABUAPwFurlCrJiQiqA1RYCAJQBOgAhcgMCBc5RQhadqdspQb68VoAADeWOTnU2ciFz4elIaJq+hEKcb+TqPdvT9ZnzcJIAcF/s3EybGF4TPp+MKVj4ILxsE4j7g7YgTdc7fwAAA="
  },
  "plantlets-hand": {
   "w": 2880,
@@ -416,8 +416,8 @@
   "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoUAA8APwFurk+rJqQiMAgBYCAJZwAADd7fpIsWAADavS0qGYKmtoShGS3NjlEPKWKrG9reYK3124ZPh+R08wEMOAA="
  },
  "classroom-lecture": {
-  "w": 5712,
-  "h": 4284,
+  "w": 3256,
+  "h": 2870,
   "widths": [
    480,
    800,
@@ -427,8 +427,8 @@
   ],
   "fallback": 1200,
   "desc": "大教室上課，學生坐在木桌前聽講（橫幅）",
-  "color": "rgb(24,24,24)",
-  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJZQAAMGSkO03rVgAA8lNh8dYF/3MyTH0zeJB0PBW359yffmPkWc4KeE6ow7KiD8wAAA=="
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQBACdASoUABIAPvlkqk6qpSOiN/VYAVAfCWUAguUDBXjIa1EaJaI6TKR0opxgAAD9biyr7hwuPJpjnkzC2aD4Et8eroOrFTmiksF62Yb+R1v7ErqJQxP2jKSzcfD/gyvgfrKAAAA="
  },
  "poster-practice": {
   "w": 5712,
@@ -590,9 +590,9 @@
    1600
   ],
   "fallback": 1200,
-  "desc": "composite: field-farmer-kneel, incubator-two-backs, bench-rig-laptop, notebook-bluelight, seedling-plate, mentor-watch-cabinet, write-whiteboard, jam-cheer-backs, forum-audience",
+  "desc": "composite: field-farmer-kneel, incubator-two-backs, bench-rig-laptop, notebook-bluelight, seedling-plate, mentor-watch-cabinet, write-whiteboard, jam-cheer-backs, forum-hall",
   "color": "#ffffff",
-  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQDG9AxVNqKI2WD8/thgAPsYLxUdBgCn9h58SrweuyvSNVofxkYm/jdo4IyQTPAhpPQA"
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoUAA8APwFsrU8rJiQiMAgBYCAJZQCw7B6ZEJQ53WQAAPsYLxUQmVMTxKLxNy9bMU60iOGM3y0OUfQ/SPfRsaE4K32aWr6AQeFAYAAA"
  },
  "trophies-close": {
   "w": 1495,
@@ -627,9 +627,9 @@
    1200
   ],
   "fallback": 1200,
-  "desc": "composite: field-farmer-kneel, incubator-two-backs, bench-rig-laptop, notebook-bluelight, seedling-plate, mentor-watch-cabinet, write-whiteboard, jam-cheer-backs, forum-audience",
+  "desc": "composite: field-farmer-kneel, incubator-two-backs, bench-rig-laptop, notebook-bluelight, seedling-plate, mentor-watch-cabinet, write-whiteboard, jam-cheer-backs, forum-hall",
   "color": "#ffffff",
-  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBACdASoUABQAPwFwrVCrJqQiqA1RYCAJZQC/OAxo+HqAJ7fTYCDidD7CAAD9dfHsqapNzQ1652Nb30tKKTwU/Uira+/xL7OUm2XTHQ5OpdOYpHv+ZbKnr3wmlUZw/XhF7UisSlrT4kAA"
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoUABQAPwFurlCrJiQiqA1RYCAJZQCo9Axo/tMDU21EAWFx4aEdFE4AAP118eypqk6UxFpijd+pSy0RaNleNsU6lVLxqhH8/rdQCCzW+jGA/SBmUMSFO9bS2An6AwjE6RdodiCWzPtgAA=="
  },
  "notebook-page": {
   "w": 1253,
@@ -759,7 +759,7 @@
    2000
   ],
   "fallback": 1200,
-  "desc": "戴口罩與手套的學生在藍光箱上看發亮的電泳膠（橫幅）",
+  "desc": "藍光箱上的電泳膠，戴手套的手在旁（橫幅）",
   "color": "rgb(40,56,120)",
   "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwBACdASoUAA8APwFqrE6rJiQiMAgBYCAJbACdL1AB0p1N/NKko598qgAA/tjr+K91JxxVFjnuqy0VOB3DuJUuzj+AZCQO85WzJugiYAA="
  },
@@ -972,7 +972,7 @@
   "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoUAAsAPwFqrU8rJiQiMAgBYCAJQBOgArIIZDBUFWcAAPPyCa7slQ5RCFj99wVuPAFxkvUxCV2TnBhDoi4vW/G57LXD9hT70AA="
  },
  "jam-cheer-backs": {
-  "w": 7241,
+  "w": 3983,
   "h": 4827,
   "widths": [
    480,
@@ -984,7 +984,7 @@
   "fallback": 1200,
   "desc": "Grand Jamboree 觀眾席裡，穿隊服的團隊站起來高舉雙手，背對鏡頭（橫幅 3:2）",
   "color": "rgb(8,8,24)",
-  "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA0APwFqrk6rJiQiMAgBYCAJYwAAQTOywwO8OLiAAP7L5dj7pSY0+Pd4FgB+wySVUp9+tRDycMGonLkXU39DY0HXMY5uqz/psxpmJsAAAA=="
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoUABgAPwFssE+rJiUiKA1RYCAJQBjegiOD+uaP1g3MdydYaMet0mDpPWcQ9cQAAP7LirQsOp12RdoFEkjXr2ZX+lgIA2xPwIb/+/JS+jXSH6uCTwxDa2MWmcmA7PEFdDBUHWVA5uEAAA=="
  },
  "seedling-rack": {
   "w": 4080,
@@ -1017,19 +1017,17 @@
   "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA8APwForE6rJaQiMAgBYCAJZQC06BKgMjkattc5eEfdAAD7foOIDV0bcXSUTpxrkAxxWyRN77NMz0mPk6Xi9gnerIJxBQCZIjAA"
  },
  "bench-rig-laptop": {
-  "w": 7008,
-  "h": 3944,
+  "w": 1560,
+  "h": 1126,
   "widths": [
    480,
    800,
-   1200,
-   1600,
-   2000
+   1200
   ],
   "fallback": 1200,
   "desc": "木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據，後面有人在白板前討論（橫幅 16:9，業主指定）",
   "color": "rgb(8,8,8)",
-  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoUAAsAPwFsrU8rJiQiMAgBYCAJYwC7ACG5Gx14I6spRRUAAPwaVEa7oHMg9N6X6j3l2t3zuoPSIrQF/K3KSw7Tq509WAAA"
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA4APwFsrU6rJiQiMAgBYCAJZQC7ACEcYLpfaIo+yyAAAP7ImewWUPVXwqDKYRjEHmbhGXNhSH83HpE5GmUHbKpHL9WjAfuHNqLF4AA="
  },
  "window-monstera": {
   "w": 7008,
@@ -1105,5 +1103,359 @@
   "desc": "戴手套的手拿微量吸管，把樣本點到另一隻手上的試紙（橫幅 16:9，業主指定）",
   "color": "rgb(8,8,8)",
   "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoUAAsAPwForE6rJaQiMAgBYCAJYwCo9BYDFbRb+IeTgAD+0OlypESm8aOGDNqbsmfR0fwuxQ+kV54ILkYnLWSfAAA="
+ },
+ "cabinet-pipette-back": {
+  "w": 4000,
+  "h": 2252,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "學生在生物安全櫃裡用微量吸管操作，從身後拍（橫幅）",
+  "color": "rgb(184,184,184)",
+  "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAsAPwForE6rJaQiMAgBYCAJZwAAR+FPkdrUHgAA/bhTJkrkT81U7O/p5lsrczNQYKK6eUSqJVO/MAA="
+ },
+ "plates-colonies": {
+  "w": 4466,
+  "h": 2528,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "兩片轉形後的培養盤，手寫標著電壓與菌落（橫幅）",
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAAsAPwFwrk+rJqQiMAgBYCAJZwDE2BQnNabO7Z9af+AAAPtGGeLKiALpb92t1JvtHkiVVUIPAqjg3a2naCvJgAA="
+ },
+ "membrane-tray": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "從上方看戴手套的雙手在紅色托盤裡處理轉漬膜（直幅）",
+  "color": "rgb(168,168,168)",
+  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBQCdASoUABsAPvVoq06qpiQiMAwBUB6JZADAFIAEllTapfsyVOkhNIh6Ec391ytucxPSIAD+6IkM0/0RPeYP6IHJ2+3tfaj/xsTPVBhwKWayt6aWnhno8l/NpiOUI0FSZC3F1T3HyMKwBtYRrygj7CWQkipc1rUCV5UkriN3q2iEYdsi86AA"
+ },
+ "lightplate-glow": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "培養箱裡的光照盤，試管發著綠光與紅光（直幅）",
+  "color": "rgb(24,24,8)",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwBACdASoUABsAPwFoqk+rJaOiMBgMAWAgCWoArhwRSg6gtyK9S5x3KI6VrQ8AAP4y1FMFMp8RCHLU2y132uHHnjrQyd1elrQND0TXhmi6l2vHPdzQh8L20t2VHYWRWbXX5ZyiPLq4azEzyxjwiAAA"
+ },
+ "reactor-incubator": {
+  "w": 2880,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "培養箱裡接好線路的生物反應器原型，上面是蠕動幫浦（橫幅）",
+  "color": "rgb(120,120,104)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAA8APwFurk+rJqQiMAgBYCAJZQDG9AsQ3m228faRFgAAypH9i4KE9rpVqhM7JI6DOYzBvf0OA5gz2o6549szIG8HY9AA"
+ },
+ "reactor-booth": {
+  "w": 4645,
+  "h": 6968,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "Jamboree 攤位上發著綠光的 ReLEAF 生物反應器（直幅）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoUAB4APv1ksE6rJSUiMBgMAWAfiWgAnTLPN1ghLkfEjp/4N/EvR8ZnqxzMQAD638K4rGtR+jprr2yQrTAcABY5v2cKPw6dTB0/ci5gdWLeHLpFPMcl8N9pTs0APvRWTk6Ts6b1pyJ4kqhuBgA="
+ },
+ "gel-imager-screen": {
+  "w": 2880,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "從學生肩後看凝膠影像儀，螢幕上是電泳結果（橫幅）",
+  "color": "rgb(40,40,40)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA8APwFqrU6rJiQiMAgBYCAJZQC7ABTvuIytY7r43L6XAAD0V9XRyKNUWfKvSE3vSfkBhAHTjZH5QOVujf0Ci5FtFPO5N8RfxgAA"
+ },
+ "whiteboard-flow": {
+  "w": 5712,
+  "h": 4284,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "白板上的生物反應器流程圖（橫幅）",
+  "color": "rgb(168,168,168)",
+  "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoUAA8APwFssE+rJiSiMAgBYCAJaQAAScno6pRf+0E4AP653X62Z5kn/Spas29m8AgcdAt1ng8AAA=="
+ },
+ "notes-bigscreen": {
+  "w": 2880,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "學生與老師的背影，一起看大螢幕上的手寫筆記（橫幅）",
+  "color": "rgb(168,168,168)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoUAA8APwFwrk+rJqQiMAgBYCAJZQC+SBCPILpd6zIFKdhpgAD+FMwm/1o2F5TlT7zaXHTLsatJ+rV+5iVUYbYhm5lnQeAA"
+ },
+ "dashboard-screen": {
+  "w": 2000,
+  "h": 1376,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "螢幕上的生物反應器監控畫面：OD600、壓力與 pH 曲線（橫幅）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA4APwFsrE6rJiQiMAgBYCAJZACdMoADTq7glhitUyIjgAD+oVw306pEX1KgdLjLL2ux+mNRz89z4msNxNt7Vv8jCPBCnXIddAAA"
+ },
+ "poster-backs": {
+  "w": 5184,
+  "h": 3456,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "三位學生的背影站在研究海報前，一人指著圖表（橫幅）",
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA0APwFqrk6rJiQiMAgBYCAJZwBUfodkmS71jyhMAAD+v06OaA3q+rXUIoxHAeIdyKekHvoA0OFGiY32lKcRiYG66yAyhjgAAA=="
+ },
+ "root-plate": {
+  "w": 6000,
+  "h": 4000,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "影像箱裡直立的根系生長培養盤（橫幅）",
+  "color": "rgb(40,40,40)",
+  "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAwCdASoUAA0APwForE6rJaQiMAgBYCAJaQAAPBD88XwEopA0DgAA/TG0dSPdAFT/hAm9DMfqYcAA"
+ },
+ "judging-practice": {
+  "w": 5698,
+  "h": 3205,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "三位學生的背影面對牆上的大螢幕練習答題，老師在旁（橫幅）",
+  "color": "rgb(184,200,200)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPwFsrU8rJiQiMAgBYCAJZQDCgB5fdGosRnligAD4S9nuiWpAKCMhXz3nM+tVIJS9OcgZ8bCW7BaMl9xzE42gAA=="
+ },
+ "pair-laptop-backs": {
+  "w": 2880,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "兩位學生的背影，一人拿著零件、一人看筆電上的程式（橫幅）",
+  "color": "rgb(40,40,40)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUAA8APwFqr0+rJiQiMAgBYCAJZQDCgCGGNY+Ey1OS3tEAAP3vVDiwngE9GTyFkn9h2XWo2tWDX1Ltu2PmVxaYYIst5AdKO7Nt+MAA"
+ },
+ "study-alone": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "一位學生的背影，獨自在教室面對白板與螢幕（直幅）",
+  "color": "rgb(136,120,104)",
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoUABsAPwFqr1GrJSQisBgIAWAgCWMAqScOhJFGBYT4ACqscnRRnzEo2JiQAOxqoU1BSHeUerwwhNDoaFx2yZqNGaPumQPIMtYzIOJVAIPaklAP6BHfPK3GU47tt8HUAAA="
+ },
+ "classroom-empty": {
+  "w": 5712,
+  "h": 4284,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "空的教室：木桌、白板與實驗室的窗（橫幅）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQC7ABRxwjMK8ADrZNTuVtpuI32z2dwqctPIa19AB/8lpa528A53lo3OvD3jTHMUoVCxQtXzrjgmAAA="
+ },
+ "labcoats-wall": {
+  "w": 3582,
+  "h": 4010,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "牆上掛著一排實驗衣，有些寫著字（直幅）",
+  "color": "rgb(152,152,152)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQBACdASoUABYAPvlmqk6qpaOiN/VYAVAfCWkAACxWe2IdeUc4INGGzSQAAPpfkMZIbKxriM7Zu58o8zeaxQ00Rx19KwQ1YX/d6eDgEAA="
+ },
+ "jam-audience-blue": {
+  "w": 9504,
+  "h": 6336,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "Grand Jamboree 觀眾席的背影，藍色舞台光（橫幅）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoUAA0APwFqrU8rJiQiMAgBYCAJQAAJ26bIgmqdWgAA8qG9+dlIGCNbdi8JAzav62mDptrkkexF0rKtNZ4AAA=="
+ },
+ "jam-stage-talk": {
+  "w": 4752,
+  "h": 3168,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "團隊在 Jamboree 的舞台上報告，螢幕是生物反應器（橫幅，人很小）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJZQC06CHgYuDDm4sdQAAA/vDLLgoagI/F401+1G/mB7jUsEPJfCNia0jgAA=="
+ },
+ "forum-hall": {
+  "w": 2730,
+  "h": 1536,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "論壇講廳：聽眾的背影，台上是 ReLEAF 的投影（橫幅）",
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAAsAPwFusFArJqSisAgBYCAJZwC/OAp+CBrTIADz5Qc1u1R9HwlcRzMttBI+Z84sky7dQ1Wc64TyuDr8pMgA"
+ },
+ "jason-forum": {
+  "w": 2136,
+  "h": 2667,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "創辦人 Jason 在 2026 年 9 月的公開論壇上拿著麥克風致詞（裁成直幅）",
+  "color": "rgb(248,248,248)",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwBACdASoUABkAPvVmqU6qpaOiN/VYAVAeiWMAzE7yAaWOx3RDl/WDI3jqhs3AAPl0YEP9/JVXmTGuZX8rTyjEiY1uNm7k5BVf2Z/JebNJ5VBQFhLyIm+U//CDksLWiS+0trXYX20iAAAA"
+ },
+ "field-trellis-backs": {
+  "w": 6192,
+  "h": 4128,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "五位學生與提著籃子的農民，在竹棚前的背影（橫幅）",
+  "color": "rgb(24,24,8)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA0APwFqrk8rJiQiMAgBYCAJQAALe0HHxwfQZY4gAAD+u+p3jwPj9pxTIeJOUR8+GTyqI0wt6nd+WYhhGl4CfFMOAAAA"
+ },
+ "labcoat-protocol": {
+  "w": 1642,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "學生的背影，實驗衣背後寫滿整份實驗步驟（直幅）",
+  "color": "rgb(200,200,184)",
+  "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwBQCdASoUACMAPwFys1ErJqUiqqoBYCAJZQC+SBRN/SgiYkv3DhZIi/UeqCja7sKnxU4P9kigwAD8sTEkJNMEXVnW2OKaa8409NkzC5ZnTEB8NYqZ6qBC765jQHYDVR5Pu5gQOWcdC3xRuvNEEYC0WtXLLJZ0oXF36t9noJLN63JMgAAAAA=="
+ },
+ "data-science-flyer": {
+  "w": 850,
+  "h": 1100,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "desc": "GEMS Data Science Program 的英文簡介單張：The Language of the Future（直幅）",
+  "color": "rgb(248,248,248)",
+  "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUABoAPulop065pqOiN/qoAzAdCWUAy6RXeGbXkf/bwAD+88bHz1tAB6UK591fDxzArf19NQZyLD57ef//9xfc/WWlweQVlMyVF7Uo0glGvJ//+ctwEWMAAAA="
  }
 }

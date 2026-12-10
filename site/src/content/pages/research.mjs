@@ -11,7 +11,7 @@ export default {
       h1: '從一個問題，|做到|一場報告',
       lead: '不同學校的學生|在同一個研究裡：|提問、動手、|走出去問人，|再講給校外的人聽。',
       foot: '台北內湖・自己的生物實驗室',
-      alt: '兩位學生向指導老師簡報，螢幕上是他們畫的系統圖',
+      alt: '從學生肩後看凝膠影像儀，螢幕上是電泳的結果',
     },
     record: {
       h2: '研究的紀錄，|在 iGEM 那一頁',
@@ -34,7 +34,7 @@ export default {
       h1: 'From one question to one talk',
       lead: 'Students from different schools work on the same study: they ask, build, go out and listen, then present it to people outside the lab.',
       foot: 'Neihu, Taipei · our own biology lab',
-      alt: 'Two students presenting to their mentors, their system diagram on the screen',
+      alt: 'Over a student’s shoulder: the gel imager, with the electrophoresis result on its screen',
     },
     record: {
       h2: 'The record is on the iGEM page',
