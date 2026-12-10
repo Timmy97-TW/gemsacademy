@@ -185,7 +185,11 @@ html:lang(en) .ig-year__text > p { line-height: 1.6; }
 /* 牆的提示：整格是連結，這一句說點了會到哪裡 */
 .co-wall__hint { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 
-/* 一年一個題目之外的那條線：三句，每一句一個連結 */
+/* 一年一個題目之外的那條線：三句，每一句一個連結。
+   這一段照內容走：site.css 的 section--flow 規定每段至少一整屏，三句話撐不滿，會在字下面留下
+   四百多 px 的空白。選擇器要蓋得過 site.css 的 (0,2,1)，所以用 id 加 page class。 */
+main.page--igem > #threads { height: auto; min-height: 0; }
+
 .ig-threads__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; list-style: none; }
 .ig-threads__list > li > p { margin: 0 0 var(--s-5); }
 .ig-threads__list .link { font-size: var(--t-small); }
@@ -304,7 +308,7 @@ html:lang(en) .rs-step__text > p { line-height: 1.65; }
 main > .section.section--flow.qa-hero { min-height: 0; padding-bottom: var(--s-8); }
 .qa-hero .page-head { margin-bottom: 0; }
 .qa-hero__shot { margin: 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
-.qa-hero__shot > img, .qa__shot > img, .out-fig > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qa-hero__shot > img, .qa__shot > img, .qa__shot > picture, .qa__shot > picture > img, .out-fig > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .qa-jump { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin-top: var(--s-3); }
 .qa-jump > a { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 8px 14px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: 999px; color: inherit; text-decoration: none; font-size: var(--t-small); line-height: 1.4; }
 .qa-jump > a > span { font: 500 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -371,7 +375,9 @@ html:lang(zh) .qa__item h3 { line-height: 1.45; }
   .news__item .news__body, .news__item:not(.has-shot) .news__body, .news__item.is-lead .news__body,
   .news__item .news__shot, .news__item.is-lead .news__shot { grid-column: 1 / -1; }
   .news__when { grid-auto-flow: row; }
-  .news__awards > li { white-space: normal; border-radius: 18px; }
+  /* 2026-12-11（複查第四批 #4）：最長那顆在 375／390 也放得進一行；放不下時中文整段換到下一行、靠左 */
+  .news__awards > li { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-inline: 8px; font-size: 13px; border-radius: 18px; }
+  .news__awards > li > .news__gloss { font-size: 12px; letter-spacing: 0; white-space: nowrap; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .news__item.has-shot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gutter); }
@@ -1199,12 +1205,14 @@ main > .section.section--flow.sf-models { min-height: 0; padding-bottom: var(--s
 @media (max-width: 1023px) { .page--tc .out-hero__shot { justify-self: start; } }
 
 /* 走出實驗室 /outreach/（2026-12-11，首頁 session 代做）：一段只展開幾則，其餘在清單下面按年份列名稱（.out-more）；
-   桌機的日期欄只留年份（.out-list__d 是月日，1024px 以上不顯示）。只作用在 .page--out 底下。 */
+   日期欄只留年份（.out-list__d 是月日，所有寬度都不顯示）。只作用在 .page--out 底下。 */
 .page--out .out-more { margin-top: var(--s-7); }
 .page--out .out-more__k { margin: 0 0 var(--s-3); font-size: var(--t-small); color: var(--muted); }
 .page--out .out-more dl { margin: 0; display: grid; gap: var(--s-2); }
 .page--out .out-more dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s-5); align-items: baseline; }
 .page--out .out-more dt { font: 400 13px/1.6 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--ink); }
 .page--out .out-more dd { margin: 0; font-size: 15px; line-height: 1.7; max-width: 34em; }
-@media (min-width: 1024px) { .page--out .out-list__d { display: none; } }
+/* 巡檢第四批：窄螢幕也只留年份（和桌機一致）；單欄時沒有年份的那幾條不留空的日期列。 */
+.page--out .out-list__d { display: none; }
+@media (max-width: 639px) { .page--out .out-list > li:not(.is-y) > .out-list__k { display: none; } }
 @media (max-width: 639px) { .page--out .out-more dl > div { grid-template-columns: 3.5em minmax(0, 1fr); gap: var(--s-3); } }
