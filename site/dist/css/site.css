@@ -156,7 +156,7 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 @media (min-width: 1024px) {
   #programmes .rows { display: grid; grid-auto-rows: 1fr; }
   #programmes .rows > li { align-content: center; padding-block: var(--s-3); }
-  #programmes .rows > li:first-child { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  #programmes .rows > li:first-child { padding-top: var(--s-3); }
 }
 /* 1280x800 and the like: the five rows ran three pixels past one screen; the heading gives that back */
 @media (min-width: 1024px) and (max-height: 860px) {
@@ -205,7 +205,7 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
      screen, and no photograph cut */
   #programmes .rows > li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; column-gap: var(--s-6); padding-block: var(--s-3); min-height: 96px; }
   #programmes .rows > li > :is(.rows__name, p) { grid-column: 1; }
-  #programmes .rows > li:first-child { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  #programmes .rows > li:first-child { padding-top: var(--s-3); }
   #programmes .rows > li > .rows__photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: auto; height: clamp(72px, 9.5vh, 112px); margin: 0; }
 }
 
@@ -279,7 +279,7 @@ main > .section .faq__grid > .section-head { margin-bottom: 0; }
   #faq .faq { display: grid; grid-auto-rows: 1fr; }
   #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { align-content: center; padding-block: var(--s-3); }
 }
-@media (min-width: 1024px) { #faq .faq { height: 100%; border-top: 1px solid var(--line); } }
+@media (min-width: 1024px) { #faq .faq { height: 100%; } }
 @media (min-width: 1024px) and (max-height: 820px) { #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { padding-block: var(--s-2); gap: var(--s-1); } }
 @media (max-width: 1023px) { #faq .faq__grid { display: flex; flex-direction: column; gap: var(--s-6); } #faq .faq { flex: 1 1 auto; } }
 /* a phone: the five rows share the screen's height between them, so no empty band is left under the last one */
@@ -378,7 +378,7 @@ main > .section.section--flow > .wrap { height: auto; }
 .is-inner main h1 { font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .enq__side { display: grid; gap: var(--s-5); align-content: start; }
-.enq__after { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.enq__after { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-5); }
 .enq__after > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
 .enq__side a:not(.link), .wizard a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 @media (min-width: 1024px) { .enq__side { position: sticky; top: calc(var(--nav) + var(--s-8)); } }
@@ -407,7 +407,7 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .wizard .field :is(input, textarea) { height: 48px; background: var(--p-bg); font-size: 16px; }
 .wizard .field textarea { height: auto; min-height: 96px; }
 .wizard .field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
-.wizard__consent { display: grid; gap: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.wizard__consent { display: grid; gap: var(--s-2); padding-top: var(--s-5); }
 .check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; font-size: var(--t-small); line-height: 1.6; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .check > input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
 .wizard__consent[aria-invalid="true"] .check:first-child > input { outline: 2px solid var(--error); outline-offset: 2px; }
@@ -449,7 +449,7 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .done__line { display: grid; gap: var(--s-3); justify-items: start; }
 .done__more { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 @media (max-width: 479px) { .done__more > .btn { flex: 1 1 100%; } }
-.done__heard { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.done__heard { padding-top: var(--s-5); }
 
 /* ------------------------------------------------------------------ privacy text */
 .prose { display: grid; gap: var(--s-7); }
@@ -457,11 +457,11 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .prose h2 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.4; letter-spacing: 0; }
 .prose p { max-width: 36em; }
 
-/* ------------------------------------------------------------------ the footer's three link columns stay one row
-   (a phone: three across under the logo; a tablet: the row ends on the right line) */
+/* ------------------------------------------------------------------ the footer's four link columns (the three
+   pillars and Contact): one row on a desktop, two by two below it — 2026-12-10, when the footer gained a column */
 @media (max-width: 1023px) {
   .closing__links > .grid > :first-child { grid-column: 1 / -1; }
-  .closing__links > .grid > .footer__col, .footer .closing__links .footer__col { grid-column: auto / span 4; }
+  .closing__links > .grid > .footer__col, .footer .closing__links .footer__col { grid-column: auto / span 6; }
 }
 @media (max-width: 639px) {
   .footer .nav__logo img { height: 36px; }
@@ -474,6 +474,8 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 /* ------------------------------------------------------------------ the plain footer of inner pages */
 .footer--plain { padding-block: var(--s-9) var(--s-6); }
 .footer__legal > span:last-child { letter-spacing: .04em; }
+/* 2026-12-10：語言切換與隱私權從「更多」欄移到頁尾最下面這一行 */
+.footer__legal-links { display: inline-flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); letter-spacing: 0; }
 
 /* ------------------------------------------------------------------ English runs longer than Chinese: the places it needs room */
 @media (min-width: 1024px) and (max-height: 820px) { #programmes .rows > li { padding-block: var(--s-3); } }
@@ -583,7 +585,7 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
 
 /* the results as a record: a date set in the mono face, what happened, and under the Jamboree its three awards */
 .ledger { list-style: none; margin: 0; padding: 0; align-self: start; }
-.ledger > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.ledger > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); }
 .ledger > li:first-child { padding-top: 0; }
 .ledger time { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ledger p { margin: 0; }
@@ -629,7 +631,7 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
    Six years as a record: the year and the team on the page's left line, the problem and what the
    students built on the split line beside it, and the link to the wiki each row was read from. */
 .facts { display: grid; gap: var(--s-4); margin: 0; align-self: start; }
-.facts > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); }
 .facts > div:first-child { padding-top: 0; }
 .facts dt { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
 .facts dd { margin: 0; font-size: var(--t-body); line-height: 1.6; }
@@ -653,7 +655,7 @@ main > .section .now__head .section-head { margin-bottom: 0; }
 
 .years__note { margin: var(--s-4) 0 0; max-width: 40em; font-size: var(--t-small); color: var(--muted); }
 .years { list-style: none; margin: var(--head-gap) 0 0; padding: 0; }
-.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-4); }
 /* the row's words start on the page's one split line, the same line the hero and every chapter use */
 @media (min-width: 1280px) { .year__mark { grid-column: 1 / span 5; } .year__body { grid-column: 6 / -1; } }
 /* the record takes two screens where its rows stand on the split line, and one where they are set
@@ -666,7 +668,7 @@ main > .section .now__head .section-head { margin-bottom: 0; }
   #years .years { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
 }
 @media (max-width: 639px) { main > #years { --hm: 2; } }
-.year:last-child { border-bottom: 1px solid var(--line); }
+.year:last-child { }
 .year__mark { display: grid; gap: var(--s-1); align-content: start; }
 .year__no { font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .year__team { font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
@@ -701,7 +703,7 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
 .awards__list { align-self: start; }
 .awards__date { margin: 0 0 var(--s-3); font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
 .awards__list > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-.awards__list > ul > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: -0.01em; }
+.awards__list > ul > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-bottom: var(--s-2); font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: -0.01em; }
 .awards__gloss { font: 400 var(--t-small)/1.6 var(--font-text); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
 @media (max-width: 1023px) { .awards__head { row-gap: var(--s-5); } }
 @media (max-width: 639px) {
@@ -781,7 +783,7 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
    one page read as a card layout), and keeps its shape: the frame carries the photograph's own ratio */
 .tests__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
 .tests__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.tests__note { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.tests__note { margin-top: var(--s-4); padding-top: var(--s-3); }
 @media (max-width: 1023px) {
   .tests__shot { grid-column: 1 / -1; margin-top: var(--s-4); }
 }
@@ -814,7 +816,7 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
    ground without a frame, because three framed photographs on one page read as a card layout. */
 .belief__text, .motto__text, .who__text { display: flex; flex-direction: column; gap: var(--s-6); }
 main > .section :is(.belief__text, .motto__text, .who__text) .section-head { margin-bottom: 0; }
-.motto__note, .who__note { color: var(--muted); max-width: 48ch; margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.motto__note, .who__note { color: var(--muted); max-width: 48ch; margin-top: var(--s-4); padding-top: var(--s-3); }
 #motto .section-head > h2 { font-variant-numeric: tabular-nums; }
 .who__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
 .who__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -1056,7 +1058,7 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 .menu-col__title .m-arrow { width: 12px; height: 12px; opacity: .55; }
 .menu-col__title[aria-current="page"] { color: var(--action); }
 .menu-col__line { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 22em; }
-.menu-col__list { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-3) 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.menu-col__list { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-3) 0 0; display: grid; gap: 6px; }
 .menu-col__list > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-small); line-height: 1.45; color: var(--ink); }
 .menu-col__g { flex: none; font: 500 12px/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .menu-col__title:hover { color: var(--action); } .menu-col__title:hover .m-arrow { opacity: 1; } }
@@ -1069,7 +1071,7 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 /* ---------- the form: schools in groups, the grades from G4 ---------- */
 .chips--groups .chips__group + .chips__group { margin-top: var(--s-4); }
 .chips__sub { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
-.enq__reach { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.enq__reach { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-5); }
 .reach { margin: 0; display: grid; gap: var(--s-3); }
 .reach > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
 html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
@@ -1118,8 +1120,7 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 .gr__still--plane > .gr__f > figcaption, .gr__chip { position: absolute; left: 10px; bottom: 10px; right: auto; display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 4px 8px; border-radius: 5px; background: rgb(255 255 255 / .92); color: var(--ink); font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { color: var(--ink); font-size: 12px; }
 /* the point a photograph of the study keeps on the wall (the stage draws it in its SVG) */
-.gr__still--plane > .gr__f.is-stop::after, .gr__key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.gr__still--plane > .gr__f.is-stop::after { position: absolute; left: 11px; top: 11px; box-shadow: 0 0 0 2.5px #fff; }
+.gr__key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .growth:not(.is-live) .gr__stage { display: none; }
 .growth:not(.is-live) .gr__step { padding-top: var(--s-8); }
 .growth:not(.is-live) .gr__go { margin-top: var(--s-8); }
@@ -1134,7 +1135,6 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
   .gr__still--plane > .gr__f.is-wide { display: none; }
   .gr__still--plane > .gr__f > figcaption, .gr__chip { left: 6px; bottom: 6px; gap: 6px; padding: 3px 6px; font-size: 11px; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; }
   .gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { font-size: 11px; }
-  .gr__still--plane > .gr__f.is-stop::after { left: 7px; top: 7px; }
 }
 
 /* ---- live: the pinned stage */
@@ -1233,7 +1233,7 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 #proof { --gold: #e3c36a; }
 .proof__lead { margin: 0; max-width: 34em; color: var(--muted); line-height: 1.7; align-self: end; }
 .medals { list-style: none; margin: 0 0 var(--s-6); padding: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr 2fr 1fr 1.75fr; }
-.medals__y { min-width: 0; padding: var(--s-4) var(--s-4) 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.medals__y { min-width: 0; padding: var(--s-4) var(--s-4) 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
 .medals__y + .medals__y { padding-left: var(--s-4); border-left: 1px solid var(--line); }
 .medals__y p { margin: 0; }
 .medals__n { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1314,8 +1314,8 @@ html:lang(zh) .offer__name { word-break: keep-all; overflow-wrap: anywhere; }
 .prog__lead > .prog__no { grid-row: 2 / span 2; padding-top: .9em; }
 .prog__lead > .prog__name { font-size: var(--t-h3); }
 .prog__lead > .prog__line { grid-column: 2; margin-top: var(--s-1); max-width: none; text-wrap: pretty; }
-.prog__list { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; border-top: 1px solid var(--line); }
-.prog__list > li { display: grid; border-bottom: 1px solid var(--line); }
+.prog__list { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
+.prog__list > li { display: grid; }
 .prog__item { display: grid; grid-template-columns: 168px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: var(--s-5); padding-block: var(--s-4); }
 .prog__item > .prog__thumb { grid-row: 1 / -1; align-self: center; aspect-ratio: 4 / 3; border-radius: var(--r-md); }
 .prog__item > .prog__name { font-size: var(--t-card); }
@@ -1359,3 +1359,194 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
   .out__shot { border-radius: var(--r-md); }
   .out__item > figcaption { font-size: 13px; }
 }
+
+/* 2026-12-10（美編）：使用者要求選單不要整條寬的大面板，改成掛在該項目下面的小下拉選單，只列名稱。
+   手機的展開選單不變。 */
+@media (min-width: 1024px) {
+  .nav .nav__item { position: relative; }
+  .nav .nav__menu { left: calc(-1 * var(--s-3)); right: auto; top: 100%; width: max-content; min-width: 200px; padding: 8px 0 0; }
+  .nav .nav__menu > .wrap { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 8px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgb(14 44 58 / .08), 0 1px 2px rgb(14 44 58 / .06), 0 12px 28px rgb(14 44 58 / .14); }
+  .nav .nav__menu .menu-col { grid-column: auto; gap: 0; }
+  .nav .nav__menu .menu-col__line, .nav .nav__menu .menu-col__list, .nav .nav__menu .menu-col__title .m-arrow { display: none; }
+  .nav .nav__menu .menu-col a.menu-col__title { display: block; align-self: stretch; padding: 9px 14px; border-radius: 10px; font: 500 15px/1.4 var(--font-body, inherit); letter-spacing: 0; white-space: nowrap; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .nav .nav__menu .menu-col a.menu-col__title:hover { background: var(--surface, #f3f4f4); }
+}
+
+/* 2026-12-10（美編）：結尾區塊右側可以放一張照片（目前只有 iGEM 頁用） */
+.closing__photo { margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); aspect-ratio: 3 / 2; }
+.closing__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .closing__cta--photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-6); align-items: center; justify-items: start; }
+  .closing__cta--photo > .section-head { grid-column: 1; grid-row: 1; align-self: end; }
+  .closing__cta--photo > .btn { grid-column: 1; grid-row: 2; align-self: start; }
+  .closing__cta--photo > .closing__photo { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+}
+@media (max-width: 1023px) { .closing__photo { width: 100%; margin-top: var(--s-6); } }
+
+/* Clubs 頁「走深的路」2026-12-10（美編）：靜態四欄 */
+.cl-path { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.cl-path__step { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3); padding-top: var(--s-4); }
+.cl-path__n { font: 500 13px/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cl-path__step > h3 { margin: 0; font: var(--display-weight) clamp(20px, 0.6vw + 17px, 26px)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+.cl-path__step > p { margin: 0; color: var(--muted); font-size: var(--t-small); line-height: 1.7; }
+.cl-path__pic { margin: var(--s-3) 0 0; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; }
+.cl-path__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) { .cl-path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); } }
+@media (max-width: 479px) { .cl-path { column-gap: 12px; } .cl-path__pic { border-radius: 12px; } }
+
+/* 首頁「iGEM 六年，六面金牌」2026-12-10（美編，使用者選定版面 A）：一張大照片配六年年表 */
+.proof2 { --rule: rgb(255 255 255 / .16); --dim: rgb(255 255 255 / .62); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; margin-top: var(--s-7); }
+.proof2__shot { grid-column: 1 / span 7; margin: 0; position: relative; border-radius: 20px; overflow: hidden; }
+.proof2__shot > picture, .proof2__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proof2__shot > figcaption { position: absolute; inset: auto 0 0 0; padding: 72px 28px 24px; background: linear-gradient(transparent, rgb(6 20 28 / .88)); }
+.proof2__shot > figcaption > span { display: block; font: 500 12px/1.5 var(--font-mono); letter-spacing: .08em; color: rgb(255 255 255 / .8); }
+.proof2__shot > figcaption > b { display: block; margin-top: 6px; font: var(--display-weight) clamp(24px, 1.4vw + 14px, 34px)/1.2 var(--font-display); color: var(--gold); }
+.proof2__list { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; }
+.proof2__list > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: 18px 0; }
+.proof2__list > li:last-child { }
+.proof2__list time { font: var(--display-weight) 26px/1 var(--font-display); font-variant-numeric: lining-nums; }
+.proof2__m { margin: 0; font-size: 16px; }
+.proof2__x { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--dim); }
+.proof2__list > li.is-lead :is(time, .proof2__m) { color: var(--gold); }
+@media (max-width: 1023px) {
+  .proof2 { display: block; }
+  .proof2__shot { margin-bottom: var(--s-5); border-radius: 0; overflow: visible; }
+  .proof2__shot img { height: auto; border-radius: 14px; }
+  .proof2__shot > figcaption { position: static; padding: 14px 0 0; background: none; }
+  .proof2__list > li { grid-template-columns: 60px minmax(0, 1fr); padding: 14px 0; }
+  .proof2__list time { font-size: 22px; }
+}
+
+/* 全站拿掉橫線（2026-12-10，使用者要求）：上面各處的 border-top／border-bottom 已從原規則刪除；
+   這一段蓋掉共用元件庫（assets/）裡畫的線，並在少了線就分不出列的地方改用間距或淡底色。
+   留下的線只有：連結底線、表單輸入框、focus 外框、成長檔案「線」那一幕的連線、表單進度條。 */
+.faq > :is(.faq__item, details), .footer__legal, .footer hr, hr { border-top: 0; border-bottom: 0; }
+hr { display: none; }
+
+/* ------------------------------------------------------------------ 首頁 #field「走出實驗室」重排（2026-12-10，使用者意見）：
+   標題與說明並排，下面兩列照片等高（高度由第一列三張的比例和決定），第二列左邊是那句話。照片不裁切、圖說只留類別。 */
+main > .section .out2__head .section-head { margin-bottom: 0; }
+.out2__head { margin-bottom: var(--head-gap); }
+.out2__lead { margin: 0; max-width: 34em; line-height: 1.8; align-self: end; }
+.out2 { container-type: inline-size; display: grid; gap: var(--s-6); }
+.out2__row { display: flex; gap: var(--gutter); min-width: 0; --h: calc((100cqw - 2 * var(--gutter)) / var(--sum)); }
+.out2__row > .out__item { flex: none; width: calc(var(--ar) * var(--h)); }
+.out2__row > .out2__more { flex: 1 1 0; min-width: 0; margin: 0; align-self: start; max-width: none; font-size: clamp(22px, 1.1vw + 12px, 30px); }
+html:lang(zh) .out2__row > .out2__more, html:lang(en) .out2__row > .out2__more { max-width: none; }
+@media (max-width: 1023px) {
+  .out2__head { row-gap: var(--s-4); margin-bottom: var(--s-6); }
+  .out2 { gap: var(--s-4); }
+  .out2__row { gap: var(--s-3); flex-wrap: wrap; row-gap: var(--s-4); }
+  .out2__row > .out__item { flex: var(--ar) 1 calc(var(--ar) * 108px); width: auto; }
+  .out2__row > .out2__more { flex: 1 0 100%; order: 9; margin-top: var(--s-4); }
+}
+
+/* 首頁 #portfolio（2026-12-10，使用者意見）：左欄三步旁那根直線拿掉（桌機），底下的連結也拿掉。 */
+@media (min-width: 1024px) {
+  .growth.is-live .gr__steps { padding-left: 0; }
+  .growth.is-live .gr__steps::before, .growth.is-live .gr__steps::after { display: none; }
+}
+
+/* ------------------------------------------------------------------ 首頁 #paths：通往研究各頁的一列三個入口（2026-12-10）。
+   不占一整屏，沒有框線；手機直排。 */
+main > #paths.section { height: auto; min-height: 0; padding-block: var(--s-9); scroll-margin-top: var(--nav); }
+main > #paths.section > .wrap { height: auto; flex: none; }
+.paths__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+.paths__item { display: block; color: inherit; text-decoration: none; }
+.paths__name { display: flex; align-items: center; gap: .4em; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.2vw + 12px, 30px); line-height: 1.4; }
+.paths__name > svg { flex: none; transition: transform var(--dur, 160ms) var(--ease, ease); }
+.paths__line { display: block; margin-top: var(--s-2); max-width: 22em; color: var(--muted); line-height: 1.7; }
+.paths__item:active { opacity: .7; }
+@media (hover: hover) and (pointer: fine) { .paths__item:hover .paths__name > svg { transform: translateX(4px); } }
+@media (max-width: 767px) { main > #paths.section { padding-block: var(--s-8); } .paths__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+
+/* ------------------------------------------------------------------ 首頁首屏右側的 GEMS Academy logo（2026-12-10，使用者要求：取代原本的
+   說明文字與按鈕；之後再要求縮小並做成動態）。字標是原圖，寶石是照原圖描的一筆線：進場時畫出來，之後一道亮光定時沿線走一圈。
+   桌機靠右、底緣對齊標題最後一行；手機在標題下面靠左。prefers-reduced-motion 時全部靜止。 */
+.hero--intro .intro__side--logo { display: flex; justify-content: flex-end; align-items: flex-end; align-self: end; padding-bottom: .55em; }
+.hero__logo { position: relative; flex: none; width: clamp(200px, 20vw, 290px); aspect-ratio: 547 / 160; }
+.hero__logo-word { display: block; width: 100%; height: 100%; clip-path: polygon(0 0, 73% 0, 73% 68%, 100% 68%, 100% 100%, 0 100%); }
+.hero__logo-gem { position: absolute; left: 75.2%; top: -8.75%; width: 24.06%; height: auto; overflow: visible; }
+.hero__logo-gem path { fill: none; stroke: #2ba1a8; stroke-width: 11.5; stroke-linejoin: round; stroke-linecap: butt; }
+.hero__logo-gem .hero__logo-glint { stroke: #c9f3f1; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .09 .91; stroke-dashoffset: .09; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__logo-word { animation: logo-word 900ms cubic-bezier(.2, .7, .2, 1) 120ms both; }
+  .hero__logo-line { stroke-dasharray: 1; animation: logo-draw 1800ms cubic-bezier(.6, 0, .2, 1) 350ms both; }
+  .hero__logo-glint { animation: logo-glint 7s cubic-bezier(.5, 0, .3, 1) 3.2s infinite; }
+}
+@keyframes logo-word { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-glint { 0% { stroke-dashoffset: .09; opacity: 0; } 4% { opacity: .9; } 30% { opacity: .9; } 36%, 100% { stroke-dashoffset: -.95; opacity: 0; } }
+@media (max-width: 1023px) {
+  .hero--intro .intro__side--logo { display: block; padding: var(--s-3) 0 var(--s-2); }
+  .hero__logo { width: clamp(150px, 44vw, 220px); }
+}
+/* 手機：文字與按鈕拿掉後首屏變短，照片帶接手多出來的高度 */
+@media (max-width: 639px) { .hero--intro:has(.intro__side--logo) .strip { height: clamp(200px, 100vh - 380px, 440px); height: clamp(200px, 100svh - 380px, 440px); } }
+
+/* ------------------------------------------------------------------ 首頁 #enquire 的白板照片（2026-12-10，使用者意見：深色外框的照片
+   融不進白底）。照片搬進淺色表單卡片的頂端，只取白板板面那一塊：板面的顏色和卡片接近，手寫的 GEMS Academy 留著。 */
+.door__board { position: relative; overflow: hidden; aspect-ratio: 2.796; width: 100%; border-radius: var(--r-md, 16px); }
+.door__board :is(picture, img) { display: block; }
+.door__board img { position: absolute; left: -18%; top: -40%; width: 143.9%; max-width: none; height: auto !important; object-fit: fill; }
+@media (min-width: 1024px) and (max-height: 760px) { .door__board { display: none; } }
+
+/* 首頁首屏（2026-12-10，使用者改字與調整）：標題是一行中文加一行英文副題；「台北內湖・深耕教育近十年」搬到右邊 logo 下面，
+   等 logo 畫完才浮現。左右兩塊垂直置中對齊。 */
+.hero__h1-sub { display: block; margin-top: .4em; font-size: .38em; line-height: 1.2; letter-spacing: .01em; color: var(--muted); }
+.hero--intro .intro { align-items: center; }
+.hero--intro .intro__side--logo { display: grid; justify-content: end; justify-items: start; align-self: center; gap: var(--s-4); padding-bottom: 0; }
+.hero--intro .intro__side--logo > .hero__kicker--logo { margin: 0; }
+/* 這句一開始完全隱藏，等寶石那一筆畫完（site.js 在 animationend 後加 .is-in）才慢慢浮出來。 */
+.hero .hero__kicker--logo { animation: none !important; opacity: 0 !important; transform: translateY(6px); transition: opacity 1600ms ease, transform 1600ms cubic-bezier(.2, .7, .2, 1); }
+.hero .hero__kicker--logo.is-in { opacity: 1 !important; transform: none; }
+@media (prefers-reduced-motion: reduce) { .hero .hero__kicker--logo { opacity: 1 !important; transform: none; transition: none; } }
+@media (max-width: 1023px) { .hero--intro .intro__side--logo { display: grid; justify-content: start; gap: var(--s-3); padding: var(--s-4) 0 var(--s-2); } }
+@media (min-width: 1024px) { .hero--intro .intro { padding-top: clamp(16px, 6vh, 72px); } }
+
+/* 首頁 #enquire（2026-12-10，使用者意見）：白板照片拿掉，左欄步驟下面放動態 logo，右邊整塊是表單。
+   logo 的亮光沿線走的動態和首屏同一套；捲到這裡時才開始畫（[data-logo].is-seen，見 site.js）。 */
+.door__logo { width: clamp(180px, 17vw, 260px); margin-top: auto; }
+@media (min-width: 1024px) { .door__logo { margin-top: var(--s-8); } }
+@media (max-width: 1023px) { #enquire .door__logo { order: 3; margin: var(--s-5) 0 0; width: clamp(150px, 44vw, 220px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .door__logo:not(.is-seen) .hero__logo-word, .door__logo:not(.is-seen) .hero__logo-line { animation-play-state: paused; }
+}
+
+/* 首頁 #programmes（2026-12-10，使用者意見）：右邊三張小圖收在左邊大圖的高度內，第一張頂對齊大圖上緣、第三張底對齊大圖下緣。
+   大圖高度由欄寬（12 欄中的 7 欄）除以照片比例算出來。 */
+@media (min-width: 1024px) {
+  .prog { container-type: inline-size; }
+  .prog__list { align-self: start; height: calc(((100cqw - 11 * var(--gutter)) * 7 / 12 + 6 * var(--gutter)) / var(--lead-ar)); grid-auto-rows: auto; align-content: space-between; }
+  .prog__item { padding-block: 0; }
+}
+
+/* 首頁 #lab（2026-12-10，使用者意見）：標題「內湖，自己的生物實驗室」貼右邊。 */
+main > #lab.section .section-head { display: block; text-align: right; width: 100%; max-width: none; padding: 0; }
+main > #lab.section .section-head > h2 { max-width: none; margin-left: auto; margin-right: 0; }
+
+/* 首頁頁尾（2026-12-10，使用者選定候選 A）：深色底右邊一張照片，左緣與上下淡進底色；文字在照片上面一層。
+   手機：照片排在文字下面，滿寬，上下淡出。 */
+.closing__cta--blend { position: relative; isolation: isolate; }
+.closing__cta--blend > .section-head { position: relative; z-index: 1; }
+.closing__blend { margin: 0; overflow: hidden; }
+.closing__blend img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; opacity: .9; background: none !important; }
+@media (min-width: 1024px) {
+  .closing__cta--blend { min-height: clamp(300px, 44vh, 460px); display: flex; align-items: center; }
+  .closing__blend { position: absolute; z-index: 0; top: calc(-1 * var(--s-7)); bottom: calc(-1 * var(--s-7)); right: calc((100% - 100vw) / 2); width: min(62vw, 980px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 46%), linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent); mask-image: linear-gradient(to right, transparent, #000 46%), linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
+@media (max-width: 1023px) {
+  .closing__blend { margin: var(--s-6) calc(50% - 50vw) 0; height: clamp(200px, 56vw, 340px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
+}
+@media (min-width: 1024px) {
+  .closing .closing__cta--blend { justify-content: flex-start; justify-items: start; text-align: left; }
+  .closing .closing__cta--blend > .section-head { margin-inline: 0; text-align: left; align-items: flex-start; justify-items: start; max-width: 46%; }
+  .closing .closing__cta--blend > .section-head > * { margin-inline: 0; text-align: left; }
+  .closing__blend { width: min(58vw, 900px); }
+}
+@media (min-width: 1024px) { .closing .closing__cta--blend { flex-direction: column; justify-content: center; align-items: flex-start; } }

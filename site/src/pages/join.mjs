@@ -1,5 +1,5 @@
-// Joining a research team (/join/): written to the student. The roles on an iGEM team, the 2026 team's year as
-// its own public wiki records it (months only), and how to start. Copy and sources: src/content/pages/join.mjs.
+// Joining a research team (/join/): written to the student. The roles on an iGEM team and how to start.
+// Copy and sources: src/content/pages/join.mjs. 2026-12-10：原本的「2026 年那一隊的一年」和 /research/ 重複，整段刪了。
 // What the academy has not given (when teams recruit, how the interview works, hours a week) is not written.
 // Shares the record-page pieces of /outreach/ (.out-*, pages.css). Photographs: a whole-team picture and backs.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
@@ -36,26 +36,15 @@ export function render(ctx) {
         <div class="span-4 out-year__side">
           <h2 id="roles-h">${ph(t.roles.h2)}</h2>
           <p class="out-year__p">${esc(t.roles.p)}</p>
+          <dl class="out-counts">${t.roles.counts.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd>${esc(k)}</dd></div>`).join('')}</dl>
+          <p><a class="link" href="${ctx.href('research')}">${esc(t.roles.research)}${arrow}</a></p>
           <p><a class="link" href="${ctx.href('outreach')}">${esc(t.roles.link)}${arrow}</a></p>
+          <p><a class="link" href="${esc(t.roles.url)}" rel="noopener">${esc(t.roles.wiki)}${arrow}</a></p>
         </div>
         ${list(t.roles.entries)}
       </div>
       <div class="out-photos out-photos--3">
         ${t.photos.map(p => fig(ctx, p, '(min-width:1024px) 30vw, 100vw')).join('\n        ')}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--flow out-year" id="year" aria-labelledby="year-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-4 out-year__side">
-          <h2 id="year-h">${ph(t.year.h2)}</h2>
-          <p class="out-year__p">${esc(t.year.p)}</p>
-          <dl class="out-counts">${t.year.counts.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd>${esc(k)}</dd></div>`).join('')}</dl>
-          <p><a class="link" href="${esc(t.year.url)}" rel="noopener">${esc(t.year.wiki)}${arrow}</a></p>
-        </div>
-        ${list(t.year.entries)}
       </div>
     </div>
   </section>

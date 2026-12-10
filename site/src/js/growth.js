@@ -154,7 +154,7 @@ function init(sec) {
     const d = pts.map((q, i) => i === 0 ? q : { x: lerp(pts[0].x, q.x, i ? clamp(q.o * 1.4) : 1), y: lerp(pts[0].y, q.y, clamp(q.o * 1.4)), o: q.o });
     line.setAttribute('points', d.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '));
     line.style.opacity = (1 - clamp(t2 * 2.5)).toFixed(3);
-    marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = i ? clamp(d[i].o * 2).toFixed(3) : 1; });
+    marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = ((i ? clamp(d[i].o * 2) : 1) * (1 - clamp(t2 * 2.5))).toFixed(3); });
     // the dates on the line: each once its photograph has arrived, all gone as soon as the line starts to move
     labels.forEach((l, i) => {
       // across: a photograph above the line has its date just above its point, one below just under it;

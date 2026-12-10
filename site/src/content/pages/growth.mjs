@@ -9,41 +9,43 @@
 // at／atm：「面」的格線位置 [欄, 列, 跨欄, 跨列]，at 是 4 欄 × 4 列（桌機、平板），atm 是 3 欄 × 5 列（手機）；
 //          沒有 atm 的照片手機上不出現，沒有 at 的桌機上不出現。直幅照片給直的格子（反應器占 1×2），不硬切成橫的。cap：主角照片上的一行字。pos：裁切時保留的位置。
 const tiles = [
-  { slug: 'notebook-page', date: '2026-05-17', stop: true, at: [0, 0, 2, 2], atm: [0, 0, 2, 2], cap: true },
+  // 2026-12-10：「點」由使用者改選老師指導學生的照片（原本是 notebook-page）。這張是 6 月 28 日拍的，比下一張電泳（6 月 10 日）晚，
+  // 仍排第一是因為它是「點」；線上不顯示日期，「面」的月份照它自己的日期寫 6 月。
+  { slug: 'mentor-shows-plate', date: '2026-06-28', stop: true, at: [0, 0, 2, 2], atm: [0, 0, 2, 2], cap: true, pos: '45% 30%' },
   { slug: 'gel-bluelight', date: '2026-06-10', stop: true, at: [2, 0, 1, 1], atm: [2, 0, 1, 1], pos: '45% 75%' },
   { slug: 'cabinet-over-shoulder', date: '2026-07-07', stop: true, at: [3, 0, 1, 1], atm: [2, 1, 1, 1] },
   { slug: 'field-farmer-kneel', date: '2026-07-21', stop: true, at: [2, 1, 1, 1], atm: [0, 2, 1, 1], pos: '85% 50%' },
   { slug: 'seedling-plate', date: '2026-08-14', at: [3, 1, 1, 1], atm: [1, 2, 1, 1] },
   { slug: 'plant-stakes', date: '2026-08-22', atm: [2, 2, 1, 1], pos: '50% 85%' },
   { slug: 'poster-professor-2', date: '2026-09-11', stop: true, at: [0, 2, 1, 1], atm: [0, 3, 1, 1], pos: '50% 38%' },
-  { slug: 'seedling-rack', date: '2026-10-16', at: [0, 3, 1, 1], atm: [0, 4, 1, 1] },
+  { slug: 'booth-explain-backs', date: '2026-11-14', at: [0, 3, 1, 1], atm: [0, 4, 1, 1], pos: '30% 50%' },
   { slug: 'reactor-booth', date: '2026-11-14', at: [1, 2, 1, 2] },
   { slug: 'jam-cheer-backs', date: '2026-11-17', at: [2, 2, 2, 2], atm: [1, 3, 2, 2], cap: true, pos: '25% 50%' },
 ];
 
 // [alt, 線上的一個詞或主角照片上的一行字]
 const zh = {
-  'notebook-page': ['一隻手拿筆，在寫滿的方格實驗記錄本上繼續寫', '記錄', '實驗記錄'],
+  'mentor-shows-plate': ['實驗室裡，老師舉起培養盒，教背對鏡頭的學生怎麼看裡面的植株', '老師帶', '老師帶著看結果'],
   'gel-bluelight': ['藍光下的電泳膠，戴手套的手在旁邊', '電泳'],
   'cabinet-over-shoulder': ['從學生肩後看進生物安全櫃：戴手套的手用鑷子處理培養盤', '動手'],
   'field-farmer-kneel': ['農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看', '問農民'],
   'seedling-plate': ['方形培養盤裡長滿黃綠色的阿拉伯芥幼苗'],
   'plant-stakes': ['兩隻手為開花的阿拉伯芥綁上竹籤支架'],
   'poster-professor-2': ['研討會上，一位教授托著下巴細讀學生的研究海報，從身後拍', '報告'],
-  'seedling-rack': ['藍色育苗架上一排排阿拉伯芥幼苗'],
+  'booth-explain-backs': ['Grand Jamboree 攤位上，戴斗笠的學生背對鏡頭，在螢幕前向圍著的人解說'],
   'reactor-booth': ['Grand Jamboree 攤位上，學生做的生物反應器發著綠光'],
   'jam-cheer-backs': ['Grand Jamboree 觀眾席裡，穿隊服的團隊站起來高舉雙手，背對鏡頭', '', '巴黎 Grand Jamboree'],
 };
 
 const en = {
-  'notebook-page': ['A hand with a pen, writing on a full page of a squared lab notebook', 'Notes', 'Lab notes'],
+  'mentor-shows-plate': ['In the lab, a mentor holding up a culture box and showing a student, seen from behind, how to read the plants', 'Mentor', 'Reading results with a mentor'],
   'gel-bluelight': ['A gel under blue light, a gloved hand beside it', 'Gel'],
   'cabinet-over-shoulder': ['Over a student’s shoulder into the biosafety cabinet: gloved hands with tweezers at a plate', 'Bench'],
   'field-farmer-kneel': ['A farmer kneeling at the edge of a field, pointing at seedlings, two students crouched beside her', 'Farm'],
   'seedling-plate': ['A square plate full of yellow-green Arabidopsis seedlings'],
   'plant-stakes': ['Two hands staking a flowering Arabidopsis plant'],
   'poster-professor-2': ['At the symposium, a professor reading the students’ research poster, chin in hand, seen from behind', 'Poster'],
-  'seedling-rack': ['Rows of Arabidopsis seedlings on a blue rack'],
+  'booth-explain-backs': ['At the Grand Jamboree booth, a student in a bamboo hat, seen from behind, explaining at the screen to a ring of visitors'],
   'reactor-booth': ['The students’ bioreactor glowing green at the Grand Jamboree booth'],
   'jam-cheer-backs': ['The team in the Grand Jamboree audience, on their feet with arms raised, seen from behind', '', 'Grand Jamboree, Paris'],
 };

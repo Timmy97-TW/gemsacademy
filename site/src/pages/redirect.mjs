@@ -1,0 +1,31 @@
+// 2026-12-10 架構調整：/clubs/ 與 /courses/ 的內容併進 /programs/ 的對應段落。舊網址不留成 404，
+// 改成這一頁：canonical 指向新位置，meta refresh 立刻帶過去，沒有 JS 或不跟隨 refresh 的也看得到一個連結。
+// 文案在 zh.mjs／en.mjs 的 `redirect`。頁面不載入整個站的樣式，只有幾行自己的。
+import { esc } from '../lib/h.mjs';
+
+export const redirect = (to, hash) => ctx => {
+  const url = ctx.href(to) + (hash ? '#' + hash : '');
+  const t = ctx.t.redirect;
+  return `<!doctype html>
+<html lang="${ctx.lang.htmlLang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.title)}</title>
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=${esc(url)}">
+<link rel="canonical" href="${esc(url)}">
+<link rel="icon" href="${ctx.rel}brand/gem.png" type="image/png">
+<style>
+  html { color-scheme: light }
+  body { margin: 0; min-height: 100svh; display: grid; place-content: center; gap: 12px; padding: 24px;
+         font: 400 16px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #0e2c3a; background: #fff; text-align: center }
+  a { color: #0e6b7d }
+</style>
+</head>
+<body>
+<p>${esc(t.line)}</p>
+<p><a href="${esc(url)}">${esc(t.link)}</a></p>
+</body>
+</html>`;
+};

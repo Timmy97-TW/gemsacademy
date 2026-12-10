@@ -36,8 +36,11 @@ function group(ctx, g, i) {
         <div class="span-5 prog__side">
           <p class="prog__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
           <div class="section-head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
+          ${g.facts ? `<dl class="facts prog__facts">${g.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>` : ''}
+          ${g.p2 ? `<p class="prog__note">${esc(g.p2)}</p>` : ''}
           <p class="prog__grades"><span class="offer__g"><span class="sr-only">${esc(t.gradesLabel)} </span>${esc(g.grades)}</span></p>
           <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
+          ${g.more ? `<p><a class="link" href="${ctx.href(g.more.href)}">${esc(g.more.label)}${arrow}</a></p>` : ''}
         </div>
         <figure class="prog__media span-6 start-7" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>
       </div>

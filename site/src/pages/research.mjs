@@ -83,6 +83,22 @@ function step(ctx, s, i) {
   </section>`;
 }
 
+// 2026-12-10：指導教授 Pak 在 2026 年 6 月分享裡的兩句話（0618 簡報第 30、33 頁），放在五步之後、六年成績之前
+function voice(ctx) {
+  const t = ctx.t.research.voice;
+  return `<section class="section section--flow rs-voice plate plate--mist" id="voice" aria-labelledby="voice-h">
+    <div class="wrap">
+      <p class="hero__kicker" id="voice-h"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+      <figure class="rs-voice__fig">
+        <blockquote>
+          ${t.quotes.map(q => `<p>${ph(q.text)}</p>${q.orig ? `<p class="rs-voice__orig" lang="en">${esc(q.orig)}</p>` : ''}`).join('\n          ')}
+        </blockquote>
+        <figcaption>${esc(t.by)}</figcaption>
+      </figure>
+    </div>
+  </section>`;
+}
+
 // the doorway to the six-year record: one photograph from Paris, one sentence, one link
 function record(ctx) {
   const t = ctx.t.research.record;
@@ -109,6 +125,8 @@ export function render(ctx) {
   ${intro(ctx)}
 
   ${t.story.steps.map((s, i) => step(ctx, s, i)).join('\n\n  ')}
+
+  ${voice(ctx)}
 
   ${record(ctx)}
 </main>`;

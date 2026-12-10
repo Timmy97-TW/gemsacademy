@@ -13,7 +13,7 @@ const TOKENS = `
   --p-bg: #ffffff; --p-surface: #f3f4f4; --p-ink: #201c20; --p-muted: #696667;
   --p-accent: #2ca0a8; --p-accent-ink: #ffffff; --p-action: #12808a; --p-action-ink: #ffffff;
   --p-inv-bg: #0e2c3a; --p-inv-surface: #17434a; --p-inv-ink: #f4f7f6; --p-inv-muted: #a9c0c1;
-  --g-mist: #e9f0f1; --g-sage: #e3eadc;
+  --g-mist: #e9f0f1; --g-sage: #e3eadc; --g-paper: #f6f0e4;
   --p-inv-accent: #2ca0a8; --p-inv-accent-ink: #0e2c3a; --p-inv-action: #f4f7f6; --p-inv-action-ink: #0e2c3a;
   --display-weight: 400;`;
 const TYPE = {
@@ -91,8 +91,7 @@ export function nav(ctx) {
 }
 
 function contactItems(ctx) {
-  const { t, config, lang } = ctx; const c = config.contact; const out = [];
-  out.push(`<li><a href="${ctx.href('enquire')}">${esc(t.cta)}</a></li>`);
+  const { config, lang } = ctx; const c = config.contact; const out = [];
   if (c.lineId) out.push(`<li><a href="${lineUrl(c.lineId)}" rel="noopener">LINE ID ${esc(c.lineId)}</a></li>`);
   if (c.phone) out.push(`<li><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
   if (c.email) out.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
@@ -101,6 +100,30 @@ function contactItems(ctx) {
   if (c.hours?.[lang.code]) out.push(`<li>${esc(c.hours[lang.code])}</li>`);
   return out.join('');
 }
+
+// 2026-12-10 架構調整：頁尾依網站的三根柱子分欄（我們是誰／我們做的研究／怎麼開始），再加聯絡。
+// 每一欄的項目是 [網址, 文字, 頁面 id]；文字取自主選單與各頁自己的 navLabel，所以不會和選單說法不一致。
+// 通往 /enquire/ 的連結全站頁尾只有一個，在「聯絡」欄的第一項（contactItems）。語言切換與隱私權移到最下面一行。
+const links = (ctx, list) => list.filter(Boolean).map(([p, label, id]) =>
+  `<li><a href="${ctx.href(p)}"${id && ctx.page.id === id ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
+const col = (ctx, title, items) => `<div class="span-2 footer__col"><h3>${esc(title)}</h3><ul>${items}</ul></div>`;
+const navItem = (ctx, href) => ctx.t.nav.items.find(n => n.href === href);
+const sub = (ctx, href, id) => { const c = navItem(ctx, href)?.cols?.find(x => x.id === id); return c && [c.href, c.title, c.id]; };
+
+const whoLinks = ctx => links(ctx, [
+  sub(ctx, 'about', 'about'), sub(ctx, 'about', 'team'), sub(ctx, 'about', 'admissions'),
+  ['news', navItem(ctx, 'news')?.label || ctx.t.news?.navLabel, 'news'],
+]);
+const whatLinks = ctx => links(ctx, [
+  sub(ctx, 'research', 'igem'), sub(ctx, 'research', 'research'), sub(ctx, 'research', 'works'), sub(ctx, 'research', 'outreach'),
+  ctx.t.collaborate?.navLabel && ['collaborate', ctx.t.collaborate.navLabel, 'collaborate'],
+]);
+const startLinks = ctx => links(ctx, [
+  ['programs', navItem(ctx, 'programs')?.label, 'programs'],
+  ['faq', navItem(ctx, 'faq')?.label, 'questions'],
+  ctx.t.join?.navLabel && ['join', ctx.t.join.navLabel, 'join'],
+  ['enquire', ctx.t.cta, 'enquire'],
+]);
 
 function footerLinks(ctx) {
   const { t, rel, lang, config } = ctx;
@@ -111,17 +134,19 @@ function footerLinks(ctx) {
   const c = config.contact, reach = c.lineId || c.phone || c.email || c.address?.[lang.code] || c.mapUrl;
   return `<div class="closing__links">
       <div class="grid">
-        <div class="span-5 stack-4">
+        <div class="span-4 stack-4">
           <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">${ph(t.footer.lede)}</p>
         </div>
-        <div class="span-2 ${reach ? 'start-6' : 'start-9'} footer__col"><h3>${esc(t.footer.site)}</h3><ul>${[...t.nav.items, { href: 'enquire', label: t.nav.contact }].map(n => `<li><a href="${ctx.href(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></div>
-        ${reach ? `<div class="span-3 footer__col footer__col--contact"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
-        <div class="span-2 footer__col"><h3>${esc(t.footer.more)}</h3><ul>${[['outreach', 'outreach'], ['join', 'join'], ['questions', 'faq']].filter(([k]) => t[k]?.navLabel).map(([k, p]) => `<li><a href="${ctx.href(p)}"${ctx.page.id === k ? ' aria-current="page"' : ''}>${esc(t[k].navLabel)}</a></li>`).join('')}<li><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a></li><li><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a></li><li hidden><a data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></li></ul></div>
+        ${col(ctx, t.footer.who, whoLinks(ctx))}
+        ${col(ctx, t.footer.what, whatLinks(ctx))}
+        ${col(ctx, t.footer.start, startLinks(ctx))}
+        ${reach ? `<div class="span-2 footer__col footer__col--contact"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 ${esc(config.legal.entity || 'GEMS Academy')}${config.legal.registration ? ' · ' + esc(config.legal.registration) : ''}</span>
         <span>${esc(t.footer.motto)}</span>
+        <span class="footer__legal-links"><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a><a hidden data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></span>
       </div>
     </div>`;
 }
@@ -130,24 +155,29 @@ function footerLinks(ctx) {
 // cropped), running edge to edge. Without script it is a row to swipe or scroll; site.js lets it drift slowly
 // where there is a pointer and motion is welcome, with a pause button (it moves for longer than five seconds).
 // photos: [{ slug, alt }]
-export function strip(ctx, photos, { eager = 0, label = '', cls = '' } = {}) {
-  return `<div class="strip hero__fill${cls ? ' ' + cls : ''}" data-strip data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
+// speed: 照片帶每秒移動的像素（預設 36，js/site.js）；首頁給得快一些
+export function strip(ctx, photos, { eager = 0, label = '', cls = '', speed = 0 } = {}) {
+  return `<div class="strip hero__fill${cls ? ' ' + cls : ''}" data-strip${speed ? ` data-strip-speed="${speed}"` : ''} data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
         <ul class="strip__track">
           ${photos.map((p, i) => { const m = ctx.manifest[p.slug]; return `<li style="--ar:${(m.w / m.h).toFixed(4)}">${img(ctx, p.slug, { alt: p.alt, sizes: `(min-width:1024px) ${Math.round(40 * m.w / m.h)}vh, ${Math.round(26 * m.w / m.h)}vh`, eager: i < eager })}</li>`; }).join('\n          ')}
         </ul>
       </div>`;
 }
 
-export function closing(ctx) {
+// cta: false 拿掉大按鈕（2026-12-10 首頁，使用者要求；其他頁照舊）
+// blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
+export function closing(ctx, { cta = true, blend = null } = {}) {
   const { t } = ctx;
   return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
+    <div class="closing__cta close--type${t.close.photo ? ' closing__cta--photo' : ''}${blend ? ' closing__cta--blend' : ''}">
       <div class="section-head">
         <h2 id="close-h">${ph(t.close.h2)}</h2>
         <p>${ph(t.close.p)}</p>
       </div>
-      <a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.cta)}${arrow}</a>
+      ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.cta)}${arrow}</a>` : ''}
+      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1024px) 60vw, 100vw' })}</figure>` : ''}
+      ${t.close.photo ? `<figure class="closing__photo">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 620px, (min-width:1024px) 45vw, 100vw' })}</figure>` : ''}
     </div>
     ${footerLinks(ctx)}
   </div>

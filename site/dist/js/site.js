@@ -90,7 +90,7 @@ document.querySelectorAll('[data-strip]').forEach(root => {
   }
   const fit = () => {
     const w = track.children[n].offsetLeft - track.children[0].offsetLeft;   // one copy of the row and its gap
-    if (w > 0) { root.style.setProperty('--strip-w', w + 'px'); root.style.setProperty('--strip-dur', (w / 36).toFixed(1) + 's'); }
+    if (w > 0) { root.style.setProperty('--strip-w', w + 'px'); root.style.setProperty('--strip-dur', (w / (+root.dataset.stripSpeed || 36)).toFixed(1) + 's'); }
   };
   const pause = document.createElement('button');
   pause.type = 'button'; pause.className = 'loop-pause';
@@ -113,3 +113,16 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 150));
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
+
+// 首頁頁尾的動態 logo：捲進畫面才開始畫（2026-12-10）
+(() => { const els = document.querySelectorAll('.door__logo[data-logo]'); if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-seen')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); } }), { threshold: .4 });
+  els.forEach(e => io.observe(e)); })();
+
+// 首頁首屏：logo 的線畫完之後，下面那句小字才浮現（2026-12-10）
+(() => { const k = document.querySelector('.hero__kicker--logo'); if (!k) return;
+  const line = document.querySelector('.hero .hero__logo-line'); let done = false;
+  const show = () => { if (done) return; done = true; setTimeout(() => k.classList.add('is-in'), 350); };
+  if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return show();
+  line.addEventListener('animationend', show, { once: true }); setTimeout(show, 4000); })();

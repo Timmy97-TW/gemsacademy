@@ -15,7 +15,7 @@ function fill(ctx, s) {
 
 function item(ctx, i) {
   const c = ctx.config.contact;
-  const more = i.href ? `<p class="qa__more"><a class="link" href="${ctx.href(i.href)}">${esc(i.link)}${arrow}</a></p>`
+  const more = i.href ? `<p class="qa__more"><a class="link" href="${ctx.href(i.href)}${i.hash ? '#' + i.hash : ''}">${esc(i.link)}${arrow}</a></p>`
     : i.map && c.mapUrl ? `<p class="qa__more"><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(i.map)}${arrow}</a></p>` : '';
   return `<div class="qa__item">
             <h3>${esc(i.q)}</h3>
@@ -38,8 +38,8 @@ export function render(ctx) {
             ${t.groups.map(g => `<a href="#${g.id}">${esc(g.h2)}<span>${g.items.length}</span></a>`).join('')}
           </nav>
         </header>
-        <figure class="qa-hero__shot span-5 start-8" style="aspect-ratio:${shape(ctx, 'window-monstera').ar}">
-          ${img(ctx, 'window-monstera', { alt: t.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 40vw, 100vw', eager: true })}
+        <figure class="qa-hero__shot span-5 start-8" style="aspect-ratio:${shape(ctx, 'window-two-backs').ar}">
+          ${img(ctx, 'window-two-backs', { alt: t.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 40vw, 100vw', eager: true })}
         </figure>
       </div>
     </div>
