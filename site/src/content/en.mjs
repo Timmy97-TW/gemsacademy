@@ -2,10 +2,11 @@
 // except the award names themselves.
 export default {
   cta: 'Book a consultation',
+  talk: 'Talk with us first',
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
     title: 'GEMS Academy: a student science research incubator in Neihu, Taipei',
-    description: 'GEMS Academy in Neihu, Taipei: G5–G12 students from different schools do real research in our own biology lab. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
+    description: 'GEMS Academy in Neihu, Taipei: students in Grades 5 to 12, from different schools, do real research in our own biology lab. Each team picks its own question and publishes the whole record. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu', expand: 'Show %s links',
@@ -24,8 +25,12 @@ export default {
         { id: 'research', href: 'research', title: 'How research runs', line: 'How one problem gets from February to November.' },
         { id: 'works', href: 'works', title: 'Research output', line: 'What six years of teams left behind, all of it public.' },
         { id: 'outreach', href: 'outreach', title: 'Outside the lab', line: 'Who the students went to see, and what changed because of it.' },
+        { id: 'collaborate', href: 'collaborate', title: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.' },
+        { id: 'teachers', href: 'teachers', title: 'For teachers', line: 'Lesson plans, card games and story books made by students, free to download.' },
+        { id: 'safety', href: 'safety', title: 'Safety & research ethics', line: 'The rules the competition sets, and what each year’s team wrote down in public.' },
+        { id: 'join', href: 'join', title: 'Joining a research team', line: 'For students: the roles on a team, and how to start.' },
       ] },
-      { href: 'programs', label: 'Programs' },
+      { href: 'programs', label: 'Programmes' },
       { href: 'news', label: 'News' },
       { href: 'faq', label: 'FAQ' },
     ],
@@ -56,14 +61,14 @@ export default {
     ],
   },
   programmes: {
-    h2: 'Four groups of programs',
+    h2: 'Four kinds of programmes',
     p: 'Research is the centre; we look after lab skills, competitions and tests too.',
-    link: 'See every program and its grades',
+    link: 'See every programme and the grades it suits',
     rows: [
-      { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to a submitted manuscript.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
-      { key: 'lab', name: 'Lab courses', line: 'Into the lab: get the hands steady first.', photo: 'lab-student-bench', alt: 'A student in a lab coat and gloves working at the bench, a beaker and stirrer in front of them' },
+      { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to writing up the results and presenting them.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
+      { key: 'lab', name: 'Lab courses', line: 'Into the lab, starting with steady hands and sound basics.', photo: 'lab-student-bench', alt: 'A student in a lab coat and gloves working at the bench, a beaker and stirrer in front of them' },
       { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: going deep in one subject.', photo: 'class-student-talk', alt: 'A student presenting to classmates in front of the screen in the large classroom' },
-      { key: 'tests', name: 'Tests & school subjects', line: 'The tests an application asks for, and schoolwork.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
+      { key: 'tests', name: 'Tests & school subjects', line: 'The tests university applications require, and school subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
     ],
   },
   lab: {
@@ -75,18 +80,19 @@ export default {
     ],
   },
   field: {
-    h2: 'Out of the lab',
+    h2: 'Outside the lab',
     p: 'Students ask farmers in the field, visit universities, companies and public forums, and go back to schools to teach. Listening is research too.',
-    p2: 'After one round, a student knows whether they like the bench, the code, or talking with farmers.',
+    p2: 'After one full project, a student knows whether they like the bench, the code, or talking with farmers.',
+    wiki: '{where}: the {y} team’s public wiki (opens in a new tab)',
     rows: [
       [
-        { photo: 'field-farmer-kneel', where: 'In the field', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
-        { photo: 'out-nchu-poster', where: 'Academia', alt: 'At a symposium, a student seen from behind pointing at a poster for two professors' },
-        { photo: 'out-chbio-showroom', where: 'Industry', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom' },
+        { photo: 'field-farmer-kneel', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'In the field', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
+        { photo: 'out-nchu-poster', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'Academia', alt: 'At a symposium, a student seen from behind pointing at a poster for two professors' },
+        { photo: 'out-chbio-showroom', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'Industry', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom' },
       ],
       [
-        { photo: 'out-forum-dadaocheng-wide', where: 'Practice', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
-        { photo: 'out-school-luzhou', where: 'Teaching', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
+        { photo: 'out-forum-dadaocheng-wide', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/human-practices', where: 'Public forums', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
+        { photo: 'out-school-luzhou', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/education', where: 'Teaching', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
       ],
     ],
   },
@@ -94,7 +100,7 @@ export default {
   proof: {
     h2: 'Six years of iGEM, six gold medals',
     p: 'iGEM is the international synthetic biology competition that began at MIT. Teams present their work at its Grand Jamboree each year. GEMS students have entered a team every year since 2021, on a problem they chose themselves.',
-    shot: { slug: 'igem24-grand-prize', cap: '2024 · Grand Jamboree · Paris', title: 'Grand Prize Winner', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as high school Grand Prize winner, the whole team below it' },
+    shot: { slug: 'igem24-grand-prize', cap: '2024 · Grand Jamboree · Paris', title: 'Grand Prize Winner', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
     medal: 'Gold Medal',
     years: [
       { y: '2021' },
@@ -114,11 +120,11 @@ export default {
   },
   portfolio: {
     h2: 'One portfolio per student',
-    p: 'We record each student’s growth: a dot, then a line, then a plane.',
+    p: 'We record each student’s growth: first a point, then a line, then the whole picture.',
     steps: [
-      { mark: 'Dot', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
+      { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
       { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
-      { mark: 'Plane', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.' },
+      { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.' },
     ],
   },
   // the home page's three plain entries into the research pages (2026-12-10)
@@ -127,14 +133,16 @@ export default {
     items: [
       { to: 'igem', name: 'Six years of iGEM', line: 'A problem of their own each year. Six years, six gold medals.' },
       { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.' },
-      { to: 'outreach', name: 'Out of the lab', line: 'To fields, universities, companies and schools, explaining the research to others.' },
+      { to: 'outreach', name: 'Outside the lab', line: 'To fields, universities, companies and schools, explaining the research to others.' },
     ],
   },
+  // The one line of results under the first screen (2026-12-11). Same facts as the iGEM page.
+  record: { label: 'iGEM results: six gold medals; Grand Prize Winner, High School, 2024; Top 10 four years running, 2023 to 2026. See the six years of iGEM', items: ['Six gold medals', 'Grand Prize Winner, High School, 2024', 'Top 10 four years running, 2023–2026'] },
   admit: {
     h2: 'Where students were admitted',
-    p: '{n} of the universities that have admitted GEMS students over the years are shown; there are others. No student is named.',
-    link: 'See admissions and competition awards',
-    wall: 'Crests of {n} universities that have admitted GEMS students',
+    p: 'The admissions page lists {n} of the universities that have admitted GEMS students. We don’t publish students’ names.',
+    link: 'See all {n}, and competition awards',
+    wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',
   },
   faq: {
     h2: 'Questions parents ask',
@@ -149,7 +157,7 @@ export default {
   door: {
     h2: 'How a consultation works',
     p: 'Tell us a little about your child, and our first conversation can start right where it matters.',
-    steps: ['Fill in a short form.', 'We prepare by grade and programme, then set a time.', 'We talk, then you decide.'],
+    steps: ['Fill in a short form.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk, then you decide.'],
     formTitle: 'Start with two questions',
     next: 'Continue',
     note: 'About three minutes. If you stop halfway, your answers wait for you.',
@@ -160,7 +168,7 @@ export default {
     h2: 'Every child is a gem, polished layer by layer',
     p: 'Not sure yet is fine. Start with what your child likes now.',
   },
-  redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programs.', link: 'Go to Programs' },
+  redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes' },
   footer: {
     lede: 'A student science research incubator in Neihu, Taipei',
     who: 'Who we are', what: 'The research', start: 'Getting started', contact: 'Contact', privacy: 'Privacy',
@@ -299,7 +307,14 @@ export default {
       h2: 'From 2026 back to 2021, one problem a year',
       p: 'The students picked every one of these. Each year below says what the problem was, what the students did, and what the team won.',
       jump: 'Years',
-      wiki: 'Read this year’s wiki',
+      // The row of outside links under each year. Each official results page was opened in a browser on
+      // 2026-12-11 and the team's name confirmed on it; in 2021 the team was registered as KCIS_NewTaipei,
+      // so that year's link says so.
+      links: {
+        wiki: 'The wiki for that year',
+        res: team => team ? `iGEM’s official results (${team})` : 'iGEM’s official results',
+        works: n => `The work from that year (${n})`,
+      },
       marks: {
         2021: 'The first gold medal',
         2022: 'The first special prizes',
@@ -314,8 +329,8 @@ export default {
           { slug: 'igem21-gel', alt: 'The 2021 team’s gel: colony PCR results, most lanes with a bright band at the same position' },
         ],
         2022: [
-          { slug: 'igem22-stage', ar: 0.8, pos: '50% 70%', alt: 'Four team members presenting either side of a screen on a Plaza stage at the 2022 Grand Jamboree' },
-          { slug: 'igem22-prize', ar: 0.8, pos: '50% 55%', alt: 'Two masked team members in the audience holding the 2022 trophy together' },
+          { slug: 'igem22-stage', alt: 'Four team members presenting either side of a screen on a Plaza stage at the 2022 Grand Jamboree' },
+          { slug: 'igem22-prize', alt: 'Two masked team members in the audience holding the 2022 trophy together' },
         ],
         2023: [
           { slug: 'igem23-professor', alt: 'A professor at a projection screen pointing at a diagram of coral, three team members listening with their backs to the camera' },
@@ -363,10 +378,11 @@ export default {
   // ───────────── About (/about/) ─────────────
   form: {
     title: 'Book a consultation | GEMS Academy',
-    description: 'Book a consultation with GEMS Academy in three steps: about the student, what you are looking for, how to reach you. ',
+    description: 'Book a consultation with GEMS Academy in three steps: getting to know your child, what you are looking for, and how to reach you.',
     h1: 'Book a consultation',
     intro: 'Three short steps, about three minutes. Tell us about your child, and our first conversation can start right where it matters.',
-    after: { title: 'After you send it', steps: ['We prepare by grade and programme.', 'We find a time that suits you.', 'We talk, then you decide.'] },
+    before: { title: 'Before you start', items: ['No school reports needed; the form does not ask for them.', 'Not knowing yet what your child likes is fine; we find a starting point together.', 'The reply comes from the administrative staff who handle scheduling and contact.'] },
+    after: { title: 'After you send it', steps: ['We prepare for your child’s grade and interests.', 'We find a time that suits you.', 'We talk, then you decide.'] },
     reach: { title: 'Reach us directly', line: 'LINE ID', phone: 'Phone', address: 'Address' },
     privacyLine: 'Used only to answer this enquiry and arrange a conversation.',
     privacyLink: 'Privacy notice',
@@ -378,13 +394,13 @@ export default {
     noscript: 'This form needs JavaScript. Please turn it on and try again.',
     noscriptContact: 'Or contact us directly: {contact}',
     steps: [
-      { title: 'About the student', next: 'Next: your interests' },
+      { title: 'Getting to know your child', next: 'Next: your interests' },
       { title: 'What you are looking for', next: 'Next: contact details' },
       { title: 'How to reach you', next: 'Send request' },
     ],
     role: { label: 'Who is filling this in', options: [['parent', 'Parent'], ['student', 'The student'], ['other', 'Someone else']], error: 'Please choose one.' },
     grade: { label: 'Your child’s current grade', labelStudent: 'Your current grade', error: 'Please choose a grade.' },
-    school: { label: 'School', error: 'Please choose your child’s school.',
+    school: { label: 'School', hint: 'Every school is welcome. If yours is not listed, choose “Other”.', error: 'Please choose your child’s school.',
       groups: [
         { label: 'Taipei · New Taipei', options: [['tas', 'TAS'], ['tes', 'TES'], ['kcis-xiugang', 'KCIS Xiugang'], ['kcis-linkou', 'KCIS Linkou'], ['kcis-qingshan', 'KCIS Qingshan'], ['aaia', 'AAIA'], ['dis', 'DIS'], ['fhjh', 'FHJH (Fuhsing)'], ['wego', 'WEGO'], ['tsaihsing', 'Tsai Hsing'], ['chingshin', 'Chingshin'], ['lihjen', 'Lih-Jen'], ['kss', 'Kuei Shan (KSS)'], ['gca', 'GCA'], ['morrison', 'Morrison'], ['nanshan', 'Nanshan']] },
         { label: 'Hsinchu', options: [['kcis-hsinchu', 'KCIS Hsinchu'], ['ibsh', 'IBSH'], ['nehs', 'NEHS'], ['pas', 'PAS'], ['his', 'HIS'], ['hcas', 'HCAS']] },
@@ -395,9 +411,9 @@ export default {
       options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE / A-Level'], ['tw108', 'Taiwan curriculum (108)'], ['other', 'Other / not sure']] },
     interests: { label: 'What would you like to know about', hint: 'Choose any.', error: 'Please choose at least one.',
       options: [['research', 'Research & projects (incl. iGEM)'], ['lab', 'Lab courses'], ['competition', 'Academic competitions (GEMS Clubs)'], ['tests', 'Tests for applications'], ['subjects', 'School subjects & English'], ['advise', 'Not sure, please advise']] },
-    competition: { label: 'Which subject to compete in', hint: 'Choose any.', options: [['biology', 'Biology'], ['chemistry', 'Chemistry'], ['physics', 'Physics'], ['math', 'Math'], ['humanities', 'Humanities'], ['economics', 'Economics']] },
+    competition: { label: 'Which subject to compete in', hint: 'Choose any.', options: [['biology', 'Biology'], ['chemistry', 'Chemistry'], ['physics', 'Physics'], ['math', 'Maths'], ['humanities', 'Humanities'], ['economics', 'Economics']] },
     tests: { label: 'Which test', hint: 'Choose any.', options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE / A-Level'], ['sat', 'SAT'], ['psat', 'PSAT'], ['toefl', 'TOEFL'], ['ielts', 'IELTS'], ['ssat', 'SSAT'], ['isee', 'ISEE']] },
-    subjects: { label: 'Which subjects', hint: 'Choose any.', options: [['math', 'Math'], ['science', 'Science'], ['social', 'Social studies'], ['english', 'English reading and writing']] },
+    subjects: { label: 'Which subjects', hint: 'Choose any.', options: [['math', 'Maths'], ['science', 'Science'], ['social', 'Social studies'], ['english', 'English reading and writing']] },
     topic: { label: 'A topic your child would like to research', hint: 'None yet is fine.' },
     start: { label: 'When would you like to start', error: 'Please choose a time.',
       options: [['asap', 'As soon as possible'], ['month', 'Within a month'], ['term', 'Next term'], ['summer', 'Summer'], ['exploring', 'Still exploring']] },

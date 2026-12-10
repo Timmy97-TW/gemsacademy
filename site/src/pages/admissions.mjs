@@ -1,6 +1,8 @@
-// 升學與競賽成果（/admissions/）：一面校徽牆（錄取學校）與一面獎狀牆（國際學科競賽）。以圖為主，字很少。
+// 升學與競賽成果（/admissions/）：一面校徽牆（錄取學校），和按學科分組的獎項清單（國際學科競賽）。字很少。
 // 文案與規則在 src/content/pages/admissions.mjs：競賽只寫學科、獎項等級與年份，不寫比賽名稱與比例。
-// 校徽：src/static/crests/<slug>.svg|png|webp 有檔案就用，沒有就畫一面盾牌放縮寫。獎狀是用 CSS 畫的卡片，不是掃描檔。
+// 校徽：src/static/crests/<slug>.svg|png|webp 有檔案就用，沒有就畫一面盾牌放縮寫。
+// 2026-12-11 業主指示：獎項不再畫成獎狀卡片（假獎狀不好看），改成一張「學科 × 獎項」的字表：四列學科，
+// 每列右邊一個獎一行，英文原名在前、中文在後、年份靠右成一欄。白底、沒有卡片、沒有底色、沒有橫線，也不畫獎牌與緞帶。
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { esc, ph, arrow } from '../lib/h.mjs';
@@ -15,7 +17,6 @@ export function crest(ctx, s) {
   const size = s.abbr.length > 3 ? 15 : s.abbr.length > 2 ? 18 : s.abbr.length > 1 ? 22 : 30;
   return `<svg class="adm-crest" viewBox="0 0 72 80" aria-hidden="true"><path class="adm-crest__f" d="${SHIELD}"/><path class="adm-crest__l" d="M11 9h50v29c0 17-11 27-25 32C22 65 11 55 11 38z"/><text x="36" y="${38 + size / 3}" text-anchor="middle" font-size="${size}">${esc(s.abbr)}</text></svg>`;
 }
-const SEAL = '<svg class="adm-cert__seal" viewBox="0 0 40 52" aria-hidden="true"><path d="M12 30 8 50l12-6 12 6-4-20z"/><circle cx="20" cy="18" r="16"/><circle class="adm-cert__ring" cx="20" cy="18" r="11"/></svg>';
 
 function hero(ctx) {
   const t = ctx.t.admissions;
@@ -35,12 +36,12 @@ function hero(ctx) {
 
 const head = t => `<header class="adm-head">
         <h2 id="${t.id}-h">${ph(t.h2)}</h2>
-        <div><p>${esc(t.p)}</p><p class="adm-note">${esc(t.p2)}</p></div>
+        <div><p>${esc(t.p)}</p>${t.p2 ? `<p class="adm-note">${esc(t.p2)}</p>` : ''}</div>
       </header>`;
 
 function schools(ctx) {
   const t = ctx.t.admissions.adm;
-  const item = s => `<li>${crest(ctx, s)}<span class="adm-school__n" lang="en">${esc(s.name)}</span>${s.sub || s.field ? `<span class="adm-school__s">${[s.sub, s.field].filter(Boolean).map(esc).join('・')}</span>` : ''}${s.multi ? `<span class="adm-tag">${esc(t.multi)}</span>` : ''}</li>`;
+  const item = s => `<li>${crest(ctx, s)}<span class="adm-school__n" lang="en">${esc(s.name)}</span>${s.sub ? `<span class="adm-school__s">${esc(s.sub)}</span>` : ''}</li>`;
   return `<section class="section section--flow adm" id="${t.id}" aria-labelledby="${t.id}-h">
     <div class="wrap">
       ${head(t)}
@@ -56,17 +57,17 @@ function schools(ctx) {
 
 function awards(ctx) {
   const t = ctx.t.admissions.comp;
-  return `<section class="section section--flow adm plate plate--mist" id="${t.id}" aria-labelledby="${t.id}-h">
+  return `<section class="section section--flow adm adm--awards plate plate--mist" id="${t.id}" aria-labelledby="${t.id}-h">
     <div class="wrap">
       ${head(t)}
-      <ul class="adm-certs">
-        ${t.items.map(c => `<li class="adm-cert adm-cert--${c.key}">
-          <span class="adm-cert__subject">${esc(c.subject)}</span>
-          <span class="adm-cert__award">${esc(c.award)}</span>
-          ${c.sub ? `<span class="adm-cert__sub" lang="en">${esc(c.sub)}</span>` : ''}
-          <span class="adm-cert__foot"><span>${esc(t.seal)}<br>${esc(c.year)}</span>${SEAL}</span>
-        </li>`).join('\n        ')}
-      </ul>
+      <div class="adm-aws">
+        ${t.groups.map(g => `<div class="adm-aw">
+          <h3 class="adm-aw__sub">${esc(g.h3)}</h3>
+          <ul class="adm-aw__list">
+            ${g.items.map(a => `<li><span class="adm-aw__t"><span class="adm-aw__n" lang="en">${esc(a.name)}</span>${a.sub ? `<span class="adm-aw__s">${esc(a.sub)}</span>` : ''}</span><span class="adm-aw__y">${esc(a.year)}</span></li>`).join('\n            ')}
+          </ul>
+        </div>`).join('\n        ')}
+      </div>
       <div class="btn-row adm-links">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
     </div>
   </section>`;

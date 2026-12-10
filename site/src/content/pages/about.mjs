@@ -2,10 +2,19 @@
 // 加一段「探究與實作」說明研究做得紮實；整頁要有溫度。方案與每句話的出處在 ops/about/方案.md。
 // 這裡不替任何人編一句話：
 // ・創辦人那一格先放查得到的事。Jason 自己的話到了，填進 founder.letter（一段一個字串）；簽名的照片登記後填 founder.sign。
+// ・「探究與實作」已收成四行（5→1、31、改、684），每一行的出處記在 ops/about/探究與實作-來源.md。
+//   這一段業主還沒決定要不要放，所以 pages/about.mjs 預設不顯示（本機預覽：SHOW_INQUIRY=1 node build.mjs）。
 // ・探究那七行與相簿裡的兩張字卡，出自 2026 年團隊 wiki（Milestones、Human Practices、Wet Lab Notebook、Education、Jamboree），2026-12-10 對過原文。
 // ・相簿照片的說明只寫照片裡看得到的事，加上檔名裡的日期。
 // ・團隊頁只有稱呼與職稱。每個人自己寫的一句話到了，填進 people[].line；全部到齊再填。
 const WIKI = 'https://2026.igem.wiki/gems-taiwan/';
+// 各年 wiki 的 Attributions 頁（誰做了什麼）。2026-12-11 每一頁都用瀏覽器打開確認過：
+// 2024 沒有這一頁（404）；2023 與 2026 的頁存在但上面只有導覽與授權條款，沒有分工內容，所以這三年不連。
+const ATTRIB = [
+  ['2021', 'https://2021.igem.org/Team:KCIS_NewTaipei/Attributions'],
+  ['2022', 'https://2022.igem.wiki/gems-taiwan/attributions'],
+  ['2025', 'https://2025.igem.wiki/gems-taiwan/attributions'],
+];
 const YEARS = [
   ['2021', 'https://2021.igem.org/Team:KCIS_NewTaipei/Description'],
   ['2022', 'https://2022.igem.wiki/gems-taiwan/description'],
@@ -18,7 +27,7 @@ const YEARS = [
 export default {
   zh: {
     meta: {
-      title: '關於 GEMS｜GEMS Academy',
+      title: '關於 GEMS：台北內湖的學生科學研究孵化中心｜GEMS Academy',
       description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。我們把研究放在中心：不同學校的學生在這裡提問、動手，再把做出來的東西講給外面的人聽。',
     },
     hero: {
@@ -38,6 +47,18 @@ export default {
       link: '認識整個團隊',
       alt: 'Jason 站在投影幕前，拿著麥克風說話',
     },
+    // 「有幾件事，我們不做」：四句全部用站上已有的話改寫，出處記在 ops/about/不做的事-出處.md。
+    // 業主還沒看過，pages/about.mjs 預設不顯示（本機預覽：SHOW_NOTDO=1 node build.mjs）。
+    notdo: {
+      kicker: '說在前面',
+      h2: '有幾件事，|我們不做',
+      rows: [
+        { k: '研究題目不替學生挑', v: '六年的題目都是學生自己選的。' },
+        { k: '網站上不寫學生的名字', v: '錄取的學校和拿到的獎都列出來，但不綁到哪一個孩子。' },
+        { k: '不知道的事不猜', v: '知道的就說，沒有紀錄的就空著。' },
+        { k: '成績只寫查得到的', v: '每一項都連得到學生自己寫的頁面、公開的檔案，或 iGEM 官方的紀錄。' },
+      ],
+    },
     inquiry: {
       kicker: '探究與實作',
       h2: '一個題目，|做滿一年',
@@ -48,11 +69,11 @@ export default {
         { n: '5', u: '→ 1', k: '五個點子，收成一個題目', v: '2025 年 12 月第一次見面，隊員各自提案。到隔年 2 月，五個點子收成一個。' },
         { n: '31', u: '位', k: '走出去，問了 31 個人', v: '農民、業界、學者與公部門。學生帶著自己的問題去，把聽到的話帶回實驗室。' },
         { n: '改', u: '', k: '被問倒了，就改', v: '3 月和台大的老師談完，換了目標植物，也把測試改到幼苗階段。5 月在花博的農民市集，農民說病蟲害才是最大的問題，題目於是把它也納進來。' },
-        { n: '5', u: '位', k: '同一位老師，回去問第二次', v: '有五位學者，學生見了不只一次：帶著新的原型和新的數據回去，再被問一輪。' },
         { n: '684', u: '筆', k: '每一次實驗都留下紀錄', v: '七個月裡，實驗紀錄寫了 684 筆，做成功的和做失敗的都在裡面。' },
-        { n: '140', u: '位', k: '學會了，去教別人', v: '到 5 所學校，把自己弄懂的東西教給 140 位國小到高中的學生。' },
-        { n: '9.11', u: '', k: '站到校外的人面前', v: '在中興大學的國際研討會貼出海報。教授們說，對自己的實驗數據還要懂得更深。學生把這句話寫進了公開紀錄。' },
       ],
+      // shot：這一段的照片。原本是 about-soil-scoop，檔案不在這台機器的圖庫裡，候選在 ops/about/探究與實作-來源.md；
+      // 留空就只有文字，業主挑好填回來即可（alt 與 caption 也要跟著換）。
+      shot: '',
       src: '以上出自 2026 年團隊的公開 wiki', srcUrl: WIKI + 'human-practices',
       yearsLabel: '六年，六個題目，每一年的紀錄都公開：', years: YEARS, yearAria: '年的 wiki（另開視窗）',
     },
@@ -60,10 +81,11 @@ export default {
       h2: 'Passion · Vision · Mission',
       facts: [
         { k: 'Passion', v: '先讓孩子找到自己真的想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
-        { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+        { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
         { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
+      attrib: { label: '哪一年誰做了什麼，寫在當年 wiki 的 Attributions 頁：', years: ATTRIB, aria: '年的 Attributions 頁（另開視窗）' },
       alt: '講廳裡聽眾的背影，台上的學生正在報告',
     },
     results: {
@@ -90,9 +112,16 @@ export default {
     },
     team: {
       meta: {
-        title: '研究團隊｜GEMS Academy',
+        title: '研究團隊：帶學生做研究的老師與同仁｜GEMS Academy',
         description: 'GEMS Academy 的團隊：創辦人、專案總監、指導教授、研究員，與每天在這裡的行政同仁。',
       },
+      // 方案 A（ops/about/團隊頁-需要的資料.md）的欄位，業主給資料前一律留空：空的就不會出現在頁面上。
+      // intro：整體介紹兩三句。photo／photoAlt：教職員合照（照原比例，不裁切；沒有就維持牆上實驗衣那張）。
+      // 每個人的 bg：背景一行（例如「○○大學博士，在 GEMS 第 N 年」）。line：本人的一句話。
+      // helpers：歷年協助的老師與單位，一行字加往 collaborate/ 的連結。
+      // 三組的順序（研究指導要不要移到第一組）也待業主決定，現在維持原順序。
+      intro: '', photo: '', photoAlt: '',
+      helpers: null,
       kicker: '研究團隊',
       h1: '帶研究的人，|和每天|在這裡的人',
       lead: '孩子在 GEMS 遇到的，就是這些人。',
@@ -118,31 +147,42 @@ export default {
           { name: 'Elyeen', role: '行政人員' },
         ] },
       ],
+      attrib: { label: '哪一年誰做了什麼，寫在當年 wiki 的 Attributions 頁：', years: ATTRIB, aria: '年的 Attributions 頁（另開視窗）' },
       back: { kicker: '關於 GEMS', p: 'GEMS 相信什麼，|怎麼做研究。', link: '看關於 GEMS' },
       close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或傳 LINE 都可以。' },
     },
   },
   en: {
     meta: {
-      title: 'About GEMS | GEMS Academy',
-      description: 'GEMS Academy is in Neihu, Taipei, with its own biology lab. Research is at the centre: students from different schools ask, build, and present their work to people outside.',
+      title: 'About GEMS: a student science research incubator in Neihu, Taipei | GEMS Academy',
+      description: 'GEMS Academy is in Neihu, Taipei, with its own biology lab. Research is at the centre: students from different schools ask, build, and present their work to people outside the lab.',
     },
     hero: {
       kicker: 'About GEMS',
       h1: 'GEMS Academy puts research at the centre',
-      lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside.',
+      lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside the lab.',
       alt: 'Two students in lab coats, seen from behind, reaching together into a cabinet for tubes that glow green',
     },
     founder: {
       kicker: 'Founder',
       h2: 'Jason',
       role: 'Founder, GEMS Academy',
-      p: 'What GEMS Academy wants to pass on to students is Passion, Vision and Mission. Every child is like a gemstone, shaped by patient cutting, one facet at a time. We plan courses and surroundings around each child’s character, and stay beside them and encourage them as they learn. A child who feels again what they are capable of gains confidence, gives it everything, and shines in their own way.',
+      p: 'GEMS Academy hopes to give students three things: passion, vision and a sense of mission. Every child is like a gemstone, shaped by patient cutting, one facet at a time. We shape the courses and the environment around each child’s character, and stay beside them and encourage them as they learn. A child who rediscovers what they can do gains confidence, gives it their all, and shines in their own way.',
       letter: null,
       sign: null, signAlt: 'Jason’s signature',
       caption: 'September 2026: Jason opening the public forum the students hosted.',
       link: 'Meet the whole team',
       alt: 'Jason standing in front of a projection screen, speaking into a microphone',
+    },
+    notdo: {
+      kicker: 'Before anything else',
+      h2: 'A few things we do not do',
+      rows: [
+        { k: 'We do not pick the research question', v: 'All six years of projects were chosen by the students themselves.' },
+        { k: 'We do not put students’ names on this site', v: 'The universities and the awards are listed; neither is tied to a particular child.' },
+        { k: 'We do not guess', v: 'What we know, we say; where there is no record, we leave it blank.' },
+        { k: 'We write down only results that can be checked', v: 'Each one links to a page the students wrote, a public file, or iGEM’s own record.' },
+      ],
     },
     inquiry: {
       kicker: 'Inquiry and practice',
@@ -154,11 +194,11 @@ export default {
         { n: '5', u: '→ 1', k: 'Five ideas became one question', v: 'The team first met in December 2025 and each member pitched an idea. By February, five had become one.' },
         { n: '31', u: 'people', k: 'They went out and asked 31 people', v: 'Farmers, industry, researchers and the public sector. Students brought their own questions and took the answers back to the lab.' },
         { n: 'Redo', u: '', k: 'When the answer was no, they changed it', v: 'After talking with a researcher at National Taiwan University in March, they changed the target plant and moved testing to the seedling stage. At a farmers’ market in May, farmers said pests and disease were the bigger problem, so the project took that in too.' },
-        { n: '5', u: 'mentors', k: 'Back to the same professor a second time', v: 'Five researchers saw the students more than once: they came back with a new prototype and new data, and were questioned again.' },
         { n: '684', u: 'entries', k: 'Every experiment was written down', v: 'Over seven months the lab notebook reached 684 entries, the ones that worked and the ones that did not.' },
-        { n: '140', u: 'pupils', k: 'What they learned, they taught', v: 'They went to 5 schools and taught 140 pupils, from primary to senior high, what they had worked out.' },
-        { n: '9.11', u: '', k: 'In front of people from outside', v: 'They presented a poster at an international symposium at National Chung Hsing University. The professors said they needed a deeper understanding of their own data. The students put that in the public record.' },
       ],
+      // shot：這一段的照片。原本是 about-soil-scoop，檔案不在這台機器的圖庫裡，候選在 ops/about/探究與實作-來源.md；
+      // 留空就只有文字，業主挑好填回來即可（alt 與 caption 也要跟著換）。
+      shot: '',
       src: 'All of the above is from the 2026 team’s public wiki', srcUrl: WIKI + 'human-practices',
       yearsLabel: 'Six years, six questions, each year’s record public:', years: YEARS, yearAria: 'wiki (opens in a new window)',
     },
@@ -166,10 +206,11 @@ export default {
       h2: 'Passion · Vision · Mission',
       facts: [
         { k: 'Passion', v: 'First, help a student find the question they really want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
-        { k: 'Vision', v: 'Going out to the fields, to research and government institutions, and onto international stages.', slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at a seedling while two students crouch beside her' },
-        { k: 'Mission', v: 'The teachers treat a student’s research as their own work, and stay with it until it is finished.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
+        { k: 'Vision', v: 'Go out: to the fields, to research institutes and government offices, and onto an international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
+        { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
       ],
-      note: 'After every round of research, students report to people outside.',
+      note: 'After every round of research, students report to people outside the lab.',
+      attrib: { label: 'Who did what in a given year is on that year’s wiki, under Attributions:', years: ATTRIB, aria: 'attributions (opens in a new window)' },
       alt: 'A lecture hall from the back rows, students presenting at the front',
     },
     results: {
@@ -179,9 +220,9 @@ export default {
       links: [{ href: 'igem', label: 'Six years of iGEM' }, { href: 'admissions', label: 'Admissions & competition results' }],
     },
     days: {
-      kicker: 'Days here',
+      kicker: 'Days at GEMS',
       h2: 'Small things in the lab',
-      p: 'This is what the students are like on an ordinary day.',
+      p: 'This is what an ordinary day here looks like.',
       items: [
         { at: 'a', slug: 'lab-stretch', alt: 'A student slumped over the edge of a lab bench while another keeps working behind' },
         { at: 'b', slug: 'about-hallway-alone', alt: 'At the end of a dim corridor, someone in headphones sits on a chair looking at a phone' },
@@ -196,9 +237,11 @@ export default {
     },
     team: {
       meta: {
-        title: 'Research team | GEMS Academy',
-        description: 'The GEMS Academy team: founder, program director, advising professor, researchers, and the staff who are here every day.',
+        title: 'Research team: the teachers and staff behind the research | GEMS Academy',
+        description: 'The GEMS Academy team: founder, programme director, advising professor, researchers, and the staff who are here every day.',
       },
+      intro: '', photo: '', photoAlt: '',
+      helpers: null,
       kicker: 'Research team',
       h1: 'The people who lead research, and the people here every day',
       lead: 'These are the people your child meets at GEMS.',
@@ -208,7 +251,7 @@ export default {
         { h2: 'Direction and planning', p: 'Where GEMS is going, and how each year of research is planned.', people: [
           { name: 'Jason', role: 'Founder' },
           { name: 'Lika', role: 'Head of Administration' },
-          { name: 'Timmy', role: 'Program Director' },
+          { name: 'Timmy', role: 'Programme Director' },
         ] },
         { h2: 'Research mentors', p: 'They plan the courses, run the lab, and finish the research alongside students.', people: [
           { name: 'Pak', role: 'Advising Professor' },
@@ -224,6 +267,7 @@ export default {
           { name: 'Elyeen', role: 'Administration' },
         ] },
       ],
+      attrib: { label: 'Who did what in a given year is on that year’s wiki, under Attributions:', years: ATTRIB, aria: 'attributions (opens in a new window)' },
       back: { kicker: 'About GEMS', p: 'What GEMS believes, and how research is done here.', link: 'Read about GEMS' },
       close: { h2: 'Want to talk with us?', p: 'The form, a phone call or LINE all work.' },
     },

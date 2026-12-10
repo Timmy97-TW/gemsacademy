@@ -1,5 +1,5 @@
 // Privacy policy and the Personal Data Protection Act (Taiwan) Article 8 notice.
-import { esc } from '../lib/h.mjs';
+import { esc, arrow } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 
 export function render(ctx) {
@@ -17,7 +17,7 @@ export function render(ctx) {
           <h1 id="privacy-h">${esc(p.h1)}</h1>
           <p class="t-lead">${esc(p.intro)}</p>
           <p class="t-small muted">${esc(p.updated.replace('{v}', config.form.consentVersion))}</p>
-          <p><a class="link" href="${ctx.href('')}">${esc(p.back)}</a></p>
+          <p><a class="link" href="${ctx.href('')}">${esc(p.back)}${arrow}</a></p>
         </div>
         <div class="span-6 start-7 prose">
           ${p.sections.map(s => `<section><h2>${esc(s.h)}</h2>${s.p.map(x => `<p>${esc(fill(x))}</p>`).join('')}</section>`).join('\n          ')}

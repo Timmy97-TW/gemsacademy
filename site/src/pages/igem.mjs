@@ -82,25 +82,57 @@ function what(ctx) {
 }
 
 // The jump row and its heading (“2026 back to 2021”) were removed on 2026-12-10 at the owner's request.
-// "duo" is two frames of one height, each as wide as its own shape asks, so neither is cut; "tall" an upright
-// frame with two stacked beside it; "mosaic" a wide frame over two small ones with an upright one beside them.
-// How each year's photographs are laid out: "solo" is one frame the width of the page, "lead" one large frame
-// with the next two stacked beside it, "row" the rest side by side. 2024 and 2026 carry the most.
+// 每一年的照片怎麼排："solo" 是整頁寬的一張，"duo" 是同高的兩張、各自照自己的比例分寬度（都不裁切），
+// "tall" 是左邊一張直幅、右邊兩張疊著。2026-12-11：原本 2026 用的拼貼（mosaic）會把直幅的反應器照片
+// 拉長裁掉三成，改成兩列 duo；一列若兩張都是直幅，整列會自己縮窄置中（--maxw，見 pages.css）。
 const YEARS = ['2026', '2025', '2024', '2023', '2022', '2021'];
 const SHOTS = {
   2021: [['duo', 2]], 2022: [['duo', 2]], 2023: [['duo', 2]],
-  2024: [['solo', 1], ['duo', 2]], 2025: [['tall', 3]], 2026: [['mosaic', 4]],
+  2024: [['solo', 1], ['duo', 2]], 2025: [['tall', 3]], 2026: [['duo', 2], ['duo', 2]],
 };
+
+// sizes 要跟著實際的格子寬度走，瀏覽器才不會抓太小的檔案（糊）或太大的檔案（慢）：
+// duo 照兩張的比例分；tall 的左右都是半欄；640px 以下 duo 變成一張一張整寬。
+function shots(kind, set, ar, k) {
+  if (kind === 'solo') return FULL;
+  if (kind === 'tall') return k === 0
+    ? '(min-width:1024px) 45vw, (min-width:640px) 45vw, calc(100vw - 48px)'
+    : '(min-width:1024px) 45vw, (min-width:640px) 45vw, calc(50vw - 20px)';
+  const share = ar(set[k]) / (ar(set[0]) + ar(set[1]));
+  return `(min-width:1024px) ${Math.round(90 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
+}
 
 function photos(ctx, year, list) {
   let i = 0;
   return SHOTS[year].map(([kind, n]) => {
     const set = list.slice(i, i + n); i += n;
     const ar = p => p.ar || ratio(ctx, p.slug).ar;
-    return `<div class="ig-prow ig-prow--${kind}"${kind === 'duo' ? ` style="--a:${ar(set[0])}fr;--b:${ar(set[1])}fr"` : ''}>
-        ${set.map((p, k) => `<figure class="ig-fig" style="--ar:${ar(p)}">${img(ctx, p.slug, { alt: p.alt, pos: p.pos, sizes: kind === 'solo' ? FULL : k === 0 || kind === 'duo' ? LEAD : SIDE })}</figure>`).join('\n        ')}
+    const duo = kind === 'duo' ? ` style="--a:${ar(set[0])}fr;--b:${ar(set[1])}fr;--maxw:calc(${(ar(set[0]) + ar(set[1])).toFixed(3)} * 72svh + 14px)"` : '';
+    return `<div class="ig-prow ig-prow--${kind}"${duo}>
+        ${set.map((p, k) => `<figure class="ig-fig" style="--ar:${ar(p)}">${img(ctx, p.slug, { alt: p.alt, pos: p.pos, sizes: shots(kind, set, ar, k) })}</figure>`).join('\n        ')}
       </div>`;
   }).join('\n      ');
+}
+
+// 每一年底下一列對外連結：這一年的 wiki、那一年隊伍自己的影片、iGEM 官方成績、這一年的成品。
+// 影片與件數都從 /works/ 的同一份資料算出來，網址不在這裡寫第二次（影片用資料裡的 talk 標記挑，
+// 連結文字就用那一筆自己的標題，中英各自正確）。沒有的那一年就少一個連結，不補假的。
+// 官方成績頁 2026-12-11 逐年用瀏覽器打開確認隊名出現在頁面上：
+// 2021（KCIS_NewTaipei）與 2022 的隊伍在「Medals」那一分頁，網址帶 ?tab=medals；
+// 2023 與 2025、2026 在預設分頁的 Top 10 名單，2024 在 Grand Prize Winners 名單。
+const results = y => `https://competition.igem.org/results/${y}${y === '2021' || y === '2022' ? '?tab=medals' : ''}`;
+const talkOf = (ctx, year) => (ctx.t.works.groups.find(g => g.id === 'film')?.items || []).find(i => i.y === year && i.talk);
+const worksOf = (ctx, year) => ctx.t.works.groups.reduce((n, g) => n + g.items.filter(i => i.y === year).length, 0);
+
+function links(ctx, y) {
+  const L = ctx.t.igem.story.links;
+  const out = `<a class="link" href="${esc(y.url)}" target="_blank" rel="noopener">${esc(L.wiki)}${arrow}</a>`;
+  const talk = talkOf(ctx, y.year);
+  const film = talk ? `<a class="link" href="${esc(talk.url)}" target="_blank" rel="noopener">${esc(talk.h3)}${arrow}</a>` : '';
+  const res = `<a class="link" href="${esc(results(y.year))}" target="_blank" rel="noopener">${esc(L.res(y.year === '2021' ? y.team : ''))}${arrow}</a>`;
+  const n = worksOf(ctx, y.year);
+  const works = n ? `<a class="link" href="${ctx.href('works')}?y=${y.year}">${esc(L.works(n))}${arrow}</a>` : '';
+  return `<p class="ig-year__links">${out}${film}${res}${works}</p>`;
 }
 
 function chapter(ctx, y) {
@@ -130,9 +162,9 @@ function chapter(ctx, y) {
           <ul class="ig-nm">
             ${y.noms.map(n => { const [a, zh] = Array.isArray(n) ? n : [n]; return `<li>${icon(ctx, a, 26)}<span class="ig-aw__en" lang="en">${esc(a)}</span>${zh ? `<span class="ig-aw__zh" lang="zh-Hant">${esc(zh)}</span>` : ''}</li>`; }).join('')}
           </ul>` : ''}
-          <p class="ig-year__link"><a class="link" href="${esc(y.url)}" target="_blank" rel="noopener">${esc(s.wiki)}${arrow}</a></p>
         </div>
       </div>
+      ${links(ctx, y)}
       <div class="ig-photos">
       ${photos(ctx, y.year, s.photos[y.year])}
       </div>

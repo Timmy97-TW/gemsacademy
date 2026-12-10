@@ -1,55 +1,99 @@
-// Academic and industry collaboration (/collaborate/): the page a researcher lands on from our letter.
-// Copy and sources: src/content/pages/collaborate.mjs. Built from the components /outreach/ and /works/
-// already use (.out-fig, .out-list, .out-photos, .facts, .plate); the one new thing is the maturity matrix in
-// "how far the students get" (.co-mat), because that is the section this reader stops at. Its own styles are
-// at the end of src/css/pages.css under the .co- prefix.
+// 合作紀錄（/collaborate/）。2026-12-11 大改：這一頁現在是一份紀錄，不是一封邀請信。
+// 文案與來源：src/content/pages/collaborate.mjs。
 //
-// Sections in reading order: who we are → how far the students get → what we would ask → what happens to what
-// you say → who has already said yes → contact. The ask and its terms sit next to each other on purpose: the
-// first question a reader has after "written into the public record" is "with my name on it?".
+// 段落順序（2026-12-11 第二輪，依 ops/scout/合作頁參考.md）：
+//   首屏 → 這六年（三個數字）→ 三件具體的事（一件一張現場照片）→ 走過的單位（牆）→ 一年的樣子 → 聯絡。
+//   先看到「中興大學給了一株菌」這種具體的事，再看整面牆，牆上的名字才會被讀成同一類的事。
 //
-// Rules: no student is named; people consulted are named only down to the institution; lab ability is written
-// as six areas and four maturity levels, never as individual techniques, reagents, equipment or conditions.
-// The contact block carries no email because site.config.mjs has none yet (contact.email is null).
+// 開頭的三個數字照文案檔的清單實算（count()），不手寫：單位數＝大學與研究機構＋企業與現場＋政府單位
+//   ＋只線上請教過一次的那幾所（wall.also），不含 iGEM 隊伍；標 off 的不算。清單改了，數字自己跟著改。
+//
+// 單位牆（.co-wall）：每一格預設是「名稱＋年份」的文字格。只要 src/static/partners/<slug>.{svg,png,webp}
+// 或 src/static/crests/<slug>.{svg,png,webp} 有檔案，那一格就改放標誌——但**整組都有檔案時才切換**，
+// 免得一組裡兩格有圖、八格沒圖，看起來像圖沒載出來。所以標誌是一組一組補上去的，中途的每一個狀態都是整齊的。
+// crests/ 是 /admissions/ 已經在用的校徽（業主先前核准），stanford 與 berkeley 本來就在裡面。
+// 標誌的大小看面積不看高度：方形的校徽吃滿高度，橫長的字標先撞到寬度上限（格寬七成）、高度自己變矮；
+// 某一個還是看起來過大或過小時，在文案檔那一筆加 k（預設 1）。標誌的替代文字留空：單位全名就在它正下方，
+// 是真的文字，讀螢幕的人會聽到一次，不必再唸一次圖片。
+// 有對應 /outreach/ 段落的組別（to），整格是連結，連到本站那一段的紀錄，不連對方官網。
+//
+// 現場照片：一件事一張，照片維持原比例，高度封頂（寬度跟著比例走），所以三張看起來一樣重。
+//
+// 規則：不寫學生姓名；受訪者只寫到機構；牆上的單位不寫成夥伴或背書（文案檔的註解寫了原因）。
+// 不做跑馬燈、輪播、灰階變色。聯絡區沒有 email，因為 site.config.mjs 還沒有（contact.email is null）。
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { esc, ph, img, shape, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+
+const DIRS = ['partners', 'crests'].map(d => fileURLToPath(new URL(`../static/${d}/`, import.meta.url)));
+// 找得到檔案就回傳網站上的路徑（partners/x.svg 這種），找不到回傳 null
+const markFile = slug => {
+  for (const [i, dir] of DIRS.entries()) {
+    const f = ['svg', 'png', 'webp'].map(e => `${slug}.${e}`).find(n => fs.existsSync(dir + n));
+    if (f) return `${['partners', 'crests'][i]}/${f}`;
+  }
+  return null;
+};
+
+const live = g => g.items.filter(i => !i.off);
+// 開頭的數字：單位數不含 iGEM 隊伍（那是別的隊伍，不是請教或接待的單位）
+function count(t) {
+  const also = t.also?.names.length || 0;
+  const orgs = t.groups.filter(g => g.id !== 'igem').reduce((n, g) => n + live(g).length, 0) + also;
+  const uni = t.groups.find(g => g.id === 'uni');
+  return { orgs, unis: (uni ? live(uni).length : 0) + also };
+}
 
 const fig = (ctx, p, sizes, eager = false) => `<figure class="out-fig" style="--ar:${shape(ctx, p.slug).ar}">
             <div class="out-fig__pic" style="aspect-ratio:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes, eager })}</div>
             ${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}
           </figure>`;
 
-const photos = (ctx, list) => `<div class="out-photos out-photos--${list.length}">
-        ${list.map(p => fig(ctx, p, list.length > 2 ? '(min-width:1024px) 30vw, 100vw' : '(min-width:1024px) 45vw, 100vw')).join('\n        ')}
-      </div>`;
-
-// one row of the list component /outreach/ uses: a small key, a heading, a line of prose
-const rows = list => `<ol class="out-list">
-          ${list.map(e => `<li><span class="out-list__k">${esc(e.k)}</span><div><h3>${esc(e.h3)}</h3><p>${esc(e.p)}</p></div></li>`).join('\n          ')}
-        </ol>`;
-
-// The maturity matrix. Every row shows all four levels in the same order, so the colours line up down the
-// six rows and the whole picture reads in one pass; the levels that do not apply are dimmed and hidden from
-// screen readers (the row's own sentence says it in words), and on a phone only the ones that apply are shown.
-function matrix(t) {
-  const ids = t.legend.map(l => l.id);
-  const label = Object.fromEntries(t.legend.map(l => [l.id, l.k]));
-  return `<ol class="co-mat">
-        ${t.entries.map(e => `<li>
-          <div class="co-mat__head"><span class="co-mat__k">${esc(e.k)}</span><h3>${esc(e.h3)}</h3></div>
-          <ul class="co-mat__marks">
-            ${ids.map(id => {
-              const on = e.marks.includes(id);
-              return `<li class="co-mark${on ? ' is-on' : ''}" data-lv="${id}"${on ? '' : ' aria-hidden="true"'}><span class="co-dot"></span>${esc(label[id])}</li>`;
-            }).join('')}
-          </ul>
-          <p class="co-mat__p">${esc(e.p)}</p>
+// 一件具體的事：左邊一張現場照片（原比例、高度封頂），右邊年份、標題、一句話
+const cases = (ctx, t) => `<ol class="co-cases">
+        ${t.entries.map(e => `<li class="co-case">
+          <figure class="co-case__fig" style="--ar:${shape(ctx, e.slug).ar}">
+            ${img(ctx, e.slug, { alt: e.alt, sizes: '(min-width:1024px) 42vw, calc(100vw - 48px)' })}
+            ${e.cap ? `<figcaption>${esc(e.cap)}</figcaption>` : ''}
+          </figure>
+          <div class="co-case__text">
+            <span class="co-case__k">${esc(e.k)}</span>
+            <h3>${esc(e.h3)}</h3>
+            <p>${esc(e.p)}</p>
+          </div>
         </li>`).join('\n        ')}
       </ol>`;
+
+function wall(ctx, t) {
+  const group = g => {
+    const items = live(g);
+    const marks = items.map(i => markFile(i.slug));
+    const all = marks.length > 0 && marks.every(Boolean);   // 整組都有檔案時才換成標誌
+    const href = g.to ? `${ctx.href('outreach')}#${g.to}` : null;
+    const cell = (it, k) => {
+      const inner = `${all ? `<img class="co-cell__mark" style="--k:${it.k || 1}" src="${ctx.rel}${marks[k]}" alt="" loading="lazy" decoding="async">` : ''}
+                <span class="co-cell__name">${esc(it.name)}</span>
+                <span class="co-cell__yrs">${esc(it.yrs)}</span>`;
+      return `<li class="co-cell">${href ? `<a class="co-cell__a" href="${esc(href)}">${inner}</a>` : inner}</li>`;
+    };
+    return `<section class="co-group" aria-labelledby="g-${g.id}">
+          <div class="co-group__head">
+            <h3 id="g-${g.id}">${esc(g.h3)}</h3>
+            <p>${esc(g.p)}</p>
+          </div>
+          <ul class="co-grid${all ? ' co-grid--marks' : ''}">
+            ${items.map(cell).join('\n            ')}
+          </ul>
+        </section>`;
+  };
+  return `<div class="co-wall">
+        ${t.groups.map(group).join('\n        ')}
+      </div>
+      ${t.also ? `<p class="co-also"><span class="co-also__h">${esc(t.also.h)}</span>${t.also.names.map(n => `<span>${esc(n)}</span>`).join('')}</p>` : ''}`;
 }
 
-// The phone number as a link, in the international form the config's local number implies (the page sets
-// format-detection: telephone=no, so nothing is linked unless we link it).
+// 電話用設定檔裡的本地號碼推出國際格式（頁面設了 telephone=no，不自己連就不會變連結）
 const telHref = phone => {
   const d = String(phone || '').replace(/\D/g, '');
   return d ? `tel:${d.startsWith('0') ? '+886' + d.slice(1) : '+' + d}` : null;
@@ -68,6 +112,7 @@ function contact(ctx) {
 
 export function render(ctx) {
   const t = ctx.t.collaborate;
+  const n = count(t.wall);
   const main = `<main id="top" class="page page--co">
   <section class="section section--flow co-hero" aria-labelledby="co-h">
     <div class="wrap">
@@ -80,101 +125,64 @@ export function render(ctx) {
             ${t.jumps.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}
           </nav>
         </header>
-        <div class="span-5 start-8 co-hero__shot">${fig(ctx, t.hero, '(min-width:1440px) 520px, (min-width:1024px) 40vw, 100vw', true)}</div>
+        <div class="span-5 start-8 co-hero__shot">${fig(ctx, t.hero, '(min-width:1440px) 520px, (min-width:1024px) 40vw, calc(100vw - 48px)', true)}</div>
       </div>
     </div>
   </section>
 
-  <section class="section section--flow plate plate--mist co-who" id="who" aria-labelledby="who-h">
+  <section class="section section--flow co-cases-sec" id="cases" aria-labelledby="cases-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="section-head span-5">
-          <h2 id="who-h">${ph(t.who.h2)}</h2>
-          <p>${esc(t.who.p)}</p>
-          <p class="co-who__links">${t.who.links.map(([p, l]) => `<a class="link" href="${ctx.href(p)}">${esc(l)}${arrow}</a>`).join('')}</p>
+          <h2 id="cases-h">${ph(t.cases.h2)}</h2>
+          <p>${esc(t.cases.p)}</p>
         </div>
-        <dl class="facts span-6 start-7">
-          ${t.who.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
+      </div>
+      ${cases(ctx, t.cases)}
+    </div>
+  </section>
+
+  <section class="section section--flow co-record" aria-labelledby="rec-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="section-head span-4">
+          <h2 id="rec-h">${esc(t.record.h2)}</h2>
+          <p><a class="link" href="${ctx.href(t.record.link[0])}">${esc(t.record.link[1])}${arrow}</a></p>
+        </div>
+        <dl class="facts span-7 start-6">
+          ${t.record.facts.map(f => `<div><dt>${esc(f.count ? `${n[f.count]} ${f.unit}` : f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="section section--flow co-level" id="level" aria-labelledby="level-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-6">
-          <h2 id="level-h">${ph(t.level.h2)}</h2>
-          <p>${esc(t.level.p)}</p>
-          <p class="co-level__note">${esc(t.level.note)}</p>
-        </div>
-        <div class="span-5 start-8 co-legend" role="group" aria-labelledby="legend-h">
-          <p class="co-legend__h" id="legend-h">${esc(t.level.legendH)}</p>
-          <dl>
-            ${t.level.legend.map(l => `<div><dt data-lv="${l.id}"><span class="co-dot"></span>${esc(l.k)}</dt><dd>${esc(l.v)}</dd></div>`).join('\n            ')}
-          </dl>
-        </div>
-      </div>
-      ${matrix(t.level)}
-      <p class="co-level__p2">${esc(t.level.p2)}</p>
-      ${photos(ctx, t.level.photos)}
-    </div>
-  </section>
-
-  <section class="section section--flow plate plate--sage co-ask" id="ask" aria-labelledby="ask-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-4">
-          <h2 id="ask-h">${ph(t.ask.h2)}</h2>
-          <p>${esc(t.ask.p)}</p>
-        </div>
-        <div class="span-7 start-6">
-          ${rows(t.ask.entries)}
-          <p class="co-not">${esc(t.ask.p2)}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--flow co-how" id="how" aria-labelledby="how-h">
+  <section class="section section--flow plate plate--mist co-wall-sec" id="wall" aria-labelledby="wall-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="section-head span-5">
-          <h2 id="how-h">${ph(t.how.h2)}</h2>
-          <p>${esc(t.how.p)}</p>
+          <h2 id="wall-h">${ph(t.wall.h2)}</h2>
+          <p>${esc(t.wall.p)}</p>
         </div>
-        <dl class="facts span-6 start-7">
-          ${t.how.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
-        </dl>
       </div>
+      ${wall(ctx, t.wall)}
+      <p class="co-wall__note">${esc(t.wall.note)}<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a></p>
     </div>
   </section>
 
-  <section class="section section--flow plate plate--mist co-past" id="past" aria-labelledby="past-h">
+  <section class="section section--flow plate plate--mist co-year" id="year" aria-labelledby="year-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="section-head span-4">
-          <h2 id="past-h">${ph(t.past.h2)}</h2>
-          <p>${esc(t.past.p)}</p>
-          <p><a class="link" href="${ctx.href('outreach')}">${esc(t.past.link)}${arrow}</a></p>
-        </div>
-        <div class="span-7 start-6 co-names">
-          ${rows(t.past.entries)}
-        </div>
-      </div>
-      <div class="grid grid--top co-pipe">
-        <div class="span-4 co-pipe__head">
-          <h3>${esc(t.past.pipe.h3)}</h3>
-          <p>${esc(t.past.pipe.p)}</p>
+          <h2 id="year-h">${ph(t.year.h2)}</h2>
+          <p>${esc(t.year.p)}</p>
         </div>
         <div class="span-7 start-6">
           <ol class="co-pipe__list">
-            ${t.past.pipe.rows.map(([k, n, span]) => `<li><span class="co-pipe__k">${esc(k)}</span><span class="co-pipe__n">${esc(n)}</span><span class="co-pipe__d">${esc(span)}</span></li>`).join('\n            ')}
+            ${t.year.rows.map(([k, c]) => `<li><span class="co-pipe__k">${esc(k)}</span><span class="co-pipe__n">${esc(c)}</span></li>`).join('\n            ')}
           </ol>
-          <p class="co-pipe__note">${esc(t.past.pipe.note)}</p>
+          <p class="co-pipe__note">${esc(t.year.note)}</p>
         </div>
       </div>
-      ${photos(ctx, t.past.photos)}
     </div>
   </section>
 
@@ -182,9 +190,9 @@ export function render(ctx) {
     <div class="wrap">
       <div class="grid grid--top">
         <div class="section-head span-5">
-          <h2 id="reach-h">${ph(t.contact.h2)}</h2>
+          <h2 id="reach-h">${esc(t.contact.h2)}</h2>
           <p>${esc(t.contact.p)}</p>
-          <p><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.contact.link)}${arrow}</a></p>
+          <p><a class="link" href="${ctx.href('enquire')}">${esc(t.contact.link)}${arrow}</a></p>
         </div>
         <div class="span-6 start-7">
           ${contact(ctx)}

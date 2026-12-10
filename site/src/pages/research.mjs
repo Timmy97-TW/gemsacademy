@@ -12,10 +12,13 @@
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
-const LEAD = '(min-width:1440px) 640px, (min-width:1024px) 48vw, 100vw';
-const SIDE = '(min-width:1440px) 420px, (min-width:1024px) 31vw, 50vw';
-// 兩張一排時（.rs-photos--2，兩欄等寬，手機也維持兩欄），每一格比 SIDE 寬得多，要自己的 sizes
-const PAIR = '(min-width:1440px) 640px, (min-width:1024px) 48vw, 50vw';
+// 一列照片等高、每一張都是自己的比例，寬度照比例分配（pages.css 的 .rs-photos）。sizes 照同一個比例算：
+// 整列約佔 90vw，一張就是 90vw × 自己那一份；640px 以下改成一張一張整寬疊著。
+const rowSizes = (ctx, list, p) => {
+  const sum = list.map(x => shape(ctx, x.slug).ar).reduce((a, b) => a + b, 0);
+  const share = shape(ctx, p.slug).ar / sum;
+  return `(min-width:1024px) ${Math.round(90 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
+};
 
 function hero(ctx) {
   const t = ctx.t.research.hero;
@@ -25,7 +28,7 @@ function hero(ctx) {
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="hero-h">${ph(t.h1)}</h1>
         <p class="hero__lead">${ph(t.lead)}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
         <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
       </div>
       <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'field-line-walk').ar}">
@@ -76,10 +79,11 @@ function step(ctx, s, i) {
         <div class="rs-step__got">
           <p class="rs-label">${esc(t.labels.got)}</p>
           <p>${esc(s.got)}</p>
+          ${s.link ? `<p class="rs-step__more"><a class="link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.text)}${arrow}</a></p>` : ''}
         </div>
       </div>
       <div class="rs-photos rs-photos--${s.photos.length}">
-        ${s.photos.map((p, k) => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: s.photos.length === 2 ? PAIR : s.photos.length === 3 && k === 0 ? LEAD : SIDE })}</figure>`).join('\n        ')}
+        ${s.photos.map(p => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: rowSizes(ctx, s.photos, p) })}</figure>`).join('\n        ')}
       </div>
     </div>
   </section>`;
@@ -104,12 +108,12 @@ function voice(ctx) {
 // the doorway to the six-year record: one photograph from Paris, one sentence, one link
 function record(ctx) {
   const t = ctx.t.research.record;
-  return `<section class="section ground-inverse" id="record" aria-labelledby="record-h">
+  return `<section class="section plate plate--mist" id="record" aria-labelledby="record-h">
     <div class="wrap">
-      <div class="grid grid--top fill record__grid">
+      <div class="grid grid--top record__grid">
         <div class="span-5 record__text">
           <div class="section-head"><h2 id="record-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          <p><a class="link" href="${ctx.href('igem')}">${esc(t.link)}${arrow}</a></p>
+          <p class="record__links"><a class="link" href="${ctx.href('igem')}">${esc(t.link)}${arrow}</a>${(t.more || []).map(m => `<a class="link" href="${ctx.href(m.to)}">${esc(m.text)}${arrow}</a>`).join('')}</p>
         </div>
         <figure class="span-7 start-6 record__shot" style="aspect-ratio:${shape(ctx, 'trophies-table').ar}">
           ${img(ctx, 'trophies-table', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw' })}

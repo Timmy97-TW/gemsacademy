@@ -62,10 +62,11 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 /* a tablet: the photograph keeps its own shape, so its height is capped and the width follows it —
    the words and the whole picture still end above the fold (768x1024 and 820x1180) */
 @media (min-width: 640px) and (max-width: 1023px) {
-  .hero--split .hero__media { aspect-ratio: auto; height: min(34svh, 340px); align-self: stretch; }
-  /* the frame holds the page's two lines and the photograph sits whole inside it, centred on the white:
-     nothing of it is cut, and the hero still ends above the fold */
-  .hero--split .hero__media > img { object-fit: contain; }
+  /* 2026-12-11（複查第二批 6-1）：原本是固定 340px 高的框配 contain，照片比框窄，兩側露出佔位圖的模糊邊。
+     改成框自己就是照片的比例：高度仍以 min(34svh, 340px) 為上限（首屏照樣收在一屏內），寬度跟著比例算，
+     放不下時才退回整欄寬。框和照片同比例，所以 cover 不會裁到東西。這條 about/ 與 research/ 首屏共用。 */
+  .hero--split .hero__media { aspect-ratio: var(--ar, 4 / 3); height: auto; width: min(100%, calc(min(34svh, 340px) * var(--ar, 1.3333))); margin-inline: auto; align-self: stretch; }
+  .hero--split .hero__media > img { object-fit: cover; }
 }
 
 /* ------------------------------------------------------------------ focus: the kit's 2px ring, in ink
@@ -220,20 +221,6 @@ main > .section .proof__head .section-head { margin-bottom: 0; }
 
 /* ------------------------------------------------------------------ questions: the heading left, four rows right, as tall as the screen allows */
 main > .section .faq__grid > .section-head { margin-bottom: 0; }
-@media (min-width: 640px) {
-  #faq .faq { display: grid; grid-auto-rows: 1fr; }
-  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { align-content: center; padding-block: var(--s-3); }
-}
-@media (min-width: 1024px) { #faq .faq { height: 100%; } }
-@media (min-width: 1024px) and (max-height: 820px) { #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { padding-block: var(--s-2); gap: var(--s-1); } }
-@media (max-width: 1023px) { #faq .faq__grid { display: flex; flex-direction: column; gap: var(--s-6); } #faq .faq { flex: 1 1 auto; } }
-/* a phone: the five rows share the screen's height between them, so no empty band is left under the last one */
-@media (max-width: 639px) {
-  #faq .faq__grid { flex: 1 0 auto; gap: var(--s-4); }
-  #faq .section-head > p { display: none; }
-  #faq .faq { display: grid; grid-auto-rows: auto; align-content: stretch; }
-  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { align-content: center; padding-block: 10px; gap: var(--s-1); }
-}
 
 /* ------------------------------------------------------------------ the doorway and the wizard's shared parts */
 .door__steps { display: grid; gap: var(--s-4); }
@@ -325,6 +312,12 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .enq__side { display: grid; gap: var(--s-5); align-content: start; }
 .enq__after { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-5); }
 .enq__after > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
+/* 2026-12-11：填表之前的三句（手機也顯示，三句短話放心用） */
+.enq__before { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+.enq__before > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
+.enq__before > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.enq__before > ul > li { position: relative; padding-left: 1.1em; line-height: 1.6; }
+.enq__before > ul > li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--action); }
 .enq__side a:not(.link), .wizard a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 @media (min-width: 1024px) { .enq__side { position: sticky; top: calc(var(--nav) + var(--s-8)); } }
 @media (max-width: 1023px) { .enq__main, .prose { margin-top: var(--s-6); } }
@@ -447,15 +440,15 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
    of words, the five directions, the questions and the doorway, grow with their words there: never into their own
    bottom padding, never under the next section. The photograph beside them grows with them. */
 @media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
-  main > :is(#programmes, #faq, #enquire) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-  main > :is(#programmes, #faq, #enquire) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
-  main > :is(#programmes, #faq, #enquire) > .wrap > .fill { flex: 1 0 auto; }
-  #programmes .grid.fill > .rows, #faq .faq__grid > .faq, #enquire .door__grid > .door__text { height: auto; align-self: stretch; }
+  main > :is(#programmes, #enquire) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > :is(#programmes, #enquire) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#programmes, #enquire) > .wrap > .fill { flex: 1 0 auto; }
+  #programmes .grid.fill > .rows, #enquire .door__grid > .door__text { height: auto; align-self: stretch; }
   /* the record of the awards and the whole iGEM page grow with their words there too: the photographs
      keep their own shape, so a short window cannot squeeze them */
-  main > :is(#proof, #what, #y2026, #awards, #years) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
-  main > :is(#proof, #what, #y2026, #awards, #years) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
-  main > :is(#proof, #what, #y2026, #awards, #years) > .wrap > .fill { flex: 0 0 auto; }
+  main > :is(#proof, #what, #y2026, #awards), main.page--igem > #years { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  main > :is(#proof, #what, #y2026, #awards) > .wrap, main.page--igem > #years > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#proof, #what, #y2026, #awards) > .wrap > .fill, main.page--igem > #years > .wrap > .fill { flex: 0 0 auto; }
   /* the frame beside them keeps its photograph's shape: stretched, the shape would set its width instead
      and the picture would run past the right line */
   #programmes .grid.fill > .shot { height: auto; align-self: start; }
@@ -469,7 +462,7 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
   .hero--split > .wrap, .hero--split .hero__grid { height: auto; }
   #programmes .rows { grid-auto-rows: minmax(96px, auto); height: auto; }
 
-  #faq .faq, #enquire .door__text { height: auto; }
+  #enquire .door__text { height: auto; }
 
 }
 
@@ -525,10 +518,6 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
 .menu-card .panel::before, .menu-card .panel::after { display: none; }
 .menu-card .panel > .frame__img { position: static; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: var(--r-sm); }
 
-/* the parents' questions in the display face: a question is a voice, not a label */
-#faq .faq h3 { font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
-@media (max-width: 639px) { #faq .faq h3 { font-size: 20px; } }
-
 /* dot, line, plane: the three words are the page's figure for growth, so each is set in the display face, large,
    on a line of its own over what it stands for */
 .pf-mark { display: block; margin-bottom: var(--s-1); font: var(--display-weight) clamp(28px, 1.1vw + 22px, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
@@ -558,13 +547,14 @@ main > .section :is(.what__text, .subjects__text, .why__text, .quiet__text) .sec
 /* the record takes two screens where its rows stand on the split line, and one where they are set
    compactly (a tablet): five short rows cannot fill two screens of a tall tablet */
 @media (min-width: 1280px) {
-  main > #years { --h: 2; }
+  /* 2026-12-11：只給 iGEM 頁；safety/ 也有一段 id="years"，吃到會撐成兩屏 */
+  main.page--igem > #years { --h: 2; }
   /* the five rows share the two screens between them, so the record ends where the section does and
      the chapter after it starts a screen away, not two */
-  main > #years > .wrap { display: flex; flex-direction: column; }
+  main.page--igem > #years > .wrap { display: flex; flex-direction: column; }
 
 }
-@media (max-width: 639px) { main > #years { --hm: 2; } }
+@media (max-width: 639px) { main.page--igem > #years { --hm: 2; } }
 .year:last-child { }
 
 /* between 640 and 1279 a screen is short for a record of five years: the rows sit a little closer */
@@ -835,13 +825,13 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
    so the three photographs get the height the stacked sentence used to take and reach the right line on
    ordinary laptop windows (1366x768, 1440x780) instead of stopping short of it */
 @media (min-width: 1024px) {
-  #lab .section-head { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
-  #lab .section-head > h2 { grid-column: 1 / span 6; }
-  #lab .section-head > p { grid-column: 7 / -1; }
+  main:not(.page) > #lab .section-head { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  main:not(.page) > #lab .section-head > h2 { grid-column: 1 / span 6; }
+  main:not(.page) > #lab .section-head > p { grid-column: 7 / -1; }
 }
 /* between 1024 and 1365 wide the heading may take two lines: the Chinese one is fitted to its six columns
    from 1200 up (at most 5px smaller, one line) */
-@media (min-width: 1200px) and (max-width: 1365px) { html:lang(zh) #lab .section-head > h2 { font-size: min(var(--t-h2), calc((50vw - 92px) / 11.8)); white-space: nowrap; } }
+@media (min-width: 1200px) and (max-width: 1365px) { html:lang(zh) main:not(.page) > #lab .section-head > h2 { font-size: min(var(--t-h2), calc((50vw - 92px) / 11.8)); white-space: nowrap; } }
 
 /* inner pages' first screen on a desktop: the words (with their foot note right under them) and the photograph
    are both centred on the screen's height. Top-anchored with the note pinned to the bottom, the slack a whole
@@ -867,6 +857,11 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
   .nav.is-open .nav__menu--cols .grid { display: grid; grid-template-columns: 1fr; row-gap: var(--s-5); padding-block: var(--s-2) var(--s-4); }
   .nav.is-open .nav__menu--cols .menu-col { grid-column: 1 / -1; }
   .nav.is-open .menu-col__list { margin-top: var(--s-2); padding-top: var(--s-2); }
+  /* 2026-12-11：「研究」有八項，手機上和桌機一樣只列名稱，不帶說明行（帶說明時展開高 811px，超過一個螢幕） */
+  .nav.is-open .nav__menu--cols .grid { row-gap: var(--s-3); }
+  .nav.is-open .menu-col__line { display: none; }
+  /* 2026-12-11（複查第三批）：子項點按高度 42 → 44px（8px+26px+8px 改成 9+26+9） */
+  .nav.is-open .menu-col a { padding-block: 9px; }
 }
 
 /* ---------- the form: schools in groups, the grades from G4 ---------- */
@@ -1057,12 +1052,6 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 @media (max-width: 1023px) {
   #path .mo-ph__stage { background: none; }
   #path .mo-ph__pic > img { object-position: center top; background: var(--bg, #fff) !important; }  /* 不透明底：照片疊在同一格，上層要蓋住下層 */
-}
-
-/* the home page on a phone (2026-12-10): the field, the questions and the doorway end where their content ends.
-   Held to whole screens (the doorway to two), they left 150 to 540px of empty ground before the next section. */
-@media (max-width: 639px) {
-  main > #proof ~ :is(#field, #faq, #enquire) { min-height: 0; }
 }
 
 /* ------------------------------------------------------------------ #programmes on the home page (2026-12-10):
@@ -1272,9 +1261,10 @@ main > #paths.section > .wrap { height: auto; flex: none; }
   .prog__item { padding-block: 0; }
 }
 
-/* 首頁 #lab（2026-12-10，使用者意見）：標題「內湖，自己的生物實驗室」貼右邊。 */
-main > #lab.section .section-head { display: block; text-align: right; width: 100%; max-width: none; padding: 0; }
-main > #lab.section .section-head > h2 { max-width: none; margin-left: auto; margin-right: 0; }
+/* 首頁 #lab（2026-12-10，使用者意見）：標題「內湖，自己的生物實驗室」貼右邊。
+   main:not(.page) 只選首頁：/programs/ 也有 section#lab（實驗課程），它的 main 有 .page */
+main:not(.page) > #lab.section .section-head { display: block; text-align: right; width: 100%; max-width: none; padding: 0; }
+main:not(.page) > #lab.section .section-head > h2 { max-width: none; margin-left: auto; margin-right: 0; }
 
 /* 首頁頁尾（2026-12-10，使用者選定候選 A）：深色底右邊一張照片，左緣與上下淡進底色；文字在照片上面一層。
    手機：照片排在文字下面，滿寬，上下淡出。 */
@@ -1333,16 +1323,77 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
 .prog__lead > .prog__line { grid-column: 1; }
 .prog__item { grid-template-rows: auto auto; }
 
-/* D. #enquire 諮詢步驟：數字不要圓框 */
-#enquire .door__steps .step-num { border: 0; background: none; box-shadow: none; width: auto; height: auto; justify-content: flex-start; color: var(--muted); font-variant-numeric: tabular-nums; }
-#enquire .door__steps > li { grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }  /* a step on two lines: its number stays on the first */
+/* D. 諮詢步驟（首頁 #enquire 與 /enquire/ 的 .enq__after）：數字不要圓框 */
+:is(#enquire, .enq__after) .door__steps .step-num { border: 0; background: none; box-shadow: none; width: auto; height: auto; justify-content: flex-start; color: var(--muted); font-variant-numeric: tabular-nums; }
+:is(#enquire, .enq__after) .door__steps > li { grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }  /* a step on two lines: its number stays on the first */
 
-/* E. #faq 常見問題：四題的間距收到原本的六到七成（桌機） */
+/* 首頁（2026-12-11，首頁 session）：首屏輪播（.strip）和頁尾淡入的照片（.closing__blend）是照 100vw 排的，視窗有實體捲軸時
+   （Windows、macOS 設成「一律顯示捲軸」）會比頁面寬出半條捲軸，整頁可以橫向捲 7.5px。各自的區塊把橫向多出來的裁掉。 */
+.hero--intro { overflow-x: clip; }
+.closing:has(> .wrap > .closing__cta--blend) { overflow-x: clip; }
+
+/* 首頁（2026-12-11，首頁 session）：首屏正下方的一行成績 .hrec（home.mjs 的 record()）。一行字，連到 igem/，沒有框線和圖示。
+   桌機把首屏收矮 56px，讓這一行留在第一個畫面裡；平板和手機首屏不動，這一行接在首屏後面。要拿掉：刪 render() 裡的 record(ctx) 和這一段。 */
+.hrec { margin: 0; padding: var(--s-4) var(--gut, 24px); text-align: center; }
+.hrec > a { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 2px; min-height: 44px; color: var(--muted); text-decoration: none; font-size: var(--t-small); line-height: 1.5; letter-spacing: .02em; }
+.hrec > a > span { white-space: nowrap; }
+.hrec > a > span:first-child { color: var(--ink); }
+.hrec > a > i { width: 1px; height: .9em; margin: 0 var(--s-4); background: currentColor; opacity: .35; }
+.hrec > a > .m-arrow { margin-left: var(--s-3); }
+.hrec > a:hover, .hrec > a:focus-visible { color: var(--ink); }
 @media (min-width: 1024px) {
-  main > #faq.section { height: auto; min-height: 0; }
-  main > #faq.section > .wrap { height: auto; flex: none; }
-  #faq .faq__grid { height: auto; }
-  #faq .faq { height: auto; grid-auto-rows: auto; align-content: start; }
-  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { padding-block: 0; }
-  #faq .faq > .faq__item + .faq__item { margin-top: var(--s-7); }
+  main:not(.page) > .hero--intro:has(+ .hrec) { height: calc(100vh - 56px); height: calc(100svh - 56px); min-height: 0; }
+  .hrec { height: 56px; padding-block: 0; display: grid; align-items: center; }
 }
+@media (max-width: 639px) { .hrec > a { font-size: 13px; flex-direction: column; row-gap: 0; } .hrec > a > i { display: none; } .hrec > a > .m-arrow { margin: var(--s-2) 0 0; } }
+
+/* 首頁（2026-12-11）：升學成果的校徽牆收成一排。標題在左、說明與連結在右，下面一排 14 個校徽；1023px 以下排成兩排各 7 個。 */
+#admit .hadm__text { display: grid; gap: var(--s-4); align-self: end; }
+#admit .hadm__text > p { margin: 0; max-width: 34em; line-height: 1.75; }
+#admit .hadm__wall--row { grid-template-columns: repeat(14, auto); justify-content: space-between; align-self: stretch; width: 100%; gap: var(--s-5) 0; margin-top: var(--s-8); }
+#admit .hadm__wall--row > .adm-crest { width: 60px; max-width: none; }
+@media (max-width: 1023px) {
+  #admit .hadm__grid { row-gap: var(--s-4); }
+  #admit .hadm__wall--row { grid-template-columns: repeat(7, auto); margin-top: var(--s-7); }
+  #admit .hadm__wall--row > .adm-crest { width: clamp(34px, 9.6vw, 56px); }
+}
+
+/* 首頁（2026-12-11，巡檢複查第二批）：諮詢區 #enquire 不再鎖一個螢幕高，所有寬度都跟內容走（桌機原本內容後面空 344px，
+   平板空 498px）；「走出實驗室」#field 在 1023px 以下也跟內容走。只作用在首頁（main 沒有 .page）。 */
+main:not(.page) > #enquire.section { height: auto; min-height: 0; }
+main:not(.page) > #enquire.section > .wrap { height: auto; flex: none; min-height: 0; }
+main:not(.page) > #enquire .door__grid, main:not(.page) > #enquire .door__text { height: auto; flex: none; }
+@media (min-width: 640px) { main:not(.page) > #enquire.section { padding-bottom: var(--s-9); } }
+@media (max-width: 1023px) {
+  main:not(.page) > #field.section { height: auto; min-height: 0; }
+  main:not(.page) > #field.section > .wrap { height: auto; flex: none; min-height: 0; }
+}
+
+/* 2026-12-11（manager 裁示，業主不要不必要的線）：帶箭頭的連結全站不要底線，只留箭頭。
+   滑過：字變 action 色、箭頭照舊往右 3px；鍵盤 focus：套件的 :focus-visible 外框照舊。
+   內文段落裡沒有箭頭的行內連結（表單、隱私頁等）不在這裡，底線保留。 */
+.link, .link:hover { text-decoration: none; }
+/* 2026-12-11（複查第三批 #2）：套件 motion.css 用背景漸層畫底線，text-decoration 關不掉；帶箭頭的連結不要線，滑過也不要 */
+/* 套件那條規則的 :is() 裡有 .footer .link，權重是 (0,3,1)；這裡用 body .link.link 蓋過去（套件檔不動） */
+html body .link.link, html:not([data-motion="off"]) body .link.link, html:not([data-motion="off"]) body .link.link:is(:hover, :focus-visible) { background-image: none; }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--action); } }
+.link:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 639px) {
+  .btn-row > .btn--secondary:has(> .m-arrow), .btn-row > .btn--secondary:has(> .m-arrow):hover { text-decoration: none; }
+}
+
+/* 首頁成長檔案（2026-12-11，英文小標改成 Point / Line / Whole picture）：手機英文版三個小標加上當前那一步的名稱排不進一列，
+   名稱改放到說明文字的第一行（.gr__name2，其他情況不顯示）。中文與桌機、平板不受影響。 */
+.gr__name2 { display: none; }
+@media (max-width: 639px) {
+  html:lang(en) .growth.is-live .gr__mark { font-size: 24px; white-space: nowrap; }
+  html:lang(en) .growth.is-live .gr__step.is-on > h3 .gr__name { display: none; }
+  html:lang(en) .growth.is-live .gr__name2 { display: block; margin: 0 0 var(--s-2); font-weight: 600; }
+}
+
+/* 首頁「走出實驗室」（2026-12-11）：照片下的那個詞連到當年隊伍的公開 wiki。字不變，後面多一個向外的小箭頭。 */
+#field .out__wiki { display: inline-flex; align-items: baseline; gap: 4px; padding-block: 6px; margin-block: -6px; color: inherit; text-decoration: none; }
+#field .out__wiki > b { font-weight: 500; }
+#field .out__wiki::after { content: "↗" / ""; font-size: .85em; color: var(--muted); transition: transform .2s var(--ease), color .2s var(--ease); }
+#field .out__wiki:hover > b, #field .out__wiki:focus-visible > b { text-decoration: underline; text-underline-offset: 3px; }
+#field .out__wiki:hover::after { color: currentColor; transform: translate(1px, -1px); }

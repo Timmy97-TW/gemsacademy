@@ -1,7 +1,7 @@
 // News (/news/): the menu's second item. A dated record, newest first, a year at a time: the year stands in the
 // left column (as on the iGEM page) and its entries run beside it. Each entry is a date, what happened, one
-// photograph in a shared 3:2 frame, and where to read more. Under it, the earlier iGEM years as a plain list (the same
-// facts as the iGEM page, t.igem.years). Nothing here is written that the owner has not given
+// photograph at its own ratio, and where to read more. Under it, only a link to the iGEM page (2026-12-11: the
+// earlier-years section repeated the yearly iGEM entries above, so it went). Nothing here is written that the owner has not given
 // (src/content/pages/news.mjs). The page runs at its natural height: it is a list, and it will grow.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
@@ -17,8 +17,8 @@ function byYear(items) {
 
 // One entry: a line of date and kind, the title, what happened, the awards as a row of small labels (a gold disc
 // on a medal or a Grand Prize, the mark the home page's #proof uses), the link; beside it, where there is one,
-// a photograph cut to the same 3:2 frame as every other; a square or upright one keeps a square frame of the
-// same height instead, so it is shown whole rather than cut across. The first entry of the page is the lead: a larger frame.
+// a photograph at its own ratio: every thumbnail is the same width and as tall as its photograph (nothing is cut
+// to a square). The first entry of the page is the lead: a wider column.
 const GOLD = /^(Gold Medal|Grand Prize)/;
 function entry(ctx, e, i) {
   return `<li class="news__item${e.photo ? ' has-shot' : ''}${i === 0 ? ' is-lead' : ''}">
@@ -29,12 +29,12 @@ function entry(ctx, e, i) {
             ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
             ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          ${e.photo ? `<figure class="news__shot${shape(ctx, e.photo).ar < 1.2 ? ' is-tall' : ''}">${img(ctx, e.photo, { alt: e.alt, sizes: i === 0 ? '(min-width:1024px) 440px, 100vw' : '(min-width:1024px) 340px, 100vw', eager: i === 0 })}</figure>` : ''}
+          ${e.photo ? `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: i === 0 ? '(min-width:1440px) 520px, (min-width:1024px) 36vw, (min-width:640px) 40vw, calc(100vw - 48px)' : '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)', eager: i === 0 })}</figure>` : ''}
         </li>`;
 }
 
 export function render(ctx) {
-  const t = ctx.t.news; const years = ctx.t.igem.years.items;
+  const t = ctx.t.news;
   const main = `<main id="top" class="page page--news">
   <section class="section section--flow news" aria-labelledby="news-h">
     <div class="wrap">
@@ -49,18 +49,7 @@ export function render(ctx) {
         ${list.map(([e, i]) => entry(ctx, e, i)).join('\n        ')}
         </ol>
       </section>`).join('\n      ')}
-    </div>
-  </section>
-
-  <section class="section section--flow plate plate--mist news-archive" id="archive" aria-labelledby="archive-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-5"><h2 id="archive-h">${ph(t.archive.h2)}</h2><p>${ph(t.archive.p)}</p>
-          <p><a class="link" href="${ctx.href('igem')}">${esc(t.archive.all)}${arrow}</a></p></div>
-        <ol class="archive span-6 start-7">
-          ${years.map(y => `<li><time datetime="${y.year}">${esc(y.year)}</time><div><p class="archive__name">${esc(y.name)}</p><p class="archive__team" lang="en">iGEM · ${esc(y.team)}</p></div><a class="link" href="${esc(y.url)}" rel="noopener" aria-label="${esc(y.year + ' ' + t.archive.link)}">${esc(t.archive.link)}</a></li>`).join('\n          ')}
-        </ol>
-      </div>
+      <p class="news__all"><a class="link" href="${ctx.href('igem')}">${esc(t.archive.all)}${arrow}</a></p>
     </div>
   </section>
 </main>`;

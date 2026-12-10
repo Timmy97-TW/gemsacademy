@@ -3,21 +3,24 @@
 //   改成連到 /research/；那一段的數字（31 位學生、8 所學校、684 筆實驗記錄）與 wiki 連結留在「分工」段。
 // 來源：2026 年隊伍的公開 wiki（team、milestones、notebook、jamboree 頁，2026-12-10 讀取，整理在共用筆記
 //   new-pages-wiki-2025-2026.md）；「八所學校」出自粉專 2026-11-30 貼文（ops/fb-news/貼文清單.md 第 1 則）。
+// 2026-12-11：首圖由全隊正面合照（team-green-jackets）換成走進會場的背影（jam-walk-in-backs，備用 #148）；
+//   「你不必什麼都會」提到首屏；首屏按鈕改成「先和我們談一次」（btn）。
 // 沒有資料所以不寫：招募月份、面試方式、適合年級的正式說法、每週投入的時間（見 ops/new-pages/提案.md）。
 export default {
   zh: {
     navLabel: '加入研究隊伍',
     meta: {
-      title: '加入研究隊伍｜GEMS Academy',
+      title: '加入研究隊伍：給想參加 iGEM 的學生｜GEMS Academy',
       description: '寫給想加入 GEMS 研究隊伍的學生：iGEM 隊伍裡有哪些分工、2026 年那支 31 人的隊伍長什麼樣，以及怎麼開始。一年怎麼過，寫在研究歷程那一頁。',
     },
     kicker: '給學生',
     h1: '想加入|研究隊伍',
-    lead: '這一頁寫給學生。GEMS 每年組一支 iGEM 隊伍，下面是隊伍裡的分工，以及怎麼開始。一年怎麼過，寫在研究歷程那一頁。',
-    hero: { slug: 'team-green-jackets', alt: '四十多位學生與老師穿綠色隊服，在 GEMS 的教室裡合影', cap: '一整支隊伍，在 GEMS 的教室。' },
+    lead: '這一頁寫給學生。你不必什麼都會。GEMS 每年組一支 iGEM 隊伍，下面是隊伍裡的分工，以及怎麼開始。一年怎麼過，寫在研究歷程那一頁。',
+    hero: { slug: 'jam-walk-in-backs', alt: '一整支隊伍背對鏡頭走進展場，中間那位的隊服背後印著 ReLEAF', cap: '2026 年 11 月，巴黎。隊伍走進 Grand Jamboree 的會場。' },
+    btn: '先和我們談一次',
     roles: {
       h2: '隊伍裡|有三組人',
-      p: '2026 年的隊伍分成三組，另外有人負責 wiki、美術、影片與攝影。你不必什麼都會。',
+      p: '2026 年的隊伍分成三組，另外有人負責 wiki、美術、影片與攝影。',
       counts: [['31', '位學生（2026）'], ['8', '所學校（隊員來自）'], ['684', '筆實驗記錄']],
       research: '看一個題目從二月做到十一月',
       link: '看 Human Practices 這五年做了什麼',
@@ -43,7 +46,7 @@ export default {
     },
     photos: [
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管', cap: 'Wet Lab' },
-      { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件、一人看筆電上的程式', cap: 'Dry Lab' },
+      { slug: 'whiteboard-system', alt: '兩位學生站在白板前，白板上畫滿系統設計與流程，兩人都是背影', cap: 'Dry Lab' },
       { slug: 'field-line-walk', alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭', cap: 'Human Practices' },
     ],
     close: { h2: '你想解決|什麼問題？', p: '先告訴我們|你現在對什麼好奇。' },
@@ -52,16 +55,17 @@ export default {
   en: {
     navLabel: 'Joining a research team',
     meta: {
-      title: 'Joining a research team | GEMS Academy',
+      title: 'Joining a research team: for students who want to take part in iGEM | GEMS Academy',
       description: 'For students who want to join a GEMS research team: the roles on an iGEM team, what the 31 students of the 2026 team looked like, and how to start. How a year runs is on the research page.',
     },
     kicker: 'For students',
     h1: 'Joining a research team',
-    lead: 'This page is for students. GEMS fields one iGEM team a year. Below: the roles on a team, and how to start. How a year runs is on the research page.',
-    hero: { slug: 'team-green-jackets', alt: 'Forty-odd students and teachers in green team jackets, photographed together in a GEMS classroom', cap: 'A whole team, in our own classroom.' },
+    lead: 'This page is for students. You do not have to be good at everything. GEMS fields one iGEM team a year. Below: the roles on a team, and how to start. How a year runs is on the research page.',
+    hero: { slug: 'jam-walk-in-backs', alt: 'A whole team seen from behind, walking into the exhibition hall; the shirt in the middle reads ReLEAF', cap: 'November 2026, Paris. The team walks into the Grand Jamboree hall.' },
+    btn: 'Talk to us first',
     roles: {
       h2: 'Three groups on a team',
-      p: 'The 2026 team worked in three groups, with others responsible for the wiki, art, video and photography. You do not have to be good at everything.',
+      p: 'The 2026 team worked in three groups, with others responsible for the wiki, art, video and photography.',
       counts: [['31', 'students (2026)'], ['8', 'schools they come from'], ['684', 'notebook entries']],
       research: 'One project, February to November',
       link: 'Five years of Human Practices',
@@ -87,7 +91,7 @@ export default {
     },
     photos: [
       { slug: 'incubator-two-backs', alt: 'Two students in lab coats, seen from behind, reaching together for tubes glowing green', cap: 'Wet Lab' },
-      { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a part, one reading code on a laptop', cap: 'Dry Lab' },
+      { slug: 'whiteboard-system', alt: 'Two students at a whiteboard covered in system diagrams and flow charts, both seen from behind', cap: 'Dry Lab' },
       { slug: 'field-line-walk', alt: 'Students in team shirts walking in a line along a field path, seen from behind', cap: 'Human Practices' },
     ],
     close: { h2: 'What problem do you want to solve?', p: 'Start by telling us what you are curious about.' },

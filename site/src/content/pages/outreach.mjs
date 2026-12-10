@@ -17,6 +17,9 @@ const URLS = {
   2023: 'https://2023.igem.wiki/gems-taiwan/description',
   2022: 'https://2022.igem.wiki/gems-taiwan/description',
 };
+// 2026-12-11（回看第七輪、文化文件第五節第 8 點）：一段只展開三四則寫了「因此改了什麼」或「量到什麼」的（keep 是要展開的
+//   那幾條在 entries 裡的位置），其餘只列名稱與年份；沒有 keep 的那一段全部展開。2025 年蘆洲國小與一所高中的前後測數字
+//   出自 2025 wiki 的 education 頁（Post Surveys & Reflection、Summary of education impact），2026-12-11 逐句對過。
 const YEARS = [2026, 2025, 2024, 2023, 2022];
 const wikis = YEARS.map(y => ({ year: String(y), url: URLS[y] }));
 
@@ -24,13 +27,14 @@ export default {
   zh: {
     navLabel: '走出實驗室',
     meta: {
-      title: '走出實驗室｜GEMS Academy',
+      title: '走出實驗室：學生去請教農民、學者與企業｜GEMS Academy',
       description: 'GEMS 的學生做研究時見了誰、教了誰：2022 到 2026 年，按對象分成農民與田野、學者與研究機構、產業、學校與大眾四段，記下他們問了誰，以及這些意見怎麼改了研究的設計。',
     },
     kicker: '走出實驗室・2022–2026',
     h1: '學生見了誰、|教了誰，|因此改了什麼',
     lead: '每一年的隊伍都要帶著題目出門：問會用到這項研究的人，問做過類似研究的人，再把學到的講給更小的學生聽。這一頁按對象分成四段，每一條都標著年份。',
     jump: '四個對象',
+    more: '同一段還有',
     counts: [
       ['31', '組受訪者（2026）'],
       ['5', '所學校（2026）'],
@@ -62,7 +66,7 @@ export default {
         ],
       },
       {
-        id: 'academics', span: '2022–2026', h2: '學者|與研究機構',
+        id: 'academics', span: '2022–2026', h2: '學者|與研究機構', keep: [0, 1, 7, 9],
         p: '設計哪裡站不住、法規怎麼看，要問做過的人。這五年裡隊伍走進大學、研究院與政府單位，每一次都帶回一個要改的地方。',
         entries: [
           { k: '2026・3 月 27 日', h3: '台灣大學的實驗室', p: '請教該用哪一種植物做實驗。回來後改用阿拉伯芥，種子就是這一天帶回來的。' },
@@ -98,11 +102,13 @@ export default {
         ],
       },
       {
-        id: 'public', span: '2022–2026', h2: '學校|與大眾',
+        id: 'public', span: '2022–2026', h2: '學校|與大眾', keep: [0, 1, 2, 4],
         p: '學到的東西要講得出去。這五年裡隊伍進了國小、國中與高中的教室，也到街頭、海邊與公園向大眾說明、向大眾打聽。',
+        link: { to: 'teachers', text: '這些課用的教材' },
         entries: [
           { k: '2026・6 月至 9 月', h3: '到五所學校上課', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。' },
-          { k: '2025・6 月 26 日', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。' },
+          { k: '2025・6 月 26 日', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。隊伍量了上課前後的答對率：認出人造纖維的從約四成到全對；認出聚酯製品的只從約 33% 到約 48%。' },
+          { k: '2025・6 月 12 日', h3: '一所高中的前後測', p: '上課前後各做一次問卷。隊伍自己寫下的結論是影響中等：合成生物學的用途、DNA 的基本觀念，答對的人變多；RNA 配對那一題反而變少；態度幾乎沒變，因為學生原本就持正面看法。隊伍記下：題目可能太難或沒講清楚，之後要改寫或補上說明。' },
           { k: '2025', h3: '國中、高中、偏鄉國小與育幼院', p: '同一年也到一所國中與一所高中上課，到瑞芳的義方國小教約 38 位五、六年級學生，並為育幼院的孩子改寫了一堂課。' },
           { k: '2025', h3: '街頭訪問與問卷', p: '在信義區、中山區、美麗華與西門町訪問路人；線上問卷有 706 人作答。過半的受訪者不願意為永續的衣服多付錢。' },
           { k: '2024', h3: '國中教室', p: '兩位隊員站上講台介紹合成生物學。' },
@@ -137,13 +143,14 @@ export default {
   en: {
     navLabel: 'Outside the lab',
     meta: {
-      title: 'Outside the lab | GEMS Academy',
+      title: 'Outside the lab: students consult farmers, scientists and companies | GEMS Academy',
       description: 'Who GEMS students went to see and whom they taught, 2022 to 2026, grouped by whom they met: farmers and the field, academics and research institutes, industry, schools and the public — and how what they heard changed the design of the research.',
     },
     kicker: 'Outside the lab · 2022–2026',
     h1: 'Who the students met, whom they taught, and what changed',
     lead: 'Every team takes its project out of the door: to the people who would use the research, to people who have done similar work, and to younger students who hear it explained. This page is grouped by whom they met, and every line carries its year.',
     jump: 'Four audiences',
+    more: 'Also in this section',
     counts: [
       ['31', 'groups consulted (2026)'],
       ['5', 'schools (2026)'],
@@ -175,7 +182,7 @@ export default {
         ],
       },
       {
-        id: 'academics', span: '2022–2026', h2: 'Academics and research institutes',
+        id: 'academics', span: '2022–2026', h2: 'Academics and research institutes', keep: [0, 1, 7, 9],
         p: 'Where a design is weak, and what the rules say, has to be asked of people who have done the work. Over these five years the teams went into universities, institutes and government offices, and each visit sent something back to be changed.',
         entries: [
           { k: '2026 · 27 March', h3: 'A lab at National Taiwan University', p: 'They asked which plant to test on. They switched to Arabidopsis, and brought the seeds home that day.' },
@@ -211,11 +218,13 @@ export default {
         ],
       },
       {
-        id: 'public', span: '2022–2026', h2: 'Schools and the public',
+        id: 'public', span: '2022–2026', h2: 'Schools and the public', keep: [0, 1, 2, 4],
         p: 'What they learn has to be carried out again. Over these five years the teams taught in primary, junior high and high school classrooms, and went to the street, the shore and the park both to explain and to ask.',
+        link: { to: 'teachers', text: 'The materials used in these lessons' },
         entries: [
           { k: '2026 · June–September', h3: 'Lessons in five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the teachers’ feedback.' },
-          { k: '2025 · 26 June', h3: 'Luzhou Elementary School', p: 'A workshop for grades 4 to 6: a story, a recycling game and upcycling old cloth.' },
+          { k: '2025 · 26 June', h3: 'Luzhou Elementary School', p: 'A workshop for grades 4 to 6: a story, a recycling game and upcycling old cloth. The team measured answers before and after: identifying man-made fibres went from about 40% correct to 100%; identifying polyester products only from about 33% to about 48%.' },
+          { k: '2025 · 12 June', h3: 'Before-and-after surveys at a high school', p: 'Students answered a survey before and after the session. The team’s own verdict was a moderate overall impact: more students got the questions on the use of synthetic biology and on basic DNA right, fewer got the RNA base-pairing question right, and attitudes barely moved, because the students already held positive views. The team noted that the question may have been too complex or not clearly explained, and should be revised or given more context.' },
           { k: '2025', h3: 'A junior high, a high school, a rural school and a children’s home', p: 'The same year they taught at a junior high and a high school, taught about 38 fifth and sixth graders at Yifang Elementary in Ruifang, and adapted a lesson for a children’s home.' },
           { k: '2025', h3: 'Street interviews and a survey', p: 'Interviews in Xinyi, Zhongshan, Miramar and Ximending; 706 people answered the online survey. More than half of those interviewed would not pay extra for sustainable clothing.' },
           { k: '2024', h3: 'A junior high classroom', p: 'Two team members introduced synthetic biology from the front of the room.' },

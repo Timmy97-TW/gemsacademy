@@ -8,7 +8,7 @@
 // portfolio; the list of courses comes after them, before the questions
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
-import { layout, closing, strip } from '../lib/layout.mjs';
+import { layout, closing } from '../lib/layout.mjs';
 import { crest } from './admissions.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
@@ -26,6 +26,19 @@ const PAIR_WIDE = '(min-width:1440px) 420px, (min-width:1024px) 30vw, 92vw';
 // every frame on this page is cut to its photograph's own shape (shape() from the manifest), so no
 // photograph is cropped; a frame never asks for a file wider than the frame itself
 const HALF_TALL = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
+
+// 首屏的照片輪播（2026-12-11 從 lib/layout.mjs 的 strip() 搬一份到這裡，只有首頁在用）：標記和原本一樣，只有 sizes 不同。
+// 這一列是照高度排的，每張的寬度是「列高 × 自己的比例」。列高在 site.css（.hero--intro .strip）：1024 以上是 46svh，
+// 640–1023 是 34svh，手機是 clamp(200px, 100svh − 380px, 440px)。原本宣告 40vh／26vh，比實際小，手機上小了一半，
+// 瀏覽器抓到小一號的檔再放大，照片發糊。改這一列的高度時，這裡的三個數字要一起改。
+function strip(ctx, photos, { eager = 0, label = '', speed = 0 } = {}) {
+  const sizes = ar => `(min-width:1024px) ${(46 * ar).toFixed(1)}vh, (min-width:640px) ${(34 * ar).toFixed(1)}vh, calc((100vh - 380px) * ${ar.toFixed(3)})`;
+  return `<div class="strip hero__fill" data-strip${speed ? ` data-strip-speed="${speed}"` : ''} data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
+        <ul class="strip__track">
+          ${photos.map((p, i) => { const m = ctx.manifest[p.slug], ar = m.w / m.h; return `<li style="--ar:${ar.toFixed(4)}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(ar), eager: i < eager })}</li>`; }).join('\n          ')}
+        </ul>
+      </div>`;
+}
 
 function hero(ctx) {
   const t = ctx.t.hero;
@@ -51,6 +64,14 @@ function hero(ctx) {
   </section>`;
 }
 
+// 2026-12-11（manager 轉達）：首屏正下方的一行成績，整行連到 igem/。只有一行字，沒有框線和圖示。
+// 業主先前拿掉過首頁「iGEM 六年成績」那一整屏，所以這裡不能長大；要拿掉的話，刪掉 render() 裡的 ${record(ctx)}
+// 即可（文案在 zh.mjs / en.mjs 的 record，樣式是 site.css 的 .hrec 那一段，留著也不影響別處）。
+function record(ctx) {
+  const t = ctx.t.record;
+  return `<p class="hrec"><a class="m-nolift" href="${ctx.href('igem')}" aria-label="${esc(t.label)}">${t.items.map(x => `<span>${esc(x)}</span>`).join('<i aria-hidden="true"></i>')}${arrow}</a></p>`;
+}
+
 // The four groups of programs (2026-12-10): research leads, as a wide photograph with its name in the display
 // face; the other three stand beside it as a short list, each with a small photograph. Every entry is a link
 // to its own page. The three small frames are one shape (4:3) so the list reads as a list; their photographs
@@ -65,7 +86,7 @@ function programmes(ctx) {
       <div class="section-head"><h2 id="programmes-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
       <div class="prog" style="--lead-ar:${shape(ctx, lead.photo).ar}">
         <a class="prog__lead m-nolift" href="${to[lead.key]}">
-          <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 716px, (min-width:1024px) 52vw, 100vw' })}</figure>
+          <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 737px, (min-width:1024px) calc((100vw - 160px) * 0.576), (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>
           <span class="prog__name">${esc(lead.name)}${arrow}</span>
           <span class="prog__line">${esc(lead.line)}</span>
         </a>
@@ -91,7 +112,8 @@ export function lab(ctx) {
   const tall = ph3.reduce((a, b) => (b.ar < a.ar ? b : a)), stack = ph3.filter(p => p !== tall);
   const S = stack.reduce((n, p) => n + 1 / p.ar, 0), D = S + 1 / tall.ar;
   const fr = S / D; // the right column's share of the block (the gap aside); the left takes the rest
-  const sizes = k => `(min-width:1440px) ${Math.ceil(1232 * k)}px, (min-width:1024px) calc((100vw - 208px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 144px) * ${k.toFixed(3)}), 92vw`;
+  // the block is the wrap: 1280 at most, the window less 160 on a desktop, less 96 on a tablet, less 48 on a phone (measured 2026-12-11)
+  const sizes = k => `(min-width:1440px) ${Math.ceil(1280 * k)}px, (min-width:1024px) calc((100vw - 160px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 96px) * ${k.toFixed(3)}), calc(100vw - 48px)`;
   const fig = (p, k, cls = '') => `<figure${cls ? ` class="${cls}"` : ''} style="--ar:${p.ar}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(k) })}</figure>`;
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
@@ -110,7 +132,7 @@ export function lab(ctx) {
 // 下面兩列照片等高、各照自己的比例（不裁切）：第一列三張，第二列是那句話加兩張。圖說只留類別。
 export function field(ctx) {
   const t = ctx.t.field;
-  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b></figcaption></figure>`;
+  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption>${f.url ? `<a class="out__wiki" href="${f.url}" target="_blank" rel="noopener" aria-label="${esc(t.wiki.replace('{where}', f.where).replace('{y}', f.y))}"><b>${esc(f.where)}</b></a>` : `<b>${esc(f.where)}</b>`}</figcaption></figure>`;
   const [a, b] = t.rows;
   const sum = a.reduce((n, f) => n + shape(ctx, f.photo).ar, 0).toFixed(4);
   return `<section class="section section--flow plate plate--sage" id="field" aria-labelledby="field-h">
@@ -206,7 +228,7 @@ export function portfolio(ctx) {
         <ol class="gr__steps">
           ${t.steps.map((s, i) => `<li class="gr__step${i ? '' : ' is-on'}" data-step="${i}">
             <h3><span class="gr__mark">${esc(s.mark)}</span><span class="gr__name">${esc(s.h3)}</span></h3>
-            <div class="gr__more"><div><p>${esc(s.p)}</p>${s.note ? `<p class="gr__note">${esc(s.note)}</p>` : ''}</div></div>
+            <div class="gr__more"><div><p class="gr__name2">${esc(s.h3)}</p><p>${esc(s.p)}</p>${s.note ? `<p class="gr__note">${esc(s.note)}</p>` : ''}</div></div>
             ${stills[i]}
           </li>`).join('\n          ')}
         </ol>
@@ -233,16 +255,21 @@ function paths(ctx) {
 // 升學成果（#admit，2026-12-10，A 案）：左邊標題、一句話、一個連結；右邊是錄取學校的校徽排成一面牆，不放校名，
 // 整面牆點下去到 admissions/。學校與數字全部取自 content/pages/admissions.mjs，校徽用那一頁 export 的 crest()。
 function admit(ctx) {
-  const t = ctx.t.admit; const all = ctx.t.admissions.adm.groups.flatMap(g => g.items);
-  const fill = s => s.replace('{n}', all.length);
+  // 2026-12-11（manager 轉達）：校徽牆收成一排（桌機一排 14 個，手機兩排各 7 個），完整名單在升學頁。
+  // 挑哪 14 個：照 admissions.mjs 的資料順序，英國取前 3 所、其餘名額給美國的前幾所，兩組都看得到；不另外排名。
+  const t = ctx.t.admit; const groups = ctx.t.admissions.adm.groups; const all = groups.flatMap(g => g.items);
+  const ROW = 14; const tail = groups.slice(1).flatMap(g => g.items.slice(0, 3));
+  const shown = [...groups[0].items.slice(0, ROW - tail.length), ...tail];
+  const fill = s => s.replace('{n}', all.length).replace('{k}', shown.length);
   return `<section class="section hadm" id="admit" aria-labelledby="admit-h">
     <div class="wrap">
       <div class="grid grid--top hadm__grid">
-        <div class="section-head span-5"><h2 id="admit-h">${ph(t.h2)}</h2><p>${esc(fill(t.p))}</p><p><a class="link" href="${ctx.href('admissions')}">${esc(t.link)}${arrow}</a></p></div>
-        <a class="hadm__wall span-6 start-7 m-nolift" href="${ctx.href('admissions')}" aria-label="${esc(fill(t.wall))}">
-          ${all.map(x => crest(ctx, x)).join('\n          ')}
-        </a>
+        <div class="section-head span-5"><h2 id="admit-h">${ph(t.h2)}</h2></div>
+        <div class="hadm__text span-6 start-7"><p>${esc(fill(t.p))}</p><p><a class="link" href="${ctx.href('admissions')}">${esc(fill(t.link))}${arrow}</a></p></div>
       </div>
+      <a class="hadm__wall hadm__wall--row m-nolift" href="${ctx.href('admissions')}" aria-label="${esc(fill(t.wall))}">
+        ${shown.map(x => crest(ctx, x)).join('\n        ')}
+      </a>
     </div>
   </section>`;
 }
@@ -278,7 +305,7 @@ function logoMark(ctx, cls = '') {
 function door(ctx) {
   const t = ctx.t.door; const f = ctx.t.form;
   const chip = (name, [value, label], type = 'radio') => `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span>${esc(label)}</span></label>`;
-  return `<section class="section section--contact" id="enquire" style="--hm: 2" aria-labelledby="enquire-h">
+  return `<section class="section section--contact" id="enquire" aria-labelledby="enquire-h">
     <div class="wrap">
       <div class="grid grid--top fill door__grid">
         <div class="span-5 door__text">
@@ -307,6 +334,7 @@ export function render(ctx) {
   const { t, config, lang } = ctx;
   const main = `<main id="top">
   ${hero(ctx)}
+  ${record(ctx)}
 
   ${lab(ctx)}
 

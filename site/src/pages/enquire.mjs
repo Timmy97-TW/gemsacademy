@@ -70,6 +70,10 @@ export function render(ctx) {
         <div class="span-5 enq__side">
           <h1 id="enq-h">${esc(f.h1)}</h1>
           <p class="t-lead">${ph(f.intro)}</p>
+          ${f.before ? `<div class="enq__before">
+            <h2 class="t-label muted">${esc(f.before.title)}</h2>
+            <ul>${f.before.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </div>` : ''}
           <div class="enq__after">
             <h2 class="t-label muted">${esc(f.after.title)}</h2>
             <ol class="door__steps">

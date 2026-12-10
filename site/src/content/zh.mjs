@@ -2,9 +2,11 @@
 // 語氣：老師寫給家長的信。只寫學生做了什麼、何時做的；不用驚嘆號，不用「菁英、名師、保證」。
 export default {
   cta: '預約諮詢',
+  // 2026-12-11（G4）：內文的聯絡按鈕用 join/ 已有的「先和我們談一次」；導覽列、首頁（首屏與內文）、頁尾連結照舊用 cta
+  talk: '先和我們談一次',
   meta: {
     title: 'GEMS Academy｜台北內湖的學生科學研究孵化中心',
-    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
+    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究：題目自己挑，每一年的紀錄都公開。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單', expand: '展開「%s」選單',
@@ -22,6 +24,10 @@ export default {
         { id: 'research', href: 'research', title: '研究歷程', line: '一個題目從二月做到十一月，怎麼走完。' },
         { id: 'works', href: 'works', title: '研究成果', line: '六年留下來的東西，每一項都打得開。' },
         { id: 'outreach', href: 'outreach', title: '走出實驗室', line: '學生見了誰、教了誰，因此改了什麼。' },
+        { id: 'collaborate', href: 'collaborate', title: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。' },
+        { id: 'teachers', href: 'teachers', title: '給學校老師', line: '學生做的教案、卡牌和故事書，可以直接下載。' },
+        { id: 'safety', href: 'safety', title: '實驗安全與研究倫理', line: '競賽訂的規矩，和歷年隊伍公開寫下的做法。' },
+        { id: 'join', href: 'join', title: '加入研究隊伍', line: '寫給學生：隊伍裡的分工，以及怎麼開始。' },
       ] },
       { href: 'programs', label: '課程' },
       { href: 'news', label: '最新消息' },
@@ -59,7 +65,7 @@ export default {
     p: '研究是重心；實驗、學科競賽與升學考試，我們也一起顧。',
     link: '看全部課程與適合年級',
     rows: [
-      { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到寫成論文投稿。', photo: 'lab-bench-backs', alt: '實驗室裡，穿實驗衣的學生沿著實驗台操作' },
+      { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到把結果寫出來、講出來。', photo: 'lab-bench-backs', alt: '實驗室裡，穿實驗衣的學生沿著實驗台操作' },
       { key: 'lab', name: '實驗課程', line: '進實驗室，先把手上的功夫練穩。', photo: 'lab-student-bench', alt: '實驗台前，一位穿實驗衣的學生戴著手套操作，桌上是燒杯與攪拌器' },
       { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：在一個學科裡走深。', photo: 'class-student-talk', alt: '大教室裡，一位學生站在螢幕前對同學報告' },
       { key: 'tests', name: '升學考試與學科', line: '申請要過的考試，和學校的課內。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
@@ -77,15 +83,18 @@ export default {
     h2: '走出|實驗室',
     p: '學生到田裡向農民請教，也去大學、企業和公共論壇，再回中小學教課。聽人說話，也是研究的一部分。',
     p2: '做過一輪研究，|孩子才知道|自己喜歡的是|做實驗、|寫程式，|還是到田裡|找農民聊。',
+    // 2026-12-11：每張照片下的那個詞連到當年隊伍的公開 wiki（y、url）。網址都實際打開過，頁面裡找得到這張照片的場合：
+    // 2026 human-practices（農民、中興大學研討會、正瀚生技）、2025 human-practices（大稻埕）、2025 education（蘆洲國小）。
+    wiki: '{where}：{y} 年隊伍的公開 wiki（另開視窗）',
     rows: [
       [
-        { photo: 'field-farmer-kneel', where: '田間', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
-        { photo: 'out-nchu-poster', where: '學術界', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明' },
-        { photo: 'out-chbio-showroom', where: '產業界', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
+        { photo: 'field-farmer-kneel', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '田間', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+        { photo: 'out-nchu-poster', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '學術界', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明' },
+        { photo: 'out-chbio-showroom', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '產業界', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
       ],
       [
-        { photo: 'out-forum-dadaocheng-wide', where: '實務界', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
-        { photo: 'out-school-luzhou', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
+        { photo: 'out-forum-dadaocheng-wide', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/human-practices', where: '實務界', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
+        { photo: 'out-school-luzhou', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/education', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
       ],
     ],
   },
@@ -131,11 +140,13 @@ export default {
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
+  // 首屏正下方的一行成績（2026-12-11）。事實同 igem 頁：六年金牌、2024 高中組 Grand Prize、2023–2026 連續四年 Top 10。
+  record: { label: 'iGEM 成績：六面金牌，2024 年高中組 Grand Prize Winner，2023 到 2026 年連續四年 Top 10。看 iGEM 六年', items: ['六面金牌', '2024 高中組 Grand Prize Winner', '2023–2026 連續四年 Top 10'] },
   admit: {
     h2: '學生|錄取的大學',
-    p: '歷年錄取的大學，這裡列出 {n} 所，另有其他學校。不列學生姓名。',
-    link: '看錄取學校與競賽獎狀',
-    wall: 'GEMS 學生歷年錄取的 {n} 所大學的校徽',
+    p: '歷年錄取的大學有 {n} 所列在升學頁，另有其他學校。不列學生姓名。',
+    link: '看全部 {n} 所與競賽獎項',
+    wall: 'GEMS 學生歷年錄取的大學校徽，這裡是其中 {k} 所，全部 {n} 所在升學頁',
   },
   faq: {
     h2: '家長常問的|問題',
@@ -172,7 +183,7 @@ export default {
   // 事實來源：2021–2026 各年隊伍自己寫的公開 wiki（連結在每一年的列）。這一頁只寫 wiki 上寫過的事。
   igem: {
     meta: {
-      title: 'iGEM 2021–2026｜GEMS Academy 的六年',
+      title: 'iGEM 高中組 2021–2026：六個題目，每個做滿一年｜GEMS Academy',
       description: '從 2026 年的作物逆境往回看到 2021 年的維生素 D：GEMS 的學生每年組一支隊伍，挑一個真實問題做一整年，並把全部過程寫成公開的 wiki。六年都拿到金牌，2024 年獲得 Grand Prize Winner。',
     },
     navLabel: 'iGEM',
@@ -301,7 +312,13 @@ export default {
       h2: '2026 回到 2021，|一年一個題目',
       p: '題目都是學生自己挑的。每一年寫三件事：想解決什麼問題、學生做了什麼、拿到什麼成績。',
       jump: '年份',
-      wiki: '看這一年的 wiki',
+      // 每一年底下那一列對外連結。官方成績頁 2026-12-11 逐年用瀏覽器打開確認隊名出現在頁面上；
+      // 2021 年官方隊名是 KCIS_NewTaipei，所以那一年的連結文字把隊名寫出來。
+      links: {
+        wiki: '這一年的 wiki',
+        res: team => team ? `iGEM 官方成績（${team}）` : 'iGEM 官方成績',
+        works: n => `這一年的成品（${n} 件）`,
+      },
       marks: {
         2021: '第一面金牌',
         2022: '第一次拿到單項獎',
@@ -316,8 +333,8 @@ export default {
           { slug: 'igem21-gel', alt: '2021 年隊伍的電泳膠片：菌落 PCR 的結果，多數樣本在同一個位置出現亮帶' },
         ],
         2022: [
-          { slug: 'igem22-stage', ar: 0.8, pos: '50% 70%', alt: '2022 年 Grand Jamboree 的 Plaza 舞台上，四位隊員站在螢幕兩側報告' },
-          { slug: 'igem22-prize', ar: 0.8, pos: '50% 55%', alt: '觀眾席裡，兩位戴口罩的隊員一起拿著 2022 年的獎座' },
+          { slug: 'igem22-stage', alt: '2022 年 Grand Jamboree 的 Plaza 舞台上，四位隊員站在螢幕兩側報告' },
+          { slug: 'igem22-prize', alt: '觀眾席裡，兩位戴口罩的隊員一起拿著 2022 年的獎座' },
         ],
         2023: [
           { slug: 'igem23-professor', alt: '教授站在投影幕前指著珊瑚的圖解，三位隊員背對鏡頭聽' },
@@ -364,10 +381,12 @@ export default {
 
   // ───────────── 諮詢表單（/enquire/） ─────────────
   form: {
-    title: '預約諮詢｜GEMS Academy',
-    description: '三個步驟預約 GEMS Academy 的諮詢：學生背景、想了解的方向、聯絡方式。',
+    title: '預約諮詢：小五到高三的科學研究與課程｜GEMS Academy',
+    description: '三個步驟預約 GEMS Academy（台北內湖）的諮詢：先認識孩子、想了解的方向、聯絡方式。約三分鐘填完。',
     h1: '預約諮詢',
     intro: '三個步驟，約三分鐘。先認識孩子，聯絡您時就能直接談。',
+    // 2026-12-11（升學機構的好做法 G1）：三句都是 faq/ 已有的話（表單不收成績單；還不知道喜歡什麼也沒關係；回覆的是行政同仁）
+    before: { title: '填表之前', items: ['不用準備成績單，表單不收。', '還不知道孩子喜歡什麼也沒關係，我們一起找起點。', '回覆您的是負責排課與聯絡的行政同仁。'] },
     after: { title: '送出之後', steps: ['我們依年級與方向準備。', '和您約一個方便的時間。', '一起談孩子的狀況，再決定要不要開始。'] },
     reach: { title: '直接聯絡', line: '官方 LINE ID', phone: '電話諮詢', address: 'GEMS 地址' },
     privacyLine: '資料只用來回覆這次諮詢與安排說明。',
@@ -380,7 +399,7 @@ export default {
     noscript: '這份表單需要開啟 JavaScript，請開啟後再試。',
     noscriptContact: '也可以直接與我們聯絡：{contact}',
     steps: [
-      { title: '學生背景', next: '下一步：想了解的方向' },
+      { title: '先認識孩子', next: '下一步：想了解的方向' },
       { title: '想了解的方向', next: '下一步：聯絡方式' },
       { title: '聯絡方式', next: '送出預約' },
     ],
@@ -388,7 +407,7 @@ export default {
     grade: { label: '孩子現在的年級', labelStudent: '你現在的年級', error: '請選年級。' },
     // 業主 2026-12-10：學校改成選擇題，同仁就不用再問。前十所是業主列的；其餘是台北、新北、新竹常見的
     // 國際與雙語學校，由我們補上，業主可以增刪。代碼會寫進試算表（ops/apps-script/Code.gs 的 L.school 要同步）。
-    school: { label: '就讀的學校', error: '請選孩子就讀的學校。',
+    school: { label: '就讀的學校', hint: '沒列到的學校也歡迎，選「其他」就好。', error: '請選孩子就讀的學校。',
       groups: [
         { label: '台北・新北', options: [['tas', 'TAS 台北美國學校'], ['tes', 'TES 台北歐洲學校'], ['kcis-xiugang', 'KCIS 康橋・秀岡'], ['kcis-linkou', 'KCIS 康橋・林口'], ['kcis-qingshan', 'KCIS 康橋・青山'], ['aaia', 'AAIA 亞美'], ['dis', 'DIS 道明'], ['fhjh', 'FHJH 復興'], ['wego', 'WEGO 薇閣'], ['tsaihsing', '再興'], ['chingshin', '靜心'], ['lihjen', '立人'], ['kss', '奎山 KSS'], ['gca', 'GCA 恩慈'], ['morrison', 'Morrison 馬禮遜'], ['nanshan', '南山']] },
         { label: '新竹', options: [['kcis-hsinchu', 'KCIS 康橋・新竹'], ['ibsh', 'IBSH 竹科實中雙語部'], ['nehs', 'NEHS 竹科實中'], ['pas', 'PAS 亞太美國學校'], ['his', 'HIS 新竹國際學校'], ['hcas', 'HCAS 新竹縣美國學校']] },

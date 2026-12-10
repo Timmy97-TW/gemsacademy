@@ -30,16 +30,25 @@ const PLAN = {
   ask: { kind: 'side', tiles: [1] },
 };
 
+// 768–1023（直拿的平板）拼貼會變成兩欄，圖比桌機還寬，所以每一條 sizes 在那裡多一個斷點，
+// 不然瀏覽器會照桌機的寬度挑圖，挑到比實際小一半的檔（2026-12-11 巡檢第二批第 3 項）。
 const SIZES = {
-  lead: '(min-width: 1280px) 560px, (min-width: 768px) 42vw, 92vw',
-  third: '(min-width: 1280px) 430px, (min-width: 768px) 31vw, 46vw',
-  quarter: '(min-width: 1280px) 320px, (min-width: 768px) 24vw, 46vw',
+  lead: '(min-width: 1280px) 560px, (min-width: 1024px) 42vw, (min-width: 768px) 90vw, 92vw',
+  third: '(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw',
+  quarter: '(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw',
   strip: '(min-width: 768px) 300px, 240px',
+  // 照片在左的那兩節：一張的那一節（ask）在 1024 以下是整寬，不是半欄；兩張的（bench）左右各一半
+  side1: '(min-width: 1280px) 430px, (min-width: 1024px) 33vw, calc(100vw - 48px)',
+  side2: '(min-width: 1024px) 23vw, 46vw',
 };
 
 const ext = '<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
 
 const tagOf = (t, i) => i.tag ? `<span class="wk-tag wk-tag--${i.tag}">${esc(i.tagText || t.tags[i.tag])}</span>` : '';
+// 每一件成品的固定錨點（/works/#hardware-2026-1）與「有沒有得獎或提名」的標記。
+// 錨點是類別＋年份＋那一年的第幾件，資料順序不動就不會變；igem/、news/、teachers/ 可以連到單一件。
+const anchorOf = (g, i) => `${g.id}-${i.y}-${g.items.filter(x => x.y === i.y).indexOf(i) + 1}`;
+const markOf = (g, i) => ` id="${anchorOf(g, i)}" data-y="${i.y}"${i.tag === 'win' || i.tag === 'nom' ? ' data-aw="1"' : ''}`;
 const kindOf = (t, i) => i.kind ? `<span class="wk-kind">${esc(t.ui[i.kind])}</span>` : '';
 const linkOpen = (i, cls) => `<a class="${cls}" href="${esc(i.url)}" target="_blank" rel="noopener">`;
 const newTab = t => `<span class="wk-sr">${esc(t.ui.newTab)}</span>`;
@@ -51,7 +60,7 @@ function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}
   const raw = slug || g.im[k];
   const shot = raw.endsWith('*');
   const s = shot ? raw.slice(0, -1) : raw;
-  return `<li class="wk-tile${shot ? ' wk-tile--shot' : ''}${cls ? ' ' + cls : ''}" data-y="${i.y}">${linkOpen(i, 'wk-tile__a')}
+  return `<li class="wk-tile${shot ? ' wk-tile--shot' : ''}${cls ? ' ' + cls : ''}"${markOf(g, i)}>${linkOpen(i, 'wk-tile__a')}
             <span class="wk-tile__pic">${img(ctx, s, { alt: '', sizes, lqip: !shot, eager, pos })}</span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
@@ -61,9 +70,9 @@ function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}
 }
 
 // 清單裡的一行：同一個單位，沒有圖。
-function row(ctx, i) {
+function row(ctx, g, i) {
   const t = ctx.t.works;
-  return `<li class="wk-row" data-y="${i.y}">${linkOpen(i, 'wk-row__a')}
+  return `<li class="wk-row"${markOf(g, i)}>${linkOpen(i, 'wk-row__a')}
             <span class="wk-y">${esc(i.y)}</span>
             <span class="wk-row__b"><h3 class="wk-row__h">${esc(i.h3)}</h3>${tagOf(t, i)}${i.p ? `<span class="wk-row__p">${esc(i.p)}</span>` : ''}</span>
             <span class="wk-row__go">${kindOf(t, i)}${ext}</span>${newTab(t)}</a></li>`;
@@ -73,7 +82,7 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
   const rest = g.items.filter((_, k) => !picked.includes(k));
   if (!rest.length) return '';
   const list = `<ul class="wk-rows wk-rows--${cols}">
-          ${rest.map(i => row(ctx, i)).join('\n          ')}
+          ${rest.map(i => row(ctx, g, i)).join('\n          ')}
         </ul>`;
   return fold
     ? `<details class="wk-fold"><summary><span>${esc(ctx.t.works.ui.more(rest.length, g.unit))}</span></summary>${list}</details>`
@@ -102,7 +111,7 @@ const BODY = {
   numbers: (ctx, g) => {
     const t = ctx.t.works;
     return `<ul class="wk-nums">
-        ${g.items.map(i => `<li class="wk-num" data-y="${i.y}">${linkOpen(i, 'wk-num__a')}
+        ${g.items.map(i => `<li class="wk-num"${markOf(g, i)}>${linkOpen(i, 'wk-num__a')}
             <span class="wk-num__n">${i.n}</span>
             <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}</span>
             <h3 class="wk-sr">${esc(i.h3)}</h3>
@@ -117,7 +126,7 @@ const BODY = {
   // 照片在左、清單在右
   side: (ctx, g, p) => `<div class="wk-side wk-side--${p.tiles.length}">
         <ul class="wk-side__tiles">
-          ${p.tiles.map(k => tile(ctx, g, k, { sizes: SIZES.third, pos: p.pos })).join('\n          ')}
+          ${p.tiles.map(k => tile(ctx, g, k, { sizes: p.tiles.length === 1 ? SIZES.side1 : SIZES.side2, pos: p.pos })).join('\n          ')}
         </ul>
         ${rows(ctx, g, p.tiles, { cols: p.tiles.length === 1 ? 2 : 1 })}
       </div>`,
@@ -194,7 +203,7 @@ function map(ctx, groups, count) {
             </tr>`).join('\n            ')}
           </tbody>
         </table>
-        <p class="wk-map__cap"><span class="wk-map__key"><i></i>${esc(t.ui.dot)}</span><span class="wk-map__hint">${esc(t.ui.hint)}</span></p>`;
+        <p class="wk-map__cap"><span class="wk-map__key"><i></i>${esc(t.ui.dot)}</span><span class="wk-map__hint">${esc(t.ui.hint)}</span><button type="button" class="wk-aw" aria-pressed="false" hidden>${esc(t.ui.aw)}</button></p>`;
 }
 
 export function render(ctx) {
@@ -226,9 +235,11 @@ export function render(ctx) {
     </div>
   </section>
 
-  <p class="wk-filter" role="status" hidden data-only="${esc(t.ui.only)}"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">${esc(t.ui.all)}</button></p>
+  <p class="wk-filter" role="status" hidden data-only="${esc(t.ui.only)}" data-only-aw="${esc(t.ui.onlyAw)}" data-only-both="${esc(t.ui.onlyBoth)}"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">${esc(t.ui.all)}</button></p>
 <script>
-/* 點年份只看那一年。沒有這段 script，年份就是普通的欄標題，整頁照常讀。 */
+/* 年份與「只看得獎與提名的」兩個篩選，都寫進網址（/works/?y=2024&aw=1），別人打開那個網址看到同一個畫面。
+   每一件成品有自己的錨點（/works/#hardware-2026-1），從網址進來會自動展開收合的清單並捲過去。
+   沒有這段 script，年份就是普通的欄標題，整頁照常讀。 */
 (function () {
   var root = document.querySelector('.page--works');
   if (!root) return;
@@ -238,38 +249,78 @@ export function render(ctx) {
   var secs = [].slice.call(root.querySelectorAll('.wk-sec'));
   var folds = [].slice.call(root.querySelectorAll('details.wk-fold'));
   var bar = root.querySelector('.wk-filter');
+  var awb = root.querySelector('.wk-aw');
   if (!heads.length || !bar) return;
-  var cur = null, btns = [];
+  var years = heads.map(function (th) { return th.dataset.year; });
+  var cur = null, awOn = false, btns = [];
   heads.forEach(function (th) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'wk-yr'; b.textContent = th.dataset.year;
     b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { set(cur === th.dataset.year ? null : th.dataset.year, true); });
+    b.addEventListener('click', function () { set(cur === th.dataset.year ? null : th.dataset.year, awOn, true); });
     th.textContent = ''; th.appendChild(b); btns.push(b);
   });
   root.classList.add('wk-js');
-  bar.querySelector('button').addEventListener('click', function () { set(null, false); });
-  function set(y, jump) {
-    cur = y;
+  bar.querySelector('button').addEventListener('click', function () { set(null, false, false); });
+  if (awb) { awb.hidden = false; awb.addEventListener('click', function () { set(cur, !awOn, true); }); }
+  function fromUrl() {
+    var sp = new URLSearchParams(location.search);
+    var y = sp.get('y');
+    var m = /^#y([0-9]{4})$/.exec(location.hash);
+    if (!y && m) y = m[1];
+    if (years.indexOf(y) < 0) y = null;
+    return { y: y, aw: sp.get('aw') === '1' };
+  }
+  function toUrl() {
+    var sp = new URLSearchParams(location.search);
+    if (cur) sp.set('y', cur); else sp.delete('y');
+    if (awOn) sp.set('aw', '1'); else sp.delete('aw');
+    var q = sp.toString();
+    var h = /^#y[0-9]{4}$/.test(location.hash) ? '' : location.hash;
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + h);
+  }
+  function set(y, aw, jump) {
+    cur = y; awOn = !!aw;
     var n = 0;
-    items.forEach(function (el) { var on = !y || el.dataset.y === y; el.hidden = !on; if (on) n++; });
+    items.forEach(function (el) {
+      var on = (!y || el.dataset.y === y) && (!awOn || el.dataset.aw === '1');
+      el.hidden = !on; if (on) n++;
+    });
     cells.forEach(function (c) { c.classList.toggle('is-dim', !!y && c.dataset.year !== y); });
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === y)); });
+    if (awb) awb.setAttribute('aria-pressed', String(awOn));
     folds.forEach(function (d) {
-      if (y) { if (!d.hasAttribute('data-was')) d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; }
+      if (y || awOn) { if (!d.hasAttribute('data-was')) d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; }
       else if (d.hasAttribute('data-was')) { d.open = d.getAttribute('data-was') === '1'; d.removeAttribute('data-was'); }
     });
     var first = null;
     secs.forEach(function (s) {
-      var any = !y || !!s.querySelector('[data-y="' + y + '"]');
+      var any = !![].slice.call(s.querySelectorAll('[data-y]')).filter(function (el) { return !el.hidden; }).length;
       s.hidden = !any; if (any && !first) first = s;
     });
-    root.classList.toggle('is-filtered', !!y);
-    bar.hidden = !y;
-    if (y) bar.querySelector('.wk-filter__t').textContent = bar.dataset.only.replace('{y}', y).replace('{n}', n);
-    if (y && jump && first) {
+    root.classList.toggle('is-filtered', !!(y || awOn));
+    bar.hidden = !(y || awOn);
+    if (y || awOn) {
+      var tpl = y && awOn ? bar.dataset.onlyBoth : (awOn ? bar.dataset.onlyAw : bar.dataset.only);
+      bar.querySelector('.wk-filter__t').textContent = tpl.replace('{y}', y || '').replace('{n}', n);
+    }
+    toUrl();
+    if (jump && first) {
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       first.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  var at = fromUrl();
+  if (at.y || at.aw) set(at.y, at.aw, false);
+  /* 單一件成品的錨點：收合的清單先展開，再捲過去。 */
+  var hash = location.hash;
+  if (/^#[a-z]+-[0-9]{4}-[0-9]+$/.test(hash)) {
+    var el = document.getElementById(hash.slice(1));
+    if (el) {
+      var fold = el.closest('details.wk-fold');
+      if (fold) fold.open = true;
+      if (el.hidden) { el.hidden = false; var sec = el.closest('.wk-sec'); if (sec) sec.hidden = false; }
+      el.scrollIntoView({ block: 'center' });
     }
   }
 })();

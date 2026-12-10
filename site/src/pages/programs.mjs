@@ -5,7 +5,9 @@
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
-const HALF = '(min-width:1440px) 520px, (min-width:1024px) 38vw, 100vw';
+// the photograph's column as measured (2026-12-11): 413px at 1024, 541 at 1280, 621–628 from 1440; on a phone and a
+// tablet the page's width less its gutters
+const HALF = '(min-width:1440px) 640px, (min-width:720px) 44vw, calc(100vw - 48px)';
 
 function hero(ctx) {
   const t = ctx.t.programs;
@@ -17,8 +19,14 @@ function hero(ctx) {
         <p class="t-lead">${ph(t.hero.lead)}</p>
       </header>
       <nav class="prog-jump" aria-label="${esc(t.hero.kicker)}">
-        ${t.groups.map((g, i) => `<a href="#${g.id}"><span class="prog-jump__n">${String(i + 1).padStart(2, '0')}</span><span class="prog-jump__t">${esc(g.title)}</span><span class="prog-jump__l">${esc(g.line)}</span></a>`).join('\n        ')}
+        ${t.groups.map(g => `<a href="#${g.id}">${esc(g.title)}</a>`).join('\n        ')}
       </nav>
+      ${t.stages ? `<div class="prog-stages">
+        <h2 class="prog-stages__h">${esc(t.stages.h2)}</h2>
+        <ul class="prog-stages__list">
+          ${t.stages.items.map(s => `<li><p class="prog-stages__k">${esc(s.k)}</p><p>${esc(s.v)}</p><p><a class="link" href="#${s.to}">${esc(s.link)}${arrow}</a></p></li>`).join('\n          ')}
+        </ul>
+      </div>` : ''}
       <p class="prog-hero__foot t-small muted">${esc(t.hero.foot)}</p>
     </div>
   </section>`;
@@ -34,11 +42,10 @@ function group(ctx, g, i) {
     <div class="wrap">
       <div class="grid grid--top prog__grid">
         <div class="span-5 prog__side">
-          <p class="prog__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
           <div class="section-head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
           ${g.facts ? `<dl class="facts prog__facts">${g.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>` : ''}
           ${g.p2 ? `<p class="prog__note">${esc(g.p2)}</p>` : ''}
-          <p class="prog__grades"><span class="offer__g"><span class="sr-only">${esc(t.gradesLabel)} </span>${esc(g.grades)}</span></p>
+          <p class="prog__grades"><span class="offer__g">${t.gradesLabel ? `<span class="sr-only">${esc(t.gradesLabel)} </span>` : ''}${esc(g.grades)}</span></p>
           <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
           ${g.more ? `<p><a class="link" href="${ctx.href(g.more.href)}">${esc(g.more.label)}${arrow}</a></p>` : ''}
         </div>
