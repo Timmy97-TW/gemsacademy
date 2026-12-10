@@ -1,11 +1,19 @@
-// Research (/research/): the menu's fifth item. The three parts of how research is done here — the lab, the
-// field, the portfolio — are the home page's own sections (same copy, same photographs, same ids, so the page
-// CSS written for #lab, #field and #portfolio applies), under a hero of their own and above a doorway to the
-// iGEM record. Only what the owner has given is said (src/content/pages/research.mjs).
-// photographs: every frame is cut to its own photograph's shape (shape() from the manifest)
+// Research (/research/): the menu's fifth item. The page answers one question a parent asks — what does a
+// child actually go through doing research here — by walking one real project, ReLEAF (2026), from the first
+// question to the talk in Paris: five steps, each with what the students did, what they ran into, and what came
+// out of it. Every fact is on that year's own wiki (human-practices, results, jamboree); the copy and the
+// sources are in src/content/pages/research.mjs. The six-year record is not retold here: the dark band near
+// the end is the doorway to /igem/.
+// 2026-12-10: the home page's lab, field and portfolio sections were rendered here word for word; they are
+// gone from this page, so nothing on it repeats the home page. The portfolio (#portfolio) stays on the home
+// page only — a separate session is redesigning it.
+// photographs: backs and hands only, as on the home page; no frame has a recognisable face, and none is of
+// equipment, a bench or a plan on a whiteboard. Each frame is cut to its own photograph's shape.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
-import { lab, field, portfolio } from './home.mjs';
+
+const LEAD = '(min-width:1440px) 640px, (min-width:1024px) 48vw, 100vw';
+const SIDE = '(min-width:1440px) 420px, (min-width:1024px) 31vw, 50vw';
 
 function hero(ctx) {
   const t = ctx.t.research.hero;
@@ -18,10 +26,60 @@ function hero(ctx) {
         <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
         <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
       </div>
-      <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'gel-imager-screen').ar}">
-        ${img(ctx, 'gel-imager-screen', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
+      <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'field-line-walk').ar}">
+        ${img(ctx, 'field-line-walk', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
       </div>
     </div></div>
+  </section>`;
+}
+
+// what the year was, in three figures, and where the facts come from
+function intro(ctx) {
+  const t = ctx.t.research.story;
+  return `<section class="section section--flow rs-intro" id="one-project" aria-labelledby="intro-h">
+    <div class="wrap">
+      <div class="rs-intro__grid">
+        <div class="section-head">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+          <h2 id="intro-h">${ph(t.h2)}</h2>
+          <p>${esc(t.p)}</p>
+        </div>
+        <dl class="facts">
+          ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
+        </dl>
+      </div>
+      <p class="rs-src">${esc(t.src)} <a class="link" href="${esc(t.srcUrl)}" target="_blank" rel="noopener">${esc(t.srcLink)}${arrow}</a></p>
+    </div>
+  </section>`;
+}
+
+// one step of the year: its number, what they did, what they ran into, what came out, then the photographs
+function step(ctx, s, i) {
+  const t = ctx.t.research.story, id = `step-${s.n}`;
+  const ground = [1, 3].includes(i) ? ` plate plate--${i === 1 ? 'mist' : 'sage'}` : '';
+  return `<section class="section section--flow rs-step${ground}" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <header class="rs-step__head">
+        <p class="rs-step__n" aria-hidden="true" lang="en">${esc(s.n)}</p>
+        <div class="rs-step__title">
+          <h2 id="${id}-h">${esc(s.h3)}</h2>
+          <p class="rs-step__span">${esc(s.span)}</p>
+        </div>
+      </header>
+      <div class="rs-step__grid">
+        <div class="rs-step__text">
+          <p><span class="rs-label">${esc(t.labels.did)}</span>${esc(s.did)}</p>
+          <p><span class="rs-label">${esc(t.labels.turn)}</span>${esc(s.turn)}</p>
+        </div>
+        <div class="rs-step__got">
+          <p class="rs-label">${esc(t.labels.got)}</p>
+          <p>${esc(s.got)}</p>
+        </div>
+      </div>
+      <div class="rs-photos rs-photos--${s.photos.length}">
+        ${s.photos.map((p, k) => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: s.photos.length === 3 && k === 0 ? LEAD : SIDE })}</figure>`).join('\n        ')}
+      </div>
+    </div>
   </section>`;
 }
 
@@ -45,17 +103,15 @@ function record(ctx) {
 
 export function render(ctx) {
   const t = ctx.t.research;
-  const main = `<main id="top">
+  const main = `<main id="top" class="page page--research">
   ${hero(ctx)}
 
-  ${lab(ctx)}
+  ${intro(ctx)}
 
-  ${field(ctx)}
-
-  ${portfolio(ctx)}
+  ${t.story.steps.map((s, i) => step(ctx, s, i)).join('\n\n  ')}
 
   ${record(ctx)}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
-  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, moments: ['word-highlight'], scripts: ['js/growth.js'], enter: true, styles: ['pages.css'] });
+  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, enter: true, styles: ['pages.css'] });
 }

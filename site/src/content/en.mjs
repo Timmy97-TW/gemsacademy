@@ -2,14 +2,14 @@
 // except the award names themselves.
 import programs from './pages/programs.mjs';
 
-const cols = programs.en.groups.map(g => ({ id: g.hash ? '' : g.href, href: g.href, hash: g.hash, title: g.title, line: g.line, items: g.items.map(i => ({ label: i.label, grades: i.grades })) }));
+const cols = programs.en.groups.map(g => ({ href: 'programs', hash: g.id, title: g.title, line: g.line }));
 
 export default {
   cta: 'Book a consultation',
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
     title: 'GEMS Academy: a student science research incubator in Neihu, Taipei',
-    description: 'GEMS Academy in Neihu, Taipei: G5–G12 students from different schools do real research in our own biology lab. Three High School awards at iGEM 2026.',
+    description: 'GEMS Academy in Neihu, Taipei: G5–G12 students from different schools do real research in our own biology lab. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu',
@@ -24,7 +24,6 @@ export default {
       { href: 'igem', label: 'iGEM' },
       { href: 'research', label: 'Research' },
       { href: 'news', label: 'News' },
-      { href: 'blog', label: 'Blog' },
     ],
   },
   a11y: { pause: 'Pause the photographs', play: 'Play the photographs' },
@@ -35,20 +34,20 @@ export default {
     lead: 'Students from different schools do real research together in our own biology lab, and present it outside GEMS.',
     alt: 'Three students in lab coats working together with beakers at the lab bench',
     altWide: 'Ten students around the bench running a gel, the steps on the screen',
-    float: { label: 'iGEM competition, Paris 2026', title: 'Three High School awards' },
+    float: { label: 'iGEM 2021–2026', title: 'Six years, six gold medals' },
     stripLabel: 'The lab, the field and the presentations at GEMS',
     strip: [
-      { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
-      { slug: 'pipette-hands', alt: 'A gloved hand with a micropipette putting a sample on a test strip' },
-      { slug: 'lightplate-glow', alt: 'The light plate inside the incubator, its tubes glowing green and red' },
-      { slug: 'incubator-two-backs', alt: 'Two students in lab coats, seen from behind, reaching together for tubes glowing green' },
-      { slug: 'seedling-roots', alt: 'A gloved hand lifting a long-rooted seedling with tweezers' },
+      { slug: 'cabinet-over-shoulder', alt: 'Over a student’s shoulder: gloved hands handling a culture plate with tweezers' },
+      { slug: 'pipette-hands', alt: 'Gloved hands holding a micropipette, spotting a sample onto a test strip' },
+      { slug: 'membrane-tray', alt: 'A student seen from above, head down, gloved hands working on a sample in a red tray' },
+      { slug: 'incubator-two-backs', alt: 'Two students in lab coats seen from behind, reaching together for tubes glowing green' },
+      { slug: 'seedling-roots', alt: 'A gloved hand lifting a seedling with long roots with tweezers' },
       { slug: 'field-line-walk', alt: 'Students in team shirts walking in a line along a field path, seen from behind' },
-      { slug: 'bench-rig-laptop', alt: 'A reactor and wiring the students built on a wooden desk, a laptop showing its readings' },
-      { slug: 'reactor-incubator', alt: 'The bioreactor prototype wired up inside an incubator, a peristaltic pump on top' },
-      { slug: 'bench-tubes', alt: 'A small centrifuge, a row of hand-labelled tubes and a micropipette on the bench' },
-      { slug: 'plates-colonies', alt: 'Two plates of colonies on a black bench, hand-labelled on the lids' },
-      { slug: 'plant-stakes', alt: 'Two hands staking a flowering potted plant' },
+      { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers' },
+      { slug: 'plates-colonies', alt: 'Two culture plates covered in colonies on a black bench, with handwritten marks on the lids' },
+      { slug: 'field-trellis-backs', alt: 'Students in team shirts seen from behind at a bamboo trellis in a field' },
+      { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a part, one reading code on a laptop' },
+      { slug: 'plantlets-hand', alt: 'A hand holding a culture dish of newly sprouted seedlings' },
       { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
     ],
   },
@@ -57,40 +56,55 @@ export default {
     p: 'Research is the centre; we look after lab skills, competitions and tests too.',
     link: 'See every program and its grades',
     rows: [
-      { key: 'research', name: 'Research & projects', line: 'iGEM, Innovation Project, research methods and Data Science, through to journal publication.', photo: 'whiteboard-system', alt: 'A whiteboard covered in system design and research workflow' },
-      { key: 'lab', name: 'Lab courses', line: 'In our own biology lab: learn the methods first.', photo: 'cabinet-over-shoulder', alt: 'Over a student\'s shoulder into the biosafety cabinet: gloved hands working on a plate with tweezers' },
-      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: biology, chemistry, physics, math, humanities, economics, one subject in depth.', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook' },
-      { key: 'tests', name: 'Tests & school subjects', line: 'AP / IB / IGCSE, SAT, TOEFL, IELTS, SSAT, and schoolwork.', photo: 'classroom-lecture', alt: 'Students in class seen from behind, wooden desks and a plant by the window' },
+      { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to a submitted manuscript.', photo: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
+      { key: 'lab', name: 'Lab courses', line: 'Into the lab: get the hands steady first.', photo: 'gel-bluelight', alt: 'A gel under blue light, gloved hands beside it' },
+      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: going deep in one subject.', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook' },
+      { key: 'tests', name: 'Tests & school subjects', line: 'The tests an application asks for, and schoolwork.', photo: 'classroom-lecture', alt: 'Students in class seen from behind, wooden desks and a plant by the window' },
     ],
   },
   lab: {
     h2: 'Our own biology lab in Neihu',
-    p: 'Students from different schools work at the lab bench together, with a mentor beside them.',
+    p: 'Students from grade 5 to grade 12 work at the lab bench together, with a mentor beside them.',
     photos: [
-      { slug: 'cabinet-pipette-back', alt: 'Seen from behind, a student pipetting inside the biosafety cabinet' },
-      { slug: 'notebook-bluelight', alt: 'A student marking a sample over a blue-light box, a full lab notebook in front' },
-      { slug: 'tubing-hands', alt: 'Gloved hands fitting tubing above a measuring cylinder' },
+      { slug: 'cabinet-pipette-back', alt: 'A student seen from behind, adding a sample with a micropipette' },
+      { slug: 'notebook-bluelight', alt: 'A student bent over samples under blue light, a filled lab notebook in the foreground' },
+      { slug: 'tubing-hands', alt: 'Gloved hands connecting tubing above a measuring cylinder' },
     ],
   },
   field: {
-    h2: 'Field research with farmers',
-    p: 'Students walk the fields, sit in a farmer’s kitchen, and visit research and government institutions. Listening is research too.',
+    h2: 'Out of the lab',
+    p: 'Students ask farmers in the field, visit universities, companies and public forums, and go back to schools to teach. Listening is research too.',
     p2: 'After one round, a student knows whether they like the bench, the code, or talking with farmers.',
-    photo: 'field-farmer-kneel',
-    alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her',
+    rows: [
+      [
+        { photo: 'field-farmer-kneel', where: 'In the field', what: 'Asking a farmer', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
+        { photo: 'out-nchu-museum', where: 'Academia', what: 'Chung Hsing University', alt: 'A student seen from behind, looking at animal specimens on display at a university' },
+      ],
+      [
+        { photo: 'out-chbio-showroom', where: 'Industry', what: 'CH Biotech', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom' },
+        { photo: 'out-forum-dadaocheng', where: 'Practice', what: 'Dadaocheng forum', alt: 'A panel talk, the audience seen from behind facing the speaker and screen' },
+        { photo: 'out-school-luzhou', where: 'Teaching', what: 'Luzhou Elementary', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
+      ],
+    ],
   },
+
   proof: {
-    h2: 'Three trophies from Paris, 2026',
-    p: 'iGEM is the international synthetic biology competition that began at MIT. Teams present their work at its Grand Jamboree each year.',
-    ledger: [
-      { date: '2026.09', title: 'Academic symposium', note: 'Research poster, presented to professors' },
-      { date: '2026.11', title: 'iGEM Grand Jamboree, Paris', note: 'Three High School awards', awards: [['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']] },
+    h2: 'Six years of iGEM, six gold medals',
+    p: 'iGEM is the international synthetic biology competition that began at MIT. Teams present their work at its Grand Jamboree each year. GEMS students have entered a team every year since 2021, on a problem they chose themselves.',
+    medal: 'Gold Medal',
+    years: [
+      { y: '2021' },
+      { y: '2022', more: [['Best Model'], ['Best Supporting Entrepreneurship']] },
+      { y: '2023', top: true, more: [['iGEMers Prize']] },
+      { y: '2024', top: true, lead: 'Grand Prize Winner', more: [['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']] },
+      { y: '2025', top: true },
+      { y: '2026', top: true, more: [['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']] },
     ],
     awards: [['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
     verify: 'Check on the official iGEM site',
     photos: [
-      { slug: 'reactor-booth', alt: 'The students’ bioreactor glowing green at their Grand Jamboree booth' },
       { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
+      { slug: 'jam-cheer-backs', alt: 'In the Grand Jamboree audience, students in team shirts standing with their arms raised, seen from behind' },
       { slug: 'jam-audience-blue', alt: 'The Grand Jamboree audience from behind, students in team shirts watching the stage' },
     ],
   },
@@ -139,7 +153,7 @@ export default {
   igem: {
     meta: {
       title: 'iGEM 2021–2026: six years at GEMS Academy',
-      description: 'From crop stress in 2026 back to vitamin D in 2021: GEMS students build a team every year, pick a real problem and work on it for a year, writing all of it up as a public wiki. Three High School awards in 2026.',
+      description: 'From crop stress in 2026 back to vitamin D in 2021: GEMS students build a team every year, pick a real problem and work on it for a year, writing all of it up as a public wiki. A gold medal every year; Grand Prize Winner in 2024.',
     },
     navLabel: 'iGEM',
     hero: {
@@ -161,12 +175,15 @@ export default {
       ],
     },
     qLabel: 'Problem',
+    aLabel: 'Results',
+    nLabel: 'Nominated',
     dLabel: 'What they built',
     now: {
       year: '2026', team: 'GEMS-Taiwan',
+      name: 'ReLEAF: heat and salt stress in crops',
       h2: '2026: ReLEAF',
       q: 'Heat and salt hurt a crop before the damage shows. A small farm is the least able to catch it early, or to pay for a biological product.',
-      d: 'Bacteria under a green-light switch secrete an enzyme that lowers the plant’s stress signal. The bacteria stay inside a hollow-fibre reactor and only the protectant flows out. Sensors in the field and a model decide the dose for the day. The design was rebuilt after visiting farms and holding a public forum.',
+      d: 'Bacteria under a green-light switch secrete several protective proteins that lower the plant’s stress signal. The bacteria stay inside a hollow-fibre reactor and only the protectant flows out. Sensors in the field and a model decide the dose for the day. The design was rebuilt after visiting farms and holding a public forum.',
       tags: ['optogenetic switch', 'ACC deaminase', 'perfusion bioreactor', 'field sensors'],
       link: 'Read the 2026 wiki',
       url: 'https://2026.igem.wiki/gems-taiwan/description',
@@ -177,9 +194,10 @@ export default {
       ],
     },
     awards: {
-      h2: 'Three awards in Paris',
-      p: 'The sixth team took three awards in the High School section of the Grand Jamboree: measurement, hardware, and the one for tying the research to the people it is for.',
-      list: [['Best Measurement', ''], ['Best Hardware', ''], ['Best Integrated Human Practices', '']],
+      h2: 'Gold and the Top 10 in Paris',
+      p: 'The sixth team won a gold medal, made the Top 10, and took three awards in the High School section of the Grand Jamboree: measurement, hardware, and the one for tying the research to the people it is for.',
+      list: [['Gold Medal', ''], ['Top 10', ''], ['Best Measurement', ''], ['Best Hardware', ''], ['Best Integrated Human Practices', '']],
+      noms: ['Best Village Project', 'Best Wiki', 'Best Presentation'],
       date: '2026.11',
       photos: [
         { slug: 'reactor-booth', alt: 'The students’ bioreactor glowing green at their Grand Jamboree booth' },
@@ -199,6 +217,8 @@ export default {
           d: 'Engineered enzymes cut the polyester, three of six faster than the original; cellulases take the cotton.',
           tags: ['PET-degrading enzyme', 'cellulases', 'blended textiles'],
           url: 'https://2025.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal'], ['Top 10']],
+          noms: ['Best Village Project', 'Best Wiki', 'Best Education', 'Best Model', 'Best Measurement'],
         },
         {
           year: '2024', team: 'GEMS-Taiwan', name: 'The dengue mosquito',
@@ -206,6 +226,8 @@ export default {
           d: 'Aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant, a sticky egg trap.',
           tags: ['larvicidal proteins', 'beetroot-peel attractant', 'sticky ovitrap'],
           url: 'https://2024.igem.wiki/gems-taiwan/',
+          awards: [['Grand Prize Winner'], ['Finalist'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
+          noms: ['Best Presentation', 'Best Education', 'Best Model'],
         },
         {
           year: '2023', team: 'GEMS-Taiwan', name: 'Probiotics for coral',
@@ -213,6 +235,7 @@ export default {
           d: 'A biofilm glues the probiotics into the coral’s mucus, times itself out, and an underwater sprayer delivers them.',
           tags: ['coral probiotics', 'biofilm', 'kill switch', 'underwater hardware'],
           url: 'https://2023.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal'], ['Top 10'], ['iGEMers Prize']],
         },
         {
           year: '2022', team: 'GEMS-Taiwan', name: 'Fusarium wilt in bananas',
@@ -220,15 +243,77 @@ export default {
           d: 'Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.',
           tags: ['Bacillus subtilis', 'chitinase', 'root-zone switch'],
           url: 'https://2022.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal'], ['Best Supporting Entrepreneurship'], ['Best Model']],
+          noms: ['Safety and Security Award', 'Best Wiki', 'Best Education'],
         },
         {
           year: '2021', team: 'KCIS_NewTaipei', name: 'Taking up vitamin D',
-          q: 'Vitamin D deficiency is worldwide; supplements work only if taken.',
-          d: 'Probiotics make butyrate, which raises a cell’s vitamin D receptors, so the body uses the vitamin D it has.',
-          tags: ['probiotics', 'butyrate', 'vitamin D receptor'],
+          q: 'More than a billion people are short of vitamin D, and a supplement only works while it is taken. The pandemic kept people indoors: the team’s own survey drew 1,355 replies in twelve days, 1,055 of them from people who had never watched their intake.',
+          d: 'Probiotics engineered to make butyrate, which raises a cell’s vitamin D receptors so the body uses the vitamin D it already has, then put into fermented food under the name D-licious. At the bench a gradient PCR fixed the annealing temperature and SDS-PAGE confirmed the protein in two induced colonies. With schools closed, the talks moved online in three versions: advanced, general and Chinese.',
+          tags: ['probiotics', 'butyrate', 'vitamin D receptor', 'fermented food'],
           url: 'https://2021.igem.org/Team:KCIS_NewTaipei/Description',
+          awards: [['Gold Medal']],
         },
       ],
+    },
+    // 2026-12-10 redesign: the six years in order, each with photographs, the problem, the results and its wiki.
+    story: {
+      kicker: 'GEMS Academy, 2021–2026',
+      h1: 'Six years of iGEM, six problems',
+      lead: 'Each year a team of students picks one problem they care about and works on it for a year. Every team has won a gold medal. The 2024 team won the High School Grand Prize, and the team has been in the Top 10 four years running since 2023.',
+      tiles: [
+        { n: '6', k: 'gold medals', v: 'Every year, 2021–2026' },
+        { n: 'Grand Prize', k: 'Winner', v: '2024, High School' },
+        { n: 'Top 10', k: 'four years running', v: '2023–2026' },
+      ],
+      heroPhoto: { slug: 'igem26-group-prizes', alt: 'The whole team holding their trophies in the venue after the 2026 awards ceremony in Paris' },
+      h2: 'From 2026 back to 2021, one problem a year',
+      p: 'The students picked every one of these. Each year below says what the problem was, what the students did, and what the team won.',
+      jump: 'Years',
+      wiki: 'Read this year’s wiki',
+      marks: {
+        2021: 'The first gold medal',
+        2022: 'The first special prizes',
+        2023: 'The first Top 10',
+        2024: 'Grand Prize Winner',
+        2025: 'Top 10 for the third year running',
+        2026: 'Gold, Top 10 and three special prizes',
+      },
+      photos: {
+        2021: [
+          { slug: 'igem21-gel', alt: 'A gel from the 2021 team: a colony PCR result, with most samples showing a band at the same position' },
+          { slug: 'igem21-class-talk', alt: 'A 2021 team member at the front of a classroom, presenting vitamin D deficiency to students at their desks' },
+        ],
+        2022: [
+          { slug: 'igem22-class-talk', alt: 'Two team members at the front of a classroom, presenting Fusarium wilt to students' },
+          { slug: 'igem22-park-survey', alt: 'In a park, two team members standing with a heart-shaped board, the person they are surveying seated on a bench with her back to the camera' },
+          { slug: 'igem22-tbri-visit', alt: 'Team members standing together on the grounds of the banana research institute they visited' },
+        ],
+        2023: [
+          { slug: 'igem23-beach-cleanup', alt: 'After a beach cleanup, the volunteers standing on the sand with the bags of rubbish they collected' },
+          { slug: 'igem23-expert-screen', alt: 'Two team members and an interviewee at a projector screen, pointing at a diagram of coral' },
+          { slug: 'igem23-workshop', alt: 'Students at a summer camp working in groups around long tables' },
+        ],
+        2024: [
+          { slug: 'igem24-grand-prize', alt: 'The 2024 Grand Jamboree stage: the screen reads Grand Prize, High School, Winner GEMS-Taiwan, with the whole team on stage' },
+          { slug: 'igem24-class-talk', alt: 'Two team members at the front of a junior high classroom introducing synthetic biology, the pupils seen from behind' },
+          { slug: 'igem24-stage-talk', alt: 'The 2024 Grand Jamboree stage: the team presenting their oviposition results to a full hall' },
+          { slug: 'igem24-stage-cheer', alt: 'The 2024 Grand Jamboree stage: the whole team with their arms in the air' },
+        ],
+        2025: [
+          { slug: 'igem25-recycler', alt: 'Team members at a recycling plant, a hill of used clothes behind them' },
+          { slug: 'igem25-booth', alt: 'Team members at a market stall, explaining a board to visitors' },
+          { slug: 'igem25-school-class', alt: 'A wide view of a primary school classroom: team members teaching beside the screen at the front, the pupils at their desks seen from behind' },
+        ],
+        2026: [
+          { slug: 'jam-winners-screen', pos: '18% 50%', alt: 'On stage in Paris, the screen reading Best Integrated Human Practices, High School, GEMS-Taiwan, with the team lined up below it' },
+          { slug: 'igem26-reveal', alt: 'In the audience at the awards ceremony, students jumping up as the team is named' },
+          { slug: 'igem26-booth-crowd', alt: 'A crowd around the screen at the ReLEAF booth in Paris' },
+          { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside' },
+          { slug: 'bench-rig-laptop', alt: 'A reactor and wiring the students built on a wooden desk, a laptop showing its readings' },
+          { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
+        ],
+      },
     },
     shape: {
       h2: 'How a year goes',
@@ -309,7 +394,7 @@ export default {
       h1: 'GEMS Clubs, for the ones who go deep in one subject',
       foot: 'G5–G12, Neihu, Taipei, nearly ten years of teaching',
       lead: 'Some children are taken with one subject in particular. GEMS Clubs is for them: go deep in that subject, then compete once at an international level.',
-      alt: 'Three students from behind, practising answers at the wall screen, a teacher beside them',
+      alt: 'The Grand Jamboree audience from behind, students in team shirts watching the stage',
     },
     what: {
       h2: 'One subject, a small group',
@@ -327,7 +412,7 @@ export default {
       chapters: [
         { n: '01', h3: 'Fill the holes first', p: 'Whatever the course expects, first. A hole left in it stops them later.', photo: 'notebook-page', alt: 'A hand writing on in a squared notebook that is already full' },
         { n: '02', h3: 'Past the textbook', p: 'The original papers, the hard problems; when something will not go in, they stop and read until it does.', photo: 'study-alone', alt: 'A student seen from behind, alone in the classroom in front of a full whiteboard' },
-        { n: '03', h3: 'Explain it to someone', p: 'Knowing it and saying it clearly are two things. One attempt shows what is still empty.', photo: 'poster-backs', alt: 'Three students from behind at a poster, one pointing at a chart' },
+        { n: '03', h3: 'Explain it to someone', p: 'Knowing it and saying it clearly are two things. One attempt shows what is still empty.', photo: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
         { n: '04', h3: 'Compete', p: 'They go and compete once. What they bring back is written into their own record.', photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front' },
       ],
     },

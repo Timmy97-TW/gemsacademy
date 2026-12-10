@@ -1457,5 +1457,401 @@
   "desc": "GEMS Data Science Program 的英文簡介單張：The Language of the Future（直幅）",
   "color": "rgb(248,248,248)",
   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUABoAPulop065pqOiN/qoAzAdCWUAy6RXeGbXkf/bwAD+88bHz1tAB6UK591fDxzArf19NQZyLD57ef//9xfc/WWlweQVlMyVF7Uo0glGvJ//+ctwEWMAAAA="
+ },
+ "igem22-class-talk": {
+  "w": 1478,
+  "h": 1108,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2022 兩位隊員在教室講台前向學生介紹香蕉黃葉病（來源：2022 wiki）",
+  "color": "rgb(200,184,168)",
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJQBbZA9i4fX+f36Yit3AA/ldyvwXFm+th46V3tKWUt8SpC3CRlsj79ATTHQn/ubX7fascPYZd+TKek63zFaAA"
+ },
+ "igem22-street-survey": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2022 隊員在公園拿著心形問卷板向路人說明（來源：2022 wiki）",
+  "color": "rgb(8,24,56)",
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoUAA8APwFwrk+rJqQiMAgBYCAJQBOgAvXX1uA+TeAA/FmjA9ovSRBS/VaPKU0+357oswKqtANX4wJ0swfwgksniSeOPW/B1d27awh9LEVYxoAA"
+ },
+ "igem23-beach-cleanup": {
+  "w": 1671,
+  "h": 1139,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "2023 沙崙海灘淨灘後，參加者在沙灘上與一袋袋垃圾合影（來源：2023 wiki）",
+  "color": "rgb(152,136,120)",
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoUAA4APwForE6rJaQiMAgBYCAJZACdABX9LldoGVM94AD8Uvg9rYgWTGOEAYbymCrUcbhQzbPBXJVzw0hundn8AAA="
+ },
+ "igem23-expert-screen": {
+  "w": 1372,
+  "h": 1018,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2023 兩位隊員與一位受訪者站在投影幕前討論珊瑚圖解（來源：2023 wiki）",
+  "color": "rgb(184,168,136)",
+  "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA8APwForE6rJaQiMAgBYCAJQBUeg81shNo9zKyDgAD90U6LyQlYurB7VTconFrPzh4NDo81rWT4mBT9j/NvInISX0m0ivwAAA=="
+ },
+ "igem23-workshop": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2023 夏令營教室裡，學生分組坐在長桌前討論（來源：2023 wiki）",
+  "color": "rgb(152,152,152)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoUAA8APwFwrk+rJqQiMAgBYCAJZQAAKT9d+76o6AAA/c6FP38I9Mem0X2H42S4NndSFKu0yTRxk6SaqRBQ1VSZ++94hyfEAAA="
+ },
+ "igem24-grand-prize": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 Grand Jamboree 舞台，螢幕顯示 Grand Prize, High School Winner: GEMS-Taiwan，全隊在台上合影（本機照片池）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAwCdASoUAA0APwFusFArJqSisAgBYCAJZwDG9CHfLhMjEQI/BFvgAP7s0/FqaM04GmtpOsq68nZVimalWJ8AAAA="
+ },
+ "igem24-dna-model": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 隊員與視障學校學生一起用手摸 DNA 模型（來源：2024 wiki）",
+  "color": "rgb(216,200,168)",
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoUAA8APwFsrU8rJiQiMAgBYCAJZACdMoADKbgzF5On8rr4AP4CEHj3UtvkpQkvJc7Zr3lrexfR+XD8RFBirU9VFkqYxBGtyh3vwa4A8Bqq+KdpBvpYAA=="
+ },
+ "igem24-trap-fold": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 兩位國中生動手摺紙製誘捕器（來源：2024 wiki）",
+  "color": "rgb(248,248,248)",
+  "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoUAA8APwFqrE6rJiQiMAgBYCAJZgCdMoABVZ3UtlnM0AD+x09XsQzQDoA7HmWJdKSNFUemuhweAG7LbdWQ/CmCqFdAqBSiAkYoi0VyvTZQQ+34AAA="
+ },
+ "igem25-recycler": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2025 隊員站在回收廠堆成小山的舊衣前（來源：2025 wiki）",
+  "color": "rgb(120,104,88)",
+  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJYwC06BtrIKnxZZ+QBOAA+t7y89foZT+yBDzJ0XRMbYCs8atEyTdzJhjM6gAA"
+ },
+ "igem25-booth": {
+  "w": 1742,
+  "h": 1308,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "2025 隊員在市集攤位向民眾解說看板（來源：2025 wiki）",
+  "color": "rgb(56,56,40)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAA8APwFIu1grIqckmAFgIAliALOAIcTJCdZbuvdvPQAA/s2xuUIHotZ1N8F2YvaRQMnEk3X01PgK2k4sQ9EygVfxAAAA"
+ },
+ "igem25-kids-textile": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "2025 隊員在國小教室帶學生處理布料（來源：2025 wiki）",
+  "color": "rgb(40,40,40)",
+  "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoUAA8APwFqrU8rJiQiMAgBYCAJQBdgAucYwOuCADijgADh5VwhiRVwxGCnnAa7tbWH4JYlm6cdEfUTWk83MNQ76dTNvxj879U99Pi1sPRPxChdOVptNgAA"
+ },
+ "igem26-hardware-stage": {
+  "w": 2000,
+  "h": 1333,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 巴黎頒獎台，Best Hardware 得獎螢幕下隊員舉起獎座（來源：2026 wiki Jamboree 頁）",
+  "color": "rgb(8,8,24)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJYgCdMoAC+P5Bcl4eLQgAAP7u3l1/Ls1PmClAgDa9Fij+Z2ciXPoh0n08Bcgq9w6fNgoAAAA="
+ },
+ "igem26-group-prizes": {
+  "w": 2000,
+  "h": 1333,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 頒獎後全隊在會場與獎座合影（來源：2026 wiki Jamboree 頁）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwBACdASoUAA0APwForE6rJaQiMAgBYCAJYgCsAB4auOasAs5O+7hRsgAA/nhwwXT3geGQ+GRZcLv0/2eeV1doi7qFfE8u9FsnStR0XHlLGgAA"
+ },
+ "igem26-booth-crowd": {
+  "w": 1477,
+  "h": 1108,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2026 巴黎會場，人群圍著 ReLEAF 攤位的螢幕（來源：2026 wiki Jamboree 頁）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoUAA8ALsGAwGAjqysrCwDASxgF2AIcohQNFR5mEgAA/vFNHs1i7y1Dvy6xkiEHskJjWn4GYpQTnnUs3I4M3Lv0d7tkpUYA"
+ },
+ "igem26-reveal": {
+  "w": 2000,
+  "h": 1333,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 頒獎典禮觀眾席，聽到隊名的學生跳起來（來源：2026 wiki Jamboree 頁）",
+  "color": "rgb(8,8,24)",
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoUAA0APwFqrk8rJiQiMAgBYCAJYwC7ABoiQpqka/QhZRUAAP7cYQR2Gnexq0Lw52DgrVTcEjcOFu9etB22eUHpZljNiJbeDcnKEniWtphEmwAA"
+ },
+ "igem22-tbri-visit": {
+  "w": 1999,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "2022 隊員參訪香蕉研究所，一行人在園區草地上合影（來源：2022 wiki）",
+  "color": "rgb(216,216,216)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUAA8APwFsrU8rJiQiMAgBYCAJYgC/V8ACygkodE5sKAtg1zTgAO/c/noeMjvVnajATky+Yc1F/n2x1eeDZuWI05QB7U4YDIuzMogA"
+ },
+ "igem24-class-talk": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 兩位隊員在國中教室講台前介紹合成生物學，台下學生背對鏡頭（來源：2024 wiki）",
+  "color": "rgb(184,168,152)",
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA8APwFqrk6rJiQiMAgBYCAJZQC7AB5WEgYhVM2vAAD+jrovHkfYwq+T9yaaHC2FsjxQQUACYVORZdQY/ABsuRn2tVXxxTMOQitRgAA="
+ },
+ "igem21-gel": {
+  "w": 1350,
+  "h": 800,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2021 隊伍的電泳膠片：菌落 PCR 結果，多數樣本在同一位置出現亮帶（來源：2021 wiki Engineering 頁 Figure 6）",
+  "color": "rgb(184,136,24)",
+  "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4WAoAAAAQAAAAEwAACwAAQUxQSD4AAAANYBvZtpLvEn7ca6VThvBX4JLxIvKImID7GhT67uyzco6gKRhGCKDWJAhG0NrQL/raGgBjanMGMf66BCFCA1ZQOCBQAAAA8AMAnQEqFAAMAD8Baq5PKyYkIjAIAWAgCWgAsRtcgdHKvO599uUlGAD+SDQn7tUGmB4VN8RVnX4ruBPgu2Q2IfiGbJO1COjtFVFDLs9gAAA="
+ },
+ "fb-igem22-trophy": {
+  "w": 960,
+  "h": 998,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "desc": "2022 Grand Jamboree 的玻璃獎座，刻著 Best Supporting Entrepreneurship, High School（來源：粉專 2023-02-04 貼文）",
+  "color": "rgb(88,88,72)",
+  "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUABUAPwFysVIrJqSiqAqpYCAJYwCdAA9NTmKupm0Rn4gwv4TIMgAA/jCw6F2uNzfcidjgtY0wMw/8gapK9t21LtbnulUJXxorHXXYsw2h67DKOAA="
+ },
+ "out-nchu-museum": {
+  "w": 2366,
+  "h": 2949,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026-08-06 中興大學：教授帶學生看生命科學院的標本陳列，學生背影",
+  "color": "rgb(200,184,168)",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBQCdASoUABkAPwFqsFGrJSSisBgIAWAgCWMArhwQ6/hvdSCF4ZyeN/Ak6eQXKK8uYAD92R2OmlSQ691BfME6e+Zfj9ypfsqby/tmw6pnKujUR2gM3KWwaZnJbfsGuUZGu2B5gZtd5owkPF8cDh17bZxAAA=="
+ },
+ "out-chbio-showroom": {
+  "w": 2174,
+  "h": 1812,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026 參訪正瀚生技：兩位學生的背影看展示區",
+  "color": "rgb(184,168,152)",
+  "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoUABEAPvlsrk6qpqSiMBgMAVAfCWU3AAAAtpVvkfu6KYeOctt1rd8MAAD0Ux+fq9MK/GKzZuaxu805UnFxCAWnqhshIFlfuaPIZZFG9bK2ngiVVHfZAAAA"
+ },
+ "out-forum-dadaocheng": {
+  "w": 1600,
+  "h": 1113,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "2025 大稻埕永續活動的座談會，聽眾背影",
+  "color": "rgb(56,24,24)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA4APwFqrE6rJiQiMAgBYCAJYwCdAB6G48uj9DoTYjQA/sA1Kh9SWjvCtZfhlyXBLWS/cjf5HDSUyqsUqROGSUAAAA=="
+ },
+ "out-school-luzhou": {
+  "w": 1574,
+  "h": 1180,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2025 蘆洲國小：隊員在教室前面講解，小學生背影",
+  "color": "rgb(104,104,104)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJQBhQAbMJdlHeImdcgAD502HeJdVlyp7eUSV4YK5mHfDyANiv6U3l0YeHdxbRjsgAAA=="
+ },
+ "igem21-class-talk": {
+  "w": 512,
+  "h": 384,
+  "widths": [
+   480
+  ],
+  "fallback": 480,
+  "desc": "2021 隊員在教室前面用投影片介紹維生素 D 不足，學生坐在桌前聽（來源：2021 wiki Education 頁）",
+  "color": "rgb(152,152,136)",
+  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQCdACHc25zfijBqoFwA3BqEoeri6f8KoKTZTC1V87nHkORB8NkR5VAAAA=="
+ },
+ "igem24-stage-talk": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 Grand Jamboree 舞台上，隊伍對滿場觀眾報告，螢幕是產卵實驗的結果（來源：2024 wiki Awards 頁）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoUAA0APwFsrU8rJiQiMAgBYCAJQBWAA8K93YIKXWbEKEAA/uWmZb3FkblSr6S5eQB9H+qxsQ45Z6/BpBkrOTfozGPU0lYstMLgr5bgAAA="
+ },
+ "igem24-stage-cheer": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024 Grand Jamboree 舞台上，全隊高舉雙手歡呼（來源：2024 wiki Awards 頁）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA0APwFsrU8rJiQiMAgBYCAJQA77wIroWuvD2/Q3n7AA/uYBTCzdKfTdIx/PuRVXuij1WsUAGVscXwScGIp2AAAAAA=="
+ },
+ "igem22-park-survey": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2022 公園裡的問卷：兩位隊員拿著心形看板站著說明，受訪的長者坐在長椅上背對鏡頭（來源：2022 wiki Human Practices 頁）",
+  "color": "rgb(248,248,248)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJZQCdABXm+bFBqQmooAD+kaAp1+LvSfI+/4u7anfqHnngRvnuIpngHt3PfTsI+jki3GDlAshz/XAA"
+ },
+ "igem25-school-class": {
+  "w": 1574,
+  "h": 1180,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "2025 國小教室的廣角：隊員站在前面的螢幕旁，穿黃色制服的學童坐在座位上背對鏡頭（來源：2025 wiki Education 頁）",
+  "color": "rgb(104,104,104)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAA8APwFsrE6rJiQiMAgBYCAJYgDCgA2YS7KOuuVGYAAA+dNh3iXVZcqe3lElfVIDFJ14O7v0/cFAUUv4vRlH5ZeXIj9GAAA="
  }
 }

@@ -145,3 +145,318 @@ main > .section .prog__side .section-head { display: grid; grid-template-columns
 main .section.team-hero { padding-bottom: 0; }
 main .team-hero .page-head { margin-bottom: 0; }
 main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
+.archive__prize { margin-top: var(--s-1); font-size: var(--t-small); line-height: 1.6; }
+@media (max-width: 639px) { .archive > li { grid-template-columns: 4.5em minmax(0, 1fr); row-gap: var(--s-2); } .archive > li > .link { grid-column: 2; justify-self: start; } }
+
+/* ------------------------------------------------------------------ 2026-12-10 — iGEM (/igem/): six years, 2021 to 2026.
+   Results first as large tiles, the year set very large, then chapters that are mostly photographs: one lead
+   frame with a stack beside it, close-set and rounded, no captions. One dark band, for 2024. */
+.ig-fig { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); background: var(--surface, #eee); aspect-ratio: var(--ar, 4 / 3); }
+.ig-fig > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ig-label { display: inline-block; margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+
+main > .section.section--flow.ig-hero { padding-bottom: var(--s-8); }
+.ig-hero > .wrap { position: relative; }
+.ig-ghost { position: absolute; inset: -0.16em 0 auto 0; margin: 0; z-index: 0; text-align: right; font: var(--display-weight) clamp(72px, 15.5vw, 232px)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in oklab, var(--ink) 7%, var(--bg)); pointer-events: none; user-select: none; }
+.ig-ghost > span { margin-inline: -0.04em; }
+.ig-hero__text { position: relative; z-index: 1; display: grid; gap: var(--s-5); max-width: 46rem; padding-top: clamp(48px, 9vw, 136px); }
+.ig-hero__text h1 { font-size: var(--t-h1); line-height: 1.08; }
+html:lang(zh) .ig-hero__text h1 { line-height: 1.25; }
+.ig-hero__lead { margin: 0; max-width: 36em; font-size: var(--t-card, 18px); line-height: 1.75; color: var(--muted); }
+.ig-tiles { position: relative; z-index: 1; list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ig-tile { display: grid; gap: var(--s-2); align-content: space-between; min-height: 148px; padding: var(--s-5) var(--s-5) var(--s-4); border-radius: var(--r-lg, 20px); background: var(--g-mist, #eef2f2); }
+.ig-tile__n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); font: var(--display-weight) clamp(34px, 2.6vw + 18px, 60px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+.ig-tile__n > small { font: 400 var(--t-card, 18px)/1.4 var(--font-text); letter-spacing: 0; }
+.ig-tile__v { margin: 0; font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ig-hero__photo { margin-top: 14px; }
+
+main > .section.section--flow.ig-what { padding-block: var(--s-9); }
+.ig-what__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+.ig-what__grid > .section-head { grid-column: 1 / span 5; }
+.ig-what__grid > .facts { grid-column: 7 / -1; }
+main > .section .ig-what__grid > .section-head { margin-bottom: 0; }
+
+main > .section.section--flow.ig-intro { padding-top: var(--s-9); padding-bottom: var(--s-6); }
+.ig-jump { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
+.ig-jump > a { display: grid; gap: var(--s-1); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--ink); color: inherit; text-decoration: none; }
+.ig-jump span { font: var(--display-weight) var(--t-h3, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.ig-jump small { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .ig-jump > a:hover span { color: var(--action); } }
+
+main > .section.section--flow.ig-year { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
+main > .section.section--flow.ig-year--night { padding-block: var(--s-10, 128px); margin-block: var(--s-6); }
+.ig-year__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-7); }
+.ig-year__no { grid-column: 1 / span 6; margin: 0 0 -0.08em -0.04em; font: var(--display-weight) clamp(88px, 13vw, 200px)/.86 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 14%, var(--bg)); }
+.ig-year--night .ig-year__no { color: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+.ig-year__title { grid-column: 7 / -1; display: grid; gap: var(--s-2); }
+.ig-year__mark { margin: 0; font: 400 13px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.ig-year__title h2 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .ig-year__title h2 { line-height: 1.3; }
+.ig-year__team { margin: 0; font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.ig-year__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.ig-year__text { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+.ig-year__text > p { margin: 0; max-width: 34em; font-size: var(--t-card, 18px); line-height: 1.8; }
+html:lang(en) .ig-year__text > p { line-height: 1.6; }
+.ig-year__text .ig-label { display: block; margin: 0 0 var(--s-1); }
+.ig-year__result { grid-column: 7 / -1; display: grid; gap: var(--s-3); align-content: start; }
+.ig-year__result > .ig-label { margin: 0; }
+.ig-awards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ig-awards > li { padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font: var(--display-weight) var(--t-card, 18px)/1.3 var(--font-display); letter-spacing: -0.01em; }
+.ig-awards > li.is-top { background: var(--ink); color: var(--bg); box-shadow: none; }
+/* a nomination is one step quieter than an award: small, grey, run on one line */
+.ig-noms { margin: 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.ig-year__link { margin: var(--s-2) 0 0; }
+.ig-photos { display: grid; gap: 14px; margin-top: var(--s-7); }
+.ig-prow { display: grid; gap: 14px; }
+.ig-prow--lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.ig-prow--lead > .ig-fig { aspect-ratio: 4 / 3; }
+.ig-prow--lead > .ig-fig:first-child { grid-row: 1 / span 2; aspect-ratio: auto; }
+.ig-prow--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ig-prow--row > .ig-fig { aspect-ratio: 4 / 3; }
+.ig-prow--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.ig-prow--wide > .ig-fig { aspect-ratio: var(--ar, 16 / 9); }
+/* 2026-12-10：年份只有兩張照片時（2021），大的在左、小的在右，兩張等高 */
+.ig-prow--pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ig-prow--pair > .ig-fig { aspect-ratio: 3 / 2; }
+/* 中文版的獎項：英文原名在上，中譯在下一行；提名維持小字一列 */
+.ig-awards > li { display: grid; gap: 2px; text-align: left; }
+.ig-awards__zh { font: 400 13px/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
+.ig-awards > li.is-top .ig-awards__zh { color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+.ig-nom__sep { margin: 0 var(--s-2); opacity: .6; }
+
+@media (max-width: 1023px) {
+  .ig-what__grid > .section-head, .ig-what__grid > .facts { grid-column: 1 / -1; }
+  .ig-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-5); }
+  .ig-year__head { align-items: start; row-gap: var(--s-3); margin-bottom: var(--s-6); }
+  .ig-year__no, .ig-year__title, .ig-year__text, .ig-year__result { grid-column: 1 / -1; }
+  main > .section.section--flow.ig-year { padding-block: var(--s-8); }
+  main > .section.section--flow.ig-year--night { padding-block: var(--s-9); }
+}
+@media (max-width: 767px) {
+  .ig-tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ig-tile { min-height: 0; grid-template-columns: minmax(0, 1fr); padding: var(--s-4) var(--s-5); }
+  .ig-hero__photo, .ig-photos, .ig-prow { gap: 10px; }
+  .ig-hero__photo { margin-top: 10px; }
+  .ig-fig { border-radius: var(--r-md, 14px); }
+  .ig-photos { margin-top: var(--s-6); }
+  .ig-prow--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-prow--lead > .ig-fig:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .ig-prow--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-prow--row > .ig-fig:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .ig-prow--wide { grid-template-columns: minmax(0, 1fr); }
+  .ig-prow--pair { grid-template-columns: minmax(0, 1fr); }
+  .ig-awards > li { font-size: 16px; padding: 6px 12px; }
+  .ig-year__text > p { font-size: var(--t-body); }
+}
+
+/* QA 2026-12-10 #10：/research/ 手機與平板上，#record 照內容高度，不再撐滿一個畫面，
+   和下面同為深色底的結尾段之間不留大片空白 */
+@media (max-width: 1023px) {
+  main > section#record { min-height: 0; }
+}
+
+/* 最新消息 2026-12-10：條目按年份分組。年份是 h2，條目標題降為 h3（樣式同原本的 .news__body h2）；沒有照片的條目只有文字欄 */
+.news__year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; margin-top: var(--s-9); padding-bottom: var(--s-5); }
+.page-head + .news__year { margin-top: 0; }
+.news__body h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; letter-spacing: var(--display-tracking); }
+html:lang(zh) .news__body h3 { line-height: 1.4; }
+
+/* 2026-12-10 — Programs: four groups only (ops/qa-1210/設備與課程稽核.md T1). Each group is its words and grades
+   beside one photograph; the list of offerings and the Data Science feature are gone. */
+.prog__grades { margin: 0; }
+.prog__media { margin: 0; align-self: start; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 520px; }
+.prog__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) {
+  .prog__media { grid-column: 1 / -1; margin-top: var(--s-6); max-height: 360px; }
+}
+
+/* ------------------------------------------------------------------ 2026-12-10 — 研究（/research/）：一個題目五個步驟。
+   步驟編號很大、很淡，標題在它旁邊；左邊是「他們做的／遇到什麼」，右邊是結果；照片在下面成列。
+   深淺底色交錯（第二步 mist、第四步 sage），結尾是連到 /igem/ 的深色帶。 */
+.rs-fig { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); background: var(--surface, #eee); aspect-ratio: var(--ar, 4 / 3); }
+.rs-fig > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.rs-label { display: block; margin: 0 0 var(--s-1); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+
+main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom: var(--s-7); }
+.rs-intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+.rs-intro__grid > .section-head { grid-column: 1 / span 6; }
+.rs-intro__grid > .facts { grid-column: 8 / -1; }
+main > .section .rs-intro__grid > .section-head { margin-bottom: 0; }
+.rs-intro__grid .section-head h2 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .rs-intro__grid .section-head h2 { line-height: 1.3; }
+.rs-src { margin: var(--s-7) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.rs-src .link { color: var(--ink); }
+
+main > .section.section--flow.rs-step { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
+.rs-step__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-6); }
+.rs-step__n { grid-column: 1 / span 3; margin: 0 0 -0.06em -0.03em; font: var(--display-weight) clamp(64px, 9vw, 136px)/.86 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 14%, var(--bg)); }
+.rs-step__title { grid-column: 4 / -1; display: grid; gap: var(--s-2); }
+.rs-step__title h2 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .rs-step__title h2 { line-height: 1.3; }
+.rs-step__span { margin: 0; font: 400 13px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.rs-step__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.rs-step__text { grid-column: 1 / span 7; display: grid; gap: var(--s-5); }
+.rs-step__text > p { margin: 0; max-width: 36em; font-size: var(--t-card, 18px); line-height: 1.8; }
+html:lang(en) .rs-step__text > p { line-height: 1.65; }
+.rs-step__got { grid-column: 9 / -1; display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); border-radius: var(--r-lg, 20px); background: color-mix(in oklab, var(--ink) 4%, var(--bg)); }
+.rs-step__got > p:last-child { margin: 0; font-size: var(--t-small); line-height: 1.75; }
+.plate .rs-step__got { background: color-mix(in oklab, var(--bg) 70%, #fff); }
+
+.rs-photos { display: grid; gap: 14px; margin-top: var(--s-7); }
+.rs-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs-photos--2 > .rs-fig { aspect-ratio: 4 / 3; }
+.rs-photos--3 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.rs-photos--3 > .rs-fig { aspect-ratio: 4 / 3; }
+.rs-photos--3 > .rs-fig:first-child { grid-row: 1 / span 2; aspect-ratio: auto; }
+
+@media (max-width: 1023px) {
+  .rs-intro__grid > .section-head, .rs-intro__grid > .facts { grid-column: 1 / -1; }
+  .rs-step__head { align-items: start; row-gap: var(--s-2); margin-bottom: var(--s-5); }
+  .rs-step__n, .rs-step__title, .rs-step__text, .rs-step__got { grid-column: 1 / -1; }
+  main > .section.section--flow.rs-step { padding-block: var(--s-8); }
+}
+@media (max-width: 767px) {
+  .rs-photos { gap: 10px; margin-top: var(--s-6); }
+  .rs-fig { border-radius: var(--r-md, 14px); }
+  .rs-photos--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-photos--3 > .rs-fig:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .rs-step__text > p { font-size: var(--t-body); }
+}
+
+/* 2026-12-10 — 常見問題 /faq/ (src/pages/questions.mjs)。清單頁，照內容高度；每題都展開。 */
+main > .section.section--flow.qa-hero { min-height: 0; padding-bottom: var(--s-8); }
+.qa-hero .page-head { margin-bottom: 0; }
+.qa-hero__shot { margin: 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
+.qa-hero__shot > img, .qa__shot > img, .out-fig > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qa-jump { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin-top: var(--s-3); }
+.qa-jump > a { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: inherit; text-decoration: none; font-size: var(--t-small); line-height: 1.4; }
+.qa-jump > a > span { font: 500 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .qa-jump > a:hover { border-color: var(--action); color: var(--action); } }
+main > .section.section--flow.qa { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
+main > .section.section--flow.qa.plate { padding-top: calc(var(--s-9) + var(--nav)); }
+.qa__side { display: grid; gap: var(--s-6); align-content: start; }
+.qa__side h2 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .qa__side h2 { line-height: 1.3; }
+.qa__shot { margin: 0; border-radius: var(--r-md); overflow: hidden; max-width: 320px; }
+.qa__list { display: grid; }
+.qa__item { display: grid; gap: var(--s-3); padding-block: var(--s-6); border-top: 1px solid var(--line-strong); }
+.qa__item:last-child { border-bottom: 1px solid var(--line-strong); }
+.qa__item h3 { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+html:lang(zh) .qa__item h3 { line-height: 1.45; }
+.qa__item p { margin: 0; max-width: 36em; line-height: 1.75; }
+.qa__more { margin-top: var(--s-1); }
+@media (max-width: 1023px) {
+  .qa-hero__grid > *, .qa > .wrap > .grid > * { grid-column: 1 / -1; }
+  .qa-hero__shot { margin-top: var(--s-6); }
+  .qa__side { margin-bottom: var(--s-5); }
+  .qa__shot { display: none; }
+  main > .section.section--flow.qa { padding-block: var(--s-8); }
+  main > .section.section--flow.qa.plate { padding-top: var(--s-8); }
+}
+@media (max-width: 639px) { .qa__item { padding-block: var(--s-5); } .qa__item h3 { font-size: 20px; } }
+
+/* ------------------------------------------------------------------ 最新消息 2026-12-10（美編）：一年一組的版面
+   年份站在左欄（字級同 iGEM 頁的 .year__no），該年的條目排在右邊；條目是「日期・類別／標題／說明／獎項／連結」
+   一欄，照片在右，全部裁成同一個 3:2 框，所以有圖、無圖的條目左緣與行距都一樣。獎項由整寬表格改成一排小標籤，
+   金牌與 Grand Prize 前面有首頁 #proof 用的金色圓點。全頁第一則是主角：照片大一級、標題大一級。 */
+.page--news .page-head { margin-bottom: var(--s-8); }
+.news__group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; border-top: 1px solid var(--ink); padding-top: var(--s-6); }
+.news__group + .news__group { margin-top: var(--s-9); }
+.news__year, .page-head + .news__year { grid-column: 1 / span 2; margin: 0; padding: 0; position: sticky; top: calc(var(--nav, 72px) + var(--s-5)); font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.news__group > .news__list { grid-column: 3 / -1; }
+.news__item { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: var(--s-5); padding-block: var(--s-7); border-top: 1px solid var(--line); }
+.news__item:first-child { border-top: 0; padding-top: 0; }
+.news__item:last-child { padding-bottom: 0; }
+.news__body { grid-column: 1 / span 6; gap: var(--s-3); }
+.news__item:not(.has-shot) .news__body { grid-column: 1 / span 7; }
+.news__when { grid-column: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3); margin: 0; }
+.news__when time, .news__tag { font: 400 13px/1.6 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.news__when time { color: var(--ink); }
+.news__tag::before { content: "·"; margin-right: var(--s-3); }
+.news__body h3 { font-size: var(--t-card); line-height: 1.35; }
+.news__item.is-lead .news__body h3 { font-size: var(--t-h3); line-height: 1.3; }
+.news__body > p { max-width: 36em; }
+.news__body > p:not(.news__when):not(.news__more) { color: var(--muted); }
+.news__awards { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.news__awards > li { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font: 400 15px/1.5 var(--font-display); white-space: nowrap; }
+.news__awards > li.is-gold::before { content: ""; align-self: center; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e3c36a; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .14); }
+.news__gloss { font-size: 13px; }
+.news__more { margin-top: var(--s-2); }
+.news__shot { grid-column: 8 / -1; aspect-ratio: 3 / 2; background: var(--surface); }
+.news__item.is-lead .news__body { grid-column: 1 / span 5; }
+.news__item.is-lead .news__shot { grid-column: 6 / -1; }
+@media (max-width: 1023px) {
+  .news__group { display: block; padding-top: var(--s-5); }
+  .news__group + .news__group { margin-top: var(--s-8); }
+  .news__year, .page-head + .news__year { position: static; margin-bottom: var(--s-6); font-size: 32px; }
+  .news__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); padding-block: var(--s-6); }
+  .news__item .news__body, .news__item:not(.has-shot) .news__body, .news__item.is-lead .news__body,
+  .news__item .news__shot, .news__item.is-lead .news__shot { grid-column: 1 / -1; }
+  .news__when { grid-auto-flow: row; }
+  .news__awards > li { white-space: normal; border-radius: 18px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .news__item.has-shot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gutter); }
+  .news__item.has-shot .news__body { grid-column: 1; }
+  .news__item.has-shot .news__shot { grid-column: 2; order: 0; }
+}
+
+/* 2026-12-10 — 走出實驗室 /outreach/ 與 加入研究隊伍 /join/ (src/pages/outreach.mjs, join.mjs)。紀錄頁，照內容高度。 */
+main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
+main > .section.section--flow.out-hero { padding-bottom: var(--s-8); }
+.out-hero .page-head { margin-bottom: 0; }
+.out-hero__shot { align-self: end; }
+.out-fig { margin: 0; display: grid; gap: var(--s-2); align-content: start; }
+.out-fig__pic { border-radius: var(--r-md); overflow: hidden; }
+.out-fig__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.out-fig figcaption { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+main > .section.section--flow.out-why { padding-block: calc(var(--s-9) + var(--nav)) var(--s-9); }
+main > .section .out-why .section-head { margin-bottom: 0; }
+main > .section.section--flow.out-year { padding-block: var(--s-9); }
+main > .section.section--flow.out-year.plate { padding-top: calc(var(--s-9) + var(--nav)); }
+.out-year__side { display: grid; gap: var(--s-4); align-content: start; }
+.out-year__n { margin: 0; font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.out-year__side h2 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .out-year__side h2 { line-height: 1.3; }
+.out-year__p { margin: 0; line-height: 1.75; max-width: 30em; }
+.out-counts { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); margin: var(--s-2) 0; }
+.out-counts > div { display: grid; gap: 2px; }
+.out-counts dt { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.out-counts dd { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.out-list { list-style: none; margin: 0; padding: 0; }
+.out-list > li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s-2) var(--s-5); align-items: baseline; padding-block: var(--s-5); border-top: 1px solid var(--line-strong); }
+.out-list > li:last-child { border-bottom: 1px solid var(--line-strong); }
+.out-list__k { font: 400 13px/1.6 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--muted); }
+.out-list h3 { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+html:lang(zh) .out-list h3 { line-height: 1.45; }
+.out-list p { margin: var(--s-2) 0 0; line-height: 1.75; max-width: 34em; }
+.out-photos { display: grid; gap: var(--gutter); margin-top: var(--s-8); align-items: start; }
+.out-photos--1 { grid-template-columns: minmax(0, 1fr); max-width: 60%; }
+.out-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.out-photos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.out-photos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+main > .section.section--flow.out-note { padding-block: var(--s-9); }
+.out-note__text { display: grid; gap: var(--s-4); }
+.out-note__text p { margin: 0; line-height: 1.75; max-width: 34em; }
+@media (max-width: 1023px) {
+  :is(.out-hero, .out-why, .out-year, .out-note) > .wrap > .grid > * { grid-column: 1 / -1; }
+  .out-hero__shot, .out-list, .out-why .facts, .out-note__text { margin-top: var(--s-6); }
+  main > .section.section--flow:is(.out-why, .out-year, .out-year.plate, .out-note) { padding-block: var(--s-8); }
+  .out-photos--3, .out-photos--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .out-photos--1 { max-width: none; }
+  .out-photos { margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  .out-list > li { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-4); }
+  .out-list h3 { font-size: 20px; }
+  .out-photos--2, .out-photos--3, .out-photos--4 { grid-template-columns: minmax(0, 1fr); }
+}
+/* the home page's 四類課程 block took the class .prog for itself (site.css: a 12-column grid); the sections of
+   /programs/ share that name, so they are put back to an ordinary block here */
+main > section.section.prog { display: block; }
+/* the home page's #lab heading rules (site.css: heading left, sentence right) also reach /programs/#lab */
+main > section#lab.prog .prog__side .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+main > section#lab.prog .prog__side .section-head > :is(h2, p) { grid-column: 1 / -1; white-space: normal; }
+/* 方形或直幅的配圖（2022 的獎座）：框改成正方形、和其他照片同高靠右，整張看得到，不從上下切掉 */
+.news__shot.is-tall { aspect-ratio: 1; }
+@media (min-width: 640px) { .news__shot.is-tall { width: 66.667%; justify-self: end; } }

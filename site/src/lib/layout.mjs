@@ -52,8 +52,8 @@ export function nav(ctx) {
   const to = n => n.href ? ctx.href(n.href) : `${home}#${n.id}`;
   const here = n => (ctx.page.nav || ctx.page.id) === n.href || ctx.page.id === n.href;
   const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // a menu of columns (2026-12-10, the owner's flyer): each column is one group of what is taught, its name
-  // a link to the group's page, and under it the offerings as plain words with the grades they are for
+  // a menu of columns (2026-12-10): each column is one group of what is taught, its name a link (to a page, or to
+  // the group's place on /programs/) and one line under it; an optional list of items follows (培訓課程 has none)
   const col = (c, n) => `<div class="menu-col span-${Math.floor(12 / n)}">
               <a class="menu-col__title" href="${ctx.href(c.href)}${c.hash ? '#' + c.hash : ''}"${ctx.page.id === c.id ? ' aria-current="page"' : ''}>${esc(c.title)}${arrow}</a>
               ${c.line ? `<p class="menu-col__line">${esc(c.line)}</p>` : ''}
@@ -117,7 +117,7 @@ function footerLinks(ctx) {
         </div>
         <div class="span-2 ${reach ? 'start-6' : 'start-9'} footer__col"><h3>${esc(t.footer.site)}</h3><ul>${[...t.nav.items, { href: 'enquire', label: t.nav.contact }].map(n => `<li><a href="${ctx.href(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></div>
         ${reach ? `<div class="span-3 footer__col footer__col--contact"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
-        <div class="span-2 footer__col"><h3>${esc(t.footer.more)}</h3><ul><li><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a></li><li><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a></li><li hidden><a data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>${esc(t.footer.more)}</h3><ul>${[['outreach', 'outreach'], ['join', 'join'], ['questions', 'faq']].filter(([k]) => t[k]?.navLabel).map(([k, p]) => `<li><a href="${ctx.href(p)}"${ctx.page.id === k ? ' aria-current="page"' : ''}>${esc(t[k].navLabel)}</a></li>`).join('')}<li><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a></li><li><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a></li><li hidden><a data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 ${esc(config.legal.entity || 'GEMS Academy')}${config.legal.registration ? ' · ' + esc(config.legal.registration) : ''}</span>

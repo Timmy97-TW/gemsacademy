@@ -3,13 +3,13 @@
 import programs from './pages/programs.mjs';
 
 // the menu's four columns under 培訓課程 are the four groups of the programs page
-const cols = programs.zh.groups.map(g => ({ id: g.hash ? '' : g.href, href: g.href, hash: g.hash, title: g.title, line: g.line, items: g.items.map(i => ({ label: i.label, grades: i.grades })) }));
+const cols = programs.zh.groups.map(g => ({ href: 'programs', hash: g.id, title: g.title, line: g.line }));
 
 export default {
   cta: '預約諮詢',
   meta: {
     title: 'GEMS Academy｜台北內湖的學生科學研究孵化中心',
-    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究；2026 年在 iGEM Grand Jamboree 高中組拿下三個獎項。',
+    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單',
@@ -25,7 +25,6 @@ export default {
       { href: 'igem', label: 'iGEM' },
       { href: 'research', label: '研究' },
       { href: 'news', label: '最新消息' },
-      { href: 'blog', label: '部落格' },
     ],
   },
   a11y: { pause: '暫停照片捲動', play: '繼續照片捲動' },
@@ -36,20 +35,20 @@ export default {
     lead: '不同學校的學生，|在我們自己的生物實驗室|一起動手做研究：|提問、實驗、|向校外的人報告。',
     alt: '三位穿實驗衣的學生在實驗桌前一起操作燒杯',
     altWide: '十位學生圍著實驗桌做電泳實驗，螢幕上是實驗步驟',
-    float: { label: 'iGEM・源自 MIT 的國際競賽', title: '2026 巴黎・高中組三個獎項' },
+    float: { label: 'iGEM 2021–2026', title: '六年六面金牌' },
     stripLabel: 'GEMS 的實驗室、田野與發表',
     strip: [
-      { slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
+      { slug: 'cabinet-over-shoulder', alt: '從學生肩後看：戴手套的手用鑷子處理培養盤' },
       { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
-      { slug: 'lightplate-glow', alt: '培養箱裡的光照盤，一排試管發著綠光與紅光' },
+      { slug: 'membrane-tray', alt: '從上方看一位學生低著頭，戴手套的雙手在紅色托盤裡處理樣本' },
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
       { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗' },
       { slug: 'field-line-walk', alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭' },
-      { slug: 'bench-rig-laptop', alt: '木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據' },
-      { slug: 'reactor-incubator', alt: '培養箱裡接滿線路的生物反應器原型，上面放著蠕動幫浦' },
-      { slug: 'bench-tubes', alt: '實驗桌上的小離心機、一排貼著手寫標籤的離心管與微量吸管' },
+      { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒' },
       { slug: 'plates-colonies', alt: '黑色桌面上兩片長滿菌落的培養盤，蓋子上有手寫的標記' },
-      { slug: 'plant-stakes', alt: '兩隻手為開花的盆栽綁上支架' },
+      { slug: 'field-trellis-backs', alt: '穿隊服的學生背影，在田邊的竹架前' },
+      { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件、一人看筆電上的程式' },
+      { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗' },
       { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
     ],
   },
@@ -58,40 +57,55 @@ export default {
     p: '研究是重心；實驗、學科競賽與升學考試，我們也一起顧。',
     link: '看全部課程與適合年級',
     rows: [
-      { key: 'research', name: '研究與專題', line: 'iGEM、Innovation Project、研究方法、Data Science，到期刊發表。', photo: 'whiteboard-system', alt: '白板上畫滿系統設計與研究流程' },
-      { key: 'lab', name: '實驗課程', line: '進自己的生物實驗室，先把方法學紮實。', photo: 'cabinet-over-shoulder', alt: '從學生肩後看進生物安全櫃：戴手套的手用鑷子處理培養盤' },
-      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：生物、化學、物理、數學、人文、經濟，在一科裡走深。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫' },
-      { key: 'tests', name: '升學考試與學科', line: 'AP／IB／IGCSE、SAT、TOEFL、IELTS、SSAT，和學校的課內。', photo: 'classroom-lecture', alt: '教室裡上課的學生背影，木桌與窗邊的植物' },
+      { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到寫成論文投稿。', photo: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
+      { key: 'lab', name: '實驗課程', line: '進實驗室，先把手上的功夫練穩。', photo: 'gel-bluelight', alt: '藍光下的電泳膠，戴手套的手在旁邊' },
+      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：在一個學科裡走深。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫' },
+      { key: 'tests', name: '升學考試與學科', line: '申請要過的考試，和學校的課內。', photo: 'classroom-lecture', alt: '教室裡上課的學生背影，木桌與窗邊的植物' },
     ],
   },
   lab: {
     h2: '內湖，|自己的|生物實驗室',
-    p: '不同學校的學生穿上實驗衣，一起操作、一起記錄，老師在旁邊帶。',
+    p: 'G5 到 G12 的學生穿上實驗衣，一起操作、一起記錄，老師在旁邊帶。',
     photos: [
-      { slug: 'cabinet-pipette-back', alt: '從身後看一位學生在生物安全櫃裡用微量吸管加樣' },
-      { slug: 'notebook-bluelight', alt: '學生低頭在藍光箱前標記樣本，前景是一本寫滿的實驗記錄本' },
+      { slug: 'cabinet-pipette-back', alt: '從身後看一位學生用微量吸管加樣' },
+      { slug: 'notebook-bluelight', alt: '學生低頭在藍光下標記樣本，前景是一本寫滿的實驗記錄本' },
       { slug: 'tubing-hands', alt: '戴手套的雙手在量筒上方接管線' },
     ],
   },
   field: {
-    h2: '到田裡|向農民請教',
-    p: '學生走進田裡和農家廚房，也拜訪研究與政府機構。聽人說話，也是研究的一部分。',
+    h2: '走出|實驗室',
+    p: '學生到田裡向農民請教，也去大學、企業和公共論壇，再回中小學教課。聽人說話，也是研究的一部分。',
     p2: '做過一輪研究，|孩子才知道|自己喜歡的是|做實驗、|寫程式，|還是到田裡|找農民聊。',
-    photo: 'field-farmer-kneel',
-    alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
+    rows: [
+      [
+        { photo: 'field-farmer-kneel', where: '田間', what: '向農民請教', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+        { photo: 'out-nchu-museum', where: '學術界', what: '中興大學', alt: '一位學生的背影，看著大學裡陳列的動物標本' },
+      ],
+      [
+        { photo: 'out-chbio-showroom', where: '產業界', what: '正瀚生技', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
+        { photo: 'out-forum-dadaocheng', where: '實務界', what: '大稻埕永續座談', alt: '座談會現場，聽眾的背影面向講者與投影幕' },
+        { photo: 'out-school-luzhou', where: '回學校教學', what: '蘆洲國小', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
+      ],
+    ],
   },
+
   proof: {
-    h2: '巴黎帶回來的|三座獎盃',
-    p: 'iGEM 是源自 MIT 的國際合成生物學競賽，各國隊伍每年在 Grand Jamboree 發表成果。',
-    ledger: [
-      { date: '2026.09', title: '學術研討會', note: '研究海報，向教授報告' },
-      { date: '2026.11', title: 'iGEM Grand Jamboree・巴黎', note: '高中組三個獎項', awards: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']] },
+    h2: 'iGEM 六年，|六面金牌',
+    p: 'iGEM 是源自 MIT 的國際合成生物學競賽，|各國隊伍每年在 Grand Jamboree 發表成果。|GEMS 的學生從 2021 年起每年組隊參賽，|題目自己挑。',
+    medal: '金牌',
+    years: [
+      { y: '2021' },
+      { y: '2022', more: [['Best Model'], ['Best Supporting Entrepreneurship']] },
+      { y: '2023', top: true, more: [['iGEMers Prize']] },
+      { y: '2024', top: true, lead: 'Grand Prize Winner', more: [['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']] },
+      { y: '2025', top: true },
+      { y: '2026', top: true, more: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']] },
     ],
     awards: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
     verify: '在 iGEM 官方網站查證',
     photos: [
-      { slug: 'reactor-booth', alt: 'Grand Jamboree 攤位上，學生做的生物反應器發著綠光' },
       { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
+      { slug: 'jam-cheer-backs', alt: 'Grand Jamboree 觀眾席裡，穿隊服的學生站起來高舉雙手，背對鏡頭' },
       { slug: 'jam-audience-blue', alt: 'Grand Jamboree 的觀眾席，穿隊服的學生背對鏡頭看著舞台' },
     ],
   },
@@ -140,7 +154,7 @@ export default {
   igem: {
     meta: {
       title: 'iGEM 2021–2026｜GEMS Academy 的六年',
-      description: '從 2026 年的作物逆境往回看到 2021 年的維生素 D：GEMS 的學生每年組一支隊伍，挑一個真實問題做一整年，並把全部過程寫成公開的 wiki。2026 年在高中組拿下三個獎項。',
+      description: '從 2026 年的作物逆境往回看到 2021 年的維生素 D：GEMS 的學生每年組一支隊伍，挑一個真實問題做一整年，並把全部過程寫成公開的 wiki。六年都拿到金牌，2024 年獲得 Grand Prize Winner。',
     },
     navLabel: 'iGEM',
     hero: {
@@ -162,12 +176,15 @@ export default {
       ],
     },
     qLabel: '問題',
+    aLabel: '成績',
+    nLabel: '提名',
     dLabel: '他們做的',
     now: {
       year: '2026', team: 'GEMS-Taiwan',
+      name: 'ReLEAF：作物的高溫與鹽害',
       h2: '2026：|ReLEAF',
       q: '高溫與鹽分讓作物在看得出來之前就先受傷，小農最難即時察覺，也最難用上昂貴的生物製劑。',
-      d: '他們用綠光開關控制的細菌分泌一種酵素，壓低植物的壓力訊號；菌養在中空纖維反應器裡，菌留在裡面、製劑流出來；田裡的感測器與一個數學模型決定今天要給多少。這套設計是在拜訪農民、辦過論壇之後改出來的。',
+      d: '他們用綠光開關控制的細菌分泌幾種保護蛋白，壓低植物的壓力訊號；菌養在中空纖維反應器裡，菌留在裡面、製劑流出來；田裡的感測器與一個數學模型決定今天要給多少。這套設計是在拜訪農民、辦過論壇之後改出來的。',
       tags: ['光控基因開關', 'ACC 去胺酶', '灌流生物反應器', '田間感測'],
       link: '看 2026 的 wiki',
       url: 'https://2026.igem.wiki/gems-taiwan/description',
@@ -178,9 +195,10 @@ export default {
       ],
     },
     awards: {
-      h2: '在巴黎，|三個獎項',
-      p: '第六年的隊伍在 Grand Jamboree 高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。',
-      list: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
+      h2: '在巴黎，|金牌與 Top 10',
+      p: '第六年的隊伍拿到金牌、進入 Top 10，並在 Grand Jamboree 高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。',
+      list: [['Gold Medal', '金牌'], ['Top 10', ''], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
+      noms: [['Best Village Project', '最佳村落專題'], ['Best Wiki', '最佳 wiki'], ['Best Presentation', '最佳簡報']],
       date: '2026.11',
       photos: [
         { slug: 'reactor-booth', alt: 'Grand Jamboree 攤位上，學生做的生物反應器發著綠光' },
@@ -200,6 +218,8 @@ export default {
           d: '改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶，兩種纖維分開處理。那一年也在大稻埕辦了一場永續活動。',
           tags: ['PET 分解酵素', '纖維素酶', '混紡回收'],
           url: 'https://2025.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal', '金牌'], ['Top 10']],
+          noms: [['Best Village Project', '最佳村落專題'], ['Best Wiki', '最佳 wiki'], ['Best Education', '最佳教育'], ['Best Model', '最佳模型'], ['Best Measurement', '最佳量測']],
         },
         {
           year: '2024', team: 'GEMS-Taiwan', name: '登革熱的病媒蚊',
@@ -207,6 +227,8 @@ export default {
           d: '從蚊子的生活史下手：重組的殺幼蟲蛋白、甜菜根皮誘引劑，和黏性的產卵誘捕器。',
           tags: ['生物殺幼蟲蛋白', '甜菜根皮誘引劑', '產卵誘捕器'],
           url: 'https://2024.igem.wiki/gems-taiwan/',
+          awards: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10'], ['Gold Medal', '金牌'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件']],
+          noms: [['Best Presentation', '最佳簡報'], ['Best Education', '最佳教育'], ['Best Model', '最佳模型']],
         },
         {
           year: '2023', team: 'GEMS-Taiwan', name: '珊瑚礁的益生菌',
@@ -214,6 +236,7 @@ export default {
           d: '工程菌先長一層生物膜當膠，把益生菌黏在珊瑚的黏液上；膜會定時關掉，菌一離群就自毀，用水下噴霧裝置送菌。',
           tags: ['珊瑚益生菌', '生物膜', '自毀開關', '水下硬體'],
           url: 'https://2023.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal', '金牌'], ['Top 10'], ['iGEMers Prize', '參賽者票選']],
         },
         {
           year: '2022', team: 'GEMS-Taiwan', name: '香蕉的黃葉病',
@@ -221,15 +244,78 @@ export default {
           d: '讓土裡的枯草桿菌分泌幾丁質酶，分解真菌的細胞壁；再以香蕉根部的蘋果酸為訊號，菌一離開根圈就自毀。',
           tags: ['枯草桿菌', '幾丁質酶', '根圈開關'],
           url: 'https://2022.igem.wiki/gems-taiwan/description',
+          awards: [['Gold Medal', '金牌'], ['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型']],
+          noms: [['Safety and Security Award', '安全與保安'], ['Best Wiki', '最佳 wiki'], ['Best Education', '最佳教育']],
         },
         {
           year: '2021', team: 'KCIS_NewTaipei', name: '維生素 D 的吸收',
-          q: '維生素 D 不足是全球性的問題，補充劑忘了吃就斷。',
-          d: '改造會產丁酸的益生菌：丁酸讓細胞上的維生素 D 受體變多，身體更用得上原本就有的維生素 D；再讓它進到發酵食品裡。',
-          tags: ['益生菌', '丁酸', '維生素 D 受體'],
+          q: '全球有超過十億人維生素 D 不足，補充劑忘了吃就斷。疫情期間大家待在室內，曬得更少：隊伍自己發的問卷在十二天內收到 1355 份回覆，其中 1055 人沒注意過自己的攝取量。',
+          d: '改造會產丁酸的益生菌：丁酸讓細胞上的維生素 D 受體變多，身體更用得上原本就有的維生素 D，再把菌做進發酵食品，取名 D-licious。實驗上用梯度 PCR 找出黏合溫度，再以 SDS-PAGE 確認兩個誘導菌落做出了目標蛋白。疫情讓學校關門，他們把衛教簡報改成線上版，分成進階、一般與中文三種講給不同對象聽。',
+          tags: ['益生菌', '丁酸', '維生素 D 受體', '發酵食品'],
           url: 'https://2021.igem.org/Team:KCIS_NewTaipei/Description',
+          awards: [['Gold Medal', '金牌']],
         },
       ],
+    },
+    // 2026-12-10 改版：六年依年份排開，每一年有照片、題目、成績與 wiki 連結。
+    // marks 只寫成績清單算得出來的事；照片來自各年 wiki（2024 的頒獎台照片來自本機照片池）。
+    story: {
+      kicker: 'GEMS Academy・2021–2026',
+      h1: 'iGEM 的六年，|六個題目',
+      lead: '每一年，學生組一支隊伍，挑一個自己在意的問題做一整年。六年都拿到金牌，2024 年拿下高中組 Grand Prize，2023 年起連續四年進入 Top 10。',
+      tiles: [
+        { n: '6', k: '面金牌', v: '2021–2026，每一年' },
+        { n: 'Grand Prize', k: 'Winner', v: '2024・高中組' },
+        { n: 'Top 10', k: '連續四年', v: '2023–2026' },
+      ],
+      heroPhoto: { slug: 'igem26-group-prizes', alt: '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影' },
+      h2: '2026 回到 2021，|一年一個題目',
+      p: '題目都是學生自己挑的。每一年寫三件事：想解決什麼問題、學生做了什麼、拿到什麼成績。',
+      jump: '年份',
+      wiki: '看這一年的 wiki',
+      marks: {
+        2021: '第一面金牌',
+        2022: '第一次拿到單項獎',
+        2023: '第一次進入 Top 10',
+        2024: 'Grand Prize Winner',
+        2025: '連續第三年 Top 10',
+        2026: '金牌、Top 10 與三個單項獎',
+      },
+      photos: {
+        2021: [
+          { slug: 'igem21-gel', alt: '2021 年隊伍的電泳膠片：菌落 PCR 的結果，多數樣本在同一個位置出現亮帶' },
+          { slug: 'igem21-class-talk', alt: '2021 年隊員站在教室前面，用投影片向坐在桌前的學生講維生素 D 不足' },
+        ],
+        2022: [
+          { slug: 'igem22-class-talk', alt: '兩位隊員站在教室講台前，向學生介紹香蕉黃葉病' },
+          { slug: 'igem22-park-survey', alt: '公園裡，兩位隊員拿著心形看板站著說明，受訪的長者坐在長椅上背對鏡頭' },
+          { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影' },
+        ],
+        2023: [
+          { slug: 'igem23-beach-cleanup', alt: '淨灘結束後，參加的人在沙灘上和一袋袋撿起的垃圾合影' },
+          { slug: 'igem23-expert-screen', alt: '兩位隊員和一位受訪者站在投影幕前，指著珊瑚的圖解討論' },
+          { slug: 'igem23-workshop', alt: '夏令營的教室裡，學生分組圍著長桌討論' },
+        ],
+        2024: [
+          { slug: 'igem24-grand-prize', alt: '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影' },
+          { slug: 'igem24-class-talk', alt: '兩位隊員在國中教室的講台前介紹合成生物學，台下的學生背對鏡頭' },
+          { slug: 'igem24-stage-talk', alt: '2024 年 Grand Jamboree 的舞台上，隊伍對滿場觀眾報告，螢幕是產卵實驗的結果' },
+          { slug: 'igem24-stage-cheer', alt: '2024 年 Grand Jamboree 的舞台上，全隊高舉雙手歡呼' },
+        ],
+        2025: [
+          { slug: 'igem25-recycler', alt: '隊員站在回收廠裡，身後是堆成小山的舊衣' },
+          { slug: 'igem25-booth', alt: '隊員在市集的攤位上，指著看板向民眾解說' },
+          { slug: 'igem25-school-class', alt: '國小教室的廣角：隊員站在前面的螢幕旁上課，穿黃色制服的學童坐在座位上背對鏡頭' },
+        ],
+        2026: [
+          { slug: 'jam-winners-screen', pos: '18% 50%', alt: '巴黎的頒獎台上，螢幕寫著 Best Integrated Human Practices 高中組得主 GEMS-Taiwan，全隊站在台上' },
+          { slug: 'igem26-reveal', alt: '頒獎典禮的觀眾席，聽到隊名的學生跳起來歡呼' },
+          { slug: 'igem26-booth-crowd', alt: '巴黎會場裡，人群圍著 ReLEAF 攤位的螢幕' },
+          { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+          { slug: 'bench-rig-laptop', alt: '木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據' },
+          { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
+        ],
+      },
     },
     shape: {
       h2: '一年的研究，|怎麼走',
@@ -308,7 +394,7 @@ export default {
       h1: 'GEMS Clubs，|給想在一科|走到最深的孩子',
       foot: 'G5–G12・台北內湖・深耕教育近十年',
       lead: '有些孩子對一個學科特別著迷。|GEMS Clubs 是為他們開的：|在一個學科裡往深處走，|再到國際的場合上比一次。',
-      alt: '三位學生的背影面對牆上的大螢幕練習作答，老師在一旁',
+      alt: 'Grand Jamboree 的觀眾席，穿隊服的學生背對鏡頭看著舞台',
     },
     what: {
       h2: '一個學科，|一小群人',
@@ -326,7 +412,7 @@ export default {
       chapters: [
         { n: '01', h3: '先把底補平', p: '先把課內該會的補齊，後面才走得遠。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫' },
         { n: '02', h3: '往課本後面走', p: '讀原文、做難的題目；碰到不會的就停下來，查到清楚為止。', photo: 'study-alone', alt: '一位學生的背影，獨自坐在教室裡，面前是寫滿的白板' },
-        { n: '03', h3: '講給別人聽', p: '講給別人聽一次，就知道哪裡還不夠清楚。', photo: 'poster-backs', alt: '三位學生的背影站在海報前，一人指著圖表講解' },
+        { n: '03', h3: '講給別人聽', p: '講給別人聽一次，就知道哪裡還不夠清楚。', photo: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
         { n: '04', h3: '上場', p: '到場上比一次。比完回來，把學到的寫進自己的檔案。', photo: 'forum-hall', alt: '講廳裡聽眾的背影，台上的學生正在報告' },
       ],
     },

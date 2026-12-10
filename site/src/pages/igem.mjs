@@ -1,131 +1,122 @@
-// The iGEM page: the six years, 2026 first and back to 2021.
-// Facts come only from the teams' own public wikis — each year links to the page it was read from —
-// and from the 2026 awards the academy supplied. Nothing is claimed that those pages do not show.
-// The photographs are all from the 2026 season and Paris: the earlier years' pictures on the wikis are
-// of the people the teams interviewed, so they are not reproduced here (years.note says so).
-// deal: hero split, nav split, close type, footer dark
-// photographs: every frame is cut to its own photograph's shape (ratio() from the manifest), so none is cropped
-// grounds: the page is white; #what and #path are cool grey plates, #awards stands on the deep ground
-// (the record). Two grounds never follow each other: white comes between.
-import { esc, ph, plain, img, shape as ratio, arrow } from '../lib/h.mjs';
+// The iGEM page (2026-12-10 redesign): six years, newest first (2026 back to 2021, the owner's order);
+// the closing screen is the word about what comes next.
+// The design language follows the 2026 team's own Jamboree page (2026.igem.wiki/gems-taiwan/jamboree):
+// results first as a few large tiles, a year set very large behind a short headline, then chapters that are
+// mostly photographs (one lead frame and a stack beside it, rounded, close-set, no captions), with one dark
+// band for the night that mattered most (2024, the Grand Prize). Type, colour and components are this site's.
+// Facts come from the teams' own public wikis (each year links to its page) and the awards list the academy
+// supplied. Photographs are from those wikis, kept in this repo (tools/photos.json says where each is from).
+// Page-only styles are in css/pages.css under ".ig-".
+import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
-const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
-const THIRD = '(min-width:1440px) 420px, (min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw';
+const LEAD = '(min-width:1440px) 860px, (min-width:1024px) 62vw, 100vw';
+const SIDE = '(min-width:1440px) 420px, (min-width:1024px) 31vw, 50vw';
+const FULL = '(min-width:1440px) 1296px, 100vw';
 
 function hero(ctx) {
-  const t = ctx.t.igem.hero;
-  return `<section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+  const t = ctx.t.igem.story;
+  return `<section class="section section--flow ig-hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="ig-ghost" aria-hidden="true">2021<span>–</span>2026</p>
+      <div class="ig-hero__text">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="hero-h">${ph(t.h1)}</h1>
-        <p class="hero__lead">${ph(t.lead)}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
-        <div class="hero__foot">
-          <p><time datetime="${t.record.date.replace('.', '-')}">${esc(t.record.date)}</time><span>${esc(t.record.label)}</span></p>
-        </div>
+        <p class="ig-hero__lead">${esc(t.lead)}</p>
       </div>
-      <div class="hero__media span-7 start-6" style="--ar:${ratio(ctx, 'jam-cheer-backs').ar}">
-        ${img(ctx, 'jam-cheer-backs', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
-      </div>
-    </div></div>
+      <ul class="ig-tiles">
+        ${t.tiles.map(x => `<li class="ig-tile"><p class="ig-tile__n"><span lang="en">${esc(x.n)}</span> <small>${esc(x.k)}</small></p><p class="ig-tile__v">${esc(x.v)}</p></li>`).join('\n        ')}
+      </ul>
+      <figure class="ig-fig ig-hero__photo" style="--ar:${ratio(ctx, t.heroPhoto.slug).ar}">${img(ctx, t.heroPhoto.slug, { alt: t.heroPhoto.alt, sizes: FULL, eager: true })}</figure>
+    </div>
   </section>`;
 }
 
 function what(ctx) {
-  const t = ctx.t.igem.what;
-  return `<section class="section plate plate--mist" id="what" aria-labelledby="what-h">
+  const g = ctx.t.igem, t = g.what, s = g.story;
+  return `<section class="section section--flow plate plate--mist ig-what" id="about-igem" aria-labelledby="what-h">
     <div class="wrap">
-      <div class="grid grid--top fill what__grid">
-        <div class="span-5 what__text">
-          <div class="section-head"><h2 id="what-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          <div class="frame frame--photo" style="--ratio:${ratio(ctx, 'jam-hall').pct}%">${img(ctx, 'jam-hall', { cls: 'frame__img', alt: t.alt, sizes: HALF })}</div>
-        </div>
-        <div class="span-7 start-6 what__side">
-          <dl class="facts">
-            ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n            ')}
-          </dl>
-          <p class="what__note">${ph(t.p2)}</p>
-        </div>
+      <div class="ig-what__grid">
+        <div class="section-head"><h2 id="what-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+        <dl class="facts">
+          ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
+        </dl>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--flow ig-intro" id="six-years" aria-labelledby="six-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="six-h">${ph(s.h2)}</h2><p>${esc(s.p)}</p></div>
+      <nav class="ig-jump" aria-label="${esc(s.jump)}">
+        ${YEARS.map(y => `<a href="#ig-${y}"><span>${y}</span><small>${esc(s.marks[y])}</small></a>`).join('\n        ')}
+      </nav>
     </div>
   </section>`;
 }
 
-// 2026 in full: the problem, what the students built, and three photographs from that year — the lab,
-// the field, and the talk at the symposium.
-function now(ctx) {
-  const g = ctx.t.igem, t = g.now;
-  return `<section class="section" id="y2026" style="--hm: 2" aria-labelledby="now-h">
-    <div class="wrap">
-      <div class="grid grid--top now__head">
-        <div class="section-head span-5"><h2 id="now-h">${ph(t.h2)}</h2><p>${esc(t.q)}</p></div>
-        <div class="span-7 start-6 now__body">
-          <p class="year__line"><span class="year__label">${esc(g.dLabel)}</span>${esc(t.d)}</p>
-          <p class="year__meta">
-            <span class="year__tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>
-            <a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.link)}${arrow}</a>
-          </p>
-        </div>
-      </div>
-      <div class="grid fill now__photos">
-        ${t.photos.map(p => `<div class="frame frame--photo span-4" style="--ratio:${ratio(ctx, p.slug).pct}%">${img(ctx, p.slug, { cls: 'frame__img', alt: p.alt, sizes: THIRD })}</div>`).join('\n        ')}
-      </div>
-    </div>
-  </section>`;
+// How each year's photographs are laid out: "solo" is one frame the width of the page, "lead" one large frame
+// with the next two stacked beside it, "row" the rest side by side. 2024 and 2026 carry the most.
+const YEARS = ['2026', '2025', '2024', '2023', '2022', '2021'];
+const SHOTS = {
+  2021: [['pair', 2]], 2022: [['lead', 3]], 2023: [['lead', 3]],
+  2024: [['solo', 1], ['row', 3]], 2025: [['lead', 3]], 2026: [['lead', 3], ['row', 3]],
+};
+
+function photos(ctx, year, list) {
+  let i = 0;
+  return SHOTS[year].map(([kind, n]) => {
+    const set = list.slice(i, i + n); i += n;
+    return `<div class="ig-prow ig-prow--${kind}">
+        ${set.map((p, k) => `<figure class="ig-fig" style="--ar:${ratio(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, pos: p.pos, sizes: kind === 'solo' ? FULL : (kind === 'lead' || kind === 'pair') && k === 0 ? LEAD : SIDE })}</figure>`).join('\n        ')}
+      </div>`;
+  }).join('\n      ');
 }
 
-function awards(ctx) {
-  const t = ctx.t.igem.awards;
-  return `<section class="section ground-inverse" id="awards" aria-labelledby="awards-h">
+function chapter(ctx, y) {
+  const g = ctx.t.igem, s = g.story;
+  const dark = y.year === '2024';
+  return `<section class="section section--flow ig-year${dark ? ' ig-year--night ground-inverse' : ''}" id="ig-${y.year}" aria-labelledby="ig-${y.year}-h">
     <div class="wrap">
-      <div class="grid grid--top awards__head">
-        <div class="section-head span-5"><h2 id="awards-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-        <div class="span-7 start-6 awards__list">
-          <p class="awards__date"><time datetime="${t.date.replace('.', '-')}">${esc(t.date)}</time></p>
-          <ul>
-            ${t.list.map(([a, g]) => `<li><span lang="en">${esc(a)}</span>${g ? `<span class="awards__gloss">${esc(g)}</span>` : ''}</li>`).join('\n            ')}
+      <header class="ig-year__head">
+        <p class="ig-year__no"><time datetime="${y.year}">${y.year}</time></p>
+        <div class="ig-year__title">
+          <p class="ig-year__mark">${esc(s.marks[y.year])}</p>
+          <h2 id="ig-${y.year}-h">${esc(y.name)}</h2>
+          <p class="ig-year__team" lang="en">${esc(y.team)}</p>
+        </div>
+      </header>
+      <div class="ig-year__grid">
+        <div class="ig-year__text">
+          <p><span class="ig-label">${esc(g.qLabel)}</span>${esc(y.q)}</p>
+          <p><span class="ig-label">${esc(g.dLabel)}</span>${esc(y.d)}</p>
+        </div>
+        <div class="ig-year__result">
+          <p class="ig-label">${esc(g.aLabel)}</p>
+          <ul class="ig-awards">
+            ${y.awards.map(([a, zh]) => `<li${/^Grand Prize/.test(a) ? ' class="is-top"' : ''}><span lang="en">${esc(a)}</span>${zh ? `<span class="ig-awards__zh" lang="zh-Hant">${esc(zh)}</span>` : ''}</li>`).join('')}
           </ul>
+          ${y.noms?.length ? `<p class="ig-noms"><span class="ig-label">${esc(g.nLabel)}</span>${y.noms.map(n => Array.isArray(n)
+            ? `<span class="ig-nom"><span lang="en">${esc(n[0])}</span> <span lang="zh-Hant">${esc(n[1])}</span></span>`
+            : `<span class="ig-nom" lang="en">${esc(n)}</span>`).join('<span class="ig-nom__sep" aria-hidden="true">·</span>')}</p>` : ''}
+          <p class="ig-year__link"><a class="link" href="${esc(y.url)}" target="_blank" rel="noopener">${esc(s.wiki)}${arrow}</a></p>
         </div>
       </div>
-      <div class="grid fill awards__strip">
-        ${t.photos.map(p => `<figure class="span-4" style="--ar:${ratio(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw' })}</figure>`).join('\n        ')}
+      <div class="ig-photos">
+      ${photos(ctx, y.year, s.photos[y.year])}
       </div>
     </div>
   </section>`;
 }
 
-// 2025 back to 2021, one row a year: the year and the team on the page's left line, the problem and
-// what they built on the split line beside it, and the link to the wiki the row was read from.
 function years(ctx) {
-  const g = ctx.t.igem, t = g.years;
-  const row = y => `<li class="year">
-            <div class="year__mark">
-              <time class="year__no" datetime="${esc(y.year)}">${esc(y.year)}</time>
-              <span class="year__team" lang="en">${esc(y.team)}</span>
-            </div>
-            <div class="year__body">
-              <h3>${esc(y.name)}</h3>
-              <p class="year__line"><span class="year__label">${esc(g.qLabel)}</span>${esc(y.q)}</p>
-              <p class="year__line"><span class="year__label">${esc(g.dLabel)}</span>${esc(y.d)}</p>
-              <p class="year__meta">
-                <span class="year__tags">${y.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>
-                <a class="link" href="${esc(y.url)}" target="_blank" rel="noopener">${esc(t.link)}${arrow}</a>
-              </p>
-            </div>
-          </li>`;
-  return `<section class="section" id="years" aria-labelledby="years-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="years-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-      <ol class="years">
-        ${t.items.map(row).join('\n        ')}
-      </ol>
-      <p class="years__note">${esc(t.note)}</p>
-    </div>
-  </section>`;
+  const g = ctx.t.igem;
+  const now = { ...g.now, awards: g.awards.list, noms: g.awards.noms };
+  const all = [...g.years.items, now].sort((a, b) => b.year - a.year);
+  return all.map(y => chapter(ctx, y)).join('\n\n  ');
 }
 
+// Not rendered since 2026-12-10: the owner asked that the site not spell out how a year is run.
 function path(ctx) {
   const t = ctx.t.igem.shape;
   return `<section class="section plate plate--mist" id="path" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="path-h">
@@ -147,20 +138,14 @@ function path(ctx) {
 
 export function render(ctx) {
   const t = ctx.t.igem;
-  const main = `<main id="top">
+  const main = `<main id="top" class="page page--igem">
   ${hero(ctx)}
 
   ${what(ctx)}
 
-  ${now(ctx)}
-
-  ${awards(ctx)}
-
   ${years(ctx)}
-
-  ${path(ctx)}
 </main>`;
   // the closing screen says what this page's last word is, not the home page's
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
-  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, moments: ['pinned-chapters'], enter: true });
+  return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, styles: ['pages.css'] });
 }

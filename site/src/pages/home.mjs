@@ -4,6 +4,8 @@
 // photographs: every frame is cut to its own photograph's shape (shape() from the manifest), so no
 // photograph on this page is cropped; where a frame has to fill what a screen leaves, the photograph
 // keeps its shape and gives up width instead
+// order (2026-12-10): the six years of results stand straight under the first screen, then the lab, the field and the
+// portfolio; the list of courses comes after them, before the questions
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing, strip } from '../lib/layout.mjs';
@@ -52,21 +54,35 @@ function hero(ctx) {
   </section>`;
 }
 
+// The four groups of programs (2026-12-10): research leads, as a wide photograph with its name in the display
+// face; the other three stand beside it as a short list, each with a small photograph. Every entry is a link
+// to its own page. The three small frames are one shape (4:3) so the list reads as a list; their photographs
+// are cut to it.
 function programmes(ctx) {
   const t = ctx.t.programmes;
+  const to = { research: 'research', lab: 'programs', clubs: 'clubs', tests: 'courses' };
+  const [lead, ...rest] = t.rows;
+  const no = i => String(i + 1).padStart(2, '0');
   return `<section class="section plate plate--mist" id="programmes" aria-labelledby="programmes-h">
     <div class="wrap">
       <div class="section-head"><h2 id="programmes-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-      <div class="grid grid--top fill" data-peek>
-        <ul class="rows span-6">
-          ${t.rows.map(r => `<li data-peek-to="${r.key}"><span class="rows__name">${esc(r.name)}</span><p>${esc(r.line)}</p>${img(ctx, r.photo, { cls: 'rows__photo', alt: r.alt, sizes: '(min-width:1024px) 1px, (min-width:640px) 240px, 100vw' })}</li>`).join('\n          ')}
+      <div class="prog">
+        <a class="prog__lead m-nolift" href="${ctx.href(to[lead.key])}">
+          <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 716px, (min-width:1024px) 52vw, 100vw' })}</figure>
+          <span class="prog__no" aria-hidden="true">${no(0)}</span>
+          <span class="prog__name">${esc(lead.name)}${arrow}</span>
+          <span class="prog__line">${esc(lead.line)}</span>
+        </a>
+        <ul class="prog__list">
+          ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${ctx.href(to[r.key])}">
+            <figure class="prog__thumb">${img(ctx, r.photo, { alt: r.alt, sizes: '(min-width:1024px) 168px, 112px' })}</figure>
+            <span class="prog__no" aria-hidden="true">${no(i + 1)}</span>
+            <span class="prog__name">${esc(r.name)}${arrow}</span>
+            <span class="prog__line">${esc(r.line)}</span>
+          </a></li>`).join('\n          ')}
         </ul>
-        <div class="shot span-6 start-7" style="aspect-ratio:${shape(ctx, t.rows[0].photo).ar}">
-          ${t.rows.map((r, i) => img(ctx, r.photo, { alt: r.alt, sizes: HALF_TALL, attrs: `data-peek-for="${r.key}"${i ? ' hidden' : ''}` })).join('\n          ')}
-        </div>
       </div>
       <p class="programmes__go"><a class="link" href="${ctx.href('programs')}">${esc(t.link)}${arrow}</a></p>
-      <script>(function(g){if(matchMedia('(max-width:1023px)').matches)g.removeAttribute('data-peek');else g.querySelectorAll('[data-peek-to]').forEach(function(r){r.tabIndex=0})})(document.currentScript.previousElementSibling)</script>
     </div>
   </section>`;
 }
@@ -89,12 +105,14 @@ export function field(ctx) {
   return `<section class="section plate plate--sage" id="field" aria-labelledby="field-h">
     <div class="wrap">
       <div class="grid grid--top fill field__grid">
-        <div class="span-5 field__text">
+        <div class="span-4 field__text">
           <div class="section-head"><h2 id="field-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
           <p class="field__more" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.95}'>${ph(t.p2)}</p>
         </div>
-        <div class="span-6 start-7 field__media">
-          <figure class="field__main" style="aspect-ratio:${shape(ctx, t.photo).ar}">${img(ctx, t.photo, { alt: t.alt, sizes: HALF })}</figure>
+        <div class="span-7 start-6 field__media out">
+          ${t.rows.map(row => `<div class="out__row">
+            ${row.map(f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b><span>${esc(f.what)}</span></figcaption></figure>`).join('\n            ')}
+          </div>`).join('\n          ')}
         </div>
       </div>
     </div>
@@ -106,11 +124,17 @@ function proof(ctx) {
   return `<section class="section ground-inverse" id="proof" aria-labelledby="proof-h">
     <div class="wrap">
       <div class="grid grid--top proof__head">
-        <div class="section-head span-5"><h2 id="proof-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-        <ol class="ledger span-6 start-7">
-          ${t.ledger.map(r => `<li><time datetime="${r.date.replace('.', '-')}">${esc(r.date)}</time><div><p class="ledger__title">${esc(r.title)}</p><p class="ledger__note">${esc(r.note)}</p>${r.awards ? `<ul class="ledger__awards">${r.awards.map(([a, gloss]) => `<li><span lang="en">${esc(a)}</span>${gloss ? `<span class="ledger__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n          ')}
-        </ol>
+        <div class="section-head span-5"><h2 id="proof-h">${ph(t.h2)}</h2></div>
+        <p class="proof__lead span-6 start-7">${ph(t.p)}</p>
       </div>
+      <ol class="medals">
+        ${t.years.map(r => `<li class="medals__y${r.lead ? ' is-lead' : ''}${r.more?.length > 2 && !r.lead ? ' is-wide' : ''}">
+          <time class="medals__n" datetime="${r.y}">${r.y}</time>
+          ${r.lead ? `<p class="medals__lead" lang="en">${esc(r.lead)}</p>` : ''}
+          <p class="medals__medal"><i aria-hidden="true"></i><span>${esc(t.medal)}</span>${r.top ? `<span class="medals__top" lang="en">Top 10</span>` : ''}</p>
+          ${r.more ? `<ul class="medals__more">${r.more.map(([a, gloss]) => `<li><span lang="en">${esc(a)}</span>${gloss ? `<span class="medals__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+        </li>`).join('\n        ')}
+      </ol>
       ${url ? `<p class="proof__verify"><a class="link" href="${esc(url)}" rel="noopener">${esc(t.verify)}</a></p>` : ''}
       <div class="jrow proof__pair">
         ${t.photos.map((p, i, all) => { const ars = all.map(q => shape(ctx, q.slug).ar), sum = ars.reduce((a, b) => a + b, 0), last = i === all.length - 1;
@@ -145,17 +169,17 @@ export function portfolio(ctx) {
   const area = a => a ? `${a[1] + 1}/${a[0] + 1}/span ${a[3]}/span ${a[2]}` : 'auto';
   // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
   const fig = (x, sizes) => `<figure class="gr__f" style="--ar:${x.ar}">${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
-  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}${x.cap ? `<figcaption>${cap(x)}</figcaption>` : ''}</figure>`;
+  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}${x.at ? '' : ' is-narrow'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}${x.cap ? `<figcaption>${cap(x)}</figcaption>` : ''}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
     `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
     `<div class="gr__still gr__still--plane">${tiles.map(cell).join('')}</div>`,
   ];
   // the stage: every photograph once; the dot is the largest it is ever shown, the leads and the line's next, the rest a cell of the wall
-  const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : '(min-width:1024px) 210px, 33vw';
+  const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : x.at && x.at[3] > 1 ? '(min-width:1024px) 240px, 33vw' : '(min-width:1024px) 210px, 33vw';
   const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}">
           <div class="gr__legend" aria-hidden="true">${legend}</div>
-          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}" data-at="${x.at}"${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}${x.cap ? `<figcaption class="gr__chip">${cap(x)}</figcaption>` : ''}</figure>`).join('\n          ')}
+          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.at ? ` data-at="${x.at}"` : ''}${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}${x.cap ? `<figcaption class="gr__chip">${cap(x)}</figcaption>` : ''}</figure>`).join('\n          ')}
           <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__line"/>${stops.map(() => '<circle r="5"/>').join('')}</svg>
           ${stops.map(x => `<p class="gr__label" aria-hidden="true">${label(x)}</p>`).join('\n          ')}
         </div>`;
@@ -183,7 +207,7 @@ function faq(ctx) {
   return `<section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid grid--top fill faq__grid">
-        <div class="section-head span-5"><h2 id="faq-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+        <div class="section-head span-5"><h2 id="faq-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p>${ctx.t.questions?.homeLink ? `<p><a class="link" href="${ctx.href('faq')}">${esc(ctx.t.questions.homeLink)}${arrow}</a></p>` : ''}</div>
         <div class="faq span-6 start-7">
           ${t.items.map(i => `<div class="faq__item"><h3>${ph(i.q)}</h3><p>${esc(i.a)}</p></div>`).join('\n          ')}
         </div>
@@ -228,7 +252,7 @@ export function render(ctx) {
   const main = `<main id="top">
   ${hero(ctx)}
 
-  ${programmes(ctx)}
+  ${proof(ctx)}
 
   ${lab(ctx)}
 
@@ -236,7 +260,7 @@ export function render(ctx) {
 
   ${portfolio(ctx)}
 
-  ${proof(ctx)}
+  ${programmes(ctx)}
 
   ${faq(ctx)}
 
