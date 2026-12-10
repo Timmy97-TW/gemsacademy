@@ -1,0 +1,115 @@
+// Small page behaviours the design kit does not cover.
+// 1. The doorway on the home page: its three answers are kept on this device (never in the URL) and the
+//    enquiry page opens with them filled in.
+// 2. The language switch lands on the same section of the other language's page.
+const KEY = 'gems.enquiry.v1';
+
+function readDraft() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function writeDraft(patch) {
+  try {
+    const d = readDraft();
+    localStorage.setItem(KEY, JSON.stringify({ ...d, values: { ...(d.values || {}), ...patch }, ts: Date.now() }));
+  } catch { /* private mode: the wizard simply starts empty */ }
+}
+
+const door = document.querySelector('[data-door]');
+if (door) {
+  const saved = readDraft().values || {};
+  for (const name of ['role', 'grade', 'school']) {
+    const el = saved[name] && door.querySelector(`input[name="${name}"][value="${CSS.escape(saved[name])}"]`);
+    if (el) el.checked = true;
+  }
+  door.addEventListener('change', e => { if (e.target.name) writeDraft({ [e.target.name]: e.target.value }); });
+}
+
+// carry the section the reader is on across the language switch
+document.querySelectorAll('[data-lang-switch]').forEach(a => {
+  a.addEventListener('click', () => {
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    const y = window.scrollY + window.innerHeight * 0.3;
+    const cur = sections.filter(s => s.offsetTop <= y).pop();
+    if (cur && window.scrollY > 200) a.href = a.href.split('#')[0] + '#' + cur.id;
+  });
+});
+
+// 3. The nav marks the section on screen (aria-current), so a reader knows where they are.
+const links = [...document.querySelectorAll('.nav__links .nav__link[href*="#"]')];
+const spy = links.map(a => ({ a, el: document.getElementById(a.getAttribute('href').split('#')[1]) })).filter(x => x.el);
+if (spy.length && document.querySelector('main > .hero')) {
+  // sections the nav does not list belong to the listed one before them (the lab, the field and the portfolio to 研究)
+  const all = [...document.querySelectorAll('main > section[id]')];
+  let raf = 0;
+  const mark = () => {
+    raf = 0;
+    const y = window.scrollY + window.innerHeight * 0.4;
+    const cur = all.filter(s => s.offsetTop <= y).pop();
+    let on = null;
+    if (cur) for (const x of spy) if (x.el.offsetTop <= cur.offsetTop) on = x;
+    // a section listed in an item's menu belongs to that item, wherever it sits on the page (the portfolio comes after 成果)
+    const own = cur && document.querySelector('.nav__links .nav__menu a[href$="#' + cur.id + '"]')?.closest('.nav__item')?.querySelector('.nav__link');
+    if (own) on = spy.find(x => x.a === own) || on;
+    // the doorway to the form is not in the nav: nothing is marked there (it used to keep 問答 lit)
+    if (cur && cur.id === 'enquire') on = null;
+    for (const x of spy) { if (x === on) x.a.setAttribute('aria-current', 'location'); else x.a.removeAttribute('aria-current'); }
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+  mark();
+}
+
+// A phone's first screen shows the hero's 預約諮詢 only; the header's copy appears once that one has scrolled away
+// (see .nav--hold in site.css). Without an observer the header's button simply shows.
+const holdNav = document.querySelector('.nav--hold'), heroBtn = document.querySelector('.hero .btn--primary');
+if (holdNav) {
+  if (heroBtn && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => holdNav.classList.toggle('nav--hold', e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(heroBtn);
+  else holdNav.classList.remove('nav--hold');
+}
+
+// "send to family" in the footer: a parent rarely decides alone. The link carries the page's title and address to
+// LINE's own share screen (the parent picks the chat); it is offered on touch devices, where LINE is.
+const share = document.querySelector('[data-share]');
+if (share && matchMedia('(pointer: coarse)').matches) {
+  const url = location.origin + location.pathname;
+  share.href = 'https://line.me/R/share?text=' + encodeURIComponent(document.title + '\n' + url);
+  share.parentElement.hidden = false;
+}
+
+// The strip of photographs drifts slowly where there is a pointer and motion is welcome (a touch screen keeps it
+// as a row to swipe). The row is doubled so it loops without a seam; it runs only while on screen, stops under
+// the pointer or the keyboard's focus, and has a pause button of its own.
+const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('[data-strip]').forEach(root => {
+  const track = root.querySelector('.strip__track');
+  if (!track || track.children.length < 3 || !fine.matches || calm.matches || !('IntersectionObserver' in window)) return;
+  const n = track.children.length;
+  for (const li of [...track.children]) {
+    const c = li.cloneNode(true); c.classList.add('strip__clone'); c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('img').forEach(i => { i.alt = ''; i.loading = 'lazy'; i.removeAttribute('fetchpriority'); });
+    track.append(c);
+  }
+  const fit = () => {
+    const w = track.children[n].offsetLeft - track.children[0].offsetLeft;   // one copy of the row and its gap
+    if (w > 0) { root.style.setProperty('--strip-w', w + 'px'); root.style.setProperty('--strip-dur', (w / 36).toFixed(1) + 's'); }
+  };
+  const pause = document.createElement('button');
+  pause.type = 'button'; pause.className = 'loop-pause';
+  const icon = on => `<svg viewBox="0 0 14 14" aria-hidden="true">${on ? '<path d="M3 2h3v10H3zM8 2h3v10H8z"/>' : '<path d="M4 2l8 5-8 5z"/>'}</svg>`;
+  const setPaused = p => { root.classList.toggle('is-paused', p); pause.setAttribute('aria-label', p ? root.dataset.play : root.dataset.pause); pause.innerHTML = icon(!p); };
+  setPaused(false);
+  pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
+  root.append(pause);
+  root.scrollLeft = 0; root.classList.add('is-live');
+  fit(); new ResizeObserver(fit).observe(root);
+  new IntersectionObserver(es => root.classList.toggle('is-on', es[es.length - 1].isIntersecting)).observe(root);
+  calm.addEventListener('change', () => { if (calm.matches) setPaused(true); });
+});
+
+// Liquid glass (src/glass): the header bar, 預約諮詢 and the language switch are drawn as glass where the browser
+// has WebGL2. The bundle is asked for once the page has loaded and the browser is idle, so it never competes with
+// the photographs; without it (an old browser, data saver, a failed download) every element keeps its CSS look.
+if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
+  const go = () => import(new URL('./glass.js', import.meta.url).href).catch(() => {});
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 150));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+}

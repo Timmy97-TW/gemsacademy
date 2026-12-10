@@ -1,0 +1,226 @@
+// The page shell: <head>, the fixed nav, and the footer (the closing screen on the home page, a plain
+// dark footer on inner pages). Built on the design kit in /assets: its classes, tokens and scripts.
+import { esc, ph, plain, img, arrow } from './h.mjs';
+
+// Palette: the owner asked for a white ground (2026-12-07), then for other colours between sections so the page
+// reads in layers. The page stays white; a light colour is a panel laid on it (--g-mist from the lab's cool
+// greys, --g-sage from the field's greens); the inverse ground is the night blue of the stage in Paris, pulled
+// toward the logo's teal. The teal of the logo is the one accent. The filled button is that teal a step deeper
+// (#12808a) with a white label, and a pale button with night-blue words on the deep ground: the owner found the
+// black label on the logo's teal ugly (2026-12-08), and white on the logo's own teal is under 3.2:1. Type as the kit's start.mjs dealt it; the Chinese pages add the Source Han
+// (Noto TC) faces after the Latin ones, so Latin words and figures keep Source Serif / Libre Franklin.
+const TOKENS = `
+  --p-bg: #ffffff; --p-surface: #f3f4f4; --p-ink: #201c20; --p-muted: #696667;
+  --p-accent: #2ca0a8; --p-accent-ink: #ffffff; --p-action: #12808a; --p-action-ink: #ffffff;
+  --p-inv-bg: #0e2c3a; --p-inv-surface: #17434a; --p-inv-ink: #f4f7f6; --p-inv-muted: #a9c0c1;
+  --g-mist: #e9f0f1; --g-sage: #e3eadc;
+  --p-inv-accent: #2ca0a8; --p-inv-accent-ink: #0e2c3a; --p-inv-action: #f4f7f6; --p-inv-action-ink: #0e2c3a;
+  --display-weight: 400;`;
+const TYPE = {
+  en: `--font-display: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif; --font-text: "Libre Franklin", "Libre Franklin Fallback", system-ui, sans-serif;
+  --display-tracking: -0.02em; --display-tracking-xl: -0.026em;`,
+  zh: `--font-display: "Source Serif 4", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-text: "Libre Franklin", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --display-tracking: 0em; --display-tracking-xl: 0em;`,
+};
+// The two Latin families are declared here, Latin subset only, instead of linking Google's stylesheet
+// (css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600). That sheet also
+// declares latin-ext, Cyrillic, Greek and Vietnamese faces, and Chrome sometimes fetched both latin-ext files
+// (124 KB) although no page has a character in their range; css2 ignores &subset=. The cost: a name or loanword
+// with a letter outside Latin-1 (ā, ğ, ś, ệ) in the English copy falls back to the system font until its
+// subset is added here. The file URLs are the ones that sheet gave on 2026-12-08.
+const RANGE_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+const LATIN_FACES = `@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2) format('woff2');unicode-range:${RANGE_LATIN}}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8te1Xb7G.woff2) format('woff2');unicode-range:${RANGE_LATIN}}`;
+// The Chinese serif is asked for by its characters: one file holding only the characters this site writes
+// (about 570 of them, 125 KB) instead of fifteen slices of the whole font (1.2 MB). The list is read from the
+// copy at every build, so a new sentence brings its characters with it. Only weight 400 is set in it.
+const CJK = /[\u3000-\u9fff\uff00-\uffef]/;
+const cjkOf = (...parts) => [...new Set(parts.map(p => JSON.stringify(p)).join(''))].filter(ch => CJK.test(ch)).sort().join('');
+
+export function nav(ctx) {
+  const { t, rel, lang, config } = ctx;
+  const home = ctx.page.id === 'home' ? '' : ctx.href('');
+  const other = config.langs.find(l => l.code !== lang.code);
+  const cardTo = c => c.href ? ctx.href(c.href) : `${home}#${c.id}`;
+  const card = c => `<a class="menu-card span-4" href="${cardTo(c)}"${c.href ? ` aria-current="${ctx.page.id === c.href ? 'page' : 'false'}"` : ''}>
+              <div class="panel">${img(ctx, c.photo, { cls: 'frame__img', alt: c.alt, sizes: '(min-width:1024px) 300px, 1px' })}</div>
+              <span class="t-card">${esc(c.title)}</span>
+              <span class="t-small muted">${esc(c.line)}</span>
+            </a>`;
+  // an item leads to a section of the home page, or (with href) to a page of its own
+  const to = n => n.href ? ctx.href(n.href) : `${home}#${n.id}`;
+  const item = n => n.menu
+    ? `<div class="nav__item">
+        <a class="nav__link" href="${to(n)}">${esc(n.label)} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            ${n.menu.map(card).join('\n            ')}
+          </div>
+        </div>
+      </div>`
+    : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${(ctx.page.nav || ctx.page.id) === n.href ? 'page' : 'false'}"` : ''}>${esc(n.label)}</a></div>`;
+  return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
+    <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w" sizes="104px" alt="GEMS Academy" width="547" height="160"></a>
+    <nav class="nav__links" aria-label="${esc(t.nav.aria)}">
+      ${t.nav.items.map(item).join('\n      ')}
+    </nav>
+    <div class="nav__actions">
+      ${''/* the options carry role="radio" and the selected one a [data-glass-highlight]: the glass lens's contract
+             (src/glass/liquid-glass/glass-lens.tsx). The track is aria-hidden, so a screen reader still meets one link. */}<a class="lang" href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" aria-label="${esc(other.name)}" data-lang-switch>
+        <span class="lang__track" aria-hidden="true">${config.langs.map(l => `<span class="lang__opt${l.code === lang.code ? ' is-on' : ''}" role="radio" aria-checked="${l.code === lang.code}">${l.code === lang.code ? '<span class="lang__hl" data-glass-highlight></span>' : ''}<span class="lang__label">${l.short ? `<span class="lang__full">${esc(l.label)}</span><span class="lang__short">${esc(l.short)}</span>` : esc(l.label)}</span></span>`).join('')}</span>
+      </a>
+      <a class="btn btn--primary nav__contact" href="${ctx.href('enquire')}"${ctx.page.id === 'enquire' ? ' aria-current="page"' : ''}${t.nav.contactShort ? ` aria-label="${esc(t.nav.contact)}"` : ''}>${t.nav.contactShort ? `<span class="cta__full">${esc(t.nav.contact)}</span><span class="cta__short" aria-hidden="true">${esc(t.nav.contactShort)}</span>` : esc(t.nav.contact)}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="${esc(t.nav.menu)}">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>`;
+}
+
+function contactItems(ctx) {
+  const { t, config, lang } = ctx; const c = config.contact; const out = [];
+  out.push(`<li><a href="${ctx.href('enquire')}">${esc(t.cta)}</a></li>`);
+  if (c.lineId) out.push(`<li><a href="https://line.me/R/ti/p/${encodeURIComponent(c.lineId)}" rel="noopener">LINE ${esc(c.lineId)}</a></li>`);
+  if (c.phone) out.push(`<li><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
+  if (c.email) out.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
+  const where = c.address?.[lang.code] || c.district[lang.code];
+  out.push(c.mapUrl ? `<li><a href="${esc(c.mapUrl)}" rel="noopener">${esc(where)}</a></li>` : `<li>${esc(where)}</li>`);
+  if (c.hours?.[lang.code]) out.push(`<li>${esc(c.hours[lang.code])}</li>`);
+  return out.join('');
+}
+
+function footerLinks(ctx) {
+  const { t, rel, lang, config } = ctx;
+  const home = ctx.page.id === 'home' ? '' : ctx.href('');
+  const other = config.langs.find(l => l.code !== lang.code);
+  // a "Contact" column only once there is a way to reach the academy to put in it (a LINE ID, a phone, an email
+  // or a street address); until then the district is in the line under the logo and the form is the button above
+  const c = config.contact, reach = c.lineId || c.phone || c.email || c.address?.[lang.code] || c.mapUrl;
+  return `<div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
+          <p class="footer__lede">${ph(t.footer.lede)}</p>
+        </div>
+        <div class="span-2 ${reach ? 'start-7' : 'start-9'} footer__col"><h3>${esc(t.footer.site)}</h3><ul>${[...t.nav.items, { href: 'courses', label: t.nav.courses }, { href: 'enquire', label: t.nav.contact }].map(n => `<li><a href="${ctx.href(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></div>
+        ${reach ? `<div class="span-2 footer__col"><h3>${esc(t.footer.contact)}</h3><ul>${contactItems(ctx)}</ul></div>` : ''}
+        <div class="span-2 footer__col"><h3>${esc(t.footer.more)}</h3><ul><li><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a></li><li><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a></li><li hidden><a data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 ${esc(config.legal.entity || 'GEMS Academy')}${config.legal.registration ? ' · ' + esc(config.legal.registration) : ''}</span>
+        <span>${esc(t.footer.motto)}</span>
+      </div>
+    </div>`;
+}
+
+// A strip of photographs: one row at one height, each frame cut to its photograph's own shape (so nothing is
+// cropped), running edge to edge. Without script it is a row to swipe or scroll; site.js lets it drift slowly
+// where there is a pointer and motion is welcome, with a pause button (it moves for longer than five seconds).
+// photos: [{ slug, alt }]
+export function strip(ctx, photos, { eager = 0, label = '', cls = '' } = {}) {
+  return `<div class="strip hero__fill${cls ? ' ' + cls : ''}" data-strip data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
+        <ul class="strip__track">
+          ${photos.map((p, i) => { const m = ctx.manifest[p.slug]; return `<li style="--ar:${(m.w / m.h).toFixed(4)}">${img(ctx, p.slug, { alt: p.alt, sizes: `(min-width:1024px) ${Math.round(40 * m.w / m.h)}vh, ${Math.round(26 * m.w / m.h)}vh`, eager: i < eager })}</li>`; }).join('\n          ')}
+        </ul>
+      </div>`;
+}
+
+export function closing(ctx) {
+  const { t } = ctx;
+  return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">${ph(t.close.h2)}</h2>
+        <p>${ph(t.close.p)}</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.cta)}${arrow}</a>
+    </div>
+    ${footerLinks(ctx)}
+  </div>
+</footer>`;
+}
+
+export function footer(ctx) {
+  return `<footer class="footer footer--dark footer--plain ground-inverse" id="contact">
+  <div class="wrap">
+    ${footerLinks(ctx)}
+  </div>
+</footer>`;
+}
+
+export function layout(ctx, { title, description, main, foot, moments = [], enter = false, scripts = [], styles = [], bodyClass = '', jsonld = null }) {
+  const { rel, lang, config, page } = ctx;
+  const other = config.langs.find(l => l.code !== lang.code);
+  const url = l => config.origin ? config.origin + '/' + [l.prefix, page.path].filter(Boolean).map(s => s + '/').join('') : null;
+  return `<!doctype html>
+<html lang="${lang.htmlLang}" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEMS Academy">
+<meta property="og:locale" content="${lang.og}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${config.origin ? config.origin + '/' : rel}${lang.code === 'en' ? 'share-en.jpg' : 'share.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${rel}brand/gem.png" type="image/png">
+<link rel="apple-touch-icon" href="${rel}brand/gem.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+${config.origin ? `<link rel="canonical" href="${url(lang)}">
+<link rel="alternate" hreflang="${lang.htmlLang}" href="${url(lang)}">
+<link rel="alternate" hreflang="${other.htmlLang}" href="${url(other)}">
+<link rel="alternate" hreflang="x-default" href="${url(config.langs[0])}">` : `<link rel="alternate" hreflang="${other.htmlLang}" href="${ctx.alt(other)}">`}
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<script>document.documentElement.classList.add('js')</script>
+${lang.code === 'zh' ? '<link rel="preconnect" href="https://fonts.googleapis.com">' : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>${LATIN_FACES}</style>${lang.code === 'zh' ? `
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=${encodeURIComponent(cjkOf(ctx.t, config))}&display=swap" rel="stylesheet">` : ''}
+<link rel="stylesheet" href="${rel}assets/system.css">
+<link rel="stylesheet" href="${rel}assets/ui/cards.css">
+<link rel="stylesheet" href="${rel}assets/motion/motion.css">
+<link rel="stylesheet" href="${rel}assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="${rel}assets/layout/layout.css">
+<link rel="stylesheet" href="${rel}assets/icons/icon.css">
+<style>
+:root {${TOKENS}
+  ${TYPE[lang.code]}
+}
+</style>
+<link rel="stylesheet" href="${rel}assets/ui/base.css">
+${moments.map(id => `<link rel="stylesheet" href="${rel}assets/moments/${id}/moment.css">`).join('\n')}
+<link rel="stylesheet" href="${rel}css/site.css">${styles.map(s => `
+<link rel="stylesheet" href="${rel}css/${s}">`).join('')}
+${enter ? `<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>` : ''}
+<script src="${rel}assets/backgrounds/backgrounds.js"></script>
+${moments.length ? `<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="${rel}assets/moments/moments.js">
+<link rel="modulepreload" href="${rel}assets/moments/lib.js">
+${moments.map(id => `<link rel="modulepreload" href="${rel}assets/moments/${id}/moment.js">`).join('\n')}` : ''}
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+</head>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${nav(ctx)}
+
+${main}
+
+${foot}
+
+<script type="module" src="${rel}assets/system.js"></script>
+<script type="module" src="${rel}assets/motion/motion.js"></script>
+<script type="module" src="${rel}assets/layout/layout.js"></script>
+<script type="module" src="${rel}js/site.js"></script>
+${scripts.map(s => `<script type="module" src="${rel}${s}"></script>`).join('\n')}
+</body>
+</html>
+`;
+}
