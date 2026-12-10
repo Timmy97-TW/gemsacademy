@@ -1403,3 +1403,10 @@ html body .link.link, html:not([data-motion="off"]) body .link.link, html:not([d
 /* 2026-12-11（複查第五批第 7 項，首頁 session）：平板 640–1023px 首屏撐滿一屏，照片列原本上限 34svh，是首屏還有導言時訂的；
    導言換成標誌後，標誌和照片列之間在 768×1024 空了 238px。把上限放到 50svh，空白回到 48–74px。只動這一段寬度。 */
 @media (min-width: 640px) and (max-width: 1023px) { .hero--intro:has(.intro__side--logo) .strip { max-height: 50vh; max-height: 50svh; } }
+
+/* 2026-12-11（最後一批，首頁 session）：直立的大平板（1024px 以上、高大於寬）上，「走出實驗室」#field 與四類課程 #programmes
+   不再撐滿一屏，跟內容走（原本內容下方空 233–643px）。橫向螢幕不受影響。做法同 pages.css 裡 research 首屏那一段。 */
+@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
+  main:not(.page) > :is(#field, #programmes).section { height: auto; min-height: 0; }
+  main:not(.page) > :is(#field, #programmes).section > .wrap { height: auto; flex: none; min-height: 0; }
+}

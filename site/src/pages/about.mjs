@@ -51,7 +51,10 @@ function hero(ctx) {
         <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
       </div>
       <div class="hero__media span-6 start-7" style="--ar:${ratio(ctx, s).ar}">
-        ${img(ctx, s, { alt: t.alt, sizes: HALF, eager: true })}
+        ${/* 直立平板（1024 以上、長比寬高）首屏改成單欄，照片比兩欄時寬，sizes 要跟著放大；
+             寬度上限是 min(40svh, 480px) × 照片比例（1.78），所以螢幕高 1200 以上是 853px，以下才是 40svh 算出來的。
+             條件和 css/pages.css 最後那一塊一樣，兩處要一起改。 */ ''}
+        ${img(ctx, s, { alt: t.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) and (min-height:1200px) 860px, (min-width:1024px) and (max-aspect-ratio:1/1) 740px, ' + HALF, eager: true })}
       </div>
     </div></div>
   </section>`;
