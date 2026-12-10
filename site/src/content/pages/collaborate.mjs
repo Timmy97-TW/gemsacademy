@@ -83,6 +83,8 @@ export default {
     wall: {
       h2: '走過的|單位',
       p: '分組照的是實際發生的事：請教過的、接待過隊伍的、一起做過事的。',
+      // 整格是連結，但一格一個箭頭會太吵，所以用這一句說點了會到哪裡
+      hint: '每一格都是連結。點名字，到〈走出實驗室〉看那一類的紀錄。',
       groups: [
         {
           id: 'uni',
@@ -90,7 +92,7 @@ export default {
           h3: '請教過的大學與研究機構',
           p: '隊伍帶著設計去問，問完把聽到的話寫進公開紀錄。',
           items: [
-            { slug: 'ntu', name: '國立臺灣大學', yrs: '2021–2026' },
+            { slug: 'ntu', name: '國立臺灣大學', yrs: '2021・2022・2023・2026' },
             { slug: 'nchu', name: '國立中興大學', yrs: '2026' },
             { slug: 'thu', name: '東海大學', yrs: '2026' },
             { slug: 'ncku', name: '國立成功大學', yrs: '2022・2026' },
@@ -106,26 +108,26 @@ export default {
         {
           id: 'biz',
           to: 'industry',
-          h3: '到訪過的企業與產業現場',
-          p: '到工廠、農場與展示區看真實的限制：成本、既有流程、現場實際怎麼做。',
+          h3: '企業與產業現場',
+          p: '到工廠、農場與展示區看真實的限制：成本、既有流程、現場實際怎麼做。Story Wear、繭裹子與信義房屋是 2025 年大稻埕永續市集一起辦市集、一起擺攤的單位。',
           items: [
-            { slug: 'chbio', name: '正瀚生技', yrs: '2026' },
-            { slug: 'yeshealth', name: '源鮮智慧農場', yrs: '2026' },
-            { slug: 'agriweather', name: 'Agriweather', yrs: '2026' },
+            { slug: 'chbio', name: '正瀚生技', note: '農業生技公司', yrs: '2026' },
+            { slug: 'yeshealth', name: '源鮮智慧農場', note: '室內層架水耕農場', yrs: '2026' },
+            { slug: 'agriweather', name: 'Agriweather', note: '田間微氣候資料', yrs: '2026' },
             { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
-            { slug: 'kingwhale', name: 'Kingwhale', yrs: '2025' },
-            { slug: 'jiutai', name: 'Jiutai', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', yrs: '2025' },
-            { slug: 'twine', name: '繭裹子', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', yrs: '2025' },
-            { slug: 'sinyi', name: '信義房屋', yrs: '2025' },
+            { slug: 'kingwhale', name: 'Kingwhale', note: '從布到成衣的紡織公司', yrs: '2025' },
+            { slug: 'jiutai', name: 'Jiutai', note: '舊衣回收廠', yrs: '2025' },
+            { slug: 'inblooom', name: 'inBlooom', note: '大稻埕的布品品牌', yrs: '2025' },
+            { slug: 'twine', name: '繭裹子', note: '永續時尚品牌', yrs: '2025' },
+            { slug: 'storywear', name: 'Story Wear', note: '把舊衣改製成新衣的品牌', yrs: '2025' },
+            { slug: 'sinyi', name: '信義房屋', note: '大稻埕永續市集的合辦單位', yrs: '2025' },
           ],
         },
         {
           id: 'gov',
           to: 'academics',
-          h3: '請教過的政府單位',
-          p: '法規、推廣與產業標準，問的是主管機關。',
+          h3: '公部門與代表處',
+          p: '問的是法規、推廣與產業標準。法國在台協會那一次，是對方在辦事處接待隊伍。',
           items: [
             { slug: 'moa-miaoli', name: '農業部苗栗區農業改良場', yrs: '2026' },
             { slug: 'reca', name: '環境部資源循環署', yrs: '2025' },
@@ -152,7 +154,13 @@ export default {
           ],
         },
       ],
-      // 只在線上請教過一次的國外大學：牆上每一個名字後面都要撐得起一段紀錄，這幾所收成一行字。
+      // note：家長看名字看不出是什麼的那幾個，加一句四五個字的說明，出處是各年 wiki 的 human-practices
+//   （2026：CH Biotech「agricultural biotechnological products」、YesHealth iFarm「stacked vertical hydroponic
+//   systems」、Agriweather「microclimate data」，後者在 milestones 頁；2025：Kingwhale「fabrics to dyeing and
+//   producing finished clothing」、Jiutai「recycler」、inBlooom「founded…in Dadaocheng…brand」、Twine 與
+//   Story Wear「sustainable / circular fashion brand, upcycles discarded textiles」；信義房屋是大稻埕永續市集的
+//   合辦單位，寫在 2025 education 頁）。Owl Lab 在 wiki 上只有名字與日期，找不到說明就不加（規則三）。
+// 只在線上請教過一次的國外大學：牆上每一個名字後面都要撐得起一段紀錄，這幾所收成一行字。
       also: {
         h: '也線上請教過一次：',
         names: ['加州大學柏克萊分校（2021）', '波士頓大學（2021）', '昆士蘭大學（2022）', '詹姆士庫克大學（2023）', '薩塞克斯大學（2024）'],
@@ -241,6 +249,7 @@ export default {
     wall: {
       h2: 'Where the teams went',
       p: 'The groups describe what actually happened: who was consulted, who hosted a visit, who worked alongside the team.',
+      hint: 'Every name is a link. It opens that part of the record on Outside the lab.',
       groups: [
         {
           id: 'uni',
@@ -248,7 +257,7 @@ export default {
           h3: 'Universities and research institutes consulted',
           p: 'The students brought their design and their questions; what they heard went into the public record.',
           items: [
-            { slug: 'ntu', name: 'National Taiwan University', yrs: '2021–2026' },
+            { slug: 'ntu', name: 'National Taiwan University', yrs: '2021 · 2022 · 2023 · 2026' },
             { slug: 'nchu', name: 'National Chung Hsing University', yrs: '2026' },
             { slug: 'thu', name: 'Tunghai University', yrs: '2026' },
             { slug: 'ncku', name: 'National Cheng Kung University', yrs: '2022 · 2026' },
@@ -264,26 +273,26 @@ export default {
         {
           id: 'biz',
           to: 'industry',
-          h3: 'Companies and industrial sites that hosted a visit',
-          p: 'Factories, farms and showrooms, for the limits that matter: cost, existing process, how it is really done.',
+          h3: 'Companies and industrial sites',
+          p: 'Factories, farms and showrooms, for the limits that matter: cost, existing process, how it is really done. Story Wear, Twine and Xinyi Realty ran and shared a stall with the team at the 2025 Dadaocheng sustainability market.',
           items: [
-            { slug: 'chbio', name: 'CH Biotech', yrs: '2026' },
-            { slug: 'yeshealth', name: 'YesHealth iFarm', yrs: '2026' },
-            { slug: 'agriweather', name: 'Agriweather', yrs: '2026' },
+            { slug: 'chbio', name: 'CH Biotech', note: 'agricultural biotechnology', yrs: '2026' },
+            { slug: 'yeshealth', name: 'YesHealth iFarm', note: 'indoor stacked hydroponic farm', yrs: '2026' },
+            { slug: 'agriweather', name: 'Agriweather', note: 'microclimate data', yrs: '2026' },
             { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
-            { slug: 'kingwhale', name: 'Kingwhale', yrs: '2025' },
-            { slug: 'jiutai', name: 'Jiutai', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', yrs: '2025' },
-            { slug: 'twine', name: 'Twine', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', yrs: '2025' },
-            { slug: 'sinyi', name: 'Xinyi Realty', yrs: '2025' },
+            { slug: 'kingwhale', name: 'Kingwhale', note: 'fabric to finished garments', yrs: '2025' },
+            { slug: 'jiutai', name: 'Jiutai', note: 'used-clothing recycler', yrs: '2025' },
+            { slug: 'inblooom', name: 'inBlooom', note: 'a Dadaocheng fabric brand', yrs: '2025' },
+            { slug: 'twine', name: 'Twine', note: 'sustainable fashion brand', yrs: '2025' },
+            { slug: 'storywear', name: 'Story Wear', note: 'upcycles discarded clothing', yrs: '2025' },
+            { slug: 'sinyi', name: 'Xinyi Realty', note: 'co-host of the Dadaocheng market', yrs: '2025' },
           ],
         },
         {
           id: 'gov',
           to: 'academics',
-          h3: 'Government bodies consulted',
-          p: 'Regulation, extension and industry standards, asked at the source.',
+          h3: 'Public bodies and offices',
+          p: 'Questions about regulation, extension work and industry standards. The Bureau Français de Taipei received the team at its office.',
           items: [
             { slug: 'moa-miaoli', name: 'Miaoli District Agricultural Research and Extension Station', yrs: '2026' },
             { slug: 'reca', name: 'Resource Circulation Administration, Ministry of Environment', yrs: '2025' },

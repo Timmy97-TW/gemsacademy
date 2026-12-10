@@ -12,7 +12,7 @@
 //
 // 文案與來源：src/content/pages/works.mjs（圖的對應表 IM 也在那裡，和 items 同順序）。
 // 樣式用 .wk- 前綴，在 pages.css 的「研究成果 /works/」那一段。
-import { esc, ph, img } from '../lib/h.mjs';
+import { esc, ph, img, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
@@ -116,6 +116,7 @@ const BODY = {
             <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}</span>
             <h3 class="wk-sr">${esc(i.h3)}</h3>
             ${i.p ? `<span class="wk-num__p">${esc(i.p)}</span>` : ''}
+            <span class="wk-num__go">${esc(t.ui[i.kind] || '')}${ext}</span>
             ${newTab(t)}</a></li>`).join('\n        ')}
       </ul>`;
   },
@@ -189,12 +190,12 @@ function map(ctx, groups, count) {
           <caption class="wk-sr">${esc(t.ui.mapCaption)}</caption>
           <thead>
             <tr><td></td>
-              ${YEARS.map(y => `<th scope="col" data-year="${y}">${y}</th>`).join('')}
+              ${YEARS.map(y => `<th scope="col" data-year="${y}"><a href="${ctx.href('igem')}#ig-${y}">${y}</a></th>`).join('')}
               <td></td></tr>
           </thead>
           <tbody>
             ${groups.map(g => `<tr>
-              <th scope="row"><a href="#${g.id}">${esc(g.short)}</a></th>
+              <th scope="row"><a href="#${g.id}">${esc(g.short)}${arrow}</a></th>
               ${YEARS.map(y => {
                 const items = g.items.filter(i => i.y === y);
                 return `<td data-year="${y}">${items.length ? `<span class="wk-sr">${items.length}</span><span class="wk-dots" aria-hidden="true">${dots(items)}</span>` : ''}</td>`;
@@ -235,7 +236,7 @@ export function render(ctx) {
     </div>
   </section>
 
-  <p class="wk-filter" role="status" hidden data-only="${esc(t.ui.only)}" data-only-aw="${esc(t.ui.onlyAw)}" data-only-both="${esc(t.ui.onlyBoth)}"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">${esc(t.ui.all)}</button></p>
+  <p class="wk-filter" role="status" hidden data-only="${esc(t.ui.only)}" data-only-aw="${esc(t.ui.onlyAw)}" data-only-both="${esc(t.ui.onlyBoth)}"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">${esc(t.ui.all)}</button><a class="wk-filter__y link" hidden href="${ctx.href('igem')}" data-base="${ctx.href('igem')}" data-tpl="${esc(t.ui.yr)}"><span class="wk-filter__yt"></span>${arrow}</a></p>
 <script>
 /* 年份與「只看得獎與提名的」兩個篩選，都寫進網址（/works/?y=2024&aw=1），別人打開那個網址看到同一個畫面。
    每一件成品有自己的錨點（/works/#hardware-2026-1），從網址進來會自動展開收合的清單並捲過去。
@@ -250,6 +251,7 @@ export function render(ctx) {
   var folds = [].slice.call(root.querySelectorAll('details.wk-fold'));
   var bar = root.querySelector('.wk-filter');
   var awb = root.querySelector('.wk-aw');
+  var yl = root.querySelector('.wk-filter__y');
   if (!heads.length || !bar) return;
   var years = heads.map(function (th) { return th.dataset.year; });
   var cur = null, awOn = false, btns = [];
@@ -303,6 +305,10 @@ export function render(ctx) {
     if (y || awOn) {
       var tpl = y && awOn ? bar.dataset.onlyBoth : (awOn ? bar.dataset.onlyAw : bar.dataset.only);
       bar.querySelector('.wk-filter__t').textContent = tpl.replace('{y}', y || '').replace('{n}', n);
+    }
+    if (yl) {
+      yl.hidden = !y;
+      if (y) { yl.href = yl.dataset.base + '#ig-' + y; yl.querySelector('.wk-filter__yt').textContent = yl.dataset.tpl.replace('{y}', y); }
     }
     toUrl();
     if (jump && first) {

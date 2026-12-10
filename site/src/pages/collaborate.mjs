@@ -73,7 +73,7 @@ function wall(ctx, t) {
     const href = g.to ? `${ctx.href('outreach')}#${g.to}` : null;
     const cell = (it, k) => {
       const inner = `${all ? `<img class="co-cell__mark" style="--k:${it.k || 1}" src="${ctx.rel}${marks[k]}" alt="" loading="lazy" decoding="async">` : ''}
-                <span class="co-cell__name">${esc(it.name)}</span>
+                <span class="co-cell__name">${esc(it.name)}</span>${it.note ? `<span class="co-cell__note">${esc(it.note)}</span>` : ''}
                 <span class="co-cell__yrs">${esc(it.yrs)}</span>`;
       return `<li class="co-cell">${href ? `<a class="co-cell__a" href="${esc(href)}">${inner}</a>` : inner}</li>`;
     };
@@ -162,6 +162,7 @@ export function render(ctx) {
         <div class="section-head span-5">
           <h2 id="wall-h">${ph(t.wall.h2)}</h2>
           <p>${esc(t.wall.p)}</p>
+          ${t.wall.hint ? `<p class="co-wall__hint">${esc(t.wall.hint)}</p>` : ''}
         </div>
       </div>
       ${wall(ctx, t.wall)}

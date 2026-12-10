@@ -126,7 +126,7 @@ export default {
       description: 'What a student actually goes through here: one project, ReLEAF in 2026, from the first question to building it, asking farmers, changing the design, and presenting it to people outside the lab.',
     },
     hero: {
-      kicker: 'Research · G5–G12',
+      kicker: 'Research · Grades 5–12',
       h1: 'From one question to one talk',
       lead: 'Students from different schools work on the same study: they ask, build, go out and listen, then present it to people outside the lab.',
       foot: 'Neihu, Taipei · our own biology lab',
@@ -139,7 +139,7 @@ export default {
       facts: [
         { k: 'Nine months', v: 'The question was set in February; the talk was given in Paris in November.' },
         { k: 'Thirty-one students', v: 'It started as one student’s pitch and ended as the work of thirty-one.' },
-        { k: 'Thirty-one groups', v: 'Farmers, researchers, companies and public bodies, interviewed one by one over those nine months.' },
+        { k: 'Thirty-one groups consulted', v: 'Farmers, researchers, companies and public bodies, interviewed one by one over those nine months.' },
       ],
       labels: { did: 'What they did', turn: 'What they ran into', got: 'Result' },
       steps: [
@@ -149,7 +149,7 @@ export default {
           span: 'February to April',
           did: 'The students put that question to Ubuntu Social Enterprise Ghana, a social enterprise that works with peanut farmers there, and then to three researchers who study plant stress.',
           turn: 'The original idea was to let engineered Bacillus subtilis live in the soil and handle heat, salt, drought and osmotic stress all at once. After those conversations the project got narrower.',
-          got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng at NTU gave them the seeds.',
+          got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng at National Taiwan University gave them the seeds.',
           photos: [
             { slug: 'field-walk-in', alt: 'Students walking into a field between trees, seen from behind' },
             { slug: 'plantlets-hand', alt: 'A hand holding a petri dish of Arabidopsis seedlings' },
@@ -160,7 +160,7 @@ export default {
           h3: 'Building it at the bench',
           span: 'April to October',
           did: 'They engineered the bacteria to secrete three protective proteins, with green light as the switch. The proteins had to reach the plant while the bacteria stayed put, so the culture was kept behind a hollow-fibre membrane. Alongside that: growing Arabidopsis, running gels, sending constructs for sequencing, and monitoring growth continuously.',
-          turn: 'In April Prof. Chen told them plainly not to release engineered bacteria into soil. The whole design moved from spreading bacteria on a field to keeping them inside a bioreactor and letting the protectant out.',
+          turn: 'In April Prof. Chen told them plainly not to release modified bacteria into soil. The whole design moved from spreading bacteria on a field to keeping them inside a bioreactor and letting the protectant out.',
           got: 'Before a run they wrote down what they expected the growth rate to be, and the value they went on to measure fell inside their own interval. Another run broke down after ten hours, and that one was left out.',
           link: { text: 'The constructs, the growth rates and the sensor readings in full', url: 'https://2026.igem.wiki/gems-taiwan/results' },
           photos: [
@@ -172,7 +172,7 @@ export default {
           n: '03',
           h3: 'Going out to ask farmers',
           span: 'May to September',
-          did: 'In May they interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market; in July they worked a day with a natural-farming grower in Tamsui; in September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, with more than fifty people, and their booth at the Water Garden organic market met over 160 visitors the same day.',
+          did: 'In May they interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market; in July they spent a day working alongside a natural-farming grower in Tamsui; in September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, with more than fifty people, and their booth at the Water Garden organic market drew more than 160 visitors the same day.',
           turn: 'Farmers brought up pests and disease more often than heat. The natural-farming growers said that giving a crop too much takes away its own ability to cope. One asked on the spot whether this would break organic certification.',
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
@@ -197,8 +197,8 @@ export default {
           h3: 'Presenting it outside',
           span: 'July to November',
           did: 'BIO Asia-Taiwan in July; Taiwan SMART Agriweek and the Living Systems Design Research symposium at National Chung Hsing University in September; the Bureau français de Taipei in October. In November, at the Grand Jamboree in Paris, they wheeled their own reactor into the hall and explained the year to the judges and to everyone who stopped at the booth.',
-          turn: 'Professors at the symposium asked them to explain their data and the enzyme’s mechanism more clearly. At Agriweek they found that the people who stopped were mostly young farmers, and that older growers would need a different case.',
-          got: 'They went back and added the reading of the data, and retold the whole project starting from the farmers’ problem. In Paris the year’s work took a Gold Medal, a Top 10 place and three awards.',
+          turn: 'Professors at the symposium asked them to explain their data and the enzyme’s mechanism more clearly. At Agriweek they found that the people who stopped were mostly young farmers, and that older growers would need a different pitch.',
+          got: 'They went back and added an explanation of how to read the data, and retold the whole project starting from the farmers’ problem. In Paris the year’s work took a Gold Medal, a Top 10 place and three awards.',
           photos: [
             { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
             { slug: 'jam-cheer-backs', alt: 'Students in team shirts standing up with their arms raised in the Grand Jamboree audience, seen from behind' },
@@ -223,7 +223,7 @@ export default {
       link: 'See six years of iGEM',
       more: [
         { to: 'join', text: 'How to join next year’s team' },
-        { to: 'safety', text: 'How the engineered bacteria are kept in check' },
+        { to: 'safety', text: 'How the modified bacteria are kept in check' },
       ],
       alt: 'Three iGEM 2026 trophies on a table',
     },

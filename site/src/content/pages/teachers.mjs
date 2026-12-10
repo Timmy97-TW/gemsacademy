@@ -124,7 +124,7 @@ export default {
       h2: '這些教材|用過的地方',
       p: '教材是隊伍帶進教室，上過課再改出來的。',
       entries: [
-        { k: '2026', h3: '五所學校', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。' },
+        { k: '2026', h3: '五所學校', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。' },
         { k: '2025', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。' },
         { k: '2025', h3: '國中、高中、偏鄉國小與育幼院', p: '同一年也到一所國中與一所高中上課，到瑞芳的義方國小教約 38 位五、六年級學生，並為育幼院的孩子改寫了一堂課。' },
         { k: '2024', h3: '和視障學生一起上課', p: '隊員陪視障學生用手摸 DNA 模型，認識它的形狀。' },
@@ -170,7 +170,7 @@ export default {
       h2: 'Where these materials have been used',
       p: 'The teams took them into classrooms and revised them after teaching.',
       entries: [
-        { k: '2026', h3: 'Five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the teachers’ feedback.' },
+        { k: '2026', h3: 'Five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.' },
         { k: '2025', h3: 'Luzhou Elementary School', p: 'A workshop for grades four to six, with a story, a recycling game and old clothes remade.' },
         { k: '2025', h3: 'A junior high, a high school, a rural school and a children’s home', p: 'The same year they taught at a junior high and a high school, taught about 38 fifth and sixth graders at Yifang Elementary in Ruifang, and adapted a lesson for a children’s home.' },
         { k: '2024', h3: 'A lesson with visually impaired students', p: 'Team members helped visually impaired students learn the shape of DNA by touching a model.' },
