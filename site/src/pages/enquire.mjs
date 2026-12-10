@@ -46,10 +46,10 @@ function schools(f, def) {
 
 export function render(ctx) {
   const { t, config, lang } = ctx; const f = t.form; const c = config.contact;
-  const grades = { ...f.grade, options: [4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
+  const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
   const i18n = {
-    progress: f.progress, fix: f.fix, consent: f.consent.label, consentStudent: f.consent.labelStudent, keepText: f.done.keepText, required: f.required, optional: f.optional, clear: f.clear, clearConfirm: f.clearConfirm, sending: f.sending, failed: f.failed, notConnected: f.notConnected, preview: f.preview,
-    copied: f.done.copied, copy: f.done.copy, lineText: f.done.lineText, lineChosen: f.done.lineChosen.replace('{id}', c.lineId || ''), nextLine: f.done.nextLine, heardThanks: f.done.heard.thanks,
+    progress: f.progress, fix: f.fix, consent: f.consent.label, consentStudent: f.consent.labelStudent, required: f.required, optional: f.optional, clear: f.clear, clearConfirm: f.clearConfirm, sending: f.sending, failed: f.failed, notConnected: f.notConnected, preview: f.preview,
+    lineText: f.done.lineText, lineChosen: f.done.lineChosen.replace('{id}', c.lineId || ''), nextLine: f.done.nextLine, heardThanks: f.done.heard.thanks,
     gradeLabel: f.grade.label, gradeLabelStudent: f.grade.labelStudent, parentLabel: f.parentName.label, parentLabelOther: f.parentName.labelOther,
     summary: f.summary, steps: f.steps.map(s => s.title),
     labels: { school: Object.fromEntries(f.school.groups.flatMap(g => g.options)), ...Object.fromEntries(['interests', 'start', 'channel'].map(k => [k, Object.fromEntries(f[k].options)])) },
@@ -153,15 +153,9 @@ export function render(ctx) {
           <div class="wizard__done" data-done hidden>
             <p class="wizard__preview" data-preview hidden>${esc(f.preview)}</p>
             <h2 id="done-h" tabindex="-1">${esc(done.h2)}</h2>
-            <div class="ref">
-              <span class="ref__label">${esc(done.ref)}</span>
-              <span class="ref__code" data-ref></span>
-              <button class="btn btn--secondary btn--sm ref__copy" type="button" data-copy><span>${esc(done.copy)}</span></button>
-            </div>
             <p class="done__next">${esc(c.replyDays ? done.nextDays.replace('{n}', c.replyDays) : done.next)}</p>
             ${c.lineId ? `<div class="done__line"><p>${esc(done.line.replace('{id}', c.lineId))}</p><a class="btn btn--primary" data-line href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(done.lineBtn)}${arrow}</a></div>` : ''}
             <div class="done__more">
-              ${c.lineId ? '' : `<a class="btn btn--primary" data-keep href="https://line.me/R/share" target="_blank" rel="noopener">${esc(done.keep)}</a>`}
               <button class="btn btn--secondary" type="button" data-another>${esc(done.another)}</button>
             </div>
             <fieldset class="chips done__heard" data-heard>
