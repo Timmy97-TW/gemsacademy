@@ -14,6 +14,8 @@ import { layout, closing } from '../lib/layout.mjs';
 
 const LEAD = '(min-width:1440px) 640px, (min-width:1024px) 48vw, 100vw';
 const SIDE = '(min-width:1440px) 420px, (min-width:1024px) 31vw, 50vw';
+// 兩張一排時（.rs-photos--2，兩欄等寬，手機也維持兩欄），每一格比 SIDE 寬得多，要自己的 sizes
+const PAIR = '(min-width:1440px) 640px, (min-width:1024px) 48vw, 50vw';
 
 function hero(ctx) {
   const t = ctx.t.research.hero;
@@ -77,7 +79,7 @@ function step(ctx, s, i) {
         </div>
       </div>
       <div class="rs-photos rs-photos--${s.photos.length}">
-        ${s.photos.map((p, k) => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: s.photos.length === 3 && k === 0 ? LEAD : SIDE })}</figure>`).join('\n        ')}
+        ${s.photos.map((p, k) => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: s.photos.length === 2 ? PAIR : s.photos.length === 3 && k === 0 ? LEAD : SIDE })}</figure>`).join('\n        ')}
       </div>
     </div>
   </section>`;

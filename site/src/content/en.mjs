@@ -8,7 +8,7 @@ export default {
     description: 'GEMS Academy in Neihu, Taipei: G5–G12 students from different schools do real research in our own biology lab. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
   },
   nav: {
-    skip: 'Skip to content', aria: 'Main', menu: 'Menu',
+    skip: 'Skip to content', aria: 'Main', menu: 'Menu', expand: 'Show %s links',
     // 2026-12-10 restructure: the site stands on three pillars. About = who we are; Research = the work
     // (iGEM folded in, first); Programs, FAQ and the consultation button = getting started.
     // Collaboration, joining a team and checking the results live in the footer.
@@ -51,7 +51,7 @@ export default {
       { slug: 'field-trellis-backs', alt: 'Students in team shirts seen from behind at a bamboo trellis in a field' },
       { slug: 'incubator-two-backs', alt: 'Two students in lab coats seen from behind, reaching together for tubes glowing green' },
       { slug: 'plantlets-hand', alt: 'A hand holding a culture dish of newly sprouted seedlings' },
-      { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a part, one reading code on a laptop' },
+      { slug: 'plate-backlit-hand', alt: 'A gloved hand holding a culture dish up to the light' },
       { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers' },
     ],
   },
@@ -69,9 +69,9 @@ export default {
   lab: {
     h2: 'Our own biology lab in Neihu',
     photos: [
-      { slug: 'cabinet-pipette-back', alt: 'A student seen from behind, adding a sample with a micropipette' },
+      { slug: 'mentor-watch-cabinet', alt: 'A mentor standing behind a student at work, both seen from behind' },
       { slug: 'notebook-bluelight', alt: 'A student bent over samples under blue light, a filled lab notebook in the foreground' },
-      { slug: 'tubing-hands', alt: 'Gloved hands connecting tubing above a measuring cylinder' },
+      { slug: 'colony-plates', alt: 'Two culture dishes side by side, one with white colonies, one with blue' },
     ],
   },
   field: {
@@ -125,10 +125,16 @@ export default {
   paths: {
     h2: 'The research students have done',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: '2021 to 2026: a problem of their own each year, six gold medals.' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'A problem of their own each year. Six years, six gold medals.' },
       { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.' },
       { to: 'outreach', name: 'Out of the lab', line: 'To fields, universities, companies and schools, explaining the research to others.' },
     ],
+  },
+  admit: {
+    h2: 'Where students were admitted',
+    p: '{n} of the universities that have admitted GEMS students over the years are shown; there are others. No student is named.',
+    link: 'See admissions and competition awards',
+    wall: 'Crests of {n} universities that have admitted GEMS students',
   },
   faq: {
     h2: 'Questions parents ask',
@@ -185,7 +191,7 @@ export default {
       facts: [
         { k: 'A whole year', v: 'From picking the question to the stage, a team goes through one full research cycle.' },
         { k: 'In the open', v: 'The design, the data and the corrections are all in the wiki, for anyone to read.' },
-        { k: 'High School', v: 'The 2021 team entered as KCIS_NewTaipei; from 2022 the team has entered as GEMS-Taiwan.' },
+        { k: 'High School', v: 'The team names on iGEM’s own register: KCIS_NewTaipei in 2021, GEMS_Taiwan in 2022, GEMS-Taiwan from 2023.' },
       ],
     },
     qLabel: 'Problem',
@@ -252,7 +258,7 @@ export default {
           awards: [['Gold Medal'], ['Top 10'], ['iGEMers Prize']],
         },
         {
-          year: '2022', team: 'GEMS-Taiwan', name: 'Fusarium wilt in bananas',
+          year: '2022', team: 'GEMS_Taiwan', name: 'Fusarium wilt in bananas',
           q: 'TR4 comes from the soil, and exported bananas are nearly all one cultivar.',
           d: 'Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.',
           tags: ['Bacillus subtilis', 'chitinase', 'root-zone switch'],
@@ -262,8 +268,8 @@ export default {
         },
         {
           year: '2021', team: 'KCIS_NewTaipei', name: 'Taking up vitamin D',
-          q: 'More than a billion people are short of vitamin D, and a supplement only works while it is taken. The pandemic kept people indoors: the team’s own survey drew 1,355 replies in twelve days, 1,055 of them from people who had never watched their intake.',
-          d: 'Probiotics engineered to make butyrate, which raises a cell’s vitamin D receptors so the body uses the vitamin D it already has, then put into fermented food under the name D-licious. At the bench a gradient PCR fixed the annealing temperature and SDS-PAGE confirmed the protein in two induced colonies. With schools closed, the talks moved online in three versions: advanced, general and Chinese.',
+          q: 'More than a billion people are short of vitamin D, and a supplement only works while it is taken. The pandemic kept people indoors.',
+          d: 'Probiotics engineered to make butyrate, which raises a cell’s vitamin D receptors so the body uses the vitamin D it already has, then put into fermented food under the name D-licious. With schools closed, the talks moved online in three versions: advanced, general and Chinese.',
           tags: ['probiotics', 'butyrate', 'vitamin D receptor', 'fermented food'],
           url: 'https://2021.igem.org/Team:KCIS_NewTaipei/Description',
           awards: [['Gold Medal']],
@@ -274,10 +280,13 @@ export default {
     story: {
       kicker: 'GEMS Academy, 2021–2026',
       h1: 'Six years of iGEM, six problems',
-      lead: 'Each year a team of students picks one problem they care about and works on it for a year. Every team has won a gold medal. The 2024 team won the High School Grand Prize, and the team has been in the Top 10 four years running since 2023.',
+      lead: 'Each year a team of students picks one problem they care about and works on it for a year. Every team has won a gold medal. The 2024 team took the Grand Prize in the High School track, and the team has been in the Top 10 four years running since 2023.',
       sum: {
-        team: 'GEMS-Taiwan · High School · 2021–2026',
+        team: 'GEMS-Taiwan · High School',
         gp: '2024 · High School', gold: ['gold medals', '2021–2026, every year'], top: '2023–2026, four years running', noms: ['nominations', '2022–2026'],
+        // 2026-12-10: checked against iGEM's own results (competition.igem.org/results/2023–2026). Scoped to these
+        // four years on purpose: the High School Top 10 only exists from 2021, and a scoped claim needs no upkeep.
+        topNote: 'No other Taiwanese high-school team made the Top 10 in those four years.',
         prizes: 'special prizes',
         facts: [['Competition', 'iGEM, the international synthetic biology competition that began at MIT'], ['Presented', 'Each autumn at the Grand Jamboree'], ['Team', 'GEMS-Taiwan, High School, one team a year']],
       },
@@ -326,7 +335,7 @@ export default {
           { slug: 'jam-winners-screen', pos: '18% 50%', alt: 'On the awards stage in Paris, the screen reads Best Integrated Human Practices, High School, GEMS-Taiwan, with the team on stage' },
           { slug: 'reactor-booth', alt: 'The ReLEAF bioreactor glowing green at the team’s booth in Paris' },
           { slug: 'igem26-booth-crowd', alt: 'A crowd around the screen at the ReLEAF booth in the Paris venue' },
-          { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her' },
+          { slug: 'seedling-rack', alt: 'Rows of Arabidopsis seedlings in a blue propagation tray, seen from directly above' },
         ],
       },
     },
@@ -353,7 +362,7 @@ export default {
 
   // ───────────── About (/about/) ─────────────
   form: {
-    title: 'Book a consultation: GEMS Academy',
+    title: 'Book a consultation | GEMS Academy',
     description: 'Book a consultation with GEMS Academy in three steps: about the student, what you are looking for, how to reach you. ',
     h1: 'Book a consultation',
     intro: 'Three short steps, about three minutes. Tell us about your child, and our first conversation can start right where it matters.',
@@ -425,7 +434,7 @@ export default {
   },
 
   privacy: {
-    title: 'Privacy policy and data notice: GEMS Academy',
+    title: 'Privacy policy and data notice | GEMS Academy',
     description: 'How GEMS Academy collects, uses and protects the personal data you give in the consultation form.',
     h1: 'Privacy policy and data notice',
     updated: 'Version {v}',

@@ -46,6 +46,9 @@ function schools(f, def) {
 
 export function render(ctx) {
   const { t, config, lang } = ctx; const f = t.form; const c = config.contact;
+  // a Chinese address breaks only between its parts (市區・路段・巷號・樓), never inside 成功路三段 or 174巷
+  const where = c.address?.[lang.code] || '';
+  const addr = lang.code === 'zh' ? `<span>${ph(where.replace(/(區|段|號)(?=.)/g, '$1|'))}</span>` : esc(where);
   const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
   const i18n = {
     progress: f.progress, fix: f.fix, consent: f.consent.label, consentStudent: f.consent.labelStudent, required: f.required, optional: f.optional, clear: f.clear, clearConfirm: f.clearConfirm, sending: f.sending, failed: f.failed, notConnected: f.notConnected, preview: f.preview,
@@ -79,7 +82,7 @@ export function render(ctx) {
             <dl class="reach">
               ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
               ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
-              ${c.address?.[lang.code] ? `<div><dt>${esc(f.reach.address)}</dt><dd>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${esc(c.address[lang.code])}</a>` : esc(c.address[lang.code])}</dd></div>` : ''}
+              ${c.address?.[lang.code] ? `<div><dt>${esc(f.reach.address)}</dt><dd>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${addr}</a>` : addr}</dd></div>` : ''}
             </dl>
           </div>` : ''}
         </div>

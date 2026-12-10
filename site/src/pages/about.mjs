@@ -1,6 +1,6 @@
 // About, as two separate pages (the owner, 2026-12-10: no tab bar between them; each has its own header and
 // links to the other at its foot). Plan, sources for every sentence, and the photographs considered: ops/about/方案.md.
-// /about/      hero · founder (second, as the owner asked) · belief · inquiry · motto · days · who · to the team
+// /about/      hero · founder (second, as the owner asked) · motto · results · days (inquiry is written but not shown: waiting for the owner)
 // /about/team/ header with one photograph · three groups of name and role · back to About
 // grounds: white, then a plate, then white again (two plates never touch). The founder and the "days" album stand
 //   on the warm paper plate (--g-paper), the inquiry ledger on the lab's cool mist.
@@ -55,25 +55,6 @@ function founder(ctx) {
   </section>`;
 }
 
-// the one statement: no photograph beside it, the sentence carries its colour as it is read
-function belief(ctx) {
-  const t = ctx.t.about.belief;
-  return `<section class="section section--flow ab-belief" id="believe" aria-labelledby="believe-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-          <div class="section-head"><h2 id="believe-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-        </div>
-        <div class="span-6 start-7 ab-belief__say">
-          <p class="belief__more" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.95}'>${ph(t.p2)}</p>
-          <p><a class="link" href="${ctx.href('research')}">${esc(t.link)}${arrow}</a></p>
-        </div>
-      </div>
-    </div>
-  </section>`;
-}
-
 // inquiry and practice: one year of one question as a ledger. What the students went through and left behind;
 // no equipment, no course plan, no method.
 function inquiry(ctx) {
@@ -120,6 +101,22 @@ function motto(ctx) {
   </section>`;
 }
 
+// results: one sentence of record and the two ways on (iGEM, admissions). No photograph; existing classes only.
+function results(ctx) {
+  const t = ctx.t.about.results;
+  return `<section class="section section--flow ab-results" id="results" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-8">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+          <div class="section-head"><h2 id="results-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+          <div class="btn-row">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 // the album: three to five photographs thrown down like prints on a table, each a little turned, overlapping
 function days(ctx) {
   const t = ctx.t.about.days;
@@ -132,15 +129,6 @@ function days(ctx) {
       <div class="ab-scatter ab-scatter--${t.items.length}">
         ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: '(min-width:1024px) 40vw, 80vw' })}</div></figure>`).join('\n        ')}
       </div>
-    </div>
-  </section>`;
-}
-
-// the foot of the page: only the way across to the team
-function who(ctx) {
-  return `<section class="section section--flow ab-who" aria-label="${esc(ctx.t.about.next.kicker)}">
-    <div class="wrap">
-      ${across(ctx.t.about.next, ctx.href('about/team'))}
     </div>
   </section>`;
 }
@@ -161,9 +149,9 @@ export function render(ctx) {
 
   ${motto(ctx)}
 
-  ${days(ctx)}
+  ${results(ctx)}
 
-  ${who(ctx)}
+  ${days(ctx)}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, enter: true, styles: ['pages.css'] });

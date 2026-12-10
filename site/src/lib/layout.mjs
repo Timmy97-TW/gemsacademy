@@ -73,7 +73,7 @@ export function nav(ctx) {
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
     <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w" sizes="104px" alt="GEMS Academy" width="547" height="160"></a>
-    <nav class="nav__links" aria-label="${esc(t.nav.aria)}">
+    <nav class="nav__links" aria-label="${esc(t.nav.aria)}"${t.nav.expand ? ` data-expand="${esc(t.nav.expand)}"` : ''}>
       ${t.nav.items.map(item).join('\n      ')}
     </nav>
     <div class="nav__actions">
@@ -96,7 +96,10 @@ function contactItems(ctx) {
   if (c.phone) out.push(`<li><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
   if (c.email) out.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
   const where = c.address?.[lang.code] || c.district[lang.code];
-  out.push(c.mapUrl ? `<li><a href="${esc(c.mapUrl)}" rel="noopener">${esc(where)}</a></li>` : `<li>${esc(where)}</li>`);
+  // a Chinese address breaks only between its parts (市區・路段・巷號・樓), never inside 成功路三段
+  // (one span holds the phrases: on a touch screen the kit makes the link a flex box, which would set them side by side)
+  const addr = lang.code === 'zh' ? `<span>${ph(where.replace(/(區|段|號)(?=.)/g, '$1|'))}</span>` : esc(where);
+  out.push(c.mapUrl ? `<li><a href="${esc(c.mapUrl)}" rel="noopener">${addr}</a></li>` : `<li>${addr}</li>`);
   if (c.hours?.[lang.code]) out.push(`<li>${esc(c.hours[lang.code])}</li>`);
   return out.join('');
 }

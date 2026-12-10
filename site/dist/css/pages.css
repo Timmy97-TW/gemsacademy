@@ -142,19 +142,6 @@ main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
 .ig-fig > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .ig-label { display: inline-block; margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 
-main > .section.section--flow.ig-hero { padding-bottom: var(--s-8); }
-.ig-hero > .wrap { position: relative; }
-.ig-ghost { position: absolute; inset: -0.16em 0 auto 0; margin: 0; z-index: 0; text-align: right; font: var(--display-weight) clamp(72px, 15.5vw, 232px)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in oklab, var(--ink) 7%, var(--bg)); pointer-events: none; user-select: none; }
-.ig-ghost > span { margin-inline: -0.04em; }
-.ig-hero__text { position: relative; z-index: 1; display: grid; gap: var(--s-5); max-width: 46rem; padding-top: clamp(48px, 9vw, 136px); }
-.ig-hero__text h1 { font-size: var(--t-h1); line-height: 1.08; }
-html:lang(zh) .ig-hero__text h1 { line-height: 1.25; }
-.ig-hero__lead { margin: 0; max-width: 36em; font-size: var(--t-card, 18px); line-height: 1.75; color: var(--muted); }
-.ig-tiles { position: relative; z-index: 1; list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.ig-tile { display: grid; gap: var(--s-2); align-content: space-between; min-height: 148px; padding: var(--s-5) var(--s-5) var(--s-4); border-radius: var(--r-lg, 20px); background: var(--g-mist, #eef2f2); }
-.ig-tile__n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); font: var(--display-weight) clamp(34px, 2.6vw + 18px, 60px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
-.ig-tile__n > small { font: 400 var(--t-card, 18px)/1.4 var(--font-text); letter-spacing: 0; }
-.ig-tile__v { margin: 0; font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ig-hero__photo { margin-top: 14px; }
 
 main > .section.section--flow.ig-what { padding-block: var(--s-9); }
@@ -162,13 +149,6 @@ main > .section.section--flow.ig-what { padding-block: var(--s-9); }
 .ig-what__grid > .section-head { grid-column: 1 / span 5; }
 .ig-what__grid > .facts { grid-column: 7 / -1; }
 main > .section .ig-what__grid > .section-head { margin-bottom: 0; }
-
-main > .section.section--flow.ig-intro { padding-top: var(--s-9); padding-bottom: var(--s-6); }
-.ig-jump { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
-.ig-jump > a { display: grid; gap: var(--s-1); align-content: start; padding-top: var(--s-4); color: inherit; text-decoration: none; }
-.ig-jump span { font: var(--display-weight) var(--t-h3, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
-.ig-jump small { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-@media (hover: hover) and (pointer: fine) { .ig-jump > a:hover span { color: var(--action); } }
 
 main > .section.section--flow.ig-year { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
 main > .section.section--flow.ig-year--night { padding-block: var(--s-10, 128px); margin-block: var(--s-6); }
@@ -187,52 +167,23 @@ html:lang(en) .ig-year__text > p { line-height: 1.6; }
 .ig-year__text .ig-label { display: block; margin: 0 0 var(--s-1); }
 .ig-year__result { grid-column: 7 / -1; display: grid; gap: var(--s-3); align-content: start; }
 .ig-year__result > .ig-label { margin: 0; }
-.ig-awards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.ig-awards > li { padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font: var(--display-weight) var(--t-card, 18px)/1.3 var(--font-display); letter-spacing: -0.01em; }
-.ig-awards > li.is-top { background: var(--ink); color: var(--bg); box-shadow: none; }
-/* a nomination is one step quieter than an award: small, grey, run on one line */
-.ig-noms { margin: 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+
 .ig-year__link { margin: var(--s-2) 0 0; }
 .ig-photos { display: grid; gap: 14px; margin-top: var(--s-7); }
 .ig-prow { display: grid; gap: 14px; }
-.ig-prow--lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.ig-prow--lead > .ig-fig { aspect-ratio: 4 / 3; }
-.ig-prow--lead > .ig-fig:first-child { grid-row: 1 / span 2; aspect-ratio: auto; }
-.ig-prow--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ig-prow--row > .ig-fig { aspect-ratio: 4 / 3; }
-.ig-prow--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.ig-prow--wide > .ig-fig { aspect-ratio: var(--ar, 16 / 9); }
-/* 2026-12-10：年份只有兩張照片時（2021），大的在左、小的在右，兩張等高 */
-.ig-prow--pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.ig-prow--pair > .ig-fig { aspect-ratio: 3 / 2; }
-/* 中文版的獎項：英文原名在上，中譯在下一行；提名維持小字一列 */
-.ig-awards > li { display: grid; gap: 2px; text-align: left; }
-.ig-awards__zh { font: 400 13px/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
-.ig-awards > li.is-top .ig-awards__zh { color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
-.ig-nom__sep { margin: 0 var(--s-2); opacity: .6; }
 
 @media (max-width: 1023px) {
   .ig-what__grid > .section-head, .ig-what__grid > .facts { grid-column: 1 / -1; }
-  .ig-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-5); }
   .ig-year__head { align-items: start; row-gap: var(--s-3); margin-bottom: var(--s-6); }
   .ig-year__no, .ig-year__title, .ig-year__text, .ig-year__result { grid-column: 1 / -1; }
   main > .section.section--flow.ig-year { padding-block: var(--s-8); }
   main > .section.section--flow.ig-year--night { padding-block: var(--s-9); }
 }
 @media (max-width: 767px) {
-  .ig-tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .ig-tile { min-height: 0; grid-template-columns: minmax(0, 1fr); padding: var(--s-4) var(--s-5); }
   .ig-hero__photo, .ig-photos, .ig-prow { gap: 10px; }
   .ig-hero__photo { margin-top: 10px; }
   .ig-fig { border-radius: var(--r-md, 14px); }
   .ig-photos { margin-top: var(--s-6); }
-  .ig-prow--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ig-prow--lead > .ig-fig:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
-  .ig-prow--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ig-prow--row > .ig-fig:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
-  .ig-prow--wide { grid-template-columns: minmax(0, 1fr); }
-  .ig-prow--pair { grid-template-columns: minmax(0, 1fr); }
-  .ig-awards > li { font-size: 16px; padding: 6px 12px; }
   .ig-year__text > p { font-size: var(--t-body); }
 }
 
@@ -853,25 +804,116 @@ html:lang(zh) .co-pipe__head h3 { line-height: 1.4; }
 .ig-ico--none::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .45; }
 .ig-nm .ig-ico--none, .ig-pz .ig-ico--none { width: 26px; height: 26px; }
 
-/* 2026-12-10 album as scattered prints: turned a few degrees, overlapping; straight and stacked on a phone's width is not needed, they stay turned */
-.ab-days .ab-album__head { max-width: 34rem; margin-bottom: clamp(32px, 5vw, 72px); }
-.ab-scatter { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; padding-bottom: clamp(24px, 4vw, 56px); }
-.ab-scatter .ab-print { grid-row: auto; animation: none; transition: transform .35s var(--ease, ease); }
-.ab-s1 { grid-column: 1 / span 7; grid-row: 1; transform: rotate(-2.2deg); z-index: 1; }
-.ab-s2 { grid-column: 8 / span 4; grid-row: 1; margin-top: 18%; margin-left: -12%; transform: rotate(3.4deg); z-index: 2; }
-.ab-s3 { grid-column: 4 / span 6; grid-row: 2; margin-top: -9%; transform: rotate(1.6deg); z-index: 3; }
-.ab-s4 { grid-column: 9 / span 4; grid-row: 2; margin-top: 6%; margin-left: -8%; transform: rotate(-3deg); z-index: 2; }
-.ab-s5 { grid-column: 1 / span 4; grid-row: 2; margin-top: 4%; transform: rotate(2.6deg); z-index: 2; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .ab-scatter .ab-print:hover { transform: rotate(0) scale(1.02); z-index: 5; } }
-@media (max-width: 767px) {
-  .ab-scatter { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .ab-s1 { grid-column: 1 / span 6; }
-  .ab-s2 { grid-column: 3 / span 4; grid-row: 2; margin: -8% 0 0; }
-  .ab-s3 { grid-column: 1 / span 5; grid-row: 3; margin-top: -6%; }
-  .ab-s4 { grid-column: 3 / span 4; grid-row: 4; margin: -6% 0 0; }
-  .ab-s5 { grid-column: 1 / span 4; grid-row: 5; margin-top: -6%; }
+/* ─────────────────────────────────────────────────────────────── 2026-12-10 iGEM（/igem/）改版後補上的樣式
+   頁面改版時輸出的 class 換過，css 沒跟上：.ig-top / .ig-sum / .ig-pz / .ig-basics / .ig-ico（base）/
+   .ig-aw / .ig-nm / .ig-prow--solo 原本一條規則都沒有，首屏與每一年的成績因此排不出來。
+   只新增 .ig- 的規則，沒有動其他頁面的 class；沒有框線與橫線，底色沿用既有的 --g-mist。
+   （改版前的 .ig-hero / .ig-ghost / .ig-tiles / .ig-tile / .ig-jump / .ig-awards / .ig-noms /
+     .ig-prow--lead / --row / --wide / --pair 已在 2026-12-10 晚上刪掉，見 ops/shared/未使用樣式.md。） */
+
+/* 首屏：iGEM 標誌、大標、四格成績、九個單項獎、三條基本資料 */
+/* 上緣一律從浮動選單下面算起（選單 56px／72px），不然 1024 與手機寬度會被選單壓到 */
+main > .section.section--flow.ig-top { padding-top: calc(var(--nav) + clamp(32px, 2.6vw, 56px)); padding-bottom: var(--s-8); }
+.ig-top__mark { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin: 0 0 var(--s-7); }
+.ig-top__mark > img { display: block; width: auto; height: 34px; }
+.ig-top__mark > span { font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.ig-top__head { max-width: 44rem; }
+.ig-top__head h1 { margin: 0; font-size: var(--t-h1); line-height: 1.08; }
+html:lang(zh) .ig-top__head h1 { line-height: 1.25; }
+
+/* 四格：Grand Prize、六面金牌、Top 10、提名。其中兩格沒有圖示，靠下對齊四格才切得齊 */
+.ig-sum { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ig-sum > li { display: grid; gap: var(--s-4); align-content: end; min-height: 186px; padding: var(--s-5); border-radius: var(--r-lg, 20px); background: var(--g-mist, #eef2f2); }
+.ig-sum > li > p { margin: 0; display: grid; gap: var(--s-2); }
+.ig-sum b { display: block; font: var(--display-weight) clamp(28px, 1.9vw + 15px, 46px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.ig-sum b > small { margin-left: .35em; font: 400 var(--t-card, 18px)/1.4 var(--font-text); letter-spacing: 0; }
+.ig-sum > li > p > span { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ig-sum .ig-ico { width: 56px; height: 56px; }
+.ig-sum__gp .ig-ico { width: 64px; height: 64px; }
+/* Top 10 那一格的第二行是一句話，不是資料：用內文字體，和上面的等寬字分開（研究 session 補丁第一段，2026-12-10）。
+   選擇器要比上面的 .ig-sum > li > p > span 更明確，否則蓋不過 */
+.ig-sum > li > p > .ig-sum__note { font: 400 13px/1.6 var(--font-text); letter-spacing: 0; }
+.ig-sum > li > p > span + .ig-sum__note { margin-top: 2px; }
+
+/* 九個單項獎：標題的數字大，清單三欄，年份在獎項名稱下面 */
+.ig-pz { margin-top: clamp(48px, 6vw, 88px); }
+.ig-pz h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); margin: 0 0 var(--s-6); font: var(--display-weight) var(--t-h3, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.ig-pz h2 > b { font: var(--display-weight) clamp(38px, 2.6vw + 18px, 62px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.ig-pz ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
+.ig-pz li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: var(--s-3); }
+.ig-pz li > p { margin: 0; display: grid; gap: 3px; font-size: var(--t-card, 18px); line-height: 1.35; }
+.ig-pz li small { font: 400 12px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ig-pz .ig-ico { width: 36px; height: 36px; }
+
+/* 三條基本資料 */
+.ig-basics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); margin: clamp(48px, 6vw, 88px) 0 0; }
+.ig-basics > div { display: grid; gap: var(--s-2); align-content: start; }
+.ig-basics dt { font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.ig-basics dd { margin: 0; max-width: 22em; font-size: var(--t-card, 18px); line-height: 1.7; }
+
+/* 獎項圖示：iGEM 官方的 svg 與 png，以及 Top 10、Finalist 的文字替代 */
+.ig-ico { flex: none; display: block; width: 34px; height: 34px; object-fit: contain; }
+.ig-ico--text { display: grid; place-items: center; font: var(--display-weight) 15px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ig-sum .ig-ico--text, .ig-pz .ig-ico--text { font-size: 18px; }
+.ig-nm .ig-ico--text { font-size: 12px; }
+
+/* 每一年的成績與提名 */
+.ig-aw, .ig-nm { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.ig-aw > li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; column-gap: var(--s-3); row-gap: 2px; }
+.ig-nm { gap: var(--s-2); }
+.ig-nm > li { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; column-gap: var(--s-2); row-gap: 2px; }
+.ig-nm > li .ig-ico { width: 26px; height: 26px; }
+.ig-aw__en { grid-column: 2; font: var(--display-weight) var(--t-card, 18px)/1.3 var(--font-display); letter-spacing: -.01em; }
+.ig-aw__zh { grid-column: 2; font: 400 13px/1.5 var(--font-text); color: var(--muted); }
+.ig-aw > li.is-top .ig-aw__en { font-size: clamp(20px, 1vw + 14px, 26px); }
+.ig-nm .ig-aw__en { font-size: 15px; }
+.ig-nm .ig-aw__zh { font-size: 12px; }
+.ig-nm__label { margin-top: var(--s-5); }
+
+/* 整頁寬的一張照片（2024 年那一列） */
+.ig-prow--solo > .ig-fig { aspect-ratio: var(--ar); }
+
+@media (max-width: 1023px) {
+  .ig-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-pz ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-basics { grid-template-columns: 1fr; }
+  .ig-basics dd { max-width: none; }
 }
-.ab-who .ab-across { margin-top: 0; }
+@media (max-width: 639px) {
+  .ig-sum { grid-template-columns: 1fr; gap: 10px; }
+  .ig-sum > li { min-height: 0; gap: var(--s-3); }
+  .ig-sum .ig-ico, .ig-sum__gp .ig-ico { width: 44px; height: 44px; }
+  .ig-pz ul { grid-template-columns: 1fr; gap: var(--s-4); }
+  .ig-top__mark > img { height: 28px; }
+}
+
+/* 2026-12-10 (owner): the album fits one window with its heading, no scrolling. Five prints packed edge to edge:
+   every cell is its photograph's own shape (four at 16:9, the corridor at 1200:2132), so nothing is cropped.
+   --h is one landscape's height: the smaller of what the width allows and what the window's height leaves.
+   Wide: landscape pair | corridor | landscape pair. Phone: corridor beside a pair, then a pair below. */
+main > .section.section--flow.ab-days { min-height: 0; padding-top: calc(var(--nav) + var(--s-5)); padding-bottom: var(--s-7); }
+.ab-days > .wrap { container-type: inline-size; }
+.ab-days .ab-album__head { max-width: 34rem; margin-bottom: clamp(12px, 2.4svh, 24px); }
+main > .section .ab-days .section-head, main > .section.ab-days .section-head { margin-bottom: 0; }
+.ab-scatter { --g: 10px; --pr: calc(1200 / 2132);
+  --h: min((100cqw - 2 * var(--g) - var(--g) * var(--pr)) / (32 / 9 + 2 * var(--pr)), (100svh - var(--nav) - var(--ab-rest, 236px) - var(--g)) / 2);
+  --pw: calc((2 * var(--h) + var(--g)) * var(--pr)); --lw: calc(var(--h) * 16 / 9);
+  display: grid; gap: var(--g); justify-content: start;
+  grid-template-columns: var(--lw) var(--pw) var(--lw); grid-template-rows: var(--h) var(--h); }
+.ab-scatter .ab-print { margin: 0; min-width: 0; animation: none; border-radius: var(--r-md, 12px); overflow: clip; background: var(--surface); }
+.ab-scatter .ab-print__img, .ab-scatter .ab-print img { display: block; width: 100%; height: 100%; aspect-ratio: auto; }
+.ab-scatter .ab-print img { object-fit: cover; }
+.ab-s1 { grid-area: 1 / 1; } .ab-s2 { grid-area: 1 / 2 / 3 / 3; } .ab-s3 { grid-area: 1 / 3; }
+.ab-s4 { grid-area: 2 / 1; } .ab-s5 { grid-area: 2 / 3; }
+@media (max-width: 639px) {
+  main > .section.section--flow.ab-days { padding-top: calc(var(--nav) + var(--s-4)); padding-bottom: var(--s-6); }
+  .ab-scatter { --g: 6px; --h: calc((100cqw - var(--g) - var(--g) * var(--pr)) / (16 / 9 + 2 * var(--pr)));
+    --w2: calc((100cqw - var(--g)) / 2);
+    grid-template-columns: var(--pw) calc(var(--w2) - var(--pw) - var(--g)) var(--w2);
+    grid-template-rows: var(--h) var(--h) calc(var(--w2) * 9 / 16); }
+  .ab-s2 { grid-area: 1 / 1 / 3 / 2; } .ab-s1 { grid-area: 1 / 2 / 2 / 4; } .ab-s3 { grid-area: 2 / 2 / 3 / 4; }
+  .ab-s4 { grid-area: 3 / 1 / 4 / 3; } .ab-s5 { grid-area: 3 / 3; }
+}
 
 /* ─────────────────────────────────────────────────────────────── 2026-12-10 升學與競賽成果（/admissions/）與研究歷程的引言
    只加自己的類別（adm-*、rs-voice*），不動既有規則；沒有分隔線。 */

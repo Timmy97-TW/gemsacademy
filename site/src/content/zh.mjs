@@ -7,7 +7,7 @@ export default {
     description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
   },
   nav: {
-    skip: '跳到主要內容', aria: '主選單', menu: '選單',
+    skip: '跳到主要內容', aria: '主選單', menu: '選單', expand: '展開「%s」選單',
     // 2026-12-10 架構調整：網站收成三根柱子。關於＝我們是誰；研究＝我們做的研究（iGEM 併進來排第一）；
     // 課程、常見問題、預約諮詢＝怎麼開始。合作、加入研究隊伍放頁尾。
     contact: '聯絡我們', courses: '升學考試與學科', home: '首頁',
@@ -50,7 +50,7 @@ export default {
       { slug: 'field-trellis-backs', alt: '穿隊服的學生背影，在田邊的竹架前' },
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
       { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗' },
-      { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件、一人看筆電上的程式' },
+      { slug: 'plate-backlit-hand', alt: '戴手套的手把一個培養皿舉到光前面看' },
       { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒' },
     ],
   },
@@ -68,9 +68,9 @@ export default {
   lab: {
     h2: '內湖，|自己的|生物實驗室',
     photos: [
-      { slug: 'cabinet-pipette-back', alt: '從身後看一位學生用微量吸管加樣' },
+      { slug: 'mentor-watch-cabinet', alt: '老師站在學生身後看他操作，兩人都背對鏡頭' },
       { slug: 'notebook-bluelight', alt: '學生低頭在藍光下標記樣本，前景是一本寫滿的實驗記錄本' },
-      { slug: 'tubing-hands', alt: '戴手套的雙手在量筒上方接管線' },
+      { slug: 'colony-plates', alt: '兩個並排的培養皿，一個長著白色菌落，一個長著藍色菌落' },
     ],
   },
   field: {
@@ -124,10 +124,18 @@ export default {
   paths: {
     h2: '學生做出來的|研究',
     items: [
-      { to: 'igem', name: 'iGEM 六年', line: '2021 到 2026，每年一個自己挑的題目，六面金牌。' },
+      { to: 'igem', name: 'iGEM 六年', line: '每年一個自己挑的題目，六年六面金牌。' },
       { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。' },
       { to: 'outreach', name: '走出實驗室', line: '到田裡、大學、企業和中小學，把研究講給別人聽。' },
     ],
+  },
+  // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
+  // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
+  admit: {
+    h2: '學生|錄取的大學',
+    p: '歷年錄取的大學，這裡列出 {n} 所，另有其他學校。不列學生姓名。',
+    link: '看錄取學校與競賽獎狀',
+    wall: 'GEMS 學生歷年錄取的 {n} 所大學的校徽',
   },
   faq: {
     h2: '家長常問的|問題',
@@ -184,7 +192,7 @@ export default {
       facts: [
         { k: '一整年', v: '從選題到上台，一支隊伍走完一個完整的研究週期。' },
         { k: '公開', v: '設計、實驗數據與修正過程都寫成 wiki，誰都查得到。' },
-        { k: '高中組', v: '2021 年以 KCIS_NewTaipei 的隊名參賽；2022 年起以 GEMS-Taiwan 參賽。' },
+        { k: '高中組', v: '隊名依 iGEM 官方登錄：2021 年是 KCIS_NewTaipei，2022 年是 GEMS_Taiwan，2023 年起是 GEMS-Taiwan。' },
       ],
     },
     qLabel: '問題',
@@ -251,7 +259,7 @@ export default {
           awards: [['Gold Medal', '金牌'], ['Top 10'], ['iGEMers Prize', '參賽者票選']],
         },
         {
-          year: '2022', team: 'GEMS-Taiwan', name: '香蕉的黃葉病',
+          year: '2022', team: 'GEMS_Taiwan', name: '香蕉的黃葉病',
           q: '黃葉病 TR4 從土裡感染香蕉，而出口的香蕉幾乎是同一個品種，一旦擴散就難擋。',
           d: '讓土裡的枯草桿菌分泌幾丁質酶，分解真菌的細胞壁；再以香蕉根部的蘋果酸為訊號，菌一離開根圈就自毀。',
           tags: ['枯草桿菌', '幾丁質酶', '根圈開關'],
@@ -261,8 +269,8 @@ export default {
         },
         {
           year: '2021', team: 'KCIS_NewTaipei', name: '維生素 D 的吸收',
-          q: '全球有超過十億人維生素 D 不足，補充劑忘了吃就斷。疫情期間大家待在室內，曬得更少：隊伍自己發的問卷在十二天內收到 1355 份回覆，其中 1055 人沒注意過自己的攝取量。',
-          d: '改造會產丁酸的益生菌：丁酸讓細胞上的維生素 D 受體變多，身體更用得上原本就有的維生素 D，再把菌做進發酵食品，取名 D-licious。實驗上用梯度 PCR 找出黏合溫度，再以 SDS-PAGE 確認兩個誘導菌落做出了目標蛋白。疫情讓學校關門，他們把衛教簡報改成線上版，分成進階、一般與中文三種講給不同對象聽。',
+          q: '全球有超過十億人維生素 D 不足，補充劑忘了吃就斷。疫情期間大家待在室內，曬得更少。',
+          d: '改造會產丁酸的益生菌：丁酸讓細胞上的維生素 D 受體變多，身體更用得上原本就有的維生素 D，再把菌做進發酵食品，取名 D-licious。疫情讓學校關門，他們把衛教簡報改成線上版，分成進階、一般與中文三種講給不同對象聽。',
           tags: ['益生菌', '丁酸', '維生素 D 受體', '發酵食品'],
           url: 'https://2021.igem.org/Team:KCIS_NewTaipei/Description',
           awards: [['Gold Medal', '金牌']],
@@ -276,8 +284,11 @@ export default {
       h1: 'iGEM 的六年，|六個題目',
       lead: '每一年，學生組一支隊伍，挑一個自己在意的問題做一整年。六年都拿到金牌，2024 年拿下高中組 Grand Prize，2023 年起連續四年進入 Top 10。',
       sum: {
-        team: 'GEMS-Taiwan・高中組・2021–2026',
+        team: 'GEMS-Taiwan・高中組',
         gp: '2024・高中組總冠軍', gold: ['面金牌', '2021–2026，每一年'], top: '2023–2026，連續四年', noms: ['項提名', '2022–2026'],
+        // 2026-12-10：查核自 iGEM 官方成績（competition.igem.org/results/2023–2026），這四年的高中組 Top 10 裡只有這一支台灣隊伍。
+        // 不寫「唯一」：iGEM 的 Top 10 類別 2021 年才有，把話限在這四年才不必日後維護。
+        topNote: '這四年裡，台灣沒有第二支高中隊伍進入。',
         prizes: '個單項獎',
         facts: [['賽事', 'iGEM，源自 MIT 的國際合成生物學競賽'], ['發表', '每年秋天在 Grand Jamboree 發表'], ['隊伍', 'GEMS-Taiwan，高中組，每年一隊']],
       },
@@ -326,7 +337,7 @@ export default {
           { slug: 'jam-winners-screen', pos: '18% 50%', alt: '巴黎的頒獎台上，螢幕寫著 Best Integrated Human Practices 高中組得主 GEMS-Taiwan，全隊站在台上' },
           { slug: 'reactor-booth', alt: '巴黎會場的攤位上，發著綠光的 ReLEAF 生物反應器' },
           { slug: 'igem26-booth-crowd', alt: '巴黎會場裡，人群圍著 ReLEAF 攤位的螢幕' },
-          { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+          { slug: 'seedling-rack', alt: '藍色育苗架上一排排阿拉伯芥幼苗，從正上方看' },
         ],
       },
     },

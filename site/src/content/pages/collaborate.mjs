@@ -74,9 +74,9 @@ export default {
       ],
       p2: '每一年的題目不同，會往這六個面向的不同角落走。2026 年隊伍的實驗記錄本，七個月裡留下 684 筆。',
       photos: [
-        { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
+        { slug: 'plate-two-heads', alt: '兩位穿實驗衣的學生低頭在同一個培養盤上挑種子，看不到臉' },
         { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
-        { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒，桌上排著由小到大的幼苗' },
+        { slug: 'plate-photo-box', alt: '一隻手拿著手機，在攝影箱上方拍培養盤' },
       ],
     },
     ask: {
@@ -122,12 +122,12 @@ export default {
           ['反應器與硬體', '10 次談話', '4/10 – 10/15'],
           ['落地與推廣', '12 次談話', '2/1 – 10/20'],
         ],
-        note: '次數照 2026 年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教了 31 位專家與單位。',
+        note: '次數照 2026 年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教了 31 組專家與單位。',
       },
       link: '看逐年的紀錄',
       photos: [
         { slug: 'out-chbio-showroom', alt: '兩位穿隊服的學生背影，看著企業展示區的產品', cap: '2026 年 7 月，正瀚生技。' },
-        { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看，背對鏡頭', cap: '農民在田邊指給隊員看。' },
+        { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', cap: '2026 年，到一座植物工廠參訪。' },
         { slug: 'igem25-recycler', alt: '隊員站在回收廠裡，身後是堆成小山的舊衣', cap: '2025 年，舊衣回收廠。' },
       ],
     },
@@ -189,9 +189,9 @@ export default {
       ],
       p2: 'Each year’s problem takes the team into a different corner of these six areas. The 2026 team’s wet-lab notebook runs to 684 entries over seven months.',
       photos: [
-        { slug: 'incubator-two-backs', alt: 'Two students in lab coats, seen from behind, reaching together for tubes glowing green' },
+        { slug: 'plate-two-heads', alt: 'Two students in lab coats bent over the same seed plate, neither face visible' },
         { slug: 'pipette-hands', alt: 'Gloved hands holding a micropipette, spotting a sample onto a test strip' },
-        { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers, seedlings laid out from small to large' },
+        { slug: 'plate-photo-box', alt: 'A hand holding a phone above a light box, photographing a culture plate' },
       ],
     },
     ask: {
@@ -242,7 +242,7 @@ export default {
       link: 'The year-by-year record',
       photos: [
         { slug: 'out-chbio-showroom', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom', cap: 'CH Biotech, July 2026.' },
-        { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside, seen from behind', cap: 'A farmer showing the team the soil.' },
+        { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', cap: 'A visit to a vertical farm, 2026.' },
         { slug: 'igem25-recycler', alt: 'Team members standing in a recycling plant in front of a hill of used clothes', cap: 'A used-clothing recycling plant, 2025.' },
       ],
     },
