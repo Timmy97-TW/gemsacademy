@@ -131,7 +131,6 @@ export async function build() {
     if (!config.legal.entity) todo.push('legal.entity is empty: the privacy notice names the brand, not the registered organisation');
     if (!config.legal.registration) todo.push('legal.registration is empty: no registration number a parent can look up (footer, privacy notice)');
     if (!config.origin) todo.push('origin is empty: no canonical link, and the share picture has no absolute address');
-    if (!langs.zh.blog?.posts?.length) todo.push('the blog has no posts: /blog/ says the first post is not up yet (src/content/pages/blog.mjs)');
     if (!c.replyDays) todo.push('contact.replyDays is empty: the confirmation screen promises no reply time');
     if (todo.length) console.log('\nbefore launch, set in src/site.config.mjs:\n' + todo.map(x => '  - ' + x).join('\n') + '\n');
   }

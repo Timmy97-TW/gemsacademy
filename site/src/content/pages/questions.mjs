@@ -13,7 +13,7 @@ export default {
     kicker: '常見問題',
     h1: '家長和學生|最常問的事',
     lead: '分成五組，共二十三題。沒列到的，諮詢時直接問我們。',
-    alt: '教室窗邊的一盆龜背芋，窗外是城市的樓房',
+    alt: '兩位學生的背影站在窗邊，看著窗外的城市',
     jump: '問題分組',
     groups: [
       {
@@ -52,7 +52,7 @@ export default {
         id: 'time', h2: '課業與時間',
         photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
         items: [
-          { q: '做研究會不會影響學校成績？', a: ['我們也教學校學科，以及 AP、IB、IGCSE、SAT、TOEFL 這些申請要用的考試。研究、課內與考試在同一個地方，哪一科這學期比較吃力，我們會比較早知道。'], href: 'courses', link: '看升學考試與學科' },
+          { q: '做研究會不會影響學校成績？', a: ['我們也教學校的學科，以及國際課程與申請用的測驗。研究、課內與考試在同一個地方，哪一科這學期比較吃力，我們會比較早知道。'], href: 'programs', hash: 'tests', link: '看升學考試與學科' },
           { q: '一週要來幾次？', a: ['依方向和年級而定，沒有一體適用的答案。諮詢時依孩子的情況一起排。'] },
           { q: '費用怎麼算？', a: ['費用依方向和年級而定，網站上不列。諮詢時會依孩子的情況一次說清楚。'] },
         ],
@@ -82,7 +82,7 @@ export default {
     kicker: 'FAQ',
     h1: 'What parents and students ask most',
     lead: 'Twenty-three questions in five groups. Anything not listed, ask us at the consultation.',
-    alt: 'A monstera on the classroom windowsill, the city outside',
+    alt: 'Two students seen from behind at a window, looking out over the city',
     jump: 'Question groups',
     groups: [
       {
@@ -121,7 +121,7 @@ export default {
         id: 'time', h2: 'School work and time',
         photo: 'notebook-page', alt: 'A hand with a pen, writing on in a full squared notebook',
         items: [
-          { q: 'Will research hurt school grades?', a: ['We also teach school subjects and the tests applications need: AP, IB, IGCSE, SAT, TOEFL. With research, school work and tests in one place, we tend to notice early which subject is becoming hard this term.'], href: 'courses', link: 'Tests and school subjects' },
+          { q: 'Will research hurt school grades?', a: ['We also teach school subjects, the international curricula and the tests an application asks for. With research, school work and tests in one place, we tend to notice early which subject is becoming hard this term.'], href: 'programs', hash: 'tests', link: 'Tests and school subjects' },
           { q: 'How many times a week?', a: ['It depends on the direction and the grade; there is no single answer. We plan it around your child at the consultation.'] },
           { q: 'What does it cost?', a: ['Fees depend on the direction and the grade and are not listed on the site. We go through them with you at the consultation.'] },
         ],

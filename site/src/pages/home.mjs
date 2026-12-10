@@ -29,27 +29,23 @@ const HALF_TALL = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 function hero(ctx) {
   const t = ctx.t.hero;
   // The first screen is an intro pair over a strip of photographs (2026-12-08, after thenewgen.com): the
-  // headline large on the left seven columns, the lead, the one button and the award on the right four, and
+  // headline large on the left seven columns, the lead and the one button on the right four, and
   // under them a row of photographs at one height, each at its own width, so none of them is cropped.
-  // The award is its own small card with the trophy on it, linked to the results.
-  const award = `<a class="hero__award hero__news m-nolift" href="#proof">
-          ${img(ctx, 'trophy-one', { alt: '', sizes: '56px', lqip: false, eager: true })}
-          <span class="hero__award-text"><span class="hero__award-label">${esc(t.float.label)}</span><span class="hero__award-title">${esc(t.float.title)}</span></span>${arrow}
-        </a>`;
+  // 2026-12-10：使用者要求拿掉首屏的 iGEM 徽章卡；之後又要求把右邊的說明與按鈕換成一個大的 GEMS Academy logo
+  // （brand/logo-1094.png 是原 547px logo 放大後收緊邊緣的版本）。同日再改：logo 縮小，寶石那一筆改用 SVG 照原圖描線，
+  // 進場時一筆畫出來，之後每隔幾秒有一道亮光沿線走一圈；字標仍是原圖（用 clip-path 蓋掉原圖裡的寶石）。
   return `<section class="hero hero--intro" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head intro">
         <div class="intro__title hero__text">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-          <h1 id="hero-h">${ph(t.h1)}</h1>
+          <h1 id="hero-h">${ph(t.h1)}${t.h1sub ? `<span class="hero__h1-sub" lang="en">${esc(t.h1sub)}</span>` : ''}</h1>
         </div>
-        <div class="intro__side">
-          <p class="hero__lead">${ph(t.lead)}</p>
-          <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.cta)}${arrow}</a></div>
-          ${award}
+        <div class="intro__side intro__side--logo">
+          ${logoMark(ctx)}
+          <p class="hero__kicker hero__kicker--logo"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         </div>
       </div>
-      ${strip(ctx, t.strip, { eager: 4, label: t.stripLabel })}
+      ${strip(ctx, t.strip, { eager: 4, label: t.stripLabel, speed: 64 })}
     </div></div>
   </section>`;
 }
@@ -60,21 +56,22 @@ function hero(ctx) {
 // are cut to it.
 function programmes(ctx) {
   const t = ctx.t.programmes;
-  const to = { research: 'research', lab: 'programs', clubs: 'clubs', tests: 'courses' };
+  // 2026-12-10 架構重整後：clubs/ 與 courses/ 已併進課程頁，三類直接連到課程頁上各自的錨點；研究與專題有自己的頁面。
+  const to = { research: ctx.href('research'), lab: ctx.href('programs') + '#lab', clubs: ctx.href('programs') + '#clubs', tests: ctx.href('programs') + '#tests' };
   const [lead, ...rest] = t.rows;
   const no = i => String(i + 1).padStart(2, '0');
   return `<section class="section plate plate--mist" id="programmes" aria-labelledby="programmes-h">
     <div class="wrap">
       <div class="section-head"><h2 id="programmes-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-      <div class="prog">
-        <a class="prog__lead m-nolift" href="${ctx.href(to[lead.key])}">
+      <div class="prog" style="--lead-ar:${shape(ctx, lead.photo).ar}">
+        <a class="prog__lead m-nolift" href="${to[lead.key]}">
           <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 716px, (min-width:1024px) 52vw, 100vw' })}</figure>
           <span class="prog__no" aria-hidden="true">${no(0)}</span>
           <span class="prog__name">${esc(lead.name)}${arrow}</span>
           <span class="prog__line">${esc(lead.line)}</span>
         </a>
         <ul class="prog__list">
-          ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${ctx.href(to[r.key])}">
+          ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${to[r.key]}">
             <figure class="prog__thumb">${img(ctx, r.photo, { alt: r.alt, sizes: '(min-width:1024px) 168px, 112px' })}</figure>
             <span class="prog__no" aria-hidden="true">${no(i + 1)}</span>
             <span class="prog__name">${esc(r.name)}${arrow}</span>
@@ -91,7 +88,7 @@ export function lab(ctx) {
   const t = ctx.t.lab;
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+      <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
       <div class="jrow lab__row" style="--sum:${t.photos.reduce((a, p) => a + shape(ctx, p.slug).ar, 0).toFixed(3)}">
         ${t.photos.map((p, i, all) => { const ars = all.map(q => shape(ctx, q.slug).ar), sum = ars.reduce((a, b) => a + b, 0);
           return `<figure style="--ar:${ars[i]}">${img(ctx, p.slug, { alt: p.alt, sizes: jsizes(ars[i], sum, i === 0 ? '92vw' : `calc((100vw - 60px) * ${(ars[i] / (sum - ars[0])).toFixed(3)})`, i === 0 ? '92vw' : `calc((100vw - 120px) * ${(ars[i] / (sum - ars[0])).toFixed(3)})`) })}</figure>`; }).join('\n        ')}
@@ -100,25 +97,33 @@ export function lab(ctx) {
   </section>`;
 }
 
+// 走出實驗室 (2026-12-10 重排，使用者意見：不寫具體地點、原本左右兩欄的排法很怪)：標題與說明並排在上，
+// 下面兩列照片等高、各照自己的比例（不裁切）：第一列三張，第二列是那句話加兩張。圖說只留類別。
 export function field(ctx) {
   const t = ctx.t.field;
-  return `<section class="section plate plate--sage" id="field" aria-labelledby="field-h">
+  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b></figcaption></figure>`;
+  const [a, b] = t.rows;
+  const sum = a.reduce((n, f) => n + shape(ctx, f.photo).ar, 0).toFixed(4);
+  return `<section class="section section--flow plate plate--sage" id="field" aria-labelledby="field-h">
     <div class="wrap">
-      <div class="grid grid--top fill field__grid">
-        <div class="span-4 field__text">
-          <div class="section-head"><h2 id="field-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          <p class="field__more" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.95}'>${ph(t.p2)}</p>
+      <div class="grid grid--top out2__head">
+        <div class="section-head span-5"><h2 id="field-h">${ph(t.h2)}</h2></div>
+        <p class="out2__lead span-6 start-7">${ph(t.p)}</p>
+      </div>
+      <div class="out2" style="--sum:${sum}">
+        <div class="out2__row">
+          ${a.map(fig).join('\n          ')}
         </div>
-        <div class="span-7 start-6 field__media out">
-          ${t.rows.map(row => `<div class="out__row">
-            ${row.map(f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b><span>${esc(f.what)}</span></figcaption></figure>`).join('\n            ')}
-          </div>`).join('\n          ')}
+        <div class="out2__row">
+          <p class="field__more out2__more" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.95}'>${ph(t.p2)}</p>
+          ${b.map(fig).join('\n          ')}
         </div>
       </div>
     </div>
   </section>`;
 }
 
+// 2026-12-10：使用者決定首頁不放 iGEM 六年成績這一屏；函式留著，render() 不再呼叫。
 function proof(ctx) {
   const t = ctx.t.proof; const url = ctx.config.proof?.resultsUrl;
   return `<section class="section ground-inverse" id="proof" aria-labelledby="proof-h">
@@ -127,19 +132,20 @@ function proof(ctx) {
         <div class="section-head span-5"><h2 id="proof-h">${ph(t.h2)}</h2></div>
         <p class="proof__lead span-6 start-7">${ph(t.p)}</p>
       </div>
-      <ol class="medals">
-        ${t.years.map(r => `<li class="medals__y${r.lead ? ' is-lead' : ''}${r.more?.length > 2 && !r.lead ? ' is-wide' : ''}">
-          <time class="medals__n" datetime="${r.y}">${r.y}</time>
-          ${r.lead ? `<p class="medals__lead" lang="en">${esc(r.lead)}</p>` : ''}
-          <p class="medals__medal"><i aria-hidden="true"></i><span>${esc(t.medal)}</span>${r.top ? `<span class="medals__top" lang="en">Top 10</span>` : ''}</p>
-          ${r.more ? `<ul class="medals__more">${r.more.map(([a, gloss]) => `<li><span lang="en">${esc(a)}</span>${gloss ? `<span class="medals__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-        </li>`).join('\n        ')}
-      </ol>
-      ${url ? `<p class="proof__verify"><a class="link" href="${esc(url)}" rel="noopener">${esc(t.verify)}</a></p>` : ''}
-      <div class="jrow proof__pair">
-        ${t.photos.map((p, i, all) => { const ars = all.map(q => shape(ctx, q.slug).ar), sum = ars.reduce((a, b) => a + b, 0), last = i === all.length - 1;
-          return `<figure style="--ar:${ars[i]}">${img(ctx, p.slug, { alt: p.alt, sizes: jsizes(ars[i], sum, '92vw', last ? '92vw' : `calc((100vw - 120px) * ${(ars[i] / (sum - ars[all.length - 1])).toFixed(3)})`) })}</figure>`; }).join('\n        ')}
+      <div class="proof2">
+        <figure class="proof2__shot">
+          ${img(ctx, t.shot.slug, { alt: t.shot.alt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 56vw, 92vw' })}
+          <figcaption><span>${esc(t.shot.cap)}</span><b lang="en">${esc(t.shot.title)}</b></figcaption>
+        </figure>
+        <ol class="proof2__list">
+          ${[...t.years].reverse().map(r => `<li${r.lead ? ' class="is-lead"' : ''}>
+            <time datetime="${r.y}">${r.y}</time>
+            <div><p class="proof2__m">${r.lead ? `<span lang="en">${esc(r.lead)}</span>・` : ''}${esc(t.medal)}${r.top ? '・<span lang="en">Top 10</span>' : ''}</p>
+            ${r.more ? `<p class="proof2__x" lang="en">${r.more.map(([a]) => esc(a)).join(ctx.lang === 'zh' ? '、' : ', ')}</p>` : ''}</div>
+          </li>`).join('\n          ')}
+        </ol>
       </div>
+      ${url ? `<p class="proof__verify"><a class="link" href="${esc(url)}" rel="noopener">${esc(t.verify)}</a></p>` : ''}
     </div>
   </section>`;
 }
@@ -163,13 +169,14 @@ export function portfolio(ctx) {
   // the year is told in months: the wall carries no day
   const ranges = [ymd(dot.date), `${ymd(stops[0].date)} – ${md(stops[stops.length - 1].date)}`, `${ym(tiles[0].date)} – ${tiles[tiles.length - 1].date.slice(5, 7)}`];
   const legend = [[dot], stops, tiles].map((list, i) => `<p class="gr__legend-row" data-for="${i}"><span>${ranges[i]}</span><span>${esc(g.legend[i].replace('{n}', list.length))}</span>${i === 2 ? `<span class="gr__key">${esc(g.key)}</span>` : ''}</p>`).join('');
-  const label = x => `<span class="gr__date">${time(x.date)}</span>${x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : ''}`;
+  // 2026-12-10：使用者要求拿掉日期、月份標籤與照片角落的圓點，線上只留一個詞
+  const label = x => x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : '';
   // a lead photograph's one line on the wall: its month and what it is
   const cap = x => `<span class="gr__date"><time datetime="${x.date.slice(0, 7)}">${esc(g.month(+x.date.slice(5, 7)))}</time></span><span>${esc(x.cap)}</span>`;
   const area = a => a ? `${a[1] + 1}/${a[0] + 1}/span ${a[3]}/span ${a[2]}` : 'auto';
   // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
   const fig = (x, sizes) => `<figure class="gr__f" style="--ar:${x.ar}">${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
-  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}${x.at ? '' : ' is-narrow'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}${x.cap ? `<figcaption>${cap(x)}</figcaption>` : ''}</figure>`;
+  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}${x.at ? '' : ' is-narrow'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
     `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
@@ -178,8 +185,8 @@ export function portfolio(ctx) {
   // the stage: every photograph once; the dot is the largest it is ever shown, the leads and the line's next, the rest a cell of the wall
   const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : x.at && x.at[3] > 1 ? '(min-width:1024px) 240px, 33vw' : '(min-width:1024px) 210px, 33vw';
   const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}">
-          <div class="gr__legend" aria-hidden="true">${legend}</div>
-          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.at ? ` data-at="${x.at}"` : ''}${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}${x.cap ? `<figcaption class="gr__chip">${cap(x)}</figcaption>` : ''}</figure>`).join('\n          ')}
+          <div class="gr__legend" aria-hidden="true"></div>
+          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.at ? ` data-at="${x.at}"` : ''}${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}</figure>`).join('\n          ')}
           <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__line"/>${stops.map(() => '<circle r="5"/>').join('')}</svg>
           ${stops.map(x => `<p class="gr__label" aria-hidden="true">${label(x)}</p>`).join('\n          ')}
         </div>`;
@@ -190,16 +197,28 @@ export function portfolio(ctx) {
         <ol class="gr__steps">
           ${t.steps.map((s, i) => `<li class="gr__step${i ? '' : ' is-on'}" data-step="${i}">
             <h3><span class="gr__mark">${esc(s.mark)}</span><span class="gr__name">${esc(s.h3)}</span></h3>
-            <div class="gr__more"><div><p>${esc(s.p)}</p><p class="gr__note">${esc(s.note)}</p></div></div>
+            <div class="gr__more"><div><p>${esc(s.p)}</p>${s.note ? `<p class="gr__note">${esc(s.note)}</p>` : ''}</div></div>
             ${stills[i]}
           </li>`).join('\n          ')}
         </ol>
-        <p class="gr__go"><a class="link" href="${ctx.href('enquire')}">${esc(t.link)}${arrow}</a></p>
       </div>
       ${stage}
     </div></div>
   </section>
   <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>`;
+}
+
+// 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：沒有框線、沒有照片，一個名稱加一句話，整塊可點。
+function paths(ctx) {
+  const t = ctx.t.paths;
+  return `<section class="section paths" id="paths" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
+      <ul class="paths__list">
+        ${t.items.map(i => `<li><a class="paths__item m-nolift" href="${ctx.href(i.to)}"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></a></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </section>`;
 }
 
 function faq(ctx) {
@@ -219,6 +238,16 @@ function faq(ctx) {
 // The doorway to the enquiry wizard: what happens next, and the first three questions. The answers
 // are kept on the device (never in the URL) and the wizard page opens with them filled in. It is a
 // group of choices and a link, not a form: nothing is sent from here.
+// GEMS Academy 的動態 logo（首屏右側與頁尾諮詢區塊共用）：字標是原圖，寶石是照原圖描的一筆線。
+function logoMark(ctx, cls = '') {
+  return `<div class="hero__logo${cls}" role="img" aria-label="GEMS Academy" data-logo>
+            <img class="hero__logo-word" src="${ctx.rel}brand/logo-1094.png" srcset="${ctx.rel}brand/logo.png 547w, ${ctx.rel}brand/logo-1094.png 1094w" sizes="300px" alt="" width="1641" height="480" decoding="async">
+            <svg class="hero__logo-gem" viewBox="0 0 270 270" aria-hidden="true" focusable="false"><path class="hero__logo-line" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/><path class="hero__logo-glint" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/></svg>
+          </div>`;
+}
+
+// 同日再改：使用者說白板照片還是不好看，拿掉；左欄三個步驟下面放動態 logo，右邊整塊是表單。
+// 2026-12-10：白板照片從左欄搬進右邊的表單卡片頂端，只取板面（不含深色外框），使用者意見：原本的照片融不進白底。
 function door(ctx) {
   const t = ctx.t.door; const f = ctx.t.form;
   const chip = (name, [value, label], type = 'radio') => `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span>${esc(label)}</span></label>`;
@@ -230,7 +259,7 @@ function door(ctx) {
           <ol class="door__steps">
             ${t.steps.map((s, i) => `<li><span class="step-num" aria-hidden="true">${i + 1}</span><span>${esc(s)}</span></li>`).join('\n            ')}
           </ol>
-          <div class="shot door__shot" style="aspect-ratio:${shape(ctx, t.photo).ar}">${img(ctx, t.photo, { alt: t.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw' })}</div>
+          ${logoMark(ctx, ' door__logo')}
         </div>
         <div class="door span-6 start-7" role="group" aria-labelledby="door-title" data-door>
           <p class="door__title" id="door-title">${esc(t.formTitle)}</p>
@@ -252,13 +281,13 @@ export function render(ctx) {
   const main = `<main id="top">
   ${hero(ctx)}
 
-  ${proof(ctx)}
-
   ${lab(ctx)}
 
   ${field(ctx)}
 
   ${portfolio(ctx)}
+
+  ${paths(ctx)}
 
   ${programmes(ctx)}
 
@@ -273,7 +302,7 @@ export function render(ctx) {
     ...(config.origin ? { url: config.origin + '/' } : {}),
   };
   return layout(ctx, {
-    title: t.meta.title, description: t.meta.description, main, foot: closing(ctx),
+    title: t.meta.title, description: t.meta.description, main, foot: closing(ctx, { cta: false, blend: { slug: 'incubator-two-backs', alt: ctx.t.hero.strip.find(p => p.slug === 'incubator-two-backs').alt } }),
     moments: ['word-highlight'], scripts: ['js/growth.js'], enter: true, jsonld,
   });
 }

@@ -2,6 +2,9 @@
 // 走完一輪：從一個問題開始、在實驗桌上動手、走出去問農民、回來改設計、講給校外的人聽。
 // 每一步的事實都查得到，來源是 2026 年隊伍自己寫的 wiki（human-practices、results、jamboree 三頁）。
 // 六年的成績不在這一頁，結尾連到 /igem/。首頁原本的實驗室、田野、成長檔案三段已從這一頁移除。
+// 2026-12-10 稱呼統一（和 /collaborate/ 宣告的原則一致）：預設只寫到機構與身分；農友是私人，一律不寫姓名；
+//   教授若該年 wiki 已公開具名，最多寫到「姓＋教授」（鄭教授＝台灣大學、陳教授＝2026 wiki 的 Prof. Chen, Wen-Liang）。
+//   法國單位的正式中文名稱是「法國在台協會」（Bureau français de Taipei），全站統一用這個。
 export default {
   zh: {
     meta: {
@@ -30,9 +33,9 @@ export default {
           n: '01',
           h3: '從一個問題開始',
           span: '二月到四月',
-          did: '題目的第一個問題來自迦納的農民：氣候的逆境真的在傷害作物嗎？學生先找上在迦納協助花生農的 Ubuntu Social Enterprise Ghana 負責人 Gilbert Nkpeniyeng 求證，再去問三位研究植物逆境的學者。',
+          did: '題目的第一個問題來自迦納的農民：氣候的逆境真的在傷害作物嗎？學生先找上在迦納協助花生農的社會企業 Ubuntu Social Enterprise Ghana 求證，再去問三位研究植物逆境的學者。',
           turn: '原本的構想是讓改造過的枯草桿菌直接住在土裡，一次對付高溫、鹽分、乾旱與滲透壓四種逆境。問過之後，題目被削窄了。',
-          got: '目標植物換成阿拉伯芥，滲透壓從目標裡拿掉，方向從補給保護物質改成順著植物自己的反應走。鄭梅君老師給了他們種子。',
+          got: '目標植物換成阿拉伯芥，滲透壓從目標裡拿掉，方向從補給保護物質改成順著植物自己的反應走。台灣大學的鄭教授給了他們種子。',
           photos: [
             { slug: 'field-walk-in', alt: '學生走進樹林之間的田地，背對鏡頭' },
             { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是阿拉伯芥幼苗' },
@@ -43,7 +46,7 @@ export default {
           h3: '在實驗桌上動手',
           span: '四月到十月',
           did: '他們改造枯草桿菌，讓它分泌三種保護蛋白，用綠光當開關；蛋白要到得了植物身邊，菌又不能跑出去，所以菌養在中空纖維膜的後面。同時種阿拉伯芥、跑電泳、送定序、連續量菌的生長。',
-          turn: '四月十日，陳文亮老師直接說不要把改造過的菌放進土裡。整套設計從「把菌灑到田裡」改成「菌留在容器裡，保護劑流出去」。',
+          turn: '四月十日，陳教授直接說不要把改造過的菌放進土裡。整套設計從「把菌灑到田裡」改成「菌留在容器裡，保護劑流出去」。',
           got: '八組基因構築在菌落 PCR 與定序後確認。十月一日他們先寫下對生長速率的預測，第六次運轉量到每小時 0.286 ± 0.010，落在十三天前寫下的區間裡；第五次運轉十小時就中斷，沒有算進去。葉溫與氣溫感測器並排在空氣裡量了 540 次，兩支的差值會隨地點變動（−0.2 到 +1.8 °C），所以還設不出判斷逆境的門檻。',
           photos: [
             { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗，旁邊排著量測用的幼苗' },
@@ -54,7 +57,7 @@ export default {
           n: '03',
           h3: '走出去問農民',
           span: '五月到九月',
-          did: '五月十六日在台北花博農民市集，訪了三十多位有機小農。七月二十一日到淡水幸福農場，跟著自然農法的陳慧文下田。九月五日和綠媒體合辦「田野對話：氣候變遷的農業解方」論壇，五十多人到場；同一天在水花園有機農夫市集擺攤，一百六十多位來訪者，整天的活動有四百多人。',
+          did: '五月十六日在台北花博農民市集，訪了三十多位有機小農。七月二十一日到淡水幸福農場，跟著一位自然農法的農友下田。九月五日和綠媒體合辦「田野對話：氣候變遷的農業解方」論壇，五十多人到場；同一天在水花園有機農夫市集擺攤，一百六十多位來訪者，整天的活動有四百多人。',
           turn: '農民最常提到的是病蟲害，不是高溫。自然農法的農友說，給太多反而會讓作物失去自己活下去的能力。也有農友當場問：這套東西會不會違反有機認證？',
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
@@ -79,7 +82,7 @@ export default {
           n: '05',
           h3: '講給校外的人聽',
           span: '七月到十一月',
-          did: '七月十八日的 BIO Asia-Taiwan 生技展、九月九日的台灣智慧農業週、九月十一日中興大學的 Living Systems Design Research 國際研討會、十月二十日的法國在台辦事處。十一月在巴黎的 Grand Jamboree，他們把自己做的容器推進會場，向停下來的人和評審解釋這一年。',
+          did: '七月十八日的 BIO Asia-Taiwan 生技展、九月九日的台灣智慧農業週、九月十一日中興大學的 Living Systems Design Research 國際研討會、十月二十日的法國在台協會。十一月在巴黎的 Grand Jamboree，他們把自己做的容器推進會場，向停下來的人和評審解釋這一年。',
           turn: '研討會上的教授要他們把實驗數據和酵素的機制講得更清楚。在智慧農業週，他們發現會停下來看的多是年輕農民，年紀大的農友還需要別的說法。',
           got: '他們回去補上數據的解讀，把整個敘述改成從農民的問題講起。在巴黎，這一年的工作拿到金牌、進入 Top 10，並拿下三個單項獎。',
           photos: [
@@ -91,6 +94,16 @@ export default {
       src: '這五步的事實，都寫在 2026 年隊伍自己的 wiki 上。',
       srcLink: '看 ReLEAF 的 wiki',
       srcUrl: 'https://2026.igem.wiki/gems-taiwan/human-practices',
+    },
+    // 2026-12-10：出自 0618 簡報「Shaping Change-Makers for a Lifetime」（第 30、33 頁），使用者說明這一段是 Pak 的分享。
+    // 原文是英文的條列，中文是翻譯，原文並列。
+    voice: {
+      kicker: '指導教授的話',
+      quotes: [
+        { text: '從吸收知識，|走到創造知識：|做真的研究、|解決問題、|做出新的東西。', orig: 'From consuming knowledge to creating it — conducting authentic research, solving problems, and innovating.' },
+        { text: '題目是為了|對在地與全球的社群有用|而設計的，|不只是為了得獎。', orig: 'Projects designed to benefit local and global communities, not just win awards.' },
+      ],
+      by: 'Pak，GEMS 指導教授。出自 2026 年 6 月的分享「Shaping Change-Makers for a Lifetime」。',
     },
     record: {
       h2: '其他年份的題目，|在 iGEM 那一頁',
@@ -130,9 +143,9 @@ export default {
           n: '01',
           h3: 'It starts with a question',
           span: 'February to April',
-          did: 'The first question came from farmers in Ghana: are climate stresses really hurting our crops? The students put it to Gilbert Nkpeniyeng of Ubuntu Social Enterprise Ghana, who works with peanut farmers there, and then to three researchers who study plant stress.',
+          did: 'The first question came from farmers in Ghana: are climate stresses really hurting our crops? The students put it to Ubuntu Social Enterprise Ghana, a social enterprise that works with peanut farmers there, and then to three researchers who study plant stress.',
           turn: 'The original idea was to let engineered Bacillus subtilis live in the soil and handle heat, salt, drought and osmotic stress all at once. After those conversations the project got narrower.',
-          got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng gave them the seeds.',
+          got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng at NTU gave them the seeds.',
           photos: [
             { slug: 'field-walk-in', alt: 'Students walking into a field between trees, seen from behind' },
             { slug: 'plantlets-hand', alt: 'A hand holding a petri dish of Arabidopsis seedlings' },
@@ -154,7 +167,7 @@ export default {
           n: '03',
           h3: 'Going out to ask farmers',
           span: 'May to September',
-          did: 'On 16 May at the Taipei Expo Farmers Market they interviewed more than thirty organic smallholders. On 21 July they worked a day at Tamsui Happy Farm with Ms. Chen, who farms by natural methods. On 5 September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, with more than fifty people; the same day their booth at the Water Garden organic market met over 160 visitors, out of more than 400 at the event.',
+          did: 'On 16 May at the Taipei Expo Farmers Market they interviewed more than thirty organic smallholders. On 21 July they worked a day at Tamsui Happy Farm with a farmer who works by natural methods. On 5 September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, with more than fifty people; the same day their booth at the Water Garden organic market met over 160 visitors, out of more than 400 at the event.',
           turn: 'Farmers brought up pests and disease more often than heat. The natural-farming growers said that giving a crop too much takes away its own ability to cope. One asked on the spot whether this would break organic certification.',
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
@@ -179,7 +192,7 @@ export default {
           n: '05',
           h3: 'Presenting it outside',
           span: 'July to November',
-          did: 'BIO Asia-Taiwan on 18 July, Taiwan SMART Agriweek on 9 September, the Living Systems Design Research symposium at National Chung Hsing University on 11 September, the French Office in Taipei on 20 October. In November, at the Grand Jamboree in Paris, they wheeled their own vessel into the hall and explained the year to the judges and to everyone who stopped at the booth.',
+          did: 'BIO Asia-Taiwan on 18 July, Taiwan SMART Agriweek on 9 September, the Living Systems Design Research symposium at National Chung Hsing University on 11 September, the Bureau français de Taipei on 20 October. In November, at the Grand Jamboree in Paris, they wheeled their own vessel into the hall and explained the year to the judges and to everyone who stopped at the booth.',
           turn: 'Professors at the symposium asked them to explain their data and the enzyme’s mechanism more clearly. At Agriweek they found that the people who stopped were mostly young farmers, and that older growers would need a different case.',
           got: 'They went back and added the reading of the data, and retold the whole project starting from the farmers’ problem. In Paris the year’s work took a Gold Medal, a Top 10 place and three awards.',
           photos: [
@@ -191,6 +204,14 @@ export default {
       src: 'Every fact in these five steps is on the wiki the 2026 team wrote themselves.',
       srcLink: 'Read the ReLEAF wiki',
       srcUrl: 'https://2026.igem.wiki/gems-taiwan/human-practices',
+    },
+    voice: {
+      kicker: 'From our advising professor',
+      quotes: [
+        { text: 'From consuming knowledge to creating it — conducting authentic research, solving problems, and innovating.' },
+        { text: 'Projects designed to benefit local and global communities, not just win awards.' },
+      ],
+      by: 'Pak, advising professor at GEMS. From the talk “Shaping Change-Makers for a Lifetime”, June 2026.',
     },
     record: {
       h2: 'The other years are on the iGEM page',
