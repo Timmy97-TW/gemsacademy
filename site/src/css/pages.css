@@ -1261,3 +1261,25 @@ main > .section.section--flow.sf-models { min-height: 0; padding-bottom: var(--s
 .page--out .out-list__d { display: none; }
 @media (max-width: 639px) { .page--out .out-list > li:not(.is-y) > .out-list__k { display: none; } }
 @media (max-width: 639px) { .page--out .out-more dl > div { grid-template-columns: 3.5em minmax(0, 1fr); gap: var(--s-3); } }
+
+/* ------------------------------------------------------------------ 2026-12-11（最後一批）：關於（/about/）直立平板的首屏。
+   1024 寬以上、長比寬還高的螢幕（iPad 直立、1200×1600），原本是左文字右照片兩欄、兩欄各自垂直置中，
+   照片受欄寬限制長不大，螢幕愈高，內容下面的空白就愈大
+   （中文 1024×1024 空 314px、1024×1366 空 485px、1200×1600 空 590px，英文少 20～25px）。
+   做法和上面 research 首屏那一條同一套：首屏不再撐滿一屏，改成單欄，
+   文字、按鈕、照片依正常間距接著排，照片下面就是段落自己的下內距。
+   判斷用長寬比、不用寬度：橫放的 1024×768、桌機 1440×900 與 1440×780、1023 以下都不受影響。
+   照片寬度上限是 min(40svh, 480px) 乘照片自己的比例；src/pages/about.mjs 首屏的 sizes 跟著加了
+   同一個條件（740px），兩處要一起改，不然直立平板會拿到太小的檔。 */
+@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
+  main.page--about > .hero--split { height: auto; min-height: 0; }
+  main.page--about > .hero--split > .wrap,
+  main.page--about > .hero--split .hero__grid { height: auto; min-height: 0; }
+  main.page--about > .hero--split .hero__grid { display: flex; flex-direction: column; }
+  main.page--about > .hero--split .hero__text { width: 100%; height: auto; justify-content: start; }
+  main.page--about > .hero--split .hero__media {
+    width: min(100%, calc(min(40svh, 480px) * var(--ar, 1.3333)));
+    height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
+  }
+  main.page--about > .hero--split .hero__media > img { object-fit: contain; }
+}
