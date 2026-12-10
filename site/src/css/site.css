@@ -1,0 +1,1096 @@
+/* GEMS Academy: page CSS on top of the design kit (assets/system.css, layout.css, motion.css).
+   Only what the kit lacks: Chinese typography, the client's logo, a few section compositions and
+   the enquiry wizard. Colours, spacing, radii and easing all come from the kit's tokens. */
+
+/* ------------------------------------------------------------------ Chinese typography
+   Chinese has no spaces: copy marks phrases (h.mjs ph()), and a line breaks only between them. */
+.ph { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh) { --t-label: 14px; --t-small: 15px; --t-h2: clamp(30px, 2.2vw + 22px, 56px); }
+html:lang(en) { --t-h2: clamp(30px, 2vw + 22px, 52px); }
+html:lang(zh) body { line-height: 1.75; line-break: strict; }
+html:lang(zh) :is(h1, h2, h3, h4) { hyphens: manual; -webkit-hyphens: manual; }
+html:lang(zh) :is(h2, .t-h2) { line-height: 1.3; }
+html:lang(zh) :is(h3, .t-h3) { line-height: 1.4; }
+html:lang(zh) :is(.t-lead, .section-head p, .hero .hero__lead) { line-height: 1.7; }
+html:lang(zh) .section-head p { max-width: 30em; }
+html:lang(zh) .hero .hero__lead { max-width: 24em; }
+html:lang(zh) .faq :is(.faq__item, details) p { max-width: 34em; }
+html:lang(zh) .closing__cta h2 { max-width: 12em; }
+html:lang(zh) .footer__lede { max-width: 16em; line-height: 1.5; }
+/* the hero's headline is sized from its own column, so its longest phrase always fits one line:
+   eight full-width characters in Chinese; about nineteen letters in English */
+.hero__text { container-type: inline-size; width: 100%; }
+/* the foot of the words' column, on the photograph's bottom line (desktop only): one line of the record on the cool
+   grey, the date in the mono face as in the results, the three awards named under it */
+.hero__foot { display: none; }
+@media (min-width: 1024px) {
+  .hero--split .hero__text { align-self: stretch; display: flex; flex-direction: column; }
+  .hero--split .hero__text > .hero__foot { display: grid; gap: var(--s-2); margin: auto 0 0; padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--g-mist); }
+  .hero__foot > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+  .hero__foot time { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .hero__foot > ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: 0; padding: 0; list-style: none; font: var(--display-weight) 18px/1.5 var(--font-display); letter-spacing: -0.01em; }
+  .hero__foot li { white-space: nowrap; }
+}
+/* a short laptop window has no room for the list: the one line that names the awards stays */
+@media (min-width: 1024px) and (max-height: 739px) {
+  .hero__foot > ul { display: none; }
+  .hero--split .hero__text > .hero__foot { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); }
+}
+/* the award: a line of news of its own (the trophy, what it is, where it leads), under the button on a phone and a
+   tablet; a desktop names the three awards at the foot of the column instead */
+.hero__award { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--r-md); background: var(--g-mist); color: var(--ink); text-decoration: none; transition: background-color var(--dur, 160ms) var(--ease, ease); }
+.hero__award > img { width: 56px; height: 56px; border-radius: var(--r-sm); object-fit: cover; background: var(--surface); }
+.hero__award-text { display: grid; gap: 2px; min-width: 0; }
+.hero__award-label { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.hero__award-title { font-weight: 500; line-height: 1.4; }
+@media (max-width: 359px) { .hero__award { grid-template-columns: 48px minmax(0, 1fr) auto; padding-right: var(--s-3); } .hero__award > img { width: 48px; height: 48px; } .hero__award-label { font-size: 13px; } .hero__award-title { font-size: 15px; } }
+.hero__award:active { opacity: .7; }
+@media (hover: hover) and (pointer: fine) { .hero__award:hover { background: #dde7e8; } }
+.hero .hero__text > .hero__award--inline { margin-top: var(--s-4); }
+@media (min-width: 1024px) { .hero__award--inline { display: none; } }
+html:lang(zh) .hero h1 { font-size: min(60px, 11.9cqi); line-height: 1.24; }
+html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
+/* ------------------------------------------------------------------ photographs show whole
+   Every frame on this site is cut to its own photograph's shape (style="aspect-ratio" / "--ratio",
+   set from the manifest in h.mjs shape()), so filling it cuts nothing off. Where a frame has to fill
+   what a screen leaves, the photograph keeps its shape and gives up width instead of being cropped.
+   The hero: the photograph stands level with the middle of the words; on a phone it is the first
+   screen's bottom line. */
+.hero--split .hero__media { height: auto; min-height: 0; }
+/* a desktop stands the photograph of the three at the bench upright, whole, on the right five columns;
+   a tablet and a phone take the wide one of the whole bench, whole, across the page */
+.hero__media { aspect-ratio: var(--ar, 4 / 3); }
+/* both columns of the split start on one line: the photograph's frame begins where the words do */
+@media (min-width: 1024px) { .hero__media.is-upright { aspect-ratio: 3 / 4; } .hero--split .hero__media { align-self: start; } }
+/* a short laptop window (1440x780 with the browser's bars, and shorter): the upright photograph would
+   not fit over the fold, so the hero shows the wide one of the two instead — it fills the same frame,
+   whole, from the left line to the right one */
+@media (min-width: 1024px) and (max-height: 859px) {
+  .hero--split .hero__media.is-upright { aspect-ratio: 4 / 3; }
+  .hero__media > .only-wide { display: none; }
+  .hero__media > .only-narrow { display: block; }
+}
+/* shorter still: the frame keeps both lines and gives up height, and the photograph sits whole inside
+   it on the page's white — nothing of it is cut and the hero still ends above the fold */
+@media (min-width: 1024px) { .hero--split .hero__media { width: 100%; max-height: 100%; } .hero--split .hero__media > img { object-fit: contain; } }
+@media (max-width: 1023px) { .hero--split .hero__media { flex: none; align-self: stretch; margin-top: var(--s-6); } }
+@media (max-width: 639px) { .hero--split .hero__media { margin-top: auto; } }
+/* a tablet: the photograph keeps its own shape, so its height is capped and the width follows it —
+   the words and the whole picture still end above the fold (768x1024 and 820x1180) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--split .hero__media { aspect-ratio: auto; height: min(34svh, 340px); align-self: stretch; }
+  /* the frame holds the page's two lines and the photograph sits whole inside it, centred on the white:
+     nothing of it is cut, and the hero still ends above the fold */
+  .hero--split .hero__media > img { object-fit: contain; }
+}
+
+/* ------------------------------------------------------------------ focus: the kit's 2px ring, in ink
+   (the palette's teal reads 2.9:1 on the paper ground; a focus ring needs 3:1) */
+:focus-visible { outline-color: var(--ink); }
+.ground-inverse :focus-visible { outline-color: var(--p-inv-ink); }
+
+/* the nav marks the section on screen (site.js sets aria-current="location"), drawn as the kit draws the current page */
+.nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+@media (min-width: 1024px) { .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="location"]::after { left: 0; } }
+@media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
+
+/* a photograph that fills its place (the peek beside the five rows, the doorway's bench) */
+.shot { position: relative; min-height: 0; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+.shot > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* a .shot carries its photograph's own shape (style="aspect-ratio"), so filling it crops nothing
+   (a start alignment only where the row is a grid: in a flex column it would shrink the picture to nothing) */
+.grid.fill > .shot { height: auto; }
+@media (min-width: 1024px) { .grid.fill > .shot { align-self: start; } }
+.only-narrow { display: none; }
+@media (max-width: 1023px) { .only-wide { display: none; } .only-narrow { display: block; } }
+
+/* ------------------------------------------------------------------ the client's logo */
+.nav__logo img { height: 30px; }
+@media (max-width: 639px) { .nav__logo img { height: 26px; } }
+.footer .nav__logo img { height: 44px; }
+/* ------------------------------------------------------------------ the language switch
+   One control, two places: the language on screen is filled, the other is plain, and a tap anywhere on it
+   changes language (the whole control is the link, so a thumb has 44px to hit). It stays in the bar on a
+   phone: a link forwarded on LINE to an English-reading parent should not need the menu. */
+.lang { display: inline-flex; align-items: center; height: 44px; flex: none; -webkit-tap-highlight-color: transparent; }
+.lang__track { display: inline-flex; padding: 2px; border-radius: var(--r-btn); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow 160ms ease; }
+.lang__opt { display: inline-grid; place-items: center; min-width: 34px; height: 28px; padding-inline: 10px; border-radius: calc(var(--r-btn) - 2px); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: .02em; color: var(--muted); }
+/* the language on screen: a grey fill and ink, heavier. (Filled with ink it was the darkest thing on every screen,
+   louder than the logo and the button beside it.) */
+.lang__opt.is-on { background: color-mix(in oklab, var(--ink) 9%, var(--bg)); color: var(--ink); font-weight: 600; }
+.lang__short { display: none; }
+.lang:active .lang__track { opacity: .6; }
+@media (hover: hover) and (pointer: fine) { .lang:hover .lang__track { box-shadow: inset 0 0 0 1px var(--ink); } .lang:hover .lang__opt:not(.is-on) { color: var(--ink); } }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions > .lang { order: 2; justify-self: center; }
+  .nav.is-open .lang__opt { height: 32px; padding-inline: var(--s-4); font-size: 14px; }
+}
+@media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang { display: inline-flex; } .nav:not(.is-open) .nav__actions { gap: var(--s-2); } }
+@media (max-width: 639px) {
+  .nav:not(.is-open) .lang__opt { min-width: 30px; padding-inline: 8px; }
+  .nav:not(.is-open) .lang__full { display: none; }
+  .nav:not(.is-open) .lang__short { display: inline; }
+}
+/* the menu button is its two lines alone, ending on the content's right edge: with the language switch beside the
+   filled button, a third box in a row was one too many (its tap area stays 44px) */
+@media (max-width: 1023px) {
+  .nav .nav__toggle { border-color: transparent; justify-items: end; padding: 0; }
+  .nav .nav__toggle > svg { margin-right: -2px; }
+}
+/* A phone's first screen has one 預約諮詢, the hero's: the header's own waits until that one has scrolled away
+   (site.js lifts .nav--hold). It sits between the logo and the language switch, and its place is kept while it
+   waits, so nothing in the header moves when it arrives. */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions > .btn { order: -1; transition: opacity 180ms ease, visibility 0s; }
+  .js .nav--hold:not(.is-open) .nav__actions > .btn { visibility: hidden; opacity: 0; transition: opacity 180ms ease, visibility 0s 180ms; }
+}
+/* the narrowest phones (320 to 359): no room for both halves, so the control shows the language it leads to */
+@media (max-width: 359px) {
+  .nav:not(.is-open) .lang__opt.is-on { display: none; }
+  .nav:not(.is-open) .lang__opt { color: var(--ink); }
+  .nav:not(.is-open) .nav__logo img { height: 24px; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; }
+}
+
+/* ------------------------------------------------------------------ programmes: five rows as tall as the photograph */
+@media (min-width: 1024px) {
+  #programmes .rows { display: grid; grid-auto-rows: 1fr; }
+  #programmes .rows > li { align-content: center; padding-block: var(--s-3); }
+  #programmes .rows > li:first-child { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+}
+/* 1280x800 and the like: the five rows ran three pixels past one screen; the heading gives that back */
+@media (min-width: 1024px) and (max-height: 860px) {
+  main > #programmes .section-head { margin-bottom: var(--s-6); }
+}
+/* the same short windows: the closing consultation panel (three steps and a photograph) breathes a little less */
+@media (min-width: 1024px) and (max-height: 860px) {
+  main > #enquire .door__text { gap: var(--s-5); }
+}
+#programmes .rows__name { font-size: var(--t-card); line-height: 1.35; }
+#programmes .rows > li:focus-visible { outline-offset: -2px; }
+/* a phone and a tablet: each direction carries its own photograph; the shared frame is a desktop thing */
+.rows__photo { display: none; }
+@media (max-width: 1023px) {
+  #programmes .grid > .shot { display: none; }
+  #programmes .grid.fill { flex: 1 0 auto; display: block; }
+  #programmes .rows { display: grid; grid-auto-rows: 1fr; height: 100%; }
+  #programmes .rows > li { grid-template-rows: auto auto auto; padding-block: var(--s-4); }
+  #programmes .rows > li:first-child { padding-top: 0; }
+  /* the photograph keeps its own shape (all five are 4:3), so none of them is cropped */
+  .rows__photo { display: block; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: var(--s-3); border-radius: var(--r-md); background-color: var(--surface); }
+}
+/* a phone: the five directions as five short rows on one screen, and one photograph under them (the research
+   whiteboard). A photograph per row took two screens, and the classroom ones said "cram school" */
+@media (max-width: 639px) {
+  #programmes .grid.fill { display: flex; flex-direction: column; gap: var(--s-5); }
+  #programmes .rows { display: block; height: auto; }
+  #programmes .rows > li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding-block: 10px; }
+  #programmes .rows > li:first-child { padding-top: 0; }
+  #programmes .rows > li > p { max-width: none; }
+  #programmes .rows > li > .rows__photo { display: none; }
+  #programmes .grid > .shot { display: block; order: -1; flex: none; }
+  main > #programmes .section-head { margin-bottom: var(--s-5); }
+}
+/* a short phone (360x800 and the like): the two photographs that only fill what the screen has left give way a little,
+   so the first screens stay close to one screen each */
+@media (max-width: 639px) and (max-height: 820px) {
+  /* a short phone: the whiteboard photograph gives up width, not its top and bottom */
+  #programmes .grid > .shot { height: 24svh; width: auto; max-width: 100%; align-self: center; }
+}
+/* a tablet: words on the left, the photograph beside them, five rows on one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #programmes .grid.fill { flex: 1 1 0; display: block; }
+  #programmes .rows { display: grid; grid-auto-rows: 1fr; height: 100%; }
+  /* the thumbnail is as tall as the row allows and as wide as its own shape makes it: five rows on one
+     screen, and no photograph cut */
+  #programmes .rows > li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; column-gap: var(--s-6); padding-block: var(--s-3); min-height: 96px; }
+  #programmes .rows > li > :is(.rows__name, p) { grid-column: 1; }
+  #programmes .rows > li:first-child { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  #programmes .rows > li > .rows__photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: auto; height: clamp(72px, 9.5vh, 112px); margin: 0; }
+}
+
+/* ------------------------------------------------------------------ field: the kitchen photograph whole, a strip of the walk under it */
+/* top-aligned with the heading beside it: a split's two columns start on one line (the photograph
+   used to float centred, 145px below the words) */
+.field__media { display: flex; flex-direction: column; gap: var(--gutter); min-height: 0; justify-content: flex-start; }
+/* the farmhouse kitchen, whole: the frame is the photograph's own 3:2 (set on the element) */
+.field__main { flex: none; margin: 0; border-radius: var(--r-lg); background: var(--surface); }
+.field__more { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1.5; letter-spacing: var(--display-tracking); }
+/* Latin descenders hang under the line box: two pixels keep the last line inside the section, level with the photograph's foot */
+@media (min-width: 1024px) {
+  .field__media, .field__text { height: 100%; }
+  .field__text { display: flex; flex-direction: column; }
+  .field__text > .field__more { margin-top: auto; }
+}
+@media (max-width: 1023px) {
+  .field__grid { display: flex; flex-direction: column; gap: var(--s-6); }
+  #field .field__grid { flex: 1 0 auto; }
+  .field__text { display: grid; gap: var(--s-5); }
+  main > .section .field__text .section-head { margin-bottom: 0; }
+}
+/* a tablet: the photograph under the words, as wide as the page and no taller than its own shape */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .field__media { flex: none; }
+}
+
+/* ------------------------------------------------------------------ proof: the head row, then the two photographs */
+.proof__head { margin-bottom: var(--head-gap); }
+main > .section .proof__head .section-head { margin-bottom: 0; }
+/* a phone: the record names the awards; the two photographs share what the screen has left */
+@media (max-width: 639px) {
+  .proof__head { row-gap: var(--s-4); margin-bottom: var(--s-4); }
+  /* a phone has room for one picture: the students on the stage in Paris. The trophies are named in the
+     list in the record above it and pictured on the first screen's card. */
+  #proof .proof__pair { gap: var(--s-3); }
+  #proof .proof__pair > :not(:first-child) { display: none; }
+}
+/* a tablet: two side by side and the third, the team on the stage, across both — a tall tablet's screen
+   is 1180px and two small frames left the record half empty */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+  #proof .proof__pair { flex-wrap: wrap; }
+  #proof .proof__pair > :last-child { flex-basis: 100%; }
+}
+.proof__verify { margin: calc(-1 * var(--s-5)) 0 var(--s-5); }
+
+/* ------------------------------------------------------------------ portfolio: a notebook page, a poster, a wall of nine
+   Three real things, each filling its frame: no board, no ground behind them. The wall is a picture of nine
+   tiles with the page's white between them, so it is shown whole (contain) on the page itself. */
+main > .section .mo-pc__text .section-head { margin-bottom: 0; }
+#portfolio .mo-pc__visuals.frame { border: 0; background: none; }
+#portfolio .mo-pc__visual { background: none; }
+#portfolio .mo-pc__visual--wall { background: none; border-radius: 0; }
+#portfolio:not(.is-live) .mo-pc__visual > img { width: 100%; height: auto; aspect-ratio: auto; max-height: none; object-fit: contain; }
+#portfolio .mo-pc__step h3 { font-size: var(--t-card); }
+.portfolio__go { margin: 0; }
+/* live: the stage starts on the page's top line like every other section, and the frame is as tall as the stage
+   allows; a photograph fills it, the wall sits whole inside it */
+main #portfolio[data-moment].is-live > .mo-pc__grid { padding-top: var(--padt); padding-bottom: var(--padb); align-content: stretch; align-items: stretch; grid-template-rows: minmax(0, 1fr); flex: none; }
+#portfolio.is-live .mo-pc__text { grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; }
+#portfolio.is-live .portfolio__go { align-self: end; }
+#portfolio.is-live .mo-pc__visuals { aspect-ratio: auto; height: 100%; max-height: none; }
+/* on the stage each picture stands whole on the page's own white: a page, a poster, a wall of nine */
+#portfolio.is-live .mo-pc__visual > img { object-fit: contain; object-position: 50% 50%; }
+#portfolio.is-live .mo-pc__visual--wall > img { object-position: 50% 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #portfolio[data-moment]:not(.is-live) { display: flex; flex-direction: column; }
+  main #portfolio[data-moment]:not(.is-live) > .mo-pc__grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
+  #portfolio:not(.is-live) .mo-pc__text { grid-template-rows: auto minmax(0, 1fr) auto; }
+  #portfolio:not(.is-live) .mo-pc__steps { align-content: space-between; }
+}
+/* a tablet: the three pictures beside their words, each as tall as a fifth of the screen and as wide as
+   its own shape makes it */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #portfolio:not(.is-live) .mo-pc__visual { display: grid; justify-items: start; }
+  #portfolio:not(.is-live) .mo-pc__visual > img { width: auto; max-width: 100%; height: auto; max-height: 19svh; }
+}
+/* the square wall is a phone's and the desktop stage's (both are taller than wide); a tablet's frame takes the 4:3 one */
+#portfolio .mo-pc__visual > .pf-sq { display: none; }
+#portfolio.is-live .mo-pc__visual > .pf-wide { display: none; }
+#portfolio.is-live .mo-pc__visual > .pf-sq { display: block; }
+@media (max-width: 639px) {
+  #portfolio:not(.is-live) .mo-pc__visual > .pf-wide { display: none; }
+  #portfolio:not(.is-live) .mo-pc__visual > .pf-sq { display: block; }
+  #portfolio .pf-mark { margin-bottom: 0; font-size: 26px; }
+}
+/* a phone: two screens, the three pictures whole (a page, a poster, a wall), the steps spread over the height */
+@media (max-width: 639px) {
+  main > #portfolio[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200lvh; display: flex; flex-direction: column; }
+  main #portfolio[data-moment]:not(.is-live) > .mo-pc__grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
+  #portfolio:not(.is-live) .mo-pc__text { grid-template-rows: auto minmax(0, 1fr) auto; }
+  #portfolio:not(.is-live) .mo-pc__steps { align-content: space-between; }
+}
+
+/* ------------------------------------------------------------------ the lab: three photographs, each whole
+   A justified row (.jrow): one landscape and two uprights at one height, from the left line to the right one.
+   A phone, and a tablet held upright, set the landscape across the page and the two uprights under it; a
+   landscape window under 1024 keeps the three across (stacked there the section ran to 2.4 screens). The
+   photographs' sizes in home.mjs follow the same two conditions. */
+@media (max-width: 639px), (max-width: 1023px) and (orientation: portrait) {
+  #lab .lab__row { flex-wrap: wrap; }
+  #lab .lab__row > :first-child { flex-basis: 100%; }
+}
+
+/* ------------------------------------------------------------------ the doorway to the record (#record)
+   One photograph at its own shape beside two short lines: on a desktop neither column can fill the screen,
+   so the pair sits on the screen's middle instead of its top and the slack splits above and below. Without
+   this the lower half of the dark section is simply empty (36% full at 1024x768, 46% at 1440x900). */
+@media (min-width: 1024px) {
+  #record .record__grid { align-content: center; }
+  #record :is(.record__text, .record__shot) { align-self: center; }
+}
+
+/* ------------------------------------------------------------------ questions: the heading left, four rows right, as tall as the screen allows */
+main > .section .faq__grid > .section-head { margin-bottom: 0; }
+@media (min-width: 640px) {
+  #faq .faq { display: grid; grid-auto-rows: 1fr; }
+  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { align-content: center; padding-block: var(--s-3); }
+}
+@media (min-width: 1024px) { #faq .faq { height: 100%; border-top: 1px solid var(--line); } }
+@media (min-width: 1024px) and (max-height: 820px) { #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { padding-block: var(--s-2); gap: var(--s-1); } }
+@media (max-width: 1023px) { #faq .faq__grid { display: flex; flex-direction: column; gap: var(--s-6); } #faq .faq { flex: 1 1 auto; } }
+/* a phone: the five rows share the screen's height between them, so no empty band is left under the last one */
+@media (max-width: 639px) {
+  #faq .faq__grid { flex: 1 0 auto; gap: var(--s-4); }
+  #faq .section-head > p { display: none; }
+  #faq .faq { display: grid; grid-auto-rows: auto; align-content: stretch; }
+  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { align-content: center; padding-block: 10px; gap: var(--s-1); }
+}
+
+/* ------------------------------------------------------------------ the doorway and the wizard's shared parts */
+.door__steps { display: grid; gap: var(--s-4); }
+@media (max-width: 1023px) { .door__grid { gap: var(--s-6); } }
+.door__steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-4); align-items: center; line-height: 1.6; }
+.door__text { display: flex; flex-direction: column; gap: var(--s-6); min-height: 0; }
+main > .section .door__text > .section-head { margin-bottom: 0; }
+.door__shot { flex: none; }
+@media (min-width: 1024px) { .door__text { height: 100%; } .door__grid > .door { align-self: start; } }
+@media (max-width: 1023px) { .door__grid { display: flex; flex-direction: column; } .door__text { flex: 1 0 auto; } }
+/* a tablet keeps the two columns: the words and the bench left, the card right */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .door__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .door__grid > * { grid-column: auto; }
+  .door__text { height: 100%; }
+  .door__grid > .door { align-self: start; padding: var(--s-5) var(--s-4); gap: var(--s-4); }
+  .door .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* the photograph sits under the steps in the left column, whole, ending near the card's foot
+     (under both columns at page width it ran past the screen) */
+  #enquire .door__text { display: contents; }
+  #enquire .door__text > .section-head { grid-column: 1; grid-row: 1; }
+  #enquire .door__text > .door__steps { grid-column: 1; grid-row: 2; align-self: start; }
+  #enquire .door__grid > .door { grid-column: 2; grid-row: 1 / span 3; }
+  #enquire .door__grid { grid-template-rows: auto auto 1fr; }
+  #enquire .door__text > .door__shot { grid-column: 1; grid-row: 3; align-self: start; }
+}
+@media (max-width: 639px) { .door__go > .btn { width: 100%; } #enquire .door__grid { flex: 1 0 auto; } }
+/* a phone: the three questions follow the three steps directly; the photograph (two students and a full lab
+   notebook) closes the section, just above "every child is a gem" */
+@media (max-width: 639px) {
+  #enquire .door__text { display: contents; }
+  #enquire .door__grid > .door { order: 1; }
+  #enquire .door__shot { order: 2; }
+}
+.door { display: grid; gap: var(--s-6); align-content: start; padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-mist); }
+.door__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.door__go > p { flex: 1 1 12em; margin: 0; }
+.door__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.3; letter-spacing: var(--display-tracking); }
+@media (max-width: 639px) { .door { padding: var(--s-5); } }
+/* a short desktop screen gets a tighter card, so the section stays one screen */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .door { padding: var(--s-4) var(--s-5); gap: var(--s-3); }
+  .door .chip { min-height: 44px; }
+  .door .chips > legend { margin-bottom: var(--s-2); }
+}
+
+fieldset.chips { display: block; min-width: 0; margin: 0; padding: 0; border: 0; }
+.chips > legend { display: block; width: 100%; padding: 0; margin-bottom: var(--s-3); font-weight: 500; font-size: var(--t-body); line-height: 1.5; }
+.chips__row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chips__row--grades { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.chips__row--grades .chip { padding-inline: 0; }
+@media (max-width: 639px) { .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.req, .opt { margin-left: var(--s-2); font-size: var(--t-label); font-weight: 400; color: var(--muted); }
+
+/* a chip: a label around a real radio or checkbox that fills it, so the whole chip is the target and
+   keyboard focus stays real. Press feedback only (90ms); selected is ink on paper. */
+.chip {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 18px; border-radius: 999px;
+  background: var(--p-bg); color: var(--ink); font-size: 16px; line-height: 1.2; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
+  cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease), box-shadow 120ms var(--ease), transform 120ms var(--ease);
+}
+.chip > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { background: color-mix(in srgb, var(--ink) 6%, var(--p-bg)); }
+  .chip:has(:checked):hover { background: color-mix(in srgb, var(--ink) 88%, var(--p-bg)); }
+}
+/* the ring in ink (the teal reads under 3:1 on the card), and at once: a keyboard user waits for no fade */
+.chip:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.chip:has(:focus-visible) { transition-duration: 0s; }
+.chip:has(:checked) { background: var(--ink); color: var(--p-bg); box-shadow: inset 0 0 0 1px var(--ink); }
+.chip:active { transform: scale(.97); transition-duration: 90ms; }
+.chips[aria-invalid="true"] .chip:not(:has(:checked)) { box-shadow: inset 0 0 0 2px var(--error); }
+@media (prefers-reduced-motion: reduce) { .chip:active { transform: none; } }
+
+/* one line under every field, shared by its hint and its error, so nothing below it moves */
+.field__line { min-height: 1.6em; margin: var(--s-2) 0 0; font-size: var(--t-small); font-weight: 400; line-height: 1.6; color: var(--muted); }
+.field__line.is-error { color: var(--error); font-weight: 500; }
+.field .field__line { margin-top: 0; }
+@media (max-width: 479px) { html:lang(en) .field__line:not([data-error=""]) { min-height: 3.2em; } }
+
+/* ------------------------------------------------------------------ inner pages (the wizard, privacy): natural height */
+main > .section.section--flow { height: auto; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-9); }
+main > .section.section--flow > .wrap { height: auto; }
+.is-inner main h1 { font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .is-inner main h1 { line-height: 1.3; }
+.enq__side { display: grid; gap: var(--s-5); align-content: start; }
+.enq__after { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.enq__after > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
+.enq__side a:not(.link), .wizard a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (min-width: 1024px) { .enq__side { position: sticky; top: calc(var(--nav) + var(--s-8)); } }
+@media (max-width: 1023px) { .enq__main, .prose { margin-top: var(--s-6); } }
+@media (max-width: 639px) { main > .section.section--flow { padding-top: calc(var(--nav) + var(--s-6)); } .enq__after { display: none; } }
+
+.wizard, .wizard__done { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); display: grid; gap: var(--s-6); padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-mist); }
+.wizard__top { display: grid; gap: var(--s-2); }
+.wizard__progress { font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
+.wizard__bar { height: 2px; border-radius: 2px; overflow: hidden; background: var(--line-strong); }
+.wizard__bar > i { display: block; height: 100%; background: var(--ink); transform-origin: left center; transform: scaleX(.3333); transition: transform 200ms cubic-bezier(.22, 1, .36, 1); }
+.wizard__saved, .wizard__note, .wizard__preview { font-size: var(--t-small); color: var(--muted); }
+.wizard__preview { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--p-bg); color: var(--ink); }
+.linklike { padding: 10px 0; margin: -10px 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; cursor: pointer; }
+.wizard__step { display: grid; gap: var(--s-5); }
+/* a phone: the card keeps its ground but gives its width to the chips */
+@media (max-width: 639px) { .wizard, .wizard__done { padding: var(--s-5) var(--s-4); gap: var(--s-5); } .wizard .chip { padding-inline: 16px; } }
+.js .wizard__step:not(.is-current) { display: none; }
+.wizard__step > h2, .wizard__done > h2 { font-size: var(--t-h3); }
+.wizard__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 639px) { .wizard__pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+/* beside the side column the form is narrow again: one field a row, so a hint or an error stays on one line */
+@media (min-width: 1024px) and (max-width: 1279px) { .wizard__pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+.wizard .field { font-size: var(--t-body); }
+.wizard .field > label { display: block; line-height: 1.5; }
+.wizard .field :is(input, textarea) { height: 48px; background: var(--p-bg); font-size: 16px; }
+.wizard .field textarea { height: auto; min-height: 96px; }
+.wizard .field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
+.wizard__consent { display: grid; gap: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; font-size: var(--t-small); line-height: 1.6; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.check > input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+.wizard__consent[aria-invalid="true"] .check:first-child > input { outline: 2px solid var(--error); outline-offset: 2px; }
+/* the consent error belongs to the box above it: it starts under that label's text and keeps its distance from the next box */
+.wizard__consent > .field__line { margin: 0 0 var(--s-2); padding-left: calc(24px + var(--s-3)); }
+.wizard__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wizard__actions { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-2); }
+.wizard__actions > :is([data-next], [data-send]) { margin-left: auto; }
+@media (max-width: 639px) {
+  .wizard__actions { flex-direction: column-reverse; align-items: stretch; }
+  .wizard__actions > .btn { width: 100%; height: 48px; }
+  /* on a phone "back" is a quiet text link under the one filled button; the kit's tonal fill (and its hover) would make two buttons of them */
+  .wizard__actions > .btn--secondary { background: none !important; border-color: transparent !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+  .wizard__actions > .btn--secondary:active { opacity: .6; }
+}
+/* both labels share one grid cell, so "sending" never resizes the button */
+.wizard__send { display: inline-grid; }
+.wizard__send > span { grid-area: 1 / 1; }
+.wizard__send > [data-send-busy] { visibility: hidden; }
+.wizard__send[aria-busy="true"] > [data-send-label] { visibility: hidden; }
+.wizard__send[aria-busy="true"] > [data-send-busy] { visibility: visible; }
+.wizard__status { min-height: 1.6em; color: var(--error); font-weight: 500; }
+.wizard__status:empty { min-height: 1.6em; }
+.wizard__step > .wizard__status { margin-block: calc(-1 * var(--s-3)); }
+/* a short desktop window (1280x800 and the like): the form page is a form, so it is allowed to run past one
+   screen, but the Continue button should not. The page and the card each give up one step of their rhythm. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  main > .section.section--flow { padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-8); }
+  .wizard, .wizard__done { gap: var(--s-5); padding: var(--s-6); }
+  .wizard__step { gap: var(--s-4); }
+}
+.wizard__noscript { padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); }
+[data-field][hidden] { display: none; }
+
+.ref { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--p-bg); }
+.ref__label { flex-basis: 100%; font-size: var(--t-small); color: var(--muted); }
+.ref__code { font: 500 clamp(22px, 2vw + 14px, 30px)/1.2 var(--font-mono); letter-spacing: .04em; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+.ref__copy { margin-left: auto; min-width: 7.5em; }
+.done__line { display: grid; gap: var(--s-3); justify-items: start; }
+.done__more { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 479px) { .done__more > .btn { flex: 1 1 100%; } }
+.done__heard { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+
+/* ------------------------------------------------------------------ privacy text */
+.prose { display: grid; gap: var(--s-7); }
+.prose section { display: grid; gap: var(--s-3); }
+.prose h2 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.4; letter-spacing: 0; }
+.prose p { max-width: 36em; }
+
+/* ------------------------------------------------------------------ the footer's three link columns stay one row
+   (a phone: three across under the logo; a tablet: the row ends on the right line) */
+@media (max-width: 1023px) {
+  .closing__links > .grid > :first-child { grid-column: 1 / -1; }
+  .closing__links > .grid > .footer__col, .footer .closing__links .footer__col { grid-column: auto / span 4; }
+}
+@media (max-width: 639px) {
+  .footer .nav__logo img { height: 36px; }
+  .closing__links { gap: var(--s-4); }
+  .closing__links > .grid { row-gap: var(--s-3); }
+  .closing__links > .footer__legal { gap: var(--s-2) var(--s-3); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .closing .btn--xl { height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
+
+/* ------------------------------------------------------------------ the plain footer of inner pages */
+.footer--plain { padding-block: var(--s-9) var(--s-6); }
+.footer__legal > span:last-child { letter-spacing: .04em; }
+
+/* ------------------------------------------------------------------ English runs longer than Chinese: the places it needs room */
+@media (min-width: 1024px) and (max-height: 820px) { #programmes .rows > li { padding-block: var(--s-3); } }
+/* a phone: the English button says one word in the bar (its whole label stays as its accessible name), so the
+   language switch and the menu button stay on screen beside it */
+.cta__short { display: none; }
+@media (max-width: 479px) {
+  .nav:not(.is-open) .nav__actions .cta__full { display: none; }
+  .nav:not(.is-open) .nav__actions .cta__short { display: inline; }
+}
+
+/* text links in the form answer the pointer and the press, as the kit's .link does */
+:is(.linklike, .enq__side a:not(.link), .wizard a, .wizard__done a:not(.btn, .link)) { transition: text-decoration-color var(--dur, 160ms) var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) { :is(.linklike, .enq__side a:not(.link), .wizard a, .wizard__done a:not(.btn, .link)):hover { text-decoration-color: currentColor; } }
+.linklike:active { opacity: .6; }
+/* narrower than any phone (a phone at 200% text): a long chip wraps instead of pushing the page sideways */
+/* a long label on a narrow phone takes two lines inside its chip, never the page sideways */
+@media (max-width: 479px) { .chip { max-width: 100%; white-space: normal; text-align: center; padding-block: 10px; } }
+
+/* ------------------------------------------------------------------ short screens: a phone on its side, a laptop zoomed to 200%
+   One screen cannot hold a section there, so nothing is fitted to the screen: every section is as tall as
+   what it holds (never shorter than the screen), and each photograph gets a height of its own. */
+/* A laptop window is often shorter than its screen (1440 by 780 with the browser's bars). The three sections made
+   of words, the five directions, the questions and the doorway, grow with their words there: never into their own
+   bottom padding, never under the next section. The photograph beside them grows with them. */
+@media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
+  main > :is(#programmes, #faq, #enquire) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > :is(#programmes, #faq, #enquire) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#programmes, #faq, #enquire) > .wrap > .fill { flex: 1 0 auto; }
+  #programmes .grid.fill > .rows, #faq .faq__grid > .faq, #enquire .door__grid > .door__text { height: auto; align-self: stretch; }
+  /* the record of the awards and the whole iGEM page grow with their words there too: the photographs
+     keep their own shape, so a short window cannot squeeze them */
+  main > :is(#proof, #what, #y2026, #awards, #years) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  main > :is(#proof, #what, #y2026, #awards, #years) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#proof, #what, #y2026, #awards, #years) > .wrap > .fill { flex: 0 0 auto; }
+  /* the frame beside them keeps its photograph's shape: stretched, the shape would set its width instead
+     and the picture would run past the right line */
+  #programmes .grid.fill > .shot { height: auto; align-self: start; }
+}
+
+@media (min-width: 640px) and (max-height: 660px) {
+  main > :is(section, .section):not([data-moment]), footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > :is(section, .section):not(.hero, [data-moment]), footer.closing { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, [data-moment]) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(section, .section) > .wrap > .fill, main #programmes .grid.fill, main #proof .proof__pair, main #enquire .door__grid, main #field .field__grid { flex: 1 0 auto; }
+  .hero--split > .wrap, .hero--split .hero__grid { height: auto; }
+  #programmes .rows { grid-auto-rows: minmax(96px, auto); height: auto; }
+
+  .field__media, .field__text, #faq .faq, #enquire .door__text { height: auto; }
+  #field .field__media { flex: none; }
+}
+
+
+/* ---------- touch: what makes a page feel like a page in a browser, removed ----------
+   No grey flash on a tap (each control has its own pressed state), no label selected by a long press,
+   no 300ms wait, and no hover colour left behind on a button after the finger has gone. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button { touch-action: manipulation; }
+.btn, .nav__toggle, .linklike { -webkit-user-select: none; user-select: none; }
+:is(.nav__toggle, .nav__link, .footer ul a, .link):active { opacity: .6; }
+.nav.is-open .nav__links { overscroll-behavior: contain; }
+@media (hover: none), (pointer: coarse) {
+  html:not([data-motion="off"]) .btn--primary:hover:not(:active) { background: var(--action); }
+  html:not([data-motion="off"])[data-buttons="tonal"] .btn--secondary:hover:not(:active) { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
+  .nav__link:hover:not(:focus-visible)::before, .nav__item:hover:not(:focus-within) > .nav__link::before { transform: scaleX(0); }
+}
+/* a touch tablet held sideways: the word goes to its section; the picture panel is for a pointer or the keyboard */
+@media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) {
+  .nav .nav__item:not(:has(:focus-visible)) > .nav__menu { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- English: fallback faces cut to the web fonts' width, so nothing moves when they arrive ---------- */
+@font-face { font-family: "Source Serif 4 Fallback"; src: local("Georgia"); size-adjust: 91.3%; ascent-override: 114%; descent-override: 37%; line-gap-override: 0%; }
+@font-face { font-family: "Libre Franklin Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 93%; descent-override: 24%; line-gap-override: 0%; }
+
+/* ------------------------------------------------------------------ grounds: the page reads in layers
+   The page is white. A light colour is a panel laid on the page, its corners rounded, the white showing round it;
+   the deep ground (.ground-inverse: the results, the closing) runs edge to edge. Each chapter takes the colour of
+   what it is about: cool grey for what is offered (the directions, the form's card), green for people (the field),
+   the night blue of the stage for the record (the results, the closing). Two grounds never follow each other: white
+   comes between. A plate has the photographs' own corner; on a phone it runs edge to edge with square corners
+   (inset by a few pixels it read as a page cut short). */
+.plate { position: relative; isolation: isolate; --bg: var(--plate); }
+.plate::before { content: ""; position: absolute; inset: calc(var(--nav) + 8px) 16px 12px; z-index: -1; border-radius: var(--r-lg); background: var(--plate); }
+.plate--mist { --plate: var(--g-mist); --surface: #dde7e8; }
+.plate--sage { --plate: var(--g-sage); --surface: #d5dfcd; --muted: #585b53; }
+@media (max-width: 639px) { .plate::before { inset: 0; border-radius: 0; } }
+
+/* the field's statement: the page's one sentence about the child, set large; it turns to ink phrase by phrase as
+   it is read (the kit's word-highlight moment; without script or under reduced motion it stands in ink) */
+.field__more { font-size: clamp(22px, 1.52vw + 16.1px, 38px); }
+html:lang(zh) .field__more { max-width: 12.5em; }
+html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
+/* a phone and a tablet: the statement runs the column's width; a short laptop window: a size down. On a desktop the
+   English one keeps three pixels under it for its descenders, so its last line ends on the photograph's foot */
+@media (max-width: 1023px) { html:lang(zh) .field__more, html:lang(en) .field__more { max-width: none; } }
+@media (min-width: 1024px) { html:lang(en) .field__text > .field__more { margin-bottom: 3px; } }
+@media (min-width: 1024px) and (max-height: 740px) { .field__more { font-size: 26px; } }
+.field__main { overflow: clip; }
+.field__main > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the menu's three pictures stand at one height on the menu's own ground, each whole, so one may turn
+   out narrower than another */
+.menu-card .panel { --ratio: 0; min-height: 0; height: 160px; background: none; display: grid; place-items: center; }
+.menu-card .panel::before, .menu-card .panel::after { display: none; }
+.menu-card .panel > .frame__img { position: static; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: var(--r-sm); }
+
+/* the results as a record: a date set in the mono face, what happened, and under the Jamboree its three awards */
+.ledger { list-style: none; margin: 0; padding: 0; align-self: start; }
+.ledger > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.ledger > li:first-child { padding-top: 0; }
+.ledger time { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ledger p { margin: 0; }
+.ledger__title { font: var(--display-weight) var(--t-card)/1.35 var(--font-display); letter-spacing: -0.01em; }
+.ledger__note { color: var(--muted); font-size: var(--t-small); line-height: 1.6; }
+.ledger__awards { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: 2px; }
+.ledger__awards > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); font: var(--display-weight) var(--t-card)/1.5 var(--font-display); letter-spacing: -0.01em; }
+.ledger__gloss { font: 400 var(--t-small)/1.6 var(--font-text); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+/* a phone and a tablet: the date stands over its entry, so every line of the record starts on the page's left
+   line; a tablet sets the two entries side by side */
+@media (max-width: 1023px) {
+  .ledger > li { display: block; }
+  .ledger time { display: block; }
+  .ledger__awards > li { flex-wrap: wrap; justify-content: flex-start; gap: 0 var(--s-3); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .ledger > li { padding-top: 0; border-bottom: 0; }
+}
+@media (max-width: 639px) {
+  .ledger > li { padding-block: var(--s-3); }
+  .ledger__awards > li { font-size: 16px; }
+  .ledger__gloss { font-size: 14px; }
+}
+
+/* the parents' questions in the display face: a question is a voice, not a label */
+#faq .faq h3 { font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+@media (max-width: 639px) { #faq .faq h3 { font-size: 20px; } }
+
+/* dot, line, plane: the three words are the page's figure for growth, so each is set in the display face, large,
+   on a line of its own over what it stands for */
+.pf-mark { display: block; margin-bottom: var(--s-1); font: var(--display-weight) clamp(28px, 1.1vw + 22px, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+
+
+/* stacked, these rows take their own height: a .fill keeps flex: 1 1 0, which on one column would
+   hold the block at the screen's leftover and let the items under the first run past the section */
+@media (max-width: 1023px) {
+  #what .what__grid, #y2026 .now__photos, #awards .awards__strip,
+  #proof .proof__pair { flex: 0 0 auto; }
+}
+
+/* ------------------------------------------------------------------ the iGEM page (/igem/)
+   Six years as a record: the year and the team on the page's left line, the problem and what the
+   students built on the split line beside it, and the link to the wiki each row was read from. */
+.facts { display: grid; gap: var(--s-4); margin: 0; align-self: start; }
+.facts > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.facts > div:first-child { padding-top: 0; }
+.facts dt { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+.facts dd { margin: 0; font-size: var(--t-body); line-height: 1.6; }
+.what__text, .subjects__text, .why__text, .quiet__text, .depth__text { display: flex; flex-direction: column; gap: var(--s-6); }
+main > .section :is(.what__text, .subjects__text, .why__text, .quiet__text) .section-head { margin-bottom: 0; }
+:is(.what__text, .subjects__text) > .frame { margin-top: auto; }
+.what__side { display: flex; flex-direction: column; gap: var(--s-5); }
+.what__note { margin: 0; max-width: 34em; color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 1023px) {
+  .what__grid { display: flex; flex-direction: column; gap: var(--s-6); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding-block: var(--s-3); }
+  .what__note { margin-top: var(--s-5); }
+}
+
+/* 2026 at full length: the problem on the left line, what they built beside it, three photographs under */
+.now__head { margin-bottom: var(--head-gap); }
+main > .section .now__head .section-head { margin-bottom: 0; }
+.now__body { display: grid; gap: var(--s-3); align-content: start; }
+@media (max-width: 1023px) { .now__head { row-gap: var(--s-5); } }
+@media (max-width: 639px) { #y2026 .now__photos { margin-top: auto; } }
+
+.years__note { margin: var(--s-4) 0 0; max-width: 40em; font-size: var(--t-small); color: var(--muted); }
+.years { list-style: none; margin: var(--head-gap) 0 0; padding: 0; }
+.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+/* the row's words start on the page's one split line, the same line the hero and every chapter use */
+@media (min-width: 1280px) { .year__mark { grid-column: 1 / span 5; } .year__body { grid-column: 6 / -1; } }
+/* the record takes two screens where its rows stand on the split line, and one where they are set
+   compactly (a tablet): five short rows cannot fill two screens of a tall tablet */
+@media (min-width: 1280px) {
+  main > #years { --h: 2; }
+  /* the five rows share the two screens between them, so the record ends where the section does and
+     the chapter after it starts a screen away, not two */
+  main > #years > .wrap { display: flex; flex-direction: column; }
+  #years .years { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+}
+@media (max-width: 639px) { main > #years { --hm: 2; } }
+.year:last-child { border-bottom: 1px solid var(--line); }
+.year__mark { display: grid; gap: var(--s-1); align-content: start; }
+.year__no { font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.year__team { font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.year__body { display: grid; gap: var(--s-2); min-width: 0; }
+.year__body > h3 { font: var(--display-weight) var(--t-card)/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
+.year__line { margin: 0; max-width: 46em; line-height: 1.7; }
+.year__label { margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.year__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin: var(--s-1) 0 0; }
+.year__tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: var(--t-small); color: var(--muted); }
+.year__meta > .link { margin-left: auto; }
+/* between 640 and 1279 a screen is short for a record of five years: the rows sit a little closer */
+@media (min-width: 640px) and (max-width: 1279px) { .year { padding-block: var(--s-3); } }
+@media (max-width: 1279px) {
+  /* under 1280 the row sets the year beside the title on one line, so a row is four lines and the five years
+     hold to the two screens a section may run to */
+  .year { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); row-gap: var(--s-2); padding-block: var(--s-3); align-items: baseline; }
+  .year__mark, .year__body { display: contents; }
+  .year__no { grid-column: 1; grid-row: 1; font-size: 24px; }
+  /* which team each year entered as is in the facts of iGEM 是什麼, above */
+  .year__team { display: none; }
+  .year__body > h3 { grid-column: 2; grid-row: 1; }
+  .year__line, .year__meta { grid-column: 1 / -1; }
+  /* the tag row goes: every term in it is already in the row's own two sentences */
+  #years .year__tags { display: none; }
+  .year__line { line-height: 1.55; }
+  .year__meta { margin-top: var(--s-1); }
+  .year__meta > .link { margin-left: 0; }
+}
+
+.awards__head { margin-bottom: var(--head-gap); }
+main > .section .awards__head .section-head { margin-bottom: 0; }
+.awards__list { align-self: start; }
+.awards__date { margin: 0 0 var(--s-3); font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+.awards__list > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.awards__list > ul > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: -0.01em; }
+.awards__gloss { font: 400 var(--t-small)/1.6 var(--font-text); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+@media (max-width: 1023px) { .awards__head { row-gap: var(--s-5); } }
+@media (max-width: 639px) {
+  .awards__list > ul > li { font-size: 20px; }
+}
+/* the three photographs from the stage run the width of the page under the awards, each at its own
+   shape (all three are 3:2, so the row stands on one line) and with no frame of its own */
+.awards__strip { margin-top: var(--s-7); }
+.awards__strip > figure { margin: 0; aspect-ratio: var(--ar, 3 / 2); position: relative; overflow: clip; }
+.awards__strip > figure > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 639px) { .awards__strip { margin-top: var(--s-3); row-gap: var(--s-2); } .awards__head { margin-bottom: var(--s-5); } }
+/* a tablet: two across and the third wide under them, so the record fills a tall screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .awards__strip > figure { grid-column: auto / span 6; }
+  .awards__strip > figure:last-child { grid-column: 1 / -1; }
+}
+
+/* a tablet keeps these rows of three across: stacked, each photograph is 672px wide and the chapter
+   runs past the two screens a section may take (all three are 3:2, so the row still reads as one line) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #y2026 .now__photos > .frame { grid-column: auto / span 6; }
+  #y2026 .now__photos > .frame:last-child { grid-column: 1 / -1; }
+}
+
+/* the four steps of a year are the page's moment (pinned chapters): the steps open one at a time
+   beside one frame, and the frame changes to each step's picture. The number is set like the three
+   marks on the home page, in the display face over the step's name. */
+#path .mo-pc__step > h3 { display: grid; gap: var(--s-1); }
+#path .pf-mark { font-size: clamp(22px, 0.6vw + 18px, 28px); color: var(--muted); font-variant-numeric: tabular-nums; }
+#path.is-live .mo-pc__visual > img { object-fit: contain; }
+/* where the moment does not run (a tablet, a phone), the four steps and their pictures stand as rows:
+   a phone gives them two screens, and a short tablet screen gets smaller pictures, so neither section
+   ends a screen and a half down with the next one showing under it */
+@media (max-width: 1023px) {
+  #path:not(.is-live) .mo-pc__step { display: grid; grid-template-columns: 42% minmax(0, 1fr); column-gap: var(--s-5); align-items: start; }
+  #path:not(.is-live) .mo-pc__step > :is(h3, p) { grid-column: 2; }
+  #path:not(.is-live) .mo-pc__visual { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  /* the picture keeps its own shape here: the moment's own fallback cuts it to 16:9 */
+  #path:not(.is-live) .mo-pc__visual > img { aspect-ratio: auto; width: 100%; height: auto; max-height: none; object-fit: contain; }
+}
+
+/* ───────────── 課程與考試 (/courses/) and 學科競賽 (/clubs/) ───────────── */
+
+/* AP · IB · IGCSE: the three systems as marks, not as a list of features */
+.marks { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+.marks > li { font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: clamp(28px, 1.6vw + 20px, 44px); line-height: 1.1; letter-spacing: var(--display-tracking, -0.02em); }
+.marks > li + li { padding-left: var(--s-5); border-left: 1px solid var(--line); }
+.subjects__note, .tests__note, .quiet__note { color: var(--muted); max-width: 48ch; }
+.quiet__note { margin-top: var(--s-4); }
+
+/* stacked rows take their own height (a .fill would hold them at the screen's leftover) */
+@media (max-width: 1023px) {
+  #why .why__grid, #tests .tests__grid, #quiet .quiet__grid,
+  #subjects .subjects__grid, #depth .depth__grid { flex: 0 0 auto; }
+}
+@media (max-width: 639px) {
+  .marks > li { font-size: clamp(24px, 6vw, 34px); }
+  .marks > li + li { padding-left: var(--s-4); }
+}
+
+/* short laptop windows: these grow with their words instead of being held to one screen */
+@media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
+  main > :is(#why, #subjects, #tests, #quiet, #depth) { height: auto;
+    min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column; }
+  main > :is(#why, #subjects, #tests, #quiet, #depth) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#why, #subjects, #tests, #quiet, #depth) > .wrap > .fill { flex: 0 0 auto; }
+}
+
+/* photo-chapters crops to 4:3 by default; every photograph keeps its own shape instead (2026-12-08) */
+#path .mo-ph__pic > img { aspect-ratio: var(--ar, 4 / 3); object-fit: contain; max-height: none; }
+#path.is-live .mo-ph__stage > .mo-ph__pic > img { object-fit: contain; }
+
+
+/* #tests: the notebook stands on the page's own white, without a frame (three framed photographs on
+   one page read as a card layout), and keeps its shape: the frame carries the photograph's own ratio */
+.tests__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
+.tests__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tests__note { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+@media (max-width: 1023px) {
+  .tests__shot { grid-column: 1 / -1; margin-top: var(--s-4); }
+}
+
+
+/* #depth: the frame takes the height the screen leaves, and the photograph keeps its shape inside it
+   (it gives up height, it is never cropped) — this also closes the gap to the section below */
+@media (min-width: 1024px) {
+  :is(#depth .depth__shot, #quiet .quiet__shot) { align-self: stretch; padding-top: 0; height: auto; }
+  :is(#depth .depth__shot, #quiet .quiet__shot) > .frame__img { object-fit: contain; }
+}
+
+/* On the courses page the photographs take the height their screen leaves and keep their own shape
+   inside it (contain), so a section is never half empty and nothing is cropped (2026-12-08) */
+@media (min-width: 1024px) {
+  #why .why__grid > .frame, #subjects .subjects__grid > .frame { align-self: stretch; padding-top: 0; height: auto; }
+  #why .why__grid > .frame > .frame__img, #subjects .subjects__grid > .frame > .frame__img { object-fit: contain; }
+  .tests__shot { aspect-ratio: auto; align-self: stretch; }
+}
+/* #subjects is a split of words and one photograph: it fills its screen rather than growing with
+   its words, so the photograph has the height to fill it */
+@media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
+  main > #subjects > .wrap > .fill { flex: 1 1 auto; }
+}
+
+
+/* ------------------------------------------------------------------ about (/about/)
+   The same split as the courses page: words on the left, one photograph on the right that takes the
+   height its screen leaves and keeps its own shape inside it. #who's notebook stands on the sage
+   ground without a frame, because three framed photographs on one page read as a card layout. */
+.belief__text, .motto__text, .who__text { display: flex; flex-direction: column; gap: var(--s-6); }
+main > .section :is(.belief__text, .motto__text, .who__text) .section-head { margin-bottom: 0; }
+.motto__note, .who__note { color: var(--muted); max-width: 48ch; margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+#motto .section-head > h2 { font-variant-numeric: tabular-nums; }
+.who__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
+.who__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 1023px) {
+  #belief .belief__grid, #motto .motto__grid, #who .who__grid { flex: 0 0 auto; }
+  .who__shot { grid-column: 1 / -1; margin-top: var(--s-4); }
+}
+@media (min-width: 1024px) {
+  #belief .belief__grid > .frame, #motto .motto__grid > .frame { align-self: stretch; padding-top: 0; height: auto; }
+  #belief .belief__grid > .frame > .frame__img, #motto .motto__grid > .frame > .frame__img { object-fit: contain; }
+  .who__shot { aspect-ratio: auto; align-self: stretch; }
+}
+/* short laptop windows (1440x700, 1024x661 and the like): the three sections grow with their words
+   instead of being held to one screen, and their one photograph still takes the height the screen
+   leaves — so nothing runs past the edge and no section measures half empty */
+@media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
+  main > :is(#belief, #motto, #who) { height: auto;
+    min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column; }
+  main > :is(#belief, #motto, #who) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > :is(#belief, #motto, #who) > .wrap > .fill { flex: 1 1 auto; }
+}
+/* the same short windows: the two sections that carry a list of facts breathe one step less, so each
+   still ends on its own screen in English, where the lines run longer */
+@media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
+  :is(.motto__text, .who__text) { gap: var(--s-5); }
+}
+
+/* ------------------------------------------------------------------ liquid glass (2026-12-08)
+   The owner asked for the site to be upgraded with Liquid Glass (liquidglass.onemorethink.dev; the kit is in
+   src/glass/liquid-glass, the bridge to these pages in src/glass/island.tsx). Glass shows only where something
+   passes behind it, so it is the layer that floats over the page and nothing else: the header bar, 預約諮詢 and
+   the language switch. The pages themselves stay white paper with photographs on it.
+   Everything here is also the look WITHOUT the glass (no WebGL2, data saver, before the bundle arrives): the kit
+   sets [data-glass-ready] on an element once it draws it, and only then is the CSS fill given up. */
+
+/* controls are capsules (the page's own shapes, photographs and panels, keep their corners) */
+html[data-radius] { --r-btn: 999px; }
+
+/* --- the header: a capsule of frosted glass floating in the band the opaque bar used to fill. The band keeps its
+   height (--nav), so no section's arithmetic changes; the page now passes behind the bar and beside it. */
+.nav { background: none; border-bottom: 0; pointer-events: none; }
+.nav .nav__bar {
+  pointer-events: auto; position: relative; isolation: isolate; box-sizing: border-box;
+  /* 16px wider than the page on each side, and 16px of padding: the logo still starts on the page's left line
+     and the filled button still ends on its right one */
+  width: min(100% - 2 * var(--gut) + 32px, var(--container) + 32px); padding-inline: 16px;
+  height: 56px; margin-top: 8px; border-radius: 28px;
+}
+/* the fill and the shadow are on a layer of their own: a backdrop-filter on the bar itself would make it the
+   containing block of the phone's menu sheet (position: fixed) */
+.nav .nav__bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  background: rgb(255 255 255 / .8); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgb(14 44 58 / .1), 0 1px 2px rgb(14 44 58 / .06), 0 10px 28px rgb(14 44 58 / .1);
+}
+.nav .nav__bar[data-glass-ready]::before { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgb(14 44 58 / .06), 0 10px 28px rgb(14 44 58 / .1); }
+/* the first word no longer starts on the page's left line (it would touch the capsule's round end) */
+@media (min-width: 1024px) {
+  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: var(--s-3); }
+  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link::before,
+  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="page"]::after,
+  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="location"]::after { left: var(--s-3); }
+  .nav__links { padding-left: var(--s-2); }
+  /* the panel of three pictures: a sheet of its own under the bar, as wide as the bar. The 10px between them
+     belongs to the panel's box, so the pointer never leaves it on the way down. */
+  .nav .nav__menu { padding: 10px 0 0; background: none; border: 0; }
+  .nav .nav__menu > .wrap { width: 100%; box-sizing: border-box; padding: var(--s-6); border-radius: 28px; background: var(--bg); box-shadow: inset 0 0 0 1px rgb(14 44 58 / .08), 0 1px 2px rgb(14 44 58 / .06), 0 18px 48px rgb(14 44 58 / .14); }
+}
+@media (max-width: 1023px) {
+  /* the open menu is a sheet of paper: the band over it is paper too */
+  .nav.is-open { background: var(--bg); }
+}
+@media (max-width: 639px) {
+  /* a phone: the capsule takes half of each gutter, so the logo keeps its place and the bar keeps its room */
+  /* the capsule takes 12px of each gutter here, so its padding is 12px too — otherwise the menu button
+     and the filled button end 6px past the page's right line, which every section below holds to */
+  .nav .nav__bar { width: calc(100% - 2 * var(--gut) + 24px); height: 48px; margin-top: 6px; border-radius: 24px; padding-inline: 12px; }
+  /* the filled button is 36px in the 48px bar, concentric with its end; its tap area stays 44px */
+  .nav:not(.is-open) .nav__actions .btn { position: relative; height: 36px; }
+  .nav:not(.is-open) .nav__actions .btn::after { content: ""; position: absolute; inset: -4px 0; }
+}
+
+/* --- 預約諮詢: tinted glass in the button's own teal. The kit grows and stretches the button itself when it is
+   pressed, so the design kit's own press (a 1px drop) stands down once the glass is on. */
+.btn[data-glass-ready]:active { transform: none; }
+.btn[data-glass-host] { -webkit-tap-highlight-color: transparent; }
+
+/* --- 中文 / EN: a track and a white pill; with the glass, the pill travels to the other language as a lens
+   (glass-lens.tsx: the selected option holds [data-glass-highlight], whose colour and corners are the lens's) */
+.lang__track { position: relative; isolation: isolate; background: color-mix(in oklab, var(--ink) 7%, transparent); box-shadow: none; }
+.lang__opt { position: relative; border-radius: 999px; }
+.lang__opt.is-on { background: none; }
+.lang__hl { position: absolute; inset: 0; border-radius: inherit; background: #fff; box-shadow: 0 1px 2px rgb(14 44 58 / .14); }
+.lang__label { position: relative; z-index: 20; }
+[data-glass-moving] .lang__hl { opacity: 0; }
+[data-glass-traveling] .lang__opt.is-on { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .lang:hover .lang__track { box-shadow: none; background: color-mix(in oklab, var(--ink) 11%, transparent); } }
+
+/* ------------------------------------------------------------------ the seven-item menu (2026-12-08)
+   The owner's menu, at the top right: the logo on the left line, the six words and the filled seventh
+   (聯絡我們 / Contact us) on the right, the language switch between them. */
+@media (min-width: 1024px) {
+  .nav .nav__links { justify-content: flex-end; padding-left: 0; }
+  .nav .nav__bar { gap: var(--s-5); }
+}
+/* the closing screen grows with what it holds: eight links under a three-line heading ran out of a short laptop
+   window, and the big button was squeezed to the height of its label (1440x800) */
+@media (min-width: 640px) {
+  footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
+  footer.closing > .wrap { grid-template-rows: auto auto; align-content: space-between; }
+  .closing__cta > .btn--xl { flex: none; }
+}
+/* on the deep ground the filled button is pale, so a footer link answers the pointer in the logo's teal instead */
+.footer ul a:hover, .footer__nav a:hover { color: var(--accent); }
+
+/* ================================================================== design language (2026-12-08)
+   The owner liked thenewgen.com's ideas and asked for its design language and layout in quiet colours.
+   What is taken: type as the picture (larger display sizes, short measures), an intro pair over a strip of
+   photographs that are never cropped, grounds that run edge to edge, and a small square as the page's mark.
+   What is not: its colours, its capitals, its square corners, anything that needs facts the owner has not given. */
+
+/* ------------------------------------------------------------------ the intro pair (.hero--intro)
+   The headline on the left seven columns, the lead, the button and the award on the right four, their feet
+   on one line; under them the strip takes what the first screen leaves. */
+.hero--intro .hero-text { gap: var(--s-7); }
+.hero--intro .intro { align-items: end; flex: none; }
+.hero--intro .intro__title { grid-column: 1 / span 6; container-type: inline-size; }
+.hero--intro .intro__side { grid-column: 7 / -1; display: grid; gap: var(--s-5); justify-items: start; }
+.hero--intro .intro__side > * { margin: 0; }
+.hero--intro .intro__side > .hero__award { width: 100%; box-sizing: border-box; }
+html:lang(zh) .hero--intro h1 { font-size: min(96px, 11.9cqi); line-height: 1.2; }
+html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04; }
+.hero--intro .hero__lead { max-width: 26em; }
+@media (min-width: 1024px) { .hero--intro .hero__award { display: grid; } }
+@media (max-width: 1023px) {
+  .hero--intro .hero-text { gap: var(--s-6); }
+  .hero--intro .intro__title, .hero--intro .intro__side { grid-column: 1 / -1; }
+  .hero--intro .intro__side { gap: var(--s-4); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* a tablet: the lead across, then the button and the award side by side */
+  .hero--intro .intro__side { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gutter); align-items: center; }
+  .hero--intro .intro__side > .hero__lead { grid-column: 1 / -1; }
+}
+/* a short laptop window: the headline a step down, so the strip keeps a height worth looking at */
+@media (min-width: 1024px) and (max-height: 760px) {
+  html:lang(zh) .hero--intro h1 { font-size: min(72px, 11.9cqi); }
+  html:lang(en) .hero--intro h1 { font-size: min(64px, 10.6cqi); }
+  .hero--intro .hero-text { gap: var(--s-6); }
+}
+
+/* ------------------------------------------------------------------ the strip of photographs
+   One row at one height; each frame has its photograph's own shape (--ar from the manifest), so filling it
+   crops nothing. It runs from one edge of the screen to the other and starts on the page's left line.
+   At rest it is a row to scroll; site.js sets .is-live and lets it drift (36px a second) where there is a
+   pointer and motion is welcome. */
+.strip { position: relative; min-height: 0; margin-inline: calc(50% - 50vw); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); }
+.strip::-webkit-scrollbar { display: none; }
+.strip__track { display: flex; gap: var(--s-4); height: 100%; width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; box-sizing: border-box; }
+.strip__track > li { flex: none; height: 100%; aspect-ratio: var(--ar, 4 / 3); border-radius: var(--r-lg); overflow: clip; background: var(--surface); scroll-snap-align: start; }
+.strip__track img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero--intro .strip { flex: 1 1 0; max-height: 46vh; max-height: 46svh; min-height: 140px; margin-top: auto; }
+@media (max-width: 1023px) { .strip__track { gap: var(--s-3); } .strip__track > li { border-radius: var(--r-md); } }
+@media (min-width: 640px) and (max-width: 1023px) { .hero--intro .strip { max-height: 34vh; max-height: 34svh; } }
+/* a phone: the strip takes what the first screen leaves under the award (844 high: 284; a short phone: 150) */
+@media (max-width: 639px) { .hero--intro .strip { flex: none; height: clamp(150px, 100vh - 560px, 300px); height: clamp(150px, 100svh - 560px, 300px); max-height: none; } }
+/* live: two copies of the row pass, the second out of the accessibility tree; the row no longer scrolls by hand */
+.strip.is-live { overflow: hidden; scroll-snap-type: none; }
+.strip.is-live .strip__track { padding-right: 0; animation: strip-drift var(--strip-dur, 80s) linear infinite; animation-play-state: paused; will-change: transform; }
+.strip.is-live.is-on:not(.is-paused) .strip__track { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .strip.is-live:hover .strip__track { animation-play-state: paused; } }
+.strip.is-live:focus-within .strip__track { animation-play-state: paused; }
+@keyframes strip-drift { to { transform: translate3d(calc(-1 * var(--strip-w, 50%)), 0, 0); } }
+.strip > .loop-pause { position: absolute; right: var(--gut); bottom: var(--s-3); z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .strip.is-live { overflow-x: auto; } .strip.is-live .strip__track { animation: none; } .strip__clone { display: none; } }
+
+/* ------------------------------------------------------------------ a justified row of photographs (.jrow)
+   Photographs of different shapes on one line at one height, from the left line to the right one: each frame
+   grows by its own ratio (--ar), so the widths follow the shapes and nothing is cropped. */
+.jrow { display: flex; gap: var(--gutter); margin: 0; padding: 0; list-style: none; min-width: 0; }
+.jrow > * { flex: var(--ar, 1.5) 1 0%; min-width: 0; aspect-ratio: var(--ar, 3 / 2); margin: 0; position: relative; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+.jrow[style*="--sum"] { max-width: calc((100svh - var(--jrow-above, 342px) - var(--t-h2)) * var(--sum) + 2 * var(--gutter)); }
+@media (max-width: 639px) { .jrow[style*="--sum"] { max-width: none; } }
+.jrow img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 1023px) { .jrow { gap: var(--s-3); } .jrow > * { border-radius: var(--r-md); } }
+
+/* 2026-12-08 (later): a frame is never taller than its photograph. Stretched to the screen's height, a frame
+   showed the picture's blurred preview as bands above and below it. Each now keeps its own shape, starts on
+   the heading's line, and gives up width only where a short window would otherwise cut it. */
+@media (min-width: 1024px) {
+  #belief .belief__grid > .frame, #motto .motto__grid > .frame, #why .why__grid > .frame, #subjects .subjects__grid > .frame,
+  #depth .depth__shot, #quiet .quiet__shot, .who__shot, .tests__shot {
+    align-self: start; width: min(100%, calc((100svh - 220px) * var(--ar, 1.5))); }
+  .who__shot, .tests__shot { aspect-ratio: var(--ar, 4 / 3); }
+}
+.who__shot > img, .tests__shot > img { border-radius: var(--r-lg); }
+
+/* design language, second pass (2026-12-08): flat slabs from edge to edge, larger section headings (--t-h2 above),
+   and a 6px square under the current page in the menu instead of a rule */
+.plate::before { inset: 0; border-radius: 0; }
+@media (min-width: 1024px) {
+  .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="page"]::after,
+  .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="location"]::after {
+    left: 50%; right: auto; bottom: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 0; background: var(--p-action, currentColor); }
+}
+
+/* a short desktop window: the door's photograph gives up width so #enquire stays one screen in both languages */
+@media (min-width: 1024px) and (max-height: 840px) { #enquire .door__shot { max-width: 380px; } }
+
+/* #lab on a desktop: the heading left and its sentence right on the column-7 line (the first screen's pair),
+   so the three photographs get the height the stacked sentence used to take and reach the right line on
+   ordinary laptop windows (1366x768, 1440x780) instead of stopping short of it */
+@media (min-width: 1024px) {
+  #lab .section-head { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  #lab .section-head > h2 { grid-column: 1 / span 6; }
+  #lab .section-head > p { grid-column: 7 / -1; }
+  #lab .lab__row { --jrow-above: 270px; }
+}
+/* between 1024 and 1365 wide the heading may take two lines: the Chinese one is fitted to its six columns
+   from 1200 up (at most 5px smaller, one line); below that, and in English, the row allows for the second line */
+@media (min-width: 1200px) and (max-width: 1365px) { html:lang(zh) #lab .section-head > h2 { font-size: min(var(--t-h2), calc((50vw - 92px) / 11.8)); white-space: nowrap; } }
+@media (min-width: 1024px) and (max-width: 1199px) { html:lang(zh) #lab .lab__row { --jrow-above: 335px; } }
+@media (min-width: 1024px) and (max-width: 1365px) { html:lang(en) #lab .lab__row { --jrow-above: 308px; } }
+
+/* inner pages' first screen on a desktop: the words (with their foot note right under them) and the photograph
+   are both centred on the screen's height. Top-anchored with the note pinned to the bottom, the slack a whole
+   photograph leaves collected in one empty band across both columns. */
+@media (min-width: 1024px) {
+  .hero--split .hero__text { justify-content: center; }
+  .hero--split .hero__text > .hero__foot { margin-top: var(--s-7); }
+  .hero--split .hero__media { align-self: center; }
+}

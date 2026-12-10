@@ -1,0 +1,18 @@
+# 依賴與暫存
+node_modules/
+.DS_Store
+.playwright-cli/
+
+# 照片原始檔（留在本機，不上傳）
+Photos/
+site/src/img/*
+!site/src/img/manifest.json
+
+# 設計套件與其素材庫（第三方，不隨本站散布）
+.claude/
+site/assets/
+site/.taste-skill/
+
+# 截圖與預覽
+preview/
+site/preview/
