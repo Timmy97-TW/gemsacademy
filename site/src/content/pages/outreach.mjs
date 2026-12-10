@@ -32,7 +32,7 @@ export default {
     lead: '每一年的隊伍都要帶著題目出門：問會用到這項研究的人，問做過類似研究的人，再把學到的講給更小的學生聽。這一頁按對象分成四段，每一條都標著年份。',
     jump: '四個對象',
     counts: [
-      ['31', '位受訪者（2026）'],
+      ['31', '組受訪者（2026）'],
       ['5', '所學校（2026）'],
       ['140', '位學生上過課（2026）'],
       ['706', '人填了問卷（2025）'],
@@ -63,7 +63,7 @@ export default {
       },
       {
         id: 'academics', span: '2022–2026', h2: '學者|與研究機構',
-        p: '設計哪裡站不住、法規怎麼看，要問做過的人。六年裡隊伍走進大學、研究院與政府單位，每一次都帶回一個要改的地方。',
+        p: '設計哪裡站不住、法規怎麼看，要問做過的人。這五年裡隊伍走進大學、研究院與政府單位，每一次都帶回一個要改的地方。',
         entries: [
           { k: '2026・3 月 27 日', h3: '台灣大學的實驗室', p: '請教該用哪一種植物做實驗。回來後改用阿拉伯芥，種子就是這一天帶回來的。' },
           { k: '2026・4 月 3 日', h3: '中央研究院', p: '請教植物遇到乾旱時的反應。設計方向從「送一種保護物質給植物」，改成「調節植物自己的反應」。' },
@@ -99,7 +99,7 @@ export default {
       },
       {
         id: 'public', span: '2022–2026', h2: '學校|與大眾',
-        p: '學到的東西要講得出去。六年裡隊伍進了國小、國中與高中的教室，也到街頭、海邊與公園向大眾說明、向大眾打聽。',
+        p: '學到的東西要講得出去。這五年裡隊伍進了國小、國中與高中的教室，也到街頭、海邊與公園向大眾說明、向大眾打聽。',
         entries: [
           { k: '2026・6 月至 9 月', h3: '到五所學校上課', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依老師的回饋改下一場的內容。' },
           { k: '2025・6 月 26 日', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。' },
@@ -145,7 +145,7 @@ export default {
     lead: 'Every team takes its project out of the door: to the people who would use the research, to people who have done similar work, and to younger students who hear it explained. This page is grouped by whom they met, and every line carries its year.',
     jump: 'Four audiences',
     counts: [
-      ['31', 'people consulted (2026)'],
+      ['31', 'groups consulted (2026)'],
       ['5', 'schools (2026)'],
       ['140', 'students taught (2026)'],
       ['706', 'survey responses (2025)'],
@@ -176,7 +176,7 @@ export default {
       },
       {
         id: 'academics', span: '2022–2026', h2: 'Academics and research institutes',
-        p: 'Where a design is weak, and what the rules say, has to be asked of people who have done the work. Over six years the teams went into universities, institutes and government offices, and each visit sent something back to be changed.',
+        p: 'Where a design is weak, and what the rules say, has to be asked of people who have done the work. Over these five years the teams went into universities, institutes and government offices, and each visit sent something back to be changed.',
         entries: [
           { k: '2026 · 27 March', h3: 'A lab at National Taiwan University', p: 'They asked which plant to test on. They switched to Arabidopsis, and brought the seeds home that day.' },
           { k: '2026 · 3 April', h3: 'Academia Sinica', p: 'They asked how plants respond to drought. The design moved from delivering a protective compound to regulating the plant’s own response.' },
@@ -212,7 +212,7 @@ export default {
       },
       {
         id: 'public', span: '2022–2026', h2: 'Schools and the public',
-        p: 'What they learn has to be carried out again. Over six years the teams taught in primary, junior high and high school classrooms, and went to the street, the shore and the park both to explain and to ask.',
+        p: 'What they learn has to be carried out again. Over these five years the teams taught in primary, junior high and high school classrooms, and went to the street, the shore and the park both to explain and to ask.',
         entries: [
           { k: '2026 · June–September', h3: 'Lessons in five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the teachers’ feedback.' },
           { k: '2025 · 26 June', h3: 'Luzhou Elementary School', p: 'A workshop for grades 4 to 6: a story, a recycling game and upcycling old cloth.' },

@@ -3661,5 +3661,20 @@
   "desc": "從上往下拍：兩個人趴在地板和懶骨頭上下棋（橫幅；關於頁，業主選定）",
   "color": "rgb(152,136,120)",
   "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAAsAPwFqrU8rJiQiMAgBYCAJbACdMoABdhrqJJcCXEAAzHbLhLKUDMoG7SuulFjJgHMVSijtHfYBJLk1yZSOtM2NpFsDNkpk62YKjXQ327OgAAA="
+ },
+ "plate-backlit-hand": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "戴手套的手把培養皿舉到光前面看，手是剪影（直幅 3:4；首頁輪播，manager 代業主選定 2026-12-10）",
+  "color": "rgb(40,40,40)",
+  "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUABsAPwFusE6rJqUiMAgBYCAJZwAAW+tBu8mfZ2PVqMStNa9AIAAA/uLd/9uQ+TI0plMYTcw/DsNaLtIt4twr89b9XTeU0bPQ9H5nCX3NCj+E4buZAAAA"
  }
 }

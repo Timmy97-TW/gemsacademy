@@ -49,7 +49,7 @@ function hero(ctx) {
       <ul class="ig-sum">
         <li class="ig-sum__gp">${icon(ctx, 'Grand Prize Winner', 64)}<p><b lang="en">Grand Prize<br>Winner</b><span>${esc(h.gp)}</span></p></li>
         <li>${icon(ctx, 'Gold Medal', 64)}<p><b><span lang="en">${golds}</span><small>${esc(h.gold[0])}</small></b><span>${esc(h.gold[1])}</span></p></li>
-        <li><p><b lang="en">Top 10</b><span>${esc(h.top)}</span></p></li>
+        <li><p><b lang="en">Top 10</b><span>${esc(h.top)}</span>${h.topNote ? `<span class="ig-sum__note">${esc(h.topNote)}</span>` : ''}</p></li>
         <li><p><b><span lang="en">${noms}</span><small>${esc(h.noms[0])}</small></b><span>${esc(h.noms[1])}</span></p></li>
       </ul>
       <div class="ig-pz">

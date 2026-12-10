@@ -14,13 +14,13 @@ export default {
     kicker: '給學生',
     h1: '想加入|研究隊伍',
     lead: '這一頁寫給學生。GEMS 每年組一支 iGEM 隊伍，下面是隊伍裡的分工，以及怎麼開始。一年怎麼過，寫在研究歷程那一頁。',
-    hero: { slug: 'igem26-group-prizes', alt: '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影', cap: '2026 年，巴黎。頒獎典禮後的全隊。' },
+    hero: { slug: 'team-green-jackets', alt: '四十多位學生與老師穿綠色隊服，在 GEMS 的教室裡合影', cap: '一整支隊伍，在 GEMS 的教室。' },
     roles: {
       h2: '隊伍裡|有三組人',
       p: '2026 年的隊伍分成三組，另外有人負責 wiki、美術、影片與攝影。你不必什麼都會。',
-      counts: [['31', '位學生（2026）'], ['8', '所學校'], ['684', '筆實驗記錄']],
+      counts: [['31', '位學生（2026）'], ['8', '所學校（隊員來自）'], ['684', '筆實驗記錄']],
       research: '看一個題目從二月做到十一月',
-      link: '看 Human Practices 六年做了什麼',
+      link: '看 Human Practices 這五年做了什麼',
       wiki: '看 2026 年隊伍的完整紀錄',
       url: 'https://2026.igem.wiki/gems-taiwan/milestones',
       entries: [
@@ -58,13 +58,13 @@ export default {
     kicker: 'For students',
     h1: 'Joining a research team',
     lead: 'This page is for students. GEMS fields one iGEM team a year. Below: the roles on a team, and how to start. How a year runs is on the research page.',
-    hero: { slug: 'igem26-group-prizes', alt: 'After the 2026 awards ceremony in Paris, the whole team in the hall holding their trophies', cap: 'Paris, 2026. The whole team after the awards ceremony.' },
+    hero: { slug: 'team-green-jackets', alt: 'Forty-odd students and teachers in green team jackets, photographed together in a GEMS classroom', cap: 'A whole team, in our own classroom.' },
     roles: {
       h2: 'Three groups on a team',
       p: 'The 2026 team worked in three groups, with others responsible for the wiki, art, video and photography. You do not have to be good at everything.',
-      counts: [['31', 'students (2026)'], ['8', 'schools'], ['684', 'notebook entries']],
+      counts: [['31', 'students (2026)'], ['8', 'schools they come from'], ['684', 'notebook entries']],
       research: 'One project, February to November',
-      link: 'Six years of Human Practices',
+      link: 'Five years of Human Practices',
       wiki: 'The 2026 team’s full record',
       url: 'https://2026.igem.wiki/gems-taiwan/milestones',
       entries: [

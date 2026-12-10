@@ -34,6 +34,16 @@ document.querySelectorAll('[data-lang-switch]').forEach(a => {
   });
 });
 
+// 2b. The kit (assets/system.js, which runs before this file) names each menu's expand button in English
+//     ("Show 關於 links"); the page's own language gives it its name instead (nav.expand in content/<lang>.mjs).
+{
+  const tpl = document.querySelector('.nav__links[data-expand]')?.dataset.expand;
+  if (tpl) document.querySelectorAll('.nav__item').forEach(item => {
+    const b = item.querySelector('.nav__expand'), l = item.querySelector('.nav__link')?.textContent.trim();
+    if (b && l) b.setAttribute('aria-label', tpl.replace('%s', l));
+  });
+}
+
 // 3. The nav marks the section on screen (aria-current), so a reader knows where they are.
 const links = [...document.querySelectorAll('.nav__links .nav__link[href*="#"]')];
 const spy = links.map(a => ({ a, el: document.getElementById(a.getAttribute('href').split('#')[1]) })).filter(x => x.el);

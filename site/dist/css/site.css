@@ -38,16 +38,7 @@ html:lang(zh) .footer__lede { max-width: 16em; line-height: 1.5; }
 }
 /* the award: a line of news of its own (the trophy, what it is, where it leads), under the button on a phone and a
    tablet; a desktop names the three awards at the foot of the column instead */
-.hero__award { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--r-md); background: var(--g-mist); color: var(--ink); text-decoration: none; transition: background-color var(--dur, 160ms) var(--ease, ease); }
-.hero__award > img { width: 56px; height: 56px; border-radius: var(--r-sm); object-fit: cover; background: var(--surface); }
-.hero__award-text { display: grid; gap: 2px; min-width: 0; }
-.hero__award-label { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
-.hero__award-title { font-weight: 500; line-height: 1.4; }
-@media (max-width: 359px) { .hero__award { grid-template-columns: 48px minmax(0, 1fr) auto; padding-right: var(--s-3); } .hero__award > img { width: 48px; height: 48px; } .hero__award-label { font-size: 13px; } .hero__award-title { font-size: 15px; } }
-.hero__award:active { opacity: .7; }
-@media (hover: hover) and (pointer: fine) { .hero__award:hover { background: #dde7e8; } }
-.hero .hero__text > .hero__award--inline { margin-top: var(--s-4); }
-@media (min-width: 1024px) { .hero__award--inline { display: none; } }
+
 html:lang(zh) .hero h1 { font-size: min(60px, 11.9cqi); line-height: 1.24; }
 html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 /* ------------------------------------------------------------------ photographs show whole
@@ -61,15 +52,8 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
    a tablet and a phone take the wide one of the whole bench, whole, across the page */
 .hero__media { aspect-ratio: var(--ar, 4 / 3); }
 /* both columns of the split start on one line: the photograph's frame begins where the words do */
-@media (min-width: 1024px) { .hero__media.is-upright { aspect-ratio: 3 / 4; } .hero--split .hero__media { align-self: start; } }
-/* a short laptop window (1440x780 with the browser's bars, and shorter): the upright photograph would
-   not fit over the fold, so the hero shows the wide one of the two instead — it fills the same frame,
-   whole, from the left line to the right one */
-@media (min-width: 1024px) and (max-height: 859px) {
-  .hero--split .hero__media.is-upright { aspect-ratio: 4 / 3; }
-  .hero__media > .only-wide { display: none; }
-  .hero__media > .only-narrow { display: block; }
-}
+@media (min-width: 1024px) { .hero--split .hero__media { align-self: start; } }
+
 /* shorter still: the frame keeps both lines and gives up height, and the photograph sits whole inside
    it on the page's white — nothing of it is cut and the hero still ends above the fold */
 @media (min-width: 1024px) { .hero--split .hero__media { width: 100%; max-height: 100%; } .hero--split .hero__media > img { object-fit: contain; } }
@@ -91,7 +75,7 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 
 /* the nav marks the section on screen (site.js sets aria-current="location"), drawn as the kit draws the current page */
 .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
-@media (min-width: 1024px) { .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="location"]::after { left: 0; } }
+
 @media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
 
 /* a photograph that fills its place (the peek beside the five rows, the doorway's bench) */
@@ -101,8 +85,6 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
    (a start alignment only where the row is a grid: in a flex column it would shrink the picture to nothing) */
 .grid.fill > .shot { height: auto; }
 @media (min-width: 1024px) { .grid.fill > .shot { align-self: start; } }
-.only-narrow { display: none; }
-@media (max-width: 1023px) { .only-wide { display: none; } .only-narrow { display: block; } }
 
 /* ------------------------------------------------------------------ the client's logo */
 .nav__logo img { height: 30px; }
@@ -166,18 +148,17 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 @media (min-width: 1024px) and (max-height: 860px) {
   main > #enquire .door__text { gap: var(--s-5); }
 }
-#programmes .rows__name { font-size: var(--t-card); line-height: 1.35; }
+
 #programmes .rows > li:focus-visible { outline-offset: -2px; }
 /* a phone and a tablet: each direction carries its own photograph; the shared frame is a desktop thing */
-.rows__photo { display: none; }
+
 @media (max-width: 1023px) {
   #programmes .grid > .shot { display: none; }
   #programmes .grid.fill { flex: 1 0 auto; display: block; }
   #programmes .rows { display: grid; grid-auto-rows: 1fr; height: 100%; }
   #programmes .rows > li { grid-template-rows: auto auto auto; padding-block: var(--s-4); }
   #programmes .rows > li:first-child { padding-top: 0; }
-  /* the photograph keeps its own shape (all five are 4:3), so none of them is cropped */
-  .rows__photo { display: block; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: var(--s-3); border-radius: var(--r-md); background-color: var(--surface); }
+
 }
 /* a phone: the five directions as five short rows on one screen, and one photograph under them (the research
    whiteboard). A photograph per row took two screens, and the classroom ones said "cram school" */
@@ -187,7 +168,7 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
   #programmes .rows > li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding-block: 10px; }
   #programmes .rows > li:first-child { padding-top: 0; }
   #programmes .rows > li > p { max-width: none; }
-  #programmes .rows > li > .rows__photo { display: none; }
+
   #programmes .grid > .shot { display: block; order: -1; flex: none; }
   main > #programmes .section-head { margin-bottom: var(--s-5); }
 }
@@ -206,32 +187,12 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
   #programmes .rows > li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; column-gap: var(--s-6); padding-block: var(--s-3); min-height: 96px; }
   #programmes .rows > li > :is(.rows__name, p) { grid-column: 1; }
   #programmes .rows > li:first-child { padding-top: var(--s-3); }
-  #programmes .rows > li > .rows__photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: auto; height: clamp(72px, 9.5vh, 112px); margin: 0; }
+
 }
 
 /* ------------------------------------------------------------------ field: the kitchen photograph whole, a strip of the walk under it */
-/* top-aligned with the heading beside it: a split's two columns start on one line (the photograph
-   used to float centred, 145px below the words) */
-.field__media { display: flex; flex-direction: column; gap: var(--gutter); min-height: 0; justify-content: flex-start; }
-/* the farmhouse kitchen, whole: the frame is the photograph's own 3:2 (set on the element) */
-.field__main { flex: none; margin: 0; border-radius: var(--r-lg); background: var(--surface); }
+
 .field__more { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1.5; letter-spacing: var(--display-tracking); }
-/* Latin descenders hang under the line box: two pixels keep the last line inside the section, level with the photograph's foot */
-@media (min-width: 1024px) {
-  .field__media, .field__text { height: 100%; }
-  .field__text { display: flex; flex-direction: column; }
-  .field__text > .field__more { margin-top: auto; }
-}
-@media (max-width: 1023px) {
-  .field__grid { display: flex; flex-direction: column; gap: var(--s-6); }
-  #field .field__grid { flex: 1 0 auto; }
-  .field__text { display: grid; gap: var(--s-5); }
-  main > .section .field__text .section-head { margin-bottom: 0; }
-}
-/* a tablet: the photograph under the words, as wide as the page and no taller than its own shape */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .field__media { flex: none; }
-}
 
 /* ------------------------------------------------------------------ proof: the head row, then the two photographs */
 .proof__head { margin-bottom: var(--head-gap); }
@@ -239,30 +200,14 @@ main > .section .proof__head .section-head { margin-bottom: 0; }
 /* a phone: the record names the awards; the two photographs share what the screen has left */
 @media (max-width: 639px) {
   .proof__head { row-gap: var(--s-4); margin-bottom: var(--s-4); }
-  /* a phone has room for one picture: the students on the stage in Paris. The trophies are named in the
-     list in the record above it and pictured on the first screen's card. */
-  #proof .proof__pair { gap: var(--s-3); }
-  #proof .proof__pair > :not(:first-child) { display: none; }
+
 }
 /* a tablet: two side by side and the third, the team on the stage, across both — a tall tablet's screen
    is 1180px and two small frames left the record half empty */
-@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
-  #proof .proof__pair { flex-wrap: wrap; }
-  #proof .proof__pair > :last-child { flex-basis: 100%; }
-}
+
 .proof__verify { margin: calc(-1 * var(--s-5)) 0 var(--s-5); }
 
 /* (the portfolio, 點・線・面, is styled at the end of this file) */
-
-/* ------------------------------------------------------------------ the lab: three photographs, each whole
-   A justified row (.jrow): one landscape and two uprights at one height, from the left line to the right one.
-   A phone, and a tablet held upright, set the landscape across the page and the two uprights under it; a
-   landscape window under 1024 keeps the three across (stacked there the section ran to 2.4 screens). The
-   photographs' sizes in home.mjs follow the same two conditions. */
-@media (max-width: 639px), (max-width: 1023px) and (orientation: portrait) {
-  #lab .lab__row { flex-wrap: wrap; }
-  #lab .lab__row > :first-child { flex-basis: 100%; }
-}
 
 /* ------------------------------------------------------------------ the doorway to the record (#record)
    One photograph at its own shape beside two short lines: on a desktop neither column can fill the screen,
@@ -296,7 +241,7 @@ main > .section .faq__grid > .section-head { margin-bottom: 0; }
 .door__steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-4); align-items: center; line-height: 1.6; }
 .door__text { display: flex; flex-direction: column; gap: var(--s-6); min-height: 0; }
 main > .section .door__text > .section-head { margin-bottom: 0; }
-.door__shot { flex: none; }
+
 @media (min-width: 1024px) { .door__text { height: 100%; } .door__grid > .door { align-self: start; } }
 @media (max-width: 1023px) { .door__grid { display: flex; flex-direction: column; } .door__text { flex: 1 0 auto; } }
 /* a tablet keeps the two columns: the words and the bench left, the card right */
@@ -313,7 +258,7 @@ main > .section .door__text > .section-head { margin-bottom: 0; }
   #enquire .door__text > .door__steps { grid-column: 1; grid-row: 2; align-self: start; }
   #enquire .door__grid > .door { grid-column: 2; grid-row: 1 / span 3; }
   #enquire .door__grid { grid-template-rows: auto auto 1fr; }
-  #enquire .door__text > .door__shot { grid-column: 1; grid-row: 3; align-self: start; }
+
 }
 @media (max-width: 639px) { .door__go > .btn { width: 100%; } #enquire .door__grid { flex: 1 0 auto; } }
 /* a phone: the three questions follow the three steps directly; the photograph (two students and a full lab
@@ -321,7 +266,7 @@ main > .section .door__text > .section-head { margin-bottom: 0; }
 @media (max-width: 639px) {
   #enquire .door__text { display: contents; }
   #enquire .door__grid > .door { order: 1; }
-  #enquire .door__shot { order: 2; }
+
 }
 .door { display: grid; gap: var(--s-6); align-content: start; padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-mist); }
 .door__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
@@ -443,9 +388,7 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 [data-field][hidden] { display: none; }
 
 .ref { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--p-bg); }
-.ref__label { flex-basis: 100%; font-size: var(--t-small); color: var(--muted); }
-.ref__code { font: 500 clamp(22px, 2vw + 14px, 30px)/1.2 var(--font-mono); letter-spacing: .04em; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
-.ref__copy { margin-left: auto; min-width: 7.5em; }
+
 .done__line { display: grid; gap: var(--s-3); justify-items: start; }
 .done__more { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 @media (max-width: 479px) { .done__more > .btn { flex: 1 1 100%; } }
@@ -467,7 +410,9 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
   .footer .nav__logo img { height: 36px; }
   .closing__links { gap: var(--s-4); }
   .closing__links > .grid { row-gap: var(--s-3); }
-  .closing__links > .footer__legal { gap: var(--s-2) var(--s-3); }
+  /* a phone: the three parts of the last line each on a line of their own, from the left line, in both languages
+     (side by side they wrapped differently: the Chinese links went right, the English ones under, on the left) */
+  .closing__links > .footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-2) var(--s-3); }
 }
 @media (min-width: 640px) and (max-width: 1023px) { .closing .btn--xl { height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
 
@@ -520,14 +465,13 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
   main > :is(section, .section):not([data-moment]), footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
   main > :is(section, .section):not(.hero, [data-moment]), footer.closing { display: flex; flex-direction: column; }
   main > :is(section, .section):not(.hero, [data-moment]) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
-  main > :is(section, .section) > .wrap > .fill, main #programmes .grid.fill, main #proof .proof__pair, main #enquire .door__grid, main #field .field__grid { flex: 1 0 auto; }
+  main > :is(section, .section) > .wrap > .fill, main #programmes .grid.fill, main #enquire .door__grid { flex: 1 0 auto; }
   .hero--split > .wrap, .hero--split .hero__grid { height: auto; }
   #programmes .rows { grid-auto-rows: minmax(96px, auto); height: auto; }
 
-  .field__media, .field__text, #faq .faq, #enquire .door__text { height: auto; }
-  #field .field__media { flex: none; }
-}
+  #faq .faq, #enquire .door__text { height: auto; }
 
+}
 
 /* ---------- touch: what makes a page feel like a page in a browser, removed ----------
    No grey flash on a tap (each control has its own pressed state), no label selected by a long press,
@@ -572,44 +516,14 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
 /* a phone and a tablet: the statement runs the column's width; a short laptop window: a size down. On a desktop the
    English one keeps three pixels under it for its descenders, so its last line ends on the photograph's foot */
 @media (max-width: 1023px) { html:lang(zh) .field__more, html:lang(en) .field__more { max-width: none; } }
-@media (min-width: 1024px) { html:lang(en) .field__text > .field__more { margin-bottom: 3px; } }
+
 @media (min-width: 1024px) and (max-height: 740px) { .field__more { font-size: 26px; } }
-.field__main { overflow: clip; }
-.field__main > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* the menu's three pictures stand at one height on the menu's own ground, each whole, so one may turn
    out narrower than another */
 .menu-card .panel { --ratio: 0; min-height: 0; height: 160px; background: none; display: grid; place-items: center; }
 .menu-card .panel::before, .menu-card .panel::after { display: none; }
 .menu-card .panel > .frame__img { position: static; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: var(--r-sm); }
-
-/* the results as a record: a date set in the mono face, what happened, and under the Jamboree its three awards */
-.ledger { list-style: none; margin: 0; padding: 0; align-self: start; }
-.ledger > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); }
-.ledger > li:first-child { padding-top: 0; }
-.ledger time { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ledger p { margin: 0; }
-.ledger__title { font: var(--display-weight) var(--t-card)/1.35 var(--font-display); letter-spacing: -0.01em; }
-.ledger__note { color: var(--muted); font-size: var(--t-small); line-height: 1.6; }
-.ledger__awards { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: 2px; }
-.ledger__awards > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); font: var(--display-weight) var(--t-card)/1.5 var(--font-display); letter-spacing: -0.01em; }
-.ledger__gloss { font: 400 var(--t-small)/1.6 var(--font-text); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
-/* a phone and a tablet: the date stands over its entry, so every line of the record starts on the page's left
-   line; a tablet sets the two entries side by side */
-@media (max-width: 1023px) {
-  .ledger > li { display: block; }
-  .ledger time { display: block; }
-  .ledger__awards > li { flex-wrap: wrap; justify-content: flex-start; gap: 0 var(--s-3); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .ledger > li { padding-top: 0; border-bottom: 0; }
-}
-@media (max-width: 639px) {
-  .ledger > li { padding-block: var(--s-3); }
-  .ledger__awards > li { font-size: 16px; }
-  .ledger__gloss { font-size: 14px; }
-}
 
 /* the parents' questions in the display face: a question is a voice, not a label */
 #faq .faq h3 { font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
@@ -619,14 +533,6 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
    on a line of its own over what it stands for */
 .pf-mark { display: block; margin-bottom: var(--s-1); font: var(--display-weight) clamp(28px, 1.1vw + 22px, 40px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
 
-
-/* stacked, these rows take their own height: a .fill keeps flex: 1 1 0, which on one column would
-   hold the block at the screen's leftover and let the items under the first run past the section */
-@media (max-width: 1023px) {
-  #what .what__grid, #y2026 .now__photos, #awards .awards__strip,
-  #proof .proof__pair { flex: 0 0 auto; }
-}
-
 /* ------------------------------------------------------------------ the iGEM page (/igem/)
    Six years as a record: the year and the team on the page's left line, the problem and what the
    students built on the split line beside it, and the link to the wiki each row was read from. */
@@ -635,29 +541,20 @@ html:lang(en) .field__more { max-width: 15em; line-height: 1.24; }
 .facts > div:first-child { padding-top: 0; }
 .facts dt { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
 .facts dd { margin: 0; font-size: var(--t-body); line-height: 1.6; }
-.what__text, .subjects__text, .why__text, .quiet__text, .depth__text { display: flex; flex-direction: column; gap: var(--s-6); }
+
 main > .section :is(.what__text, .subjects__text, .why__text, .quiet__text) .section-head { margin-bottom: 0; }
 :is(.what__text, .subjects__text) > .frame { margin-top: auto; }
-.what__side { display: flex; flex-direction: column; gap: var(--s-5); }
-.what__note { margin: 0; max-width: 34em; color: var(--muted); font-size: var(--t-small); }
+
 @media (max-width: 1023px) {
-  .what__grid { display: flex; flex-direction: column; gap: var(--s-6); }
+
   .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); padding-block: var(--s-3); }
-  .what__note { margin-top: var(--s-5); }
+
 }
 
 /* 2026 at full length: the problem on the left line, what they built beside it, three photographs under */
-.now__head { margin-bottom: var(--head-gap); }
-main > .section .now__head .section-head { margin-bottom: 0; }
-.now__body { display: grid; gap: var(--s-3); align-content: start; }
-@media (max-width: 1023px) { .now__head { row-gap: var(--s-5); } }
-@media (max-width: 639px) { #y2026 .now__photos { margin-top: auto; } }
 
-.years__note { margin: var(--s-4) 0 0; max-width: 40em; font-size: var(--t-small); color: var(--muted); }
-.years { list-style: none; margin: var(--head-gap) 0 0; padding: 0; }
 .year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-4); }
-/* the row's words start on the page's one split line, the same line the hero and every chapter use */
-@media (min-width: 1280px) { .year__mark { grid-column: 1 / span 5; } .year__body { grid-column: 6 / -1; } }
+
 /* the record takes two screens where its rows stand on the split line, and one where they are set
    compactly (a tablet): five short rows cannot fill two screens of a tall tablet */
 @media (min-width: 1280px) {
@@ -665,67 +562,18 @@ main > .section .now__head .section-head { margin-bottom: 0; }
   /* the five rows share the two screens between them, so the record ends where the section does and
      the chapter after it starts a screen away, not two */
   main > #years > .wrap { display: flex; flex-direction: column; }
-  #years .years { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+
 }
 @media (max-width: 639px) { main > #years { --hm: 2; } }
 .year:last-child { }
-.year__mark { display: grid; gap: var(--s-1); align-content: start; }
-.year__no { font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
-.year__team { font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
-.year__body { display: grid; gap: var(--s-2); min-width: 0; }
-.year__body > h3 { font: var(--display-weight) var(--t-card)/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
-.year__line { margin: 0; max-width: 46em; line-height: 1.7; }
-.year__label { margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-.year__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin: var(--s-1) 0 0; }
-.year__tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: var(--t-small); color: var(--muted); }
-.year__meta > .link { margin-left: auto; }
+
 /* between 640 and 1279 a screen is short for a record of five years: the rows sit a little closer */
 @media (min-width: 640px) and (max-width: 1279px) { .year { padding-block: var(--s-3); } }
 @media (max-width: 1279px) {
   /* under 1280 the row sets the year beside the title on one line, so a row is four lines and the five years
      hold to the two screens a section may run to */
   .year { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); row-gap: var(--s-2); padding-block: var(--s-3); align-items: baseline; }
-  .year__mark, .year__body { display: contents; }
-  .year__no { grid-column: 1; grid-row: 1; font-size: 24px; }
-  /* which team each year entered as is in the facts of iGEM 是什麼, above */
-  .year__team { display: none; }
-  .year__body > h3 { grid-column: 2; grid-row: 1; }
-  .year__line, .year__meta { grid-column: 1 / -1; }
-  /* the tag row goes: every term in it is already in the row's own two sentences */
-  #years .year__tags { display: none; }
-  .year__line { line-height: 1.55; }
-  .year__meta { margin-top: var(--s-1); }
-  .year__meta > .link { margin-left: 0; }
-}
 
-.awards__head { margin-bottom: var(--head-gap); }
-main > .section .awards__head .section-head { margin-bottom: 0; }
-.awards__list { align-self: start; }
-.awards__date { margin: 0 0 var(--s-3); font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
-.awards__list > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-.awards__list > ul > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-bottom: var(--s-2); font: var(--display-weight) var(--t-h3)/1.4 var(--font-display); letter-spacing: -0.01em; }
-.awards__gloss { font: 400 var(--t-small)/1.6 var(--font-text); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
-@media (max-width: 1023px) { .awards__head { row-gap: var(--s-5); } }
-@media (max-width: 639px) {
-  .awards__list > ul > li { font-size: 20px; }
-}
-/* the three photographs from the stage run the width of the page under the awards, each at its own
-   shape (all three are 3:2, so the row stands on one line) and with no frame of its own */
-.awards__strip { margin-top: var(--s-7); }
-.awards__strip > figure { margin: 0; aspect-ratio: var(--ar, 3 / 2); position: relative; overflow: clip; }
-.awards__strip > figure > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 639px) { .awards__strip { margin-top: var(--s-3); row-gap: var(--s-2); } .awards__head { margin-bottom: var(--s-5); } }
-/* a tablet: two across and the third wide under them, so the record fills a tall screen */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .awards__strip > figure { grid-column: auto / span 6; }
-  .awards__strip > figure:last-child { grid-column: 1 / -1; }
-}
-
-/* a tablet keeps these rows of three across: stacked, each photograph is 672px wide and the chapter
-   runs past the two screens a section may take (all three are 3:2, so the row still reads as one line) */
-@media (min-width: 640px) and (max-width: 1023px) {
-  #y2026 .now__photos > .frame { grid-column: auto / span 6; }
-  #y2026 .now__photos > .frame:last-child { grid-column: 1 / -1; }
 }
 
 /* the four steps of a year are the page's moment (pinned chapters): the steps open one at a time
@@ -752,14 +600,9 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
 .marks > li { font-family: var(--font-display); font-weight: var(--display-weight, 400);
   font-size: clamp(28px, 1.6vw + 20px, 44px); line-height: 1.1; letter-spacing: var(--display-tracking, -0.02em); }
 .marks > li + li { padding-left: var(--s-5); border-left: 1px solid var(--line); }
-.subjects__note, .tests__note, .quiet__note { color: var(--muted); max-width: 48ch; }
-.quiet__note { margin-top: var(--s-4); }
 
 /* stacked rows take their own height (a .fill would hold them at the screen's leftover) */
-@media (max-width: 1023px) {
-  #why .why__grid, #tests .tests__grid, #quiet .quiet__grid,
-  #subjects .subjects__grid, #depth .depth__grid { flex: 0 0 auto; }
-}
+
 @media (max-width: 639px) {
   .marks > li { font-size: clamp(24px, 6vw, 34px); }
   .marks > li + li { padding-left: var(--s-4); }
@@ -778,17 +621,6 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
 #path .mo-ph__pic > img { aspect-ratio: var(--ar, 4 / 3); object-fit: contain; max-height: none; }
 #path.is-live .mo-ph__stage > .mo-ph__pic > img { object-fit: contain; }
 
-
-/* #tests: the notebook stands on the page's own white, without a frame (three framed photographs on
-   one page read as a card layout), and keeps its shape: the frame carries the photograph's own ratio */
-.tests__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
-.tests__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.tests__note { margin-top: var(--s-4); padding-top: var(--s-3); }
-@media (max-width: 1023px) {
-  .tests__shot { grid-column: 1 / -1; margin-top: var(--s-4); }
-}
-
-
 /* #depth: the frame takes the height the screen leaves, and the photograph keeps its shape inside it
    (it gives up height, it is never cropped) — this also closes the gap to the section below */
 @media (min-width: 1024px) {
@@ -798,37 +630,22 @@ main > .section .awards__head .section-head { margin-bottom: 0; }
 
 /* On the courses page the photographs take the height their screen leaves and keep their own shape
    inside it (contain), so a section is never half empty and nothing is cropped (2026-12-08) */
-@media (min-width: 1024px) {
-  #why .why__grid > .frame, #subjects .subjects__grid > .frame { align-self: stretch; padding-top: 0; height: auto; }
-  #why .why__grid > .frame > .frame__img, #subjects .subjects__grid > .frame > .frame__img { object-fit: contain; }
-  .tests__shot { aspect-ratio: auto; align-self: stretch; }
-}
+
 /* #subjects is a split of words and one photograph: it fills its screen rather than growing with
    its words, so the photograph has the height to fill it */
 @media (min-width: 1024px) and (min-height: 661px) and (max-height: 1000px) {
   main > #subjects > .wrap > .fill { flex: 1 1 auto; }
 }
 
-
 /* ------------------------------------------------------------------ about (/about/)
    The same split as the courses page: words on the left, one photograph on the right that takes the
    height its screen leaves and keeps its own shape inside it. #who's notebook stands on the sage
    ground without a frame, because three framed photographs on one page read as a card layout. */
-.belief__text, .motto__text, .who__text { display: flex; flex-direction: column; gap: var(--s-6); }
+
 main > .section :is(.belief__text, .motto__text, .who__text) .section-head { margin-bottom: 0; }
-.motto__note, .who__note { color: var(--muted); max-width: 48ch; margin-top: var(--s-4); padding-top: var(--s-3); }
+
 #motto .section-head > h2 { font-variant-numeric: tabular-nums; }
-.who__shot { margin: 0; aspect-ratio: 4 / 3; position: relative; }
-.who__shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 1023px) {
-  #belief .belief__grid, #motto .motto__grid, #who .who__grid { flex: 0 0 auto; }
-  .who__shot { grid-column: 1 / -1; margin-top: var(--s-4); }
-}
-@media (min-width: 1024px) {
-  #belief .belief__grid > .frame, #motto .motto__grid > .frame { align-self: stretch; padding-top: 0; height: auto; }
-  #belief .belief__grid > .frame > .frame__img, #motto .motto__grid > .frame > .frame__img { object-fit: contain; }
-  .who__shot { aspect-ratio: auto; align-self: stretch; }
-}
+
 /* short laptop windows (1440x700, 1024x661 and the like): the three sections grow with their words
    instead of being held to one screen, and their one photograph still takes the height the screen
    leaves — so nothing runs past the edge and no section measures half empty */
@@ -876,10 +693,7 @@ html[data-radius] { --r-btn: 999px; }
 .nav .nav__bar[data-glass-ready]::before { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgb(14 44 58 / .06), 0 10px 28px rgb(14 44 58 / .1); }
 /* the first word no longer starts on the page's left line (it would touch the capsule's round end) */
 @media (min-width: 1024px) {
-  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: var(--s-3); }
-  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link::before,
-  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="page"]::after,
-  .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="location"]::after { left: var(--s-3); }
+
   .nav__links { padding-left: var(--s-2); }
   /* the panel of three pictures: a sheet of its own under the bar, as wide as the bar. The 10px between them
      belongs to the panel's box, so the pointer never leaves it on the way down. */
@@ -931,7 +745,7 @@ html[data-radius] { --r-btn: 999px; }
   .closing__cta > .btn--xl { flex: none; }
 }
 /* on the deep ground the filled button is pale, so a footer link answers the pointer in the logo's teal instead */
-.footer ul a:hover, .footer__nav a:hover { color: var(--accent); }
+.footer ul a:hover { color: var(--accent); }
 
 /* ================================================================== design language (2026-12-08)
    The owner liked thenewgen.com's ideas and asked for its design language and layout in quiet colours.
@@ -947,11 +761,11 @@ html[data-radius] { --r-btn: 999px; }
 .hero--intro .intro__title { grid-column: 1 / span 6; container-type: inline-size; }
 .hero--intro .intro__side { grid-column: 7 / -1; display: grid; gap: var(--s-5); justify-items: start; }
 .hero--intro .intro__side > * { margin: 0; }
-.hero--intro .intro__side > .hero__award { width: 100%; box-sizing: border-box; }
+
 html:lang(zh) .hero--intro h1 { font-size: min(96px, 11.9cqi); line-height: 1.2; }
 html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04; }
 .hero--intro .hero__lead { max-width: 26em; }
-@media (min-width: 1024px) { .hero--intro .hero__award { display: grid; } }
+
 @media (max-width: 1023px) {
   .hero--intro .hero-text { gap: var(--s-6); }
   .hero--intro .intro__title, .hero--intro .intro__side { grid-column: 1 / -1; }
@@ -1007,13 +821,6 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 /* 2026-12-08 (later): a frame is never taller than its photograph. Stretched to the screen's height, a frame
    showed the picture's blurred preview as bands above and below it. Each now keeps its own shape, starts on
    the heading's line, and gives up width only where a short window would otherwise cut it. */
-@media (min-width: 1024px) {
-  #belief .belief__grid > .frame, #motto .motto__grid > .frame, #why .why__grid > .frame, #subjects .subjects__grid > .frame,
-  #depth .depth__shot, #quiet .quiet__shot, .who__shot, .tests__shot {
-    align-self: start; width: min(100%, calc((100svh - 220px) * var(--ar, 1.5))); }
-  .who__shot, .tests__shot { aspect-ratio: var(--ar, 4 / 3); }
-}
-.who__shot > img, .tests__shot > img { border-radius: var(--r-lg); }
 
 /* design language, second pass (2026-12-08): flat slabs from edge to edge, larger section headings (--t-h2 above),
    and a 6px square under the current page in the menu instead of a rule */
@@ -1024,9 +831,6 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
     left: 50%; right: auto; bottom: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 0; background: var(--p-action, currentColor); }
 }
 
-/* a short desktop window: the door's photograph gives up width so #enquire stays one screen in both languages */
-@media (min-width: 1024px) and (max-height: 840px) { #enquire .door__shot { max-width: 380px; } }
-
 /* #lab on a desktop: the heading left and its sentence right on the column-7 line (the first screen's pair),
    so the three photographs get the height the stacked sentence used to take and reach the right line on
    ordinary laptop windows (1366x768, 1440x780) instead of stopping short of it */
@@ -1034,13 +838,10 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
   #lab .section-head { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
   #lab .section-head > h2 { grid-column: 1 / span 6; }
   #lab .section-head > p { grid-column: 7 / -1; }
-  #lab .lab__row { --jrow-above: 270px; }
 }
 /* between 1024 and 1365 wide the heading may take two lines: the Chinese one is fitted to its six columns
-   from 1200 up (at most 5px smaller, one line); below that, and in English, the row allows for the second line */
+   from 1200 up (at most 5px smaller, one line) */
 @media (min-width: 1200px) and (max-width: 1365px) { html:lang(zh) #lab .section-head > h2 { font-size: min(var(--t-h2), calc((50vw - 92px) / 11.8)); white-space: nowrap; } }
-@media (min-width: 1024px) and (max-width: 1199px) { html:lang(zh) #lab .lab__row { --jrow-above: 335px; } }
-@media (min-width: 1024px) and (max-width: 1365px) { html:lang(en) #lab .lab__row { --jrow-above: 308px; } }
 
 /* inner pages' first screen on a desktop: the words (with their foot note right under them) and the photograph
    are both centred on the screen's height. Top-anchored with the note pinned to the bottom, the slack a whole
@@ -1099,7 +900,7 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 .gr__mark { font: var(--display-weight) clamp(34px, 1.2vw + 24px, 46px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
 .gr__more p { margin: var(--s-2) 0 0; max-width: 30em; }
 .gr__more .gr__note { color: var(--muted); font-size: var(--t-small); }
-.gr__go { margin: 0; }
+
 /* a date: the mono face of the record in #proof */
 .gr__date, .gr__chip, .gr__legend { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 
@@ -1123,7 +924,7 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 .gr__key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .growth:not(.is-live) .gr__stage { display: none; }
 .growth:not(.is-live) .gr__step { padding-top: var(--s-8); }
-.growth:not(.is-live) .gr__go { margin-top: var(--s-8); }
+
 @media (min-width: 1024px) {
   .growth:not(.is-live) .gr__step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); align-items: start; }
   .growth:not(.is-live) .gr__step > :is(h3, .gr__more) { grid-column: 1 / span 4; }
@@ -1144,7 +945,7 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 .growth.is-live .gr { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .growth.is-live .gr__text { grid-column: 1 / span 4; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--s-6); min-height: 0; }
 .growth.is-live .gr__stage { grid-column: 5 / -1; }
-.growth.is-live .gr__go { align-self: end; }
+
 /* the steps on a rail: the line between the three marks fills as the page plays */
 .growth.is-live .gr__steps { position: relative; align-self: center; display: grid; gap: var(--s-6); padding-left: var(--s-6); }
 .growth.is-live .gr__steps::before, .growth.is-live .gr__steps::after { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--line); }
@@ -1200,7 +1001,7 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
   .growth.is-live .gr__head { grid-row: 1; }
   .growth.is-live .gr__steps { grid-row: 2; }
   .growth.is-live .gr__stage { grid-row: 3; grid-column: 1; }
-  .growth.is-live .gr__go { grid-row: 4; }
+
   .growth.is-live .gr__steps { align-self: start; grid-template-columns: repeat(3, max-content) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s-5); row-gap: var(--s-3); padding: 0; }
   .growth.is-live .gr__step { display: contents; }
   .growth.is-live .gr__step > h3 { grid-row: 1; padding-bottom: var(--s-2); }
@@ -1221,43 +1022,16 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
   .growth.is-live .gr__more .gr__note { display: none; }
 }
 
-/* iGEM results (2026-12-10): a year's results sit on the year's own lines; nominations a step quieter */
-.year__prize > span[lang] { font-family: var(--font-display); }
-.year__noms { font-size: var(--t-small); color: var(--muted); }
-.awards__noms { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
-.awards__noms-label { margin-right: var(--s-3); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; white-space: nowrap; }
-
 /* ------------------------------------------------------------------ #proof on the home page (2026-12-10): the six
    years as one row, a gold disc for each year's medal. 2024, the Grand Prize, is the widest column and the only
    words in the display face; 2026's three awards make the second widest. A phone reads it as a list, year by year. */
 #proof { --gold: #e3c36a; }
 .proof__lead { margin: 0; max-width: 34em; color: var(--muted); line-height: 1.7; align-self: end; }
-.medals { list-style: none; margin: 0 0 var(--s-6); padding: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr 2fr 1fr 1.75fr; }
-.medals__y { min-width: 0; padding: var(--s-4) var(--s-4) 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
-.medals__y + .medals__y { padding-left: var(--s-4); border-left: 1px solid var(--line); }
-.medals__y p { margin: 0; }
-.medals__n { font: 400 13px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.medals__medal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s-2); font-weight: 500; line-height: 1.4; }
-.medals__medal > i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 3px rgb(0 0 0 / .14); }
-.medals__top { padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 400; white-space: nowrap; opacity: .85; }
-.medals__lead { order: -1; color: var(--gold); font: var(--display-weight) clamp(30px, 2.4vw + 6px, 44px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
-.medals__y.is-lead .medals__n { order: -2; color: var(--gold); }
-.medals__more { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: grid; gap: 2px; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-.medals__more > li { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); }
-.medals__gloss { opacity: .8; }
+
 #proof .proof__verify { margin: calc(-1 * var(--s-4)) 0 var(--s-5); }
 @media (max-width: 1023px) {
   .proof__lead { align-self: start; }
-  .medals { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-5); }
-  .medals__y, .medals__y + .medals__y { display: grid; grid-template-columns: 3.75em minmax(0, 1fr); gap: 2px var(--s-3); align-items: baseline; padding: var(--s-3) 0; border-left: 0; }
-  .medals__y > :not(.medals__n) { grid-column: 2; }
-  .medals__n { grid-row: 1 / span 3; }
-  .medals__medal > i { align-self: center; }
-  .medals__lead { font-size: 30px; }
-  .medals__more { margin-top: 0; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+
 }
 
 /* the portfolio's three tabs on a phone, in English (QA 2026-12-10, item 1): "Dot One lab experiment · Line · Plane"
@@ -1278,8 +1052,7 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 .footer__col--contact a[href^="tel:"] { white-space: nowrap; overflow-wrap: normal; }
 /* 手機上三欄各約 100px，15px 的整串電話要 107px：字級隨螢幕寬縮一點，才不會撐出欄外 */
 @media (max-width: 639px) { .footer__col--contact a[href^="tel:"] { font-size: clamp(11px, 3.6vw, 15px); } }
-/* #7 /programs/ 課程名稱：中文詞不從中間切開，只在空格處換行；真的放不下才斷 */
-html:lang(zh) .offer__name { word-break: keep-all; overflow-wrap: anywhere; }
+
 /* #6 /clubs/ 走深的路：手機與平板上照片靠上，拿掉模糊底圖，照片上方不再有灰色色帶 */
 @media (max-width: 1023px) {
   #path .mo-ph__stage { background: none; }
@@ -1292,12 +1065,6 @@ html:lang(zh) .offer__name { word-break: keep-all; overflow-wrap: anywhere; }
   main > #proof ~ :is(#field, #faq, #enquire) { min-height: 0; }
 }
 
-/* #lab on the home page, on a desktop (2026-12-10): the section ends under its row of photographs. Held to a whole
-   screen, it left about 200px of white under the row. */
-@media (min-width: 1024px) {
-  main > #proof ~ #lab { height: auto; min-height: 0; }
-}
-
 /* ------------------------------------------------------------------ #programmes on the home page (2026-12-10):
    research leads on the left as a wide photograph with its name in the display face; the other three are a list
    on the right, each a small photograph, a number, a name and one line. Each entry is a link to its page. */
@@ -1305,13 +1072,13 @@ html:lang(zh) .offer__name { word-break: keep-all; overflow-wrap: anywhere; }
 .prog a { color: inherit; text-decoration: none; }
 .prog figure { margin: 0; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .prog figure img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease, ease); }
-.prog__no { font: 400 13px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 .prog__name { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.3; }
 .prog__name > svg { flex: none; opacity: .55; transition: transform .25s var(--ease, ease), opacity .25s var(--ease, ease); }
 .prog__line { color: var(--muted); line-height: 1.65; }
 .prog__lead { grid-column: 1 / span 7; display: grid; grid-template-columns: 3.25em minmax(0, 1fr); align-content: start; column-gap: var(--s-3); }
 .prog__lead > .prog__shot { grid-column: 1 / -1; margin-bottom: var(--s-5); }
-.prog__lead > .prog__no { grid-row: 2 / span 2; padding-top: .9em; }
+
 .prog__lead > .prog__name { font-size: var(--t-h3); }
 .prog__lead > .prog__line { grid-column: 2; margin-top: var(--s-1); max-width: none; text-wrap: pretty; }
 .prog__list { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
@@ -1335,7 +1102,7 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
 }
 @media (max-width: 639px) {
   .prog__lead { grid-template-columns: minmax(0, 1fr); }
-  .prog__lead > .prog__no { grid-row: auto; padding-top: 0; }
+
   .prog__lead > .prog__line { grid-column: 1; }
   .prog__lead > .prog__name { font-size: 24px; }
   .prog__item { grid-template-columns: 96px minmax(0, 1fr); }
@@ -1345,7 +1112,7 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
 /* ------------------------------------------------------------------ #field「走出實驗室」(2026-12-10): five places in
    two justified rows (each photograph at its own ratio), a two-part caption under each. */
 .out { gap: var(--s-5); }
-.out__row { display: flex; gap: var(--gutter); min-width: 0; }
+
 .out__item { flex: var(--ar) 1 0%; min-width: 0; margin: 0; }
 .out__shot { aspect-ratio: var(--ar); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
 .out__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1354,7 +1121,7 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
 .out__item > figcaption > span { color: var(--muted); }
 @media (max-width: 1023px) {
   .out { gap: var(--s-4); }
-  .out__row { gap: var(--s-3); flex-wrap: wrap; row-gap: var(--s-4); }
+
   .out__item { flex: var(--ar) 1 calc(var(--ar) * 108px); }
   .out__shot { border-radius: var(--r-md); }
   .out__item > figcaption { font-size: 13px; }
@@ -1384,17 +1151,6 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
   .closing__cta--photo > .closing__photo { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
 }
 @media (max-width: 1023px) { .closing__photo { width: 100%; margin-top: var(--s-6); } }
-
-/* Clubs 頁「走深的路」2026-12-10（美編）：靜態四欄 */
-.cl-path { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-.cl-path__step { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3); padding-top: var(--s-4); }
-.cl-path__n { font: 500 13px/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.cl-path__step > h3 { margin: 0; font: var(--display-weight) clamp(20px, 0.6vw + 17px, 26px)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
-.cl-path__step > p { margin: 0; color: var(--muted); font-size: var(--t-small); line-height: 1.7; }
-.cl-path__pic { margin: var(--s-3) 0 0; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3; }
-.cl-path__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 899px) { .cl-path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); } }
-@media (max-width: 479px) { .cl-path { column-gap: 12px; } .cl-path__pic { border-radius: 12px; } }
 
 /* 首頁「iGEM 六年，六面金牌」2026-12-10（美編，使用者選定版面 A）：一張大照片配六年年表 */
 .proof2 { --rule: rgb(255 255 255 / .16); --dim: rgb(255 255 255 / .62); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; margin-top: var(--s-7); }
@@ -1486,13 +1242,6 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 /* 手機：文字與按鈕拿掉後首屏變短，照片帶接手多出來的高度 */
 @media (max-width: 639px) { .hero--intro:has(.intro__side--logo) .strip { height: clamp(200px, 100vh - 380px, 440px); height: clamp(200px, 100svh - 380px, 440px); } }
 
-/* ------------------------------------------------------------------ 首頁 #enquire 的白板照片（2026-12-10，使用者意見：深色外框的照片
-   融不進白底）。照片搬進淺色表單卡片的頂端，只取白板板面那一塊：板面的顏色和卡片接近，手寫的 GEMS Academy 留著。 */
-.door__board { position: relative; overflow: hidden; aspect-ratio: 2.796; width: 100%; border-radius: var(--r-md, 16px); }
-.door__board :is(picture, img) { display: block; }
-.door__board img { position: absolute; left: -18%; top: -40%; width: 143.9%; max-width: none; height: auto !important; object-fit: fill; }
-@media (min-width: 1024px) and (max-height: 760px) { .door__board { display: none; } }
-
 /* 首頁首屏（2026-12-10，使用者改字與調整）：標題是一行中文加一行英文副題；「台北內湖・深耕教育近十年」搬到右邊 logo 下面，
    等 logo 畫完才浮現。左右兩塊垂直置中對齊。 */
 .hero__h1-sub { display: block; margin-top: .4em; font-size: .38em; line-height: 1.2; letter-spacing: .01em; color: var(--muted); }
@@ -1550,3 +1299,50 @@ main > #lab.section .section-head > h2 { max-width: none; margin-left: auto; mar
   .closing__blend { width: min(58vw, 900px); }
 }
 @media (min-width: 1024px) { .closing .closing__cta--blend { flex-direction: column; justify-content: center; align-items: flex-start; } }
+
+/* ---- 首頁補丁（2026-12-10，首頁 session）。選擇器全部是首頁專屬的。 ---- */
+
+/* A. #admit 升學成果：校徽牆 */
+main > #admit.section { height: auto; min-height: 0; padding-block: var(--s-9); scroll-margin-top: var(--nav); }
+main > #admit.section > .wrap { height: auto; flex: none; }
+#admit .hadm__grid { height: auto; }
+#admit .hadm__grid > .section-head { margin-bottom: 0; }
+@media (max-width: 1023px) { #admit .hadm__grid { row-gap: var(--s-7); } }
+.hadm__wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-items: center; justify-items: center; align-self: start; text-decoration: none; }
+.hadm__wall > .adm-crest { display: block; width: 100%; max-width: 64px; height: auto; aspect-ratio: 88 / 96; object-fit: contain; margin: 0; }
+.hadm__wall .adm-crest__f { fill: var(--p-inv-bg); }
+.hadm__wall .adm-crest__l { fill: none; stroke: var(--p-accent); stroke-width: 1; opacity: .7; }
+.hadm__wall .adm-crest text { fill: #fff; font-family: var(--font-display); font-weight: 400; letter-spacing: .02em; }
+@media (max-width: 1023px) { .hadm__wall { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .hadm__wall { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); } }
+
+/* B. #lab 實驗室：三張照片拼成一塊（兩張橫幅疊左、直幅站右，等高，不裁切） */
+/* main:not(.page): only the home page. /programs/ has a section#lab of its own (its main is .page), which these must not touch */
+main:not(.page) > #lab.section { height: auto; min-height: 0; }
+main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
+#lab .lab__mosaic { --g: var(--gutter); display: flex; align-items: flex-start; gap: var(--g); min-width: 0; }
+#lab .lab__stack { flex: 1 1 0; min-width: 0; display: grid; gap: var(--g); }
+#lab .lab__tall { flex: none; width: calc(((100% - var(--g)) * var(--S) + var(--g)) / var(--D)); }
+#lab .lab__mosaic figure { margin: 0; aspect-ratio: var(--ar); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+#lab .lab__mosaic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 1023px) { #lab .lab__mosaic { --g: var(--s-3); } #lab .lab__mosaic figure { border-radius: var(--r-md); } }
+@media (max-width: 639px) { #lab .lab__mosaic { flex-direction: column; } #lab .lab__tall { width: 100%; } }
+
+/* C. #programmes 四類課程：編號拿掉後，主打那一格不再留編號的欄位 */
+.prog__lead { grid-template-columns: minmax(0, 1fr); }
+.prog__lead > .prog__line { grid-column: 1; }
+.prog__item { grid-template-rows: auto auto; }
+
+/* D. #enquire 諮詢步驟：數字不要圓框 */
+#enquire .door__steps .step-num { border: 0; background: none; box-shadow: none; width: auto; height: auto; justify-content: flex-start; color: var(--muted); font-variant-numeric: tabular-nums; }
+#enquire .door__steps > li { grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }  /* a step on two lines: its number stays on the first */
+
+/* E. #faq 常見問題：四題的間距收到原本的六到七成（桌機） */
+@media (min-width: 1024px) {
+  main > #faq.section { height: auto; min-height: 0; }
+  main > #faq.section > .wrap { height: auto; flex: none; }
+  #faq .faq__grid { height: auto; }
+  #faq .faq { height: auto; grid-auto-rows: auto; align-content: start; }
+  #faq .faq > .faq__item, #faq .faq > .faq__item:first-child { padding-block: 0; }
+  #faq .faq > .faq__item + .faq__item { margin-top: var(--s-7); }
+}

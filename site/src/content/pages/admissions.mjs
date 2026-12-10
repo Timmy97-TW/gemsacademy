@@ -2,7 +2,8 @@
 // ・以圖為主：錄取學校是一面校徽牆，競賽是一面獎狀牆。
 // ・競賽只寫學科、獎項等級與年份。比賽名稱、主辦單位、組別、得獎比例一律不寫，這個檔案的註解裡也不要寫：
 //   repo 是公開的，別的機構不該從這裡看出學生參加哪些比賽。對照用的原始資料在 ops/slides-0618/（不進 git）。
-// ・不列學生姓名，也不寫可以對出個別學生的組合。學校後面的 1 表示錄取的 GEMS 學生不只一位（原始名單沒有人數）。
+// ・不列學生姓名，也不寫可以對出個別學生的組合。學校後面的 1 表示錄取的 GEMS 學生不只一位。
+//   【待業主確認】原始名單沒有人數，這 16 所「多位」是依什麼標的還不清楚；確認不了就整個拿掉（ops/about/admissions-待確認.md 第 2 項）。
 // ・名單是歷年累計（使用者 2026-12-10 確認），原始名單結尾是「…etc」，所以 27 所不是全部。
 // ・校徽：site/src/static/crests/<slug>.svg（或 .png、.webp）有檔案就用檔案，沒有就畫一面盾牌，中間放縮寫（src/pages/admissions.mjs）。
 // 每一列：[slug, 盾牌上的縮寫, 英文校名, 中文校名, 多位, 科系領域]
@@ -10,20 +11,20 @@ const US = [
   ['stanford', 'S', 'Stanford University', '史丹佛大學'],
   ['princeton', 'P', 'Princeton University', '普林斯頓大學'],
   ['columbia', 'CU', 'Columbia University', '哥倫比亞大學', 1],
-  ['upenn', 'Penn', 'University of Pennsylvania', '賓夕法尼亞大學', 1],
+  ['upenn', 'Penn', 'University of Pennsylvania', '賓州大學', 1],
   ['cornell', 'C', 'Cornell University', '康乃爾大學', 1],
   ['dartmouth', 'D', 'Dartmouth College', '達特茅斯學院'],
   ['uchicago', 'UC', 'University of Chicago', '芝加哥大學', 1],
   ['jhu', 'JHU', 'Johns Hopkins University', '約翰霍普金斯大學', 1],
   ['northwestern', 'NU', 'Northwestern University', '西北大學', 1],
   ['duke', 'Duke', 'Duke University', '杜克大學', 1],
-  ['cmu', 'CMU', 'Carnegie Mellon University', '卡內基美隆大學', 1, { zh: '工程', en: 'Engineering' }],
+  ['cmu', 'CMU', 'Carnegie Mellon University', '卡內基美隆大學', 1],
   ['ucla', 'UCLA', 'UCLA', '加州大學洛杉磯分校', 1],
   ['berkeley', 'Cal', 'UC Berkeley', '加州大學柏克萊分校', 1],
   ['rice', 'Rice', 'Rice University', '萊斯大學'],
-  ['vanderbilt', 'VU', 'Vanderbilt University', '范德堡大學', 1],
+  ['vanderbilt', 'VU', 'Vanderbilt University', '范德比大學', 1],
   ['umich', 'UM', 'University of Michigan', '密西根大學', 1],
-  ['emory', 'EU', 'Emory University', '埃默里大學', 1],
+  ['emory', 'EU', 'Emory University', '艾默里大學', 1],
   ['washu', 'WU', 'Washington University in St. Louis', '聖路易華盛頓大學', 1],
   ['gatech', 'GT', 'Georgia Tech', '喬治亞理工學院'],
   ['nyu', 'NYU', 'New York University', '紐約大學', 1],
@@ -67,7 +68,7 @@ export default {
       description: `GEMS 學生歷年錄取的大學（這裡列出美國 ${US.length} 所、英國 ${UK.length} 所），以及在國際學科競賽拿到的獎。只放學校與獎項，不列學生姓名。`,
     },
     kicker: '升學與競賽成果',
-    h1: '學生去了哪裡，|拿過什麼獎',
+    h1: '學生錄取的學校，|和拿過的獎',
     lead: '只放學校與獎項，|不列學生姓名。',
     jump: '這一頁的段落',
     adm: {
@@ -82,13 +83,13 @@ export default {
       ],
     },
     comp: {
-      id: 'awards', nav: '獎狀',
-      h2: '國際學科競賽的|獎狀',
+      id: 'awards', nav: '獎項',
+      h2: '國際學科競賽的|獎項',
       p: 'iGEM 之外，學生也在生物、物理、化學與經濟的國際學科競賽得獎。',
-      p2: `這裡是其中 ${CERTS.length} 張，2024 到 2026 年。`,
+      p2: `這裡是其中 ${CERTS.length} 項，2024 到 2026 年。`,
       seal: '國際學科競賽',
       items: certs('zh'),
-      link: { href: 'igem', label: '看 iGEM 的六年' },
+      links: [{ href: 'igem', label: '看 iGEM 的六年' }, { href: 'works', label: '看研究成果' }],
     },
     close: { h2: '想知道|孩子適合|從哪裡開始？', p: '先說說孩子|現在的年級和興趣。' },
   },
@@ -100,12 +101,12 @@ export default {
       description: `Universities that have admitted GEMS students over the years (${US.length} in the United States and ${UK.length} in the United Kingdom are shown), and awards from international subject competitions. Schools and awards only; no student is named.`,
     },
     kicker: 'Admissions & competition results',
-    h1: 'Where students went, and what they won',
+    h1: 'Where students were admitted, and what they won',
     lead: 'Schools and awards only. No student is named.',
     jump: 'On this page',
     adm: {
-      id: 'schools', nav: 'Admissions',
-      h2: 'Admissions',
+      id: 'schools', nav: 'University admissions',
+      h2: 'University admissions',
       p: `Universities that have admitted GEMS students over the years. ${total} are shown here; there are others.`,
       p2: `The ${multi} marked “multiple” admitted more than one GEMS student.`,
       multi: 'Multiple',
@@ -121,7 +122,7 @@ export default {
       p2: `Here are ${CERTS.length} of them, from 2024 to 2026.`,
       seal: 'International subject competition',
       items: certs('en'),
-      link: { href: 'igem', label: 'Six years of iGEM' },
+      links: [{ href: 'igem', label: 'Six years of iGEM' }, { href: 'works', label: 'See the research' }],
     },
     close: { h2: 'Wondering where your child should start?', p: 'Tell us your child’s grade and what they enjoy.' },
   },

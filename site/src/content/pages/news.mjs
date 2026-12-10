@@ -50,9 +50,9 @@ export default {
         href: 'igem', link: '看 iGEM 的六年',
       },
       {
-        date: '2024.03', tag: '永續競賽',
-        title: 'The Earth Prize 2024：|SDGs 隊伍獲選 Scholars',
-        p: 'GEMS 的 SDGs 隊伍在 2024 年 2 月的世界賽拿到 Scholars Award。',
+        date: '2024', tag: '永續競賽',
+        title: 'The Earth Prize 2024：|EcoFruitFlow 隊入選 Scholars',
+        p: 'GEMS 的 EcoFruitFlow 隊入選 The Earth Prize 2024 Scholars。',
       },
       {
         date: '2023.11', tag: 'iGEM',
@@ -70,9 +70,9 @@ export default {
         href: 'igem', link: '看 iGEM 的六年',
       },
       {
-        date: '2022.10', tag: '永續競賽',
+        date: '2022.03', tag: '永續競賽',
         title: 'The Earth Prize 2022：|Big GEMS 隊拿到 Runners-up',
-        p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up，參賽的是全球數百支高中隊伍。',
+        p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up。',
       },
     ],
     archive: {
@@ -133,9 +133,9 @@ export default {
         href: 'igem', link: 'See six years of iGEM',
       },
       {
-        date: '2024.03', tag: 'Sustainability',
-        title: 'The Earth Prize 2024: the SDGs team named Scholars',
-        p: 'The GEMS SDGs team received a Scholars Award at the global competition in February 2024.',
+        date: '2024', tag: 'Sustainability',
+        title: 'The Earth Prize 2024: team EcoFruitFlow named a Scholar team',
+        p: 'Team EcoFruitFlow from GEMS was named a Scholar team in The Earth Prize 2024.',
       },
       {
         date: '2023.11', tag: 'iGEM',
@@ -153,9 +153,9 @@ export default {
         href: 'igem', link: 'See six years of iGEM',
       },
       {
-        date: '2022.10', tag: 'Sustainability',
+        date: '2022.03', tag: 'Sustainability',
         title: 'The Earth Prize 2022: team Big GEMS among the runners-up',
-        p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022, in a field of hundreds of high school teams from around the world.',
+        p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022.',
       },
     ],
     archive: {

@@ -9,7 +9,7 @@ import { layout, closing } from '../lib/layout.mjs';
 const CRESTS = fileURLToPath(new URL('../static/crests/', import.meta.url));
 const crestFile = slug => ['svg', 'png', 'webp'].map(e => `${slug}.${e}`).find(f => fs.existsSync(CRESTS + f));
 const SHIELD = 'M6 4h60v34c0 20-13 32-30 38C19 70 6 58 6 38z';
-function crest(ctx, s) {
+export function crest(ctx, s) {
   const f = crestFile(s.slug);
   if (f) return `<img class="adm-crest" src="${ctx.rel}crests/${f}" alt="" width="88" height="96" loading="lazy" decoding="async">`;
   const size = s.abbr.length > 3 ? 15 : s.abbr.length > 2 ? 18 : s.abbr.length > 1 ? 22 : 30;
@@ -67,7 +67,7 @@ function awards(ctx) {
           <span class="adm-cert__foot"><span>${esc(t.seal)}<br>${esc(c.year)}</span>${SEAL}</span>
         </li>`).join('\n        ')}
       </ul>
-      <p class="adm-links"><a class="link" href="${ctx.href(t.link.href)}">${esc(t.link.label)}${arrow}</a></p>
+      <div class="btn-row adm-links">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
     </div>
   </section>`;
 }

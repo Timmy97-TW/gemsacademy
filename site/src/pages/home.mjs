@@ -9,6 +9,7 @@
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing, strip } from '../lib/layout.mjs';
+import { crest } from './admissions.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 // Neither row stays three-up all the way down: under 640 the lab row's first photograph takes the
@@ -59,21 +60,18 @@ function programmes(ctx) {
   // 2026-12-10 架構重整後：clubs/ 與 courses/ 已併進課程頁，三類直接連到課程頁上各自的錨點；研究與專題有自己的頁面。
   const to = { research: ctx.href('research'), lab: ctx.href('programs') + '#lab', clubs: ctx.href('programs') + '#clubs', tests: ctx.href('programs') + '#tests' };
   const [lead, ...rest] = t.rows;
-  const no = i => String(i + 1).padStart(2, '0');
   return `<section class="section plate plate--mist" id="programmes" aria-labelledby="programmes-h">
     <div class="wrap">
       <div class="section-head"><h2 id="programmes-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
       <div class="prog" style="--lead-ar:${shape(ctx, lead.photo).ar}">
         <a class="prog__lead m-nolift" href="${to[lead.key]}">
           <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 716px, (min-width:1024px) 52vw, 100vw' })}</figure>
-          <span class="prog__no" aria-hidden="true">${no(0)}</span>
           <span class="prog__name">${esc(lead.name)}${arrow}</span>
           <span class="prog__line">${esc(lead.line)}</span>
         </a>
         <ul class="prog__list">
           ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${to[r.key]}">
             <figure class="prog__thumb">${img(ctx, r.photo, { alt: r.alt, sizes: '(min-width:1024px) 168px, 112px' })}</figure>
-            <span class="prog__no" aria-hidden="true">${no(i + 1)}</span>
             <span class="prog__name">${esc(r.name)}${arrow}</span>
             <span class="prog__line">${esc(r.line)}</span>
           </a></li>`).join('\n          ')}
@@ -84,14 +82,25 @@ function programmes(ctx) {
   </section>`;
 }
 
+// #lab（2026-12-10 改排）：三張照片拼成一塊，兩張橫幅疊在左邊，直幅那張站在右邊，左右等高；每張都是自己的比例，不裁切。
+// 右欄的寬度由三張的比例算出來（--S 是左邊兩張的 1/比例 相加，--D 再加上右邊那張的），所以換照片不用改 CSS。
+// 手機上三張直排，各佔整個寬度。規則在 site.css 的 #lab .lab__mosaic。
 export function lab(ctx) {
   const t = ctx.t.lab;
+  const ph3 = t.photos.map(p => ({ ...p, ar: shape(ctx, p.slug).ar }));
+  const tall = ph3.reduce((a, b) => (b.ar < a.ar ? b : a)), stack = ph3.filter(p => p !== tall);
+  const S = stack.reduce((n, p) => n + 1 / p.ar, 0), D = S + 1 / tall.ar;
+  const fr = S / D; // the right column's share of the block (the gap aside); the left takes the rest
+  const sizes = k => `(min-width:1440px) ${Math.ceil(1232 * k)}px, (min-width:1024px) calc((100vw - 208px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 144px) * ${k.toFixed(3)}), 92vw`;
+  const fig = (p, k, cls = '') => `<figure${cls ? ` class="${cls}"` : ''} style="--ar:${p.ar}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(k) })}</figure>`;
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
-      <div class="jrow lab__row" style="--sum:${t.photos.reduce((a, p) => a + shape(ctx, p.slug).ar, 0).toFixed(3)}">
-        ${t.photos.map((p, i, all) => { const ars = all.map(q => shape(ctx, q.slug).ar), sum = ars.reduce((a, b) => a + b, 0);
-          return `<figure style="--ar:${ars[i]}">${img(ctx, p.slug, { alt: p.alt, sizes: jsizes(ars[i], sum, i === 0 ? '92vw' : `calc((100vw - 60px) * ${(ars[i] / (sum - ars[0])).toFixed(3)})`, i === 0 ? '92vw' : `calc((100vw - 120px) * ${(ars[i] / (sum - ars[0])).toFixed(3)})`) })}</figure>`; }).join('\n        ')}
+      <div class="lab__mosaic" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)}">
+        <div class="lab__stack">
+          ${stack.map(p => fig(p, 1 - fr)).join('\n          ')}
+        </div>
+        ${fig(tall, fr, 'lab__tall')}
       </div>
     </div>
   </section>`;
@@ -221,6 +230,24 @@ function paths(ctx) {
   </section>`;
 }
 
+// 升學成果（#admit，2026-12-10，A 案）：左邊標題、一句話、一個連結；右邊是錄取學校的校徽排成一面牆，不放校名，
+// 整面牆點下去到 admissions/。學校與數字全部取自 content/pages/admissions.mjs，校徽用那一頁 export 的 crest()。
+function admit(ctx) {
+  const t = ctx.t.admit; const all = ctx.t.admissions.adm.groups.flatMap(g => g.items);
+  const fill = s => s.replace('{n}', all.length);
+  return `<section class="section hadm" id="admit" aria-labelledby="admit-h">
+    <div class="wrap">
+      <div class="grid grid--top hadm__grid">
+        <div class="section-head span-5"><h2 id="admit-h">${ph(t.h2)}</h2><p>${esc(fill(t.p))}</p><p><a class="link" href="${ctx.href('admissions')}">${esc(t.link)}${arrow}</a></p></div>
+        <a class="hadm__wall span-6 start-7 m-nolift" href="${ctx.href('admissions')}" aria-label="${esc(fill(t.wall))}">
+          ${all.map(x => crest(ctx, x)).join('\n          ')}
+        </a>
+      </div>
+    </div>
+  </section>`;
+}
+
+// 2026-12-11：業主決定首頁不放「家長常問的問題」這一區（常見問題有自己的頁面，主選單連得到）；函式留著，render() 不再呼叫。
 function faq(ctx) {
   const t = ctx.t.faq;
   return `<section class="section" id="faq" aria-labelledby="faq-h">
@@ -289,9 +316,9 @@ export function render(ctx) {
 
   ${paths(ctx)}
 
-  ${programmes(ctx)}
+  ${admit(ctx)}
 
-  ${faq(ctx)}
+  ${programmes(ctx)}
 
   ${door(ctx)}
 </main>`;

@@ -62,7 +62,6 @@ export default {
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
             { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看，背對鏡頭' },
-            { slug: 'field-trellis-backs', alt: '五位學生與提著籃子的農民在竹棚前，都是背影' },
             { slug: 'forum-hall', alt: '論壇講廳裡聽眾的背影，台上投影著 ReLEAF 的簡報' },
           ],
         },
@@ -172,7 +171,6 @@ export default {
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
             { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings in the soil, two students crouching beside him, seen from behind' },
-            { slug: 'field-trellis-backs', alt: 'Five students and a farmer with a basket in front of a bamboo trellis, all seen from behind' },
             { slug: 'forum-hall', alt: 'The back of an audience in a lecture hall, the ReLEAF slides on the screen' },
           ],
         },
