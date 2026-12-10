@@ -152,7 +152,7 @@ export default {
     jump: 'Four audiences',
     more: 'Also in this section',
     counts: [
-      ['31', 'groups consulted (2026)'],
+      ['31', 'people and organisations consulted (2026)'],
       ['5', 'schools (2026)'],
       ['140', 'students taught (2026)'],
       ['706', 'survey responses (2025)'],

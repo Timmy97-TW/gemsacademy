@@ -67,7 +67,7 @@ export default {
       caption: '2026 年 6 月 13 日，把土一匙一匙裝進小盆。',
       rows: [
         { n: '5', u: '→ 1', k: '五個點子，收成一個題目', v: '2025 年 12 月第一次見面，隊員各自提案。到隔年 2 月，五個點子收成一個。' },
-        { n: '31', u: '位', k: '走出去，問了 31 個人', v: '農民、業界、學者與公部門。學生帶著自己的問題去，把聽到的話帶回實驗室。' },
+        { n: '31', u: '組', k: '走出去，問了 31 組受訪者', v: '農民、業界、學者與公部門。學生帶著自己的問題去，把聽到的話帶回實驗室。' },
         { n: '改', u: '', k: '被問倒了，就改', v: '3 月和台大的老師談完，換了目標植物，也把測試改到幼苗階段。5 月在花博的農民市集，農民說病蟲害才是最大的問題，題目於是把它也納進來。' },
         { n: '684', u: '筆', k: '每一次實驗都留下紀錄', v: '七個月裡，實驗紀錄寫了 684 筆，做成功的和做失敗的都在裡面。' },
       ],
@@ -192,7 +192,7 @@ export default {
       caption: '13 June 2026: filling small pots with soil, a spoonful at a time.',
       rows: [
         { n: '5', u: '→ 1', k: 'Five ideas became one question', v: 'The team first met in December 2025 and each member pitched an idea. By February, five had become one.' },
-        { n: '31', u: 'people', k: 'They went out and asked 31 people', v: 'Farmers, industry, researchers and the public sector. Students brought their own questions and took the answers back to the lab.' },
+        { n: '31', u: '', k: 'They went out and asked 31 people and organisations', v: 'Farmers, industry, academics and the public sector. Students brought their own questions and took the answers back to the lab.' },
         { n: 'Redo', u: '', k: 'When the answer was no, they changed it', v: 'After talking with a researcher at National Taiwan University in March, they changed the target plant and moved testing to the seedling stage. At a farmers’ market in May, farmers said pests and disease were the bigger problem, so the project took that in too.' },
         { n: '684', u: 'entries', k: 'Every experiment was written down', v: 'Over seven months the lab notebook reached 684 entries, the ones that worked and the ones that did not.' },
       ],

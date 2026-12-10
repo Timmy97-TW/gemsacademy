@@ -1399,3 +1399,7 @@ html body .link.link, html:not([data-motion="off"]) body .link.link, html:not([d
 #field .out__wiki::after { content: "↗" / ""; font-size: .85em; color: var(--muted); transition: transform .2s var(--ease), color .2s var(--ease); }
 #field .out__wiki:hover > b, #field .out__wiki:focus-visible > b { text-decoration: underline; text-underline-offset: 3px; }
 #field .out__wiki:hover::after { color: currentColor; transform: translate(1px, -1px); }
+
+/* 2026-12-11（複查第五批第 7 項，首頁 session）：平板 640–1023px 首屏撐滿一屏，照片列原本上限 34svh，是首屏還有導言時訂的；
+   導言換成標誌後，標誌和照片列之間在 768×1024 空了 238px。把上限放到 50svh，空白回到 48–74px。只動這一段寬度。 */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--intro:has(.intro__side--logo) .strip { max-height: 50vh; max-height: 50svh; } }

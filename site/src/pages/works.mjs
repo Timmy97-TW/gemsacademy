@@ -64,7 +64,7 @@ function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}
             <span class="wk-tile__pic">${img(ctx, s, { alt: '', sizes, lqip: !shot, eager, pos })}</span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
-              <h3 class="wk-tile__h">${esc(i.h3)}${ext}</h3>
+              <h3 class="wk-tile__h">${ph(i.h3)}${ext}</h3>
               ${i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
             </span>${newTab(t)}</a></li>`;
 }

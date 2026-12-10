@@ -14,7 +14,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10 |與三個獎項',
-        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器，過程中訪問了 31 位產官學專家。另有三項提名：Best Presentation、Best Wiki、Best Village。',
+        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器。過程中的受訪者有 31 組，包括農民、業界、學者與公部門。另有三項提名：Best Presentation、Best Wiki、Best Village。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
         href: 'igem', link: '看 iGEM 的六年',
@@ -109,7 +109,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards',
-        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field, and they interviewed 31 experts from industry, government and academia along the way. It was also nominated for Best Presentation, Best Wiki and Best Village.',
+        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field. Along the way they interviewed 31 people and organisations: farmers, industry, academics and government. It was also nominated for Best Presentation, Best Wiki and Best Village.',
         awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
         photo: 'trophies-close', alt: 'A close view of three iGEM 2026 trophies',
         href: 'igem', link: 'See six years of iGEM',

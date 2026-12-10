@@ -256,6 +256,15 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 .rs-fig > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .rs-label { display: block; margin: 0 0 var(--s-1); font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
 
+/* 2026-12-11（複查第五批 8）：平板寬度的首屏，照片貼著第一屏的底，和手機版一樣。
+   首屏高一整屏，照片原本接在文字下面（site.css 的 margin-top: --s-6），剩下的空白就全部留在照片下面：
+   768 寬時中文版 99px、英文版 180px（英文標題少一行），同一頁兩個語言差了 80px。
+   改成照片往下靠之後，空白回到文字和照片之間，照片到下一段標題兩種語言都是 64＋96px。
+   手機（639 以下）site.css 自己就是 margin-top: auto，這裡只補上中間這一段寬度。 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main.page--research > .hero--split .hero__media { margin-top: auto; }
+}
+
 main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom: var(--s-7); }
 .rs-intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
 .rs-intro__grid > .section-head { grid-column: 1 / span 6; }
@@ -764,9 +773,15 @@ html:lang(zh) .co-group__head h3 { line-height: 1.4; }
 /* 只線上請教過一次的那幾所：收成一行字，牆上每一個名字後面才都撐得起一段紀錄 */
 .co-also { margin: clamp(32px, 3.4vw, 56px) 0 0; font-size: var(--t-small); line-height: 1.9; color: var(--muted); max-width: 52em; }
 .co-also__h { color: var(--ink); }
-.co-also > span + span::before { content: "・"; }
-html:lang(en) .co-also > span + span::before { content: ", "; }
-.co-also__h + span::before { content: none !important; }
+/* 2026-12-11（複查第五批 4、5）：中文版的學校和年份是一個名字，中間不能斷行——390 寬原本把「（2021）」
+   丟到行首，也把「薩塞克斯／大學」拆開。所以中文每一個名字自己不換行，換行只發生在兩個名字之間。
+   分隔符號因此掛在前一個名字的後面：原本掛在後一個名字前面，和名字綁成一塊之後行首會出現「・」。
+   英文不跟著 nowrap：英文的換行機會來自空格，名字之間只有逗號就整列排成一行，寬度溢出畫面。
+   英文的逗號後面本來就帶一個空格（換行機會），缺的是標籤那個半形冒號後面的間距：once each:University。 */
+html:lang(zh) .co-also > span + span { white-space: nowrap; }
+.co-also__h ~ span:not(:last-child)::after { content: "・"; }
+html:lang(en) .co-also__h ~ span:not(:last-child)::after { content: ", "; }
+html:lang(en) .co-also__h { margin-right: .3em; }
 .co-wall__note { margin: clamp(32px, 3.4vw, 56px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
 .co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
 
@@ -1171,6 +1186,13 @@ html:lang(zh) .tc-card h3 { line-height: 1.45; }
 /* 2026-12-11 實驗安全與研究倫理（/safety/）。沿用 .facts、.section-head、.page-head；只有下面這些是這一頁自己的。
    白底與淺色底交替，沒有框線；開頭的照片照原比例。 */
 .sf-hero__grid { align-items: center; }
+/* 2026-12-11（複查第五批 #1）：中文大標是兩句「孩子碰的是什麼，／規矩是誰訂的」，每句 8、6 個字，要各佔一行。
+   1024–1340 文字欄只有 346–480px，原字級放不下 8 個字，會拆出單字一行。字級不超過欄寬的 1/8.4，
+   寬的螢幕仍是原本的 --t-h1。 */
+.sf-hero__grid > .page-head { container-type: inline-size; }
+html:lang(zh) .sf-hero h1 { font-size: min(var(--t-h1), 11.9cqi); }
+/* 英文同理：最長的一行「who sets the rules」約 6.9 個字級寬，字級不超過欄寬的 1/7.3，1024–1340 就是三行而不是四行。 */
+html:lang(en) .sf-hero h1 { font-size: min(var(--t-h1), 13.6cqi); }
 .sf-hero__shot { margin: 0; }
 .sf-hero__shot > div { aspect-ratio: var(--ar); border-radius: var(--r-lg, 16px); overflow: clip; background: var(--surface); }
 .sf-hero__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
