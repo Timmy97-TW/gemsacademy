@@ -1084,10 +1084,11 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
 .footer__col--contact li { overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------------ the portfolio: 點・線・面 (#portfolio)
-   One stage of photographs (js/growth.js): one dated photograph, then the row of one study's five dates with
-   the line drawn under it, then the year's twenty in date order, the line threaded through its five. The
-   section is pinned while it plays (.is-live, set before paint where motion is welcome); otherwise each step
-   stands with a still of its own (.gr__still). Every frame is its photograph's own shape. */
+   One stage of photographs (js/growth.js): one dated photograph, then one study's five dates on a line, then
+   the year on a regular grid: two lead photographs over four cells each, the rest one cell, the study's five
+   each keeping its point in a corner. Only the leads carry words. The section is pinned while it plays
+   (.is-live, set before paint where motion is welcome); otherwise each step stands with a still of its own
+   (.gr__still). The dot and the line show a photograph's own shape; the grid cuts it to its cells. */
 main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: block; }
 .growth .gr__pin { box-sizing: border-box; padding: var(--padt) 0 calc(var(--padb) + var(--bar)); }
 .growth .gr__head { margin-bottom: 0; }
@@ -1103,18 +1104,21 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 /* the stills */
 .gr__still { margin-top: var(--s-5); }
 .gr__f { margin: 0; }
-.gr__f > img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: var(--r-md); background: var(--surface); }
+.gr__f > img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: var(--r-md); background: var(--surface); color: transparent; }
 .gr__f > figcaption { display: flex; gap: var(--s-2); align-items: baseline; margin-top: var(--s-2); font-size: 13px; line-height: 1.4; }
 .gr__f .gr__date { color: var(--muted); font-size: 12px; }
 .gr__still--dot > .gr__f { width: min(100%, 360px); }
 .gr__still--line { display: flex; gap: var(--s-3); align-items: start; }
 .gr__still--line > .gr__f { flex: var(--ar) 1 0; min-width: 0; }
 .gr__still--line > .gr__f > figcaption { display: grid; gap: 0; }
-.gr__still--plane { display: flex; flex-wrap: wrap; gap: 6px; }
-.gr__still--plane > .gr__f { flex: var(--ar) 1 calc(var(--ar) * 120px); position: relative; }
-.gr__still--plane > .gr__f > figcaption { position: absolute; left: 6px; bottom: 6px; margin: 0; padding: 3px 6px; border-radius: 4px; background: rgb(255 255 255 / .9); }
-.gr__still--plane > .gr__f .gr__stop { display: none; }
-.gr__still--plane > i { flex: 10 1 0; }
+.gr__still--plane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; aspect-ratio: 4 / 3; }
+.gr__still--plane > .gr__f { grid-area: var(--at); position: relative; min-height: 0; }
+.gr__still--plane > .gr__f > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.gr__still--plane > .gr__f > figcaption, .gr__chip { position: absolute; left: 10px; bottom: 10px; right: auto; display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 4px 8px; border-radius: 5px; background: rgb(255 255 255 / .92); color: var(--ink); font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { color: var(--ink); font-size: 12px; }
+/* the point a photograph of the study keeps on the wall (the stage draws it in its SVG) */
+.gr__still--plane > .gr__f.is-stop::after, .gr__key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.gr__still--plane > .gr__f.is-stop::after { position: absolute; left: 11px; top: 11px; box-shadow: 0 0 0 2.5px #fff; }
 .growth:not(.is-live) .gr__stage { display: none; }
 .growth:not(.is-live) .gr__step { padding-top: var(--s-8); }
 .growth:not(.is-live) .gr__go { margin-top: var(--s-8); }
@@ -1123,7 +1127,14 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
   .growth:not(.is-live) .gr__step > :is(h3, .gr__more) { grid-column: 1 / span 4; }
   .growth:not(.is-live) .gr__step > .gr__still { grid-column: 6 / -1; grid-row: 1 / span 2; margin: 0; }
 }
-@media (max-width: 639px) { .gr__still--plane > .gr__f { flex-basis: calc(var(--ar) * 84px); } }
+@media (max-width: 639px) {
+  .gr__still--plane { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 5px; aspect-ratio: 4 / 5; }
+  .gr__still--plane > .gr__f { grid-area: var(--atm); }
+  .gr__still--plane > .gr__f.is-wide { display: none; }
+  .gr__still--plane > .gr__f > figcaption, .gr__chip { left: 6px; bottom: 6px; gap: 6px; padding: 3px 6px; font-size: 11px; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; }
+  .gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { font-size: 11px; }
+  .gr__still--plane > .gr__f.is-stop::after { left: 7px; top: 7px; }
+}
 
 /* ---- live: the pinned stage */
 .growth.is-live .gr__still { display: none; }
@@ -1150,17 +1161,18 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 .gr__legend { position: absolute; left: 0; top: 0; right: 0; display: grid; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .gr__legend-row { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin: 0; opacity: 0; transition: opacity .4s var(--ease); }
 .gr__legend-row > span:first-child { color: var(--ink); }
+.gr__key { display: inline-flex; align-items: center; gap: 6px; }
+.gr__key::before { width: 8px; height: 8px; }
 .growth:not([data-step]) .gr__legend-row[data-for="0"], .growth[data-step="0"] .gr__legend-row[data-for="0"],
 .growth[data-step="1"] .gr__legend-row[data-for="1"], .growth[data-step="2"] .gr__legend-row[data-for="2"] { opacity: 1; }
-.gr__tile { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; opacity: 0; overflow: hidden; border-radius: calc(var(--r-md) * var(--k, 1)); background: var(--surface); }
+.gr__tile { position: absolute; left: 0; top: 0; margin: 0; opacity: 0; overflow: hidden; border-radius: var(--r-md); background: var(--surface); }
 .gr__stage.is-moving .gr__tile { will-change: transform, opacity; }
-.gr__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* on the wall: the study's five carry a ring in the accent; every photograph wide enough carries its date */
-.gr__tile.is-stop::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 calc(3px * var(--k, 1)) var(--accent); opacity: var(--ring, 0); pointer-events: none; }
-.gr__chip { position: absolute; left: calc(6px * var(--k, 1)); bottom: calc(6px * var(--k, 1)); padding: 3px 6px; border-radius: 4px; background: rgb(255 255 255 / .9); color: var(--ink); font-size: 11px; line-height: 1.3; transform-origin: 0 100%; transform: scale(var(--k, 1)); opacity: var(--chip, 0); pointer-events: none; }
+/* color: a photograph still on its way never shows its alt text in the cell (QA 2026-12-10, item 4) */
+.gr__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+/* on the wall: only a lead photograph carries words */
+.gr__chip { opacity: var(--chip, 0); pointer-events: none; }
 .gr__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
 .gr__thread polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.gr__halo { stroke: #fff; stroke-width: 6; }
 .gr__line { stroke: var(--accent); stroke-width: 2; }
 .gr__thread circle { fill: var(--accent); stroke: #fff; stroke-width: 2.5; }
 .gr__label { position: absolute; left: 0; top: 0; z-index: 2; display: flex; gap: 6px; align-items: baseline; margin: 0; font-size: 14px; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; }
@@ -1174,6 +1186,10 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
   .growth.is-live .gr__steps { gap: var(--s-4); }
   .growth.is-live .gr__more .gr__note { display: none; }
   .growth.is-live .gr__mark { font-size: 34px; }
+}
+/* a very short window: the section's own sentence goes too, so the open step never meets the link under it */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .growth.is-live .gr__head p { display: none; }
 }
 /* a tablet and a phone: the words over the stage; the three marks in a row, the open step's words under them */
 @media (max-width: 1023px) {
@@ -1202,5 +1218,4 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
   .growth.is-live .gr__head p { display: none; }
   .growth.is-live .gr__head h2 { font-size: 28px; }
   .growth.is-live .gr__more .gr__note { display: none; }
-  .gr__chip { padding: 2px 4px; font-size: 10px; }
 }
