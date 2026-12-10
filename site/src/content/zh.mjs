@@ -1,5 +1,10 @@
 // 繁體中文文案。「|」是詞組邊界（標題只在詞組之間換行），「\n」是強制換行。
 // 語氣：老師寫給家長的信。只寫學生做了什麼、何時做的；不用驚嘆號，不用「菁英、名師、保證」。
+import programs from './pages/programs.mjs';
+
+// the menu's four columns under 培訓課程 are the four groups of the programs page
+const cols = programs.zh.groups.map(g => ({ id: g.hash ? '' : g.href, href: g.href, hash: g.hash, title: g.title, line: g.line, items: g.items.map(i => ({ label: i.label, grades: i.grades })) }));
+
 export default {
   cta: '預約諮詢',
   meta: {
@@ -8,14 +13,18 @@ export default {
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單',
-    // the owner's menu (2026-12-08), in this order; the seventh, Contact us, is the filled button beside it
-    contact: '聯絡我們', courses: '課程與考試', home: '首頁',
+    // the owner's menu (2026-12-10): 關於 opens two pages; 培訓課程 opens the four groups of the flyer.
+    // The seventh, Contact us, is the filled button beside it.
+    contact: '聯絡我們', courses: '升學考試與學科', home: '首頁',
     items: [
-      { href: 'about', label: '關於' },
-      { href: 'news', label: '最新消息' },
-      { href: 'clubs', label: '學科競賽' },
+      { href: 'about', label: '關於', cols: [
+        { id: 'about', href: 'about', title: 'GEMS', line: '我們相信什麼，和創辦人。' },
+        { id: 'team', href: 'about/team', title: '研究團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
+      ] },
+      { href: 'programs', label: '培訓課程', cols },
       { href: 'igem', label: 'iGEM' },
       { href: 'research', label: '研究' },
+      { href: 'news', label: '最新消息' },
       { href: 'blog', label: '部落格' },
     ],
   },
@@ -32,34 +41,34 @@ export default {
     strip: [
       { slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
       { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
-      { slug: 'mentor-sample', alt: '老師與學生頭靠在一起看手上的樣本' },
+      { slug: 'lightplate-glow', alt: '培養箱裡的光照盤，一排試管發著綠光與紅光' },
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
       { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗' },
       { slug: 'field-line-walk', alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭' },
       { slug: 'bench-rig-laptop', alt: '木桌上學生自製的反應器與線路，筆電螢幕顯示量測數據' },
-      { slug: 'mentor-watch-cabinet', alt: '老師站在學生身後，看著學生在生物安全櫃裡操作' },
+      { slug: 'reactor-incubator', alt: '培養箱裡接滿線路的生物反應器原型，上面放著蠕動幫浦' },
       { slug: 'bench-tubes', alt: '實驗桌上的小離心機、一排貼著手寫標籤的離心管與微量吸管' },
-      { slug: 'lab-stretch', alt: '一位學生趴在實驗桌邊伸展，另一位在後面繼續操作' },
+      { slug: 'plates-colonies', alt: '黑色桌面上兩片長滿菌落的培養盤，蓋子上有手寫的標記' },
       { slug: 'plant-stakes', alt: '兩隻手為開花的盆栽綁上支架' },
       { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
     ],
   },
   programmes: {
-    h2: 'GEMS 的|五個方向',
-    p: '研究是重心；學科與考試，我們也一起顧。細節依孩子的年級，在諮詢時談。',
+    h2: 'GEMS 的|四類課程',
+    p: '研究是重心；實驗、學科競賽與升學考試，我們也一起顧。',
+    link: '看全部課程與適合年級',
     rows: [
-      { key: 'research', name: '研究專案', line: '從自己的問題，做到一張海報、一場報告。', photo: 'whiteboard-system', alt: '兩位學生在白板上畫滿系統設計' },
-      { key: 'lab', name: '實驗與研究課程', line: '進實驗室，先把方法學紮實。', photo: 'cabinet-over-shoulder', alt: '從學生肩後看進生物安全櫃：戴手套的手用鑷子處理培養盤' },
-      { key: 'clubs', name: 'GEMS Clubs 國際學科競賽', line: '給想在單一學科走深、參加國際競賽的學生。', photo: 'poster-practice', alt: '一位學生對同學練習講解海報' },
-      { key: 'tests', name: '標準化測驗', line: 'SAT、TOEFL 等申請需要的考試。', photo: 'classroom-lecture', alt: '大教室上課中，學生坐在木桌前' },
-      { key: 'subjects', name: '學校學科', line: 'AP、IB、IGCSE 課內內容，連到真實情境。', photo: 'bench-live-data', alt: '實驗桌上學生自製的反應器，筆電螢幕顯示即時數據曲線' },
+      { key: 'research', name: '研究與專題', line: 'iGEM、Innovation Project、研究方法、Data Science，到期刊發表。', photo: 'whiteboard-system', alt: '白板上畫滿系統設計與研究流程' },
+      { key: 'lab', name: '實驗課程', line: '進自己的生物實驗室，先把方法學紮實。', photo: 'cabinet-over-shoulder', alt: '從學生肩後看進生物安全櫃：戴手套的手用鑷子處理培養盤' },
+      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：生物、化學、物理、數學、人文、經濟，在一科裡走深。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫' },
+      { key: 'tests', name: '升學考試與學科', line: 'AP／IB／IGCSE、SAT、TOEFL、IELTS、SSAT，和學校的課內。', photo: 'classroom-lecture', alt: '教室裡上課的學生背影，木桌與窗邊的植物' },
     ],
   },
   lab: {
     h2: '內湖，|自己的|生物實驗室',
     p: '不同學校的學生穿上實驗衣，一起操作、一起記錄，老師在旁邊帶。',
     photos: [
-      { slug: 'mentor-photometer', alt: '學生把樣本推進自製光度計的管線，老師坐在旁邊看' },
+      { slug: 'cabinet-pipette-back', alt: '從身後看一位學生在生物安全櫃裡用微量吸管加樣' },
       { slug: 'notebook-bluelight', alt: '學生低頭在藍光箱前標記樣本，前景是一本寫滿的實驗記錄本' },
       { slug: 'tubing-hands', alt: '戴手套的雙手在量筒上方接管線' },
     ],
@@ -81,9 +90,9 @@ export default {
     awards: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
     verify: '在 iGEM 官方網站查證',
     photos: [
-      { slug: 'jam-winners-screen', alt: 'Grand Jamboree 的大螢幕寫著高中組 Best Integrated Human Practices 得主 GEMS-Taiwan，團隊在台上' },
+      { slug: 'reactor-booth', alt: 'Grand Jamboree 攤位上，學生做的生物反應器發著綠光' },
       { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
-      { slug: 'jam-stage-award', alt: '學生站在 Grand Jamboree 的舞台上，高舉獎盃' },
+      { slug: 'jam-audience-blue', alt: 'Grand Jamboree 的觀眾席，穿隊服的學生背對鏡頭看著舞台' },
     ],
   },
   portfolio: {
@@ -92,7 +101,7 @@ export default {
     p: '我們記錄每位學生的成長，把成果從點連成線，再鋪成面。',
     steps: [
       { mark: '點', h3: '一次實驗', p: '一次實驗、一頁筆記，當天就記下來。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格實驗記錄本上繼續寫' },
-      { mark: '線', h3: '一項研究', p: '幾次結果接起來，成為一張講得清楚的研究海報。', photo: 'poster-professor-2', alt: '一位學生在研討會上向教授講解研究海報' },
+      { mark: '線', h3: '一項研究', p: '幾次結果接起來，成為一張講得清楚的研究海報。', photo: 'poster-professor-2', alt: '一位教授站在學生的研究海報前，靠近細看' },
       { mark: '面', h3: '一整年的成果', p: '一年的實驗、報告與競賽匯集起來，成為專屬於孩子的真實 portfolio。', photo: 'portfolio-plane', wall: true, alt: '九張照片鋪成一面：田裡的農民與學生、櫃前的兩個背影、自製硬體、寫滿的記錄本、培養盤裡的幼苗、老師在身後看、白板、巴黎的觀眾席與論壇' },
     ],
   },
@@ -110,7 +119,7 @@ export default {
     h2: '諮詢|怎麼進行',
     p: '三個步驟。先讓我們認識孩子，聯絡您時才能直接談重點。',
     steps: ['填表單，拿到預約編號。', '我們依年級與方向準備，再約時間。', '一起談孩子的狀況，再決定要不要開始。'],
-    formTitle: '先從三個問題開始',
+    formTitle: '先從兩個問題開始',
     next: '繼續填寫',
     note: '約三分鐘。答案會自動保留在這台裝置上。',
     photo: 'window-monstera',
@@ -138,7 +147,7 @@ export default {
       kicker: 'GEMS Academy・2021–2026',
       h1: 'iGEM 的六年，|六個題目',
       lead: '每一年，學生組一支隊伍，|挑一個自己在意的問題做一整年：|讀文獻、設計、進實驗室、|走出去問人，最後上台報告。',
-      alt: 'Grand Jamboree 的觀眾席裡，穿隊服的團隊站起來高舉雙手，背對鏡頭',
+      alt: 'Grand Jamboree 的觀眾席裡，穿隊服的學生站起來高舉雙手，背對鏡頭',
       record: { date: '2026.11', label: 'Grand Jamboree・巴黎・高中組三個獎項' },
     },
     what: {
@@ -174,9 +183,9 @@ export default {
       list: [['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
       date: '2026.11',
       photos: [
-        { slug: 'jam-winners-screen', alt: 'Grand Jamboree 的大螢幕寫著高中組 Best Integrated Human Practices 得主 GEMS-Taiwan，團隊在台上' },
+        { slug: 'reactor-booth', alt: 'Grand Jamboree 攤位上，學生做的生物反應器發著綠光' },
         { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
-        { slug: 'jam-stage-award', alt: '學生站在 Grand Jamboree 的舞台上，高舉獎盃' },
+        { slug: 'jam-audience-blue', alt: 'Grand Jamboree 的觀眾席，穿隊服的學生背對鏡頭看著舞台' },
       ],
     },
     years: {
@@ -229,7 +238,7 @@ export default {
         { n: '01', h3: '選題與讀文獻', p: '從學生自己在意的事情開始，查到能講清楚問題為止。', photo: 'whiteboard-system', alt: '兩位學生在白板上畫滿系統設計' },
         { n: '02', h3: '設計與實驗', p: '在自己的實驗室裡做，做不出來就改設計，再做一次。', photo: 'plantlets-hand', alt: '手上拿著培養皿裡的幼苗' },
         { n: '03', h3: '走出去問人', p: '拜訪農民、研究者與政府機構，把聽到的話帶回設計裡。', photo: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
-        { n: '04', h3: '上台報告', p: '把一整年寫成 wiki，再到 Grand Jamboree 向各國隊伍報告。', photo: 'jam-stage-walk', alt: '團隊在 Grand Jamboree 的頒獎台上，拿著獎座走下台' },
+        { n: '04', h3: '上台報告', p: '把一整年寫成 wiki，再到 Grand Jamboree 向各國隊伍報告。', photo: 'jam-stage-talk', alt: '團隊站在 Grand Jamboree 的舞台上報告，身後的螢幕是他們的生物反應器' },
       ],
     },
     close: {
@@ -252,7 +261,7 @@ export default {
       kicker: 'GEMS Academy・G5–G12',
       h1: 'AP、IB、IGCSE，|和申請要用的測驗',
       lead: '研究是重心。|但學校的成績，|和申請路上要過的關，|沒有一樣能擱在旁邊。',
-      alt: '大教室上課中，學生坐在木桌前',
+      alt: '教室裡上課的學生背影，木桌與窗邊的植物',
     },
     why: {
       h2: '為什麼|放在同一個地方',
@@ -271,7 +280,7 @@ export default {
     tests: {
       h2: '標準化測驗',
       p: 'SAT、TOEFL 等申請要用的測驗。該練的題目要練，該背的字要背；這一段沒有捷徑，我們陪著走完。',
-      alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
+      alt: '空的教室：木桌、白板，和看得見實驗室的窗',
       facts: [
         { k: '為的是申請', v: '考試是手段，要去的地方是那一份申請。' },
         { k: '照時程排', v: '哪一項先考、哪一項可以晚一點，照申請的時間排。' },
@@ -299,12 +308,12 @@ export default {
       h1: 'GEMS Clubs，|給想在一科|走到最深的孩子',
       foot: 'G5–G12・台北內湖・深耕教育近十年',
       lead: '有些孩子對一個學科特別著迷。|GEMS Clubs 是為他們開的：|在一個學科裡往深處走，|再到國際的場合上比一次。',
-      alt: '一位學生對同學練習講解海報',
+      alt: '三位學生的背影面對牆上的大螢幕練習作答，老師在一旁',
     },
     what: {
       h2: '一個學科，|一小群人',
       p: '不是把課再上一遍，是挑一個學科往課本後面走：讀原文、做難的題目、彼此講解，講到講得清楚為止。',
-      alt: '三位學生的背影在生物安全櫃前：一人操作、一人拿培養盤、一人寫記錄',
+      alt: '兩位學生的背影湊在一起，一人看筆電上的程式',
       facts: [
         { k: '走深', v: '不樣樣都碰。先挑一個學科，走到連自己都意外的深度。' },
         { k: '有人一起', v: '同一科著迷的孩子湊在一起，進度是互相逼出來的。' },
@@ -316,9 +325,9 @@ export default {
       p: '每個學科不一樣，往深處走的順序倒是差不多。',
       chapters: [
         { n: '01', h3: '先把底補平', p: '課內該會的先不留洞。洞留著，後面走不遠。', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫' },
-        { n: '02', h3: '往課本後面走', p: '讀原文、做難的題目；碰到不會的就停下來，查到清楚為止。', photo: 'coding-bigscreen', alt: '一位學生在大螢幕前的木桌上寫程式' },
-        { n: '03', h3: '講給別人聽', p: '自己會，跟講得清楚，是兩件事。講一次，馬上知道哪裡還是空的。', photo: 'present-to-mentors', alt: '兩位學生向指導老師簡報，螢幕上是他們畫的系統圖' },
-        { n: '04', h3: '上場', p: '到場上比一次。比完回來，把學到的寫進自己的檔案。', photo: 'forum-audience', alt: 'GEMS 教室裡坐滿聽眾的公開論壇' },
+        { n: '02', h3: '往課本後面走', p: '讀原文、做難的題目；碰到不會的就停下來，查到清楚為止。', photo: 'study-alone', alt: '一位學生的背影，獨自坐在教室裡，面前是寫滿的白板' },
+        { n: '03', h3: '講給別人聽', p: '自己會，跟講得清楚，是兩件事。講一次，馬上知道哪裡還是空的。', photo: 'poster-backs', alt: '三位學生的背影站在海報前，一人指著圖表講解' },
+        { n: '04', h3: '上場', p: '到場上比一次。比完回來，把學到的寫進自己的檔案。', photo: 'forum-hall', alt: '講廳裡聽眾的背影，台上的學生正在報告' },
       ],
     },
     quiet: {
@@ -391,6 +400,7 @@ export default {
     h1: '預約諮詢',
     intro: '三個步驟，約三分鐘。先讓我們認識孩子，聯絡您時才能直接談重點。',
     after: { title: '送出之後', steps: ['您會拿到一組預約編號。', '我們依年級與方向準備，再約時間。', '一起談孩子的狀況，再決定要不要開始。'] },
+    reach: { title: '直接聯絡', line: '官方 LINE ID', phone: '電話諮詢', address: 'GEMS 地址' },
     privacyLine: '資料只用來回覆這次諮詢與安排說明。',
     privacyLink: '個資告知全文',
     progress: '步驟 {n} / 3',
@@ -406,16 +416,22 @@ export default {
       { title: '聯絡方式', next: '送出預約' },
     ],
     role: { label: '填表的是', options: [['parent', '家長'], ['student', '學生本人'], ['other', '其他']], error: '請選填表的人是誰。' },
-    grade: { label: '孩子現在的年級', labelStudent: '你現在的年級', error: '請選現在的年級（G5 到 G12）。' },
-    school: { label: '就讀的學校類型', hint: '選最接近的一種。', error: '請選一種學校類型。',
-      options: [['international', '國際學校'], ['bilingual', '雙語學校／雙語部'], ['local', '本地學校'], ['overseas', '海外就學'], ['homeschool', '自學']] },
+    grade: { label: '孩子現在的年級', labelStudent: '你現在的年級', error: '請選現在的年級（G4 到 G12）。' },
+    // 業主 2026-12-10：學校改成選擇題，同仁就不用再問。前十所是業主列的；其餘是台北、新北、新竹常見的
+    // 國際與雙語學校，由我們補上，業主可以增刪。代碼會寫進試算表（ops/apps-script/Code.gs 的 L.school 要同步）。
+    school: { label: '就讀的學校', hint: '選一所；找不到就選「其他」自己填。', error: '請選一所學校，或選「其他」。',
+      groups: [
+        { label: '台北・新北', options: [['tas', 'TAS 台北美國學校'], ['tes', 'TES 台北歐洲學校'], ['kcis-xiugang', 'KCIS 康橋・秀岡'], ['kcis-linkou', 'KCIS 康橋・林口'], ['kcis-qingshan', 'KCIS 康橋・青山'], ['aaia', 'AAIA 亞美'], ['dis', 'DIS 道明'], ['fhjh', 'FHJH 復興'], ['wego', 'WEGO 薇閣'], ['tsaihsing', '再興'], ['chingshin', '靜心'], ['lihjen', '立人'], ['kss', '奎山 KSS'], ['gca', 'GCA 恩慈'], ['morrison', 'Morrison 馬禮遜'], ['nanshan', '南山']] },
+        { label: '新竹', options: [['kcis-hsinchu', 'KCIS 康橋・新竹'], ['ibsh', 'IBSH 竹科實中雙語部'], ['nehs', 'NEHS 竹科實中'], ['pas', 'PAS 亞太美國學校'], ['his', 'HIS 新竹國際學校'], ['hcas', 'HCAS 新竹縣美國學校']] },
+        { label: '其他', options: [['public', '公立國中／高中'], ['overseas', '海外就學（線上上課）'], ['homeschool', '自學'], ['other', '其他（自己填）']] },
+      ] },
+    schoolOther: { label: '學校名稱', hint: '寫學校的全名或常用簡稱。', error: '請填學校名稱。' },
     curriculum: { label: '學校的課程體系', hint: '不確定可以略過。',
       options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE／A-Level'], ['tw108', '108 課綱'], ['other', '其他／不確定']] },
-    schoolName: { label: '學校名稱', hint: '選填。' },
     interests: { label: '想了解哪些方向', hint: '可複選；不確定就選「請給建議」。', error: '請至少選一個，或選「請給建議」。',
-      options: [['research', '研究專案'], ['lab', '實驗與研究課程'], ['competition', 'GEMS Clubs 國際學科競賽'], ['tests', '標準化測驗'], ['subjects', '學校學科'], ['advise', '還不確定，請給建議']] },
+      options: [['research', '研究與專題（含 iGEM）'], ['lab', '實驗課程'], ['competition', '學科競賽 GEMS Clubs'], ['tests', '升學考試'], ['subjects', '學校學科與英文'], ['advise', '還不確定，請給建議']] },
     competition: { label: '想專攻的學科', hint: '可複選。', options: [['biology', '生物'], ['chemistry', '化學'], ['physics', '物理'], ['math', '數學'], ['humanities', '人文'], ['economics', '經濟']] },
-    tests: { label: '準備哪一項考試', hint: '可複選。', options: [['sat', 'SAT'], ['psat', 'PSAT'], ['toefl', 'TOEFL'], ['ielts', 'IELTS'], ['ssat', 'SSAT'], ['isee', 'ISEE']] },
+    tests: { label: '準備哪一項考試', hint: '可複選。', options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE／A-Level'], ['sat', 'SAT'], ['psat', 'PSAT'], ['toefl', 'TOEFL'], ['ielts', 'IELTS'], ['ssat', 'SSAT'], ['isee', 'ISEE']] },
     subjects: { label: '想加強的科目', hint: '可複選。', options: [['math', '數學'], ['science', '自然'], ['social', '社會'], ['english', '英文閱讀與寫作']] },
     topic: { label: '有沒有想研究的主題', hint: '一句話就好，還沒有也沒關係。' },
     start: { label: '希望什麼時候開始', hint: '大概的時間就好。', error: '請選一個大概的時間。',
@@ -425,7 +441,7 @@ export default {
     studentName: { label: '學生姓名或暱稱', hint: '怎麼稱呼孩子都可以；不留也沒關係。' },
     phone: { label: '手機', hint: '09 開頭 10 碼，或加國碼。', error: '請填 09 開頭 10 碼，或加國碼。' },
     email: { label: 'Email', hint: '只用來回覆這次諮詢。', error: '請填完整的 Email（要有 @）。' },
-    channel: { label: '希望我們怎麼聯絡您', hint: '另一項可以不填；留了，聯絡不上時我們還有第二個辦法。', hintLine: 'LINE 要由您先開啟對話：送出後，按確認畫面上的 LINE 按鈕。手機留作備用。', error: '請選一種聯絡方式。', options: [['line', 'LINE'], ['phone', '電話'], ['email', 'Email']] },
+    channel: { label: '希望我們怎麼聯絡您', hint: '另一項可以不填；留了，聯絡不上時我們還有第二個辦法。', hintLine: '選 LINE 的話：送出後，請按確認畫面上的按鈕加我們好友，把預約編號傳過來。手機留作備用。', error: '請選一種聯絡方式。', options: [['line', 'LINE'], ['phone', '電話'], ['email', 'Email']] },
     times: { label: '方便接電話的時段', hint: '可複選。', options: [['weekday-day', '平日白天'], ['weekday-eve', '平日晚上'], ['weekend', '週末']] },
     consent: { label: '我已閱讀並同意個資告知，同意 GEMS Academy 為回覆這次諮詢而聯絡我。', labelStudent: '家長已讀過個資告知，並同意 GEMS Academy 為回覆這次諮詢與家長聯絡。', hint: '請先讀個資告知，再勾選。', error: '請先勾選同意，才能聯絡您。' },
     marketing: { label: '願意收到 GEMS 的活動與課程消息（選填）。' },
@@ -443,10 +459,10 @@ export default {
       nextDays: '我們會在 {n} 個工作天內，用您選的方式與您聯絡，再一起約諮詢的時間；聯絡時會先報出這組編號，讓您確認是我們。建議先截圖留著。',
       keep: '用 LINE 傳給自己留存', keepText: 'GEMS Academy 諮詢預約編號：{ref}（{summary}）',
       another: '再為另一個孩子預約',
-      line: '想快一點，請用 LINE 把編號傳給我們。',
-      lineChosen: '您選了 LINE：請按下面的按鈕把編號傳給我們。對話開啟後，我們就在 LINE 回覆您。',
+      line: '想快一點，請加我們的 LINE（ID：{id}），把編號傳過來。',
+      lineChosen: '您選了 LINE：請按下面的按鈕加我們好友（ID：{id}），把編號傳過來，我們就在 LINE 回覆您。',
       nextLine: '如果沒有收到您的 LINE 訊息，我們會改打您留的手機；聯絡時會先報出這組編號，讓您確認是我們。',
-      lineBtn: '用 LINE 傳送編號',
+      lineBtn: '加 LINE 好友',
       lineText: '您好，我已送出 GEMS Academy 諮詢表單。預約編號：{ref}（{summary}）',
       heard: { label: '您是怎麼知道 GEMS 的', hint: '選填，點一下就好。', thanks: '謝謝，已記下。',
         options: [['friend', '親友介紹'], ['school', '學校或老師'], ['search', '網路搜尋'], ['social', '社群媒體'], ['event', '活動或論壇'], ['other', '其他']] },

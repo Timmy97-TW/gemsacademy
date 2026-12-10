@@ -13,6 +13,7 @@ const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
 let bytes = 0;
 for (const [slug, m] of Object.entries(manifest)) {
   const src = path.join(dir, `${slug}-${m.widths[0]}.webp`);
+  if (!fs.existsSync(src)) continue; // a clone holds only the photographs the pages use (dist/img); the others keep the preview they have
   const buf = await sharp(src).resize({ width: 20 }).blur(1.2).webp({ quality: 35, effort: 6 }).toBuffer();
   m.lqip = `data:image/webp;base64,${buf.toString('base64')}`;
   bytes += m.lqip.length;

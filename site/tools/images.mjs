@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const list = JSON.parse(await fs.readFile(path.join(root, 'tools/photos.json'), 'utf8'));
 const out = path.join(root, 'src/img');
+// photos.json was written on one machine (/Users/timmy/Documents/GEMS Website/Photos/…). On another, set GEMS_PHOTOS to
+// the folder that holds GoodPics and the photo pool, or the default below is tried; a relative src is under site/.
+import fssync from 'node:fs';
+import os from 'node:os';
+const HOME_PHOTOS = (process.env.GEMS_PHOTOS || path.join(os.homedir(), 'Documents/01 iGEM & GEMS/GEMS')) + '/';
+function at(src) { if (!path.isAbsolute(src)) return path.join(root, src); return fssync.existsSync(src) ? src : src.replace('/Users/timmy/Documents/GEMS Website/Photos/', HOME_PHOTOS); }
 await fs.mkdir(out, { recursive: true });
 const WIDTHS = [480, 800, 1200, 1600, 2000];
 const only = process.argv.slice(2);
@@ -37,7 +43,7 @@ async function softened(src, boxes, crop) {
 }
 for (const [slug, { src, desc, soften, crop, max }] of Object.entries(list)) {
   if (only.length && !only.includes(slug)) continue;
-  const base = await softened(src, soften, crop);
+  const base = await softened(at(src), soften, crop);
   const meta = await base.clone().toBuffer({ resolveWithObject: true }).then(r => r.info);
   // "max": the widest file published (a page of handwriting is shown, not handed over to be read)
   const widths = WIDTHS.filter(w => w <= meta.width && (!max || w <= max));

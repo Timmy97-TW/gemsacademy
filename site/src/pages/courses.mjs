@@ -80,8 +80,8 @@ function tests(ctx) {
           </dl>
           <p class="tests__note">${ph(t.note)}</p>
         </div>
-        <figure class="span-7 start-6 tests__shot" style="--ar:${ratio(ctx, 'notebook-page').ar}">
-          ${img(ctx, 'notebook-page', { alt: t.alt, sizes: HALF })}
+        <figure class="span-7 start-6 tests__shot" style="--ar:${ratio(ctx, 'classroom-empty').ar}">
+          ${img(ctx, 'classroom-empty', { alt: t.alt, sizes: HALF })}
         </figure>
       </div>
     </div>

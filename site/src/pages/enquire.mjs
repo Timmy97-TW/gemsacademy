@@ -2,7 +2,7 @@
 // to route a lead arrives structured (see ops/apps-script). Works from the keyboard and a screen
 // reader; nothing is sent until the visitor presses the last button, and a success message is only
 // ever shown after the endpoint has answered.
-import { esc, ph, arrow } from '../lib/h.mjs';
+import { esc, ph, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import fs from 'node:fs';
 
@@ -32,15 +32,27 @@ function text(f, name, def, { type = 'text', required = false, optional = false,
           </div>`;
 }
 
+// The school question: one choice among named schools, set in groups by where they are, with "other" last
+// (it opens a line to type the name). One fieldset, one radio group: the wizard reads it like any chips field.
+function schools(f, def) {
+  const id = 'f-school';
+  return `<fieldset class="chips chips--groups" id="${id}" data-field="school" data-kind="radio" data-required role="radiogroup" aria-describedby="${id}-line">
+            <legend>${esc(def.label)}${req(f)}</legend>
+            ${def.groups.map(g => `<div class="chips__group"><p class="chips__sub">${esc(g.label)}</p>
+              <div class="chips__row">${g.options.map(([v, l]) => `<label class="chip"><input type="radio" name="school" value="${v}"><span>${esc(l)}</span></label>`).join('')}</div></div>`).join('\n            ')}
+            <p class="field__line" id="${id}-line" data-hint="${esc(def.hint || '')}" data-error="${esc(def.error || '')}">${esc(def.hint || '')}</p>
+          </fieldset>`;
+}
+
 export function render(ctx) {
   const { t, config, lang } = ctx; const f = t.form; const c = config.contact;
-  const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
+  const grades = { ...f.grade, options: [4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
   const i18n = {
     progress: f.progress, fix: f.fix, consent: f.consent.label, consentStudent: f.consent.labelStudent, keepText: f.done.keepText, required: f.required, optional: f.optional, clear: f.clear, clearConfirm: f.clearConfirm, sending: f.sending, failed: f.failed, notConnected: f.notConnected, preview: f.preview,
-    copied: f.done.copied, copy: f.done.copy, lineText: f.done.lineText, lineChosen: f.done.lineChosen, nextLine: f.done.nextLine, heardThanks: f.done.heard.thanks,
+    copied: f.done.copied, copy: f.done.copy, lineText: f.done.lineText, lineChosen: f.done.lineChosen.replace('{id}', c.lineId || ''), nextLine: f.done.nextLine, heardThanks: f.done.heard.thanks,
     gradeLabel: f.grade.label, gradeLabelStudent: f.grade.labelStudent, parentLabel: f.parentName.label, parentLabelOther: f.parentName.labelOther,
     summary: f.summary, steps: f.steps.map(s => s.title),
-    labels: Object.fromEntries(['school', 'interests', 'start', 'channel'].map(k => [k, Object.fromEntries(f[k].options)])),
+    labels: { school: Object.fromEntries(f.school.groups.flatMap(g => g.options)), ...Object.fromEntries(['interests', 'start', 'channel'].map(k => [k, Object.fromEntries(f[k].options)])) },
   };
   const done = f.done;
   // LINE is offered only when the academy has an Official Account to open: it cannot message a parent first,
@@ -62,6 +74,14 @@ export function render(ctx) {
             </ol>
           </div>
           <p class="t-small muted">${esc(f.privacyLine)} <a href="${ctx.href('privacy')}">${esc(f.privacyLink)}</a></p>
+          ${(c.phone || c.lineId || c.address) ? `<div class="enq__reach">
+            <h2 class="t-label muted">${esc(f.reach.title)}</h2>
+            <dl class="reach">
+              ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
+              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+              ${c.address?.[lang.code] ? `<div><dt>${esc(f.reach.address)}</dt><dd>${c.mapUrl ? `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${esc(c.address[lang.code])}</a>` : esc(c.address[lang.code])}</dd></div>` : ''}
+            </dl>
+          </div>` : ''}
         </div>
 
         <div class="span-6 start-7 enq__main">
@@ -79,7 +99,8 @@ export function render(ctx) {
               <h2 id="s1-h" tabindex="-1">${esc(f.steps[0].title)}</h2>
               ${chips(f, 'role', f.role, { required: true })}
               ${chips(f, 'grade', grades, { required: true })}
-              ${chips(f, 'school', f.school, { required: true })}
+              ${schools(f, f.school)}
+              ${text(f, 'school_other', f.schoolOther, { required: true, hidden: true, cls: 'is-follow', maxlength: 80, autocomplete: 'organization' })}
               ${chips(f, 'curriculum', f.curriculum, { optional: true, hidden: true, cls: 'is-follow' })}
               <div class="wizard__actions">
                 <button class="btn btn--primary" type="button" data-next>${esc(f.steps[0].next)}${arrow}</button>
@@ -138,7 +159,7 @@ export function render(ctx) {
               <button class="btn btn--secondary btn--sm ref__copy" type="button" data-copy><span>${esc(done.copy)}</span></button>
             </div>
             <p class="done__next">${esc(c.replyDays ? done.nextDays.replace('{n}', c.replyDays) : done.next)}</p>
-            ${c.lineId ? `<div class="done__line"><p>${esc(done.line)}</p><a class="btn btn--primary" data-line href="https://line.me/R/ti/p/${encodeURIComponent(c.lineId)}" rel="noopener">${esc(done.lineBtn)}${arrow}</a></div>` : ''}
+            ${c.lineId ? `<div class="done__line"><p>${esc(done.line.replace('{id}', c.lineId))}</p><a class="btn btn--primary" data-line href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(done.lineBtn)}${arrow}</a></div>` : ''}
             <div class="done__more">
               ${c.lineId ? '' : `<a class="btn btn--primary" data-keep href="https://line.me/R/share" target="_blank" rel="noopener">${esc(done.keep)}</a>`}
               <button class="btn btn--secondary" type="button" data-another>${esc(done.another)}</button>

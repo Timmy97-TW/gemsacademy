@@ -2,7 +2,8 @@ import { render as home } from './home.mjs';
 import { render as igem } from './igem.mjs';
 import { render as courses } from './courses.mjs';
 import { render as clubs } from './clubs.mjs';
-import { render as about } from './about.mjs';
+import { render as about, renderTeam as team } from './about.mjs';
+import { render as programs } from './programs.mjs';
 import { render as enquire } from './enquire.mjs';
 import { render as privacy } from './privacy.mjs';
 import { render as research } from './research.mjs';
@@ -13,9 +14,11 @@ import { render as blog, renderPost } from './blog.mjs';
 export const pages = [
   { id: 'home', path: '', render: home },
   { id: 'igem', path: 'igem', render: igem },
-  { id: 'courses', path: 'courses', render: courses },
-  { id: 'clubs', path: 'clubs', render: clubs },
+  { id: 'programs', path: 'programs', render: programs },
+  { id: 'courses', nav: 'programs', path: 'courses', render: courses },
+  { id: 'clubs', nav: 'programs', path: 'clubs', render: clubs },
   { id: 'about', path: 'about', render: about },
+  { id: 'team', nav: 'about', path: 'about/team', render: team },
   { id: 'enquire', path: 'enquire', render: enquire },
   { id: 'privacy', path: 'privacy', render: privacy },
   { id: 'research', path: 'research', render: research },

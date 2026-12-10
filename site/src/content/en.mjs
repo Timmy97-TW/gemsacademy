@@ -1,5 +1,9 @@
 // English copy. Voice: a teacher's letter. Report what students did, with dates; no superlatives
 // except the award names themselves.
+import programs from './pages/programs.mjs';
+
+const cols = programs.en.groups.map(g => ({ id: g.hash ? '' : g.href, href: g.href, hash: g.hash, title: g.title, line: g.line, items: g.items.map(i => ({ label: i.label, grades: i.grades })) }));
+
 export default {
   cta: 'Book a consultation',
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
@@ -9,14 +13,17 @@ export default {
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu',
-    // the owner's menu (2026-12-08), in this order; the seventh, Contact us, is the filled button beside it
-    contact: 'Contact us', contactShort: 'Contact', courses: 'Courses and tests', home: 'Home',
+    // the owner's menu (2026-12-10): About opens two pages; Programs opens the four groups of the flyer
+    contact: 'Contact us', contactShort: 'Contact', courses: 'Tests & subjects', home: 'Home',
     items: [
-      { href: 'about', label: 'About' },
-      { href: 'news', label: 'News' },
-      { href: 'clubs', label: 'Academic Clubs' },
+      { href: 'about', label: 'About', cols: [
+        { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and our founder.' },
+        { id: 'team', href: 'about/team', title: 'Research team', line: 'The teachers who lead research, and the staff here every day.' },
+      ] },
+      { href: 'programs', label: 'Programs', cols },
       { href: 'igem', label: 'iGEM' },
       { href: 'research', label: 'Research' },
+      { href: 'news', label: 'News' },
       { href: 'blog', label: 'Blog' },
     ],
   },
@@ -33,34 +40,34 @@ export default {
     strip: [
       { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
       { slug: 'pipette-hands', alt: 'A gloved hand with a micropipette putting a sample on a test strip' },
-      { slug: 'mentor-sample', alt: 'A mentor and a student, heads together over the sample in the student’s hand' },
+      { slug: 'lightplate-glow', alt: 'The light plate inside the incubator, its tubes glowing green and red' },
       { slug: 'incubator-two-backs', alt: 'Two students in lab coats, seen from behind, reaching together for tubes glowing green' },
       { slug: 'seedling-roots', alt: 'A gloved hand lifting a long-rooted seedling with tweezers' },
       { slug: 'field-line-walk', alt: 'Students in team shirts walking in a line along a field path, seen from behind' },
       { slug: 'bench-rig-laptop', alt: 'A reactor and wiring the students built on a wooden desk, a laptop showing its readings' },
-      { slug: 'mentor-watch-cabinet', alt: 'A mentor standing behind a student, watching the work in the biosafety cabinet' },
+      { slug: 'reactor-incubator', alt: 'The bioreactor prototype wired up inside an incubator, a peristaltic pump on top' },
       { slug: 'bench-tubes', alt: 'A small centrifuge, a row of hand-labelled tubes and a micropipette on the bench' },
-      { slug: 'lab-stretch', alt: 'A student stretching over the edge of the bench while another keeps working behind' },
+      { slug: 'plates-colonies', alt: 'Two plates of colonies on a black bench, hand-labelled on the lids' },
       { slug: 'plant-stakes', alt: 'Two hands staking a flowering potted plant' },
       { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
     ],
   },
   programmes: {
-    h2: 'Our five programmes',
-    p: 'Research is the centre; we look after subjects and tests too. We go through the detail at the consultation.',
+    h2: 'Four groups of programs',
+    p: 'Research is the centre; we look after lab skills, competitions and tests too.',
+    link: 'See every program and its grades',
     rows: [
-      { key: 'research', name: 'Research projects', line: 'Your own question, to a poster and a talk.', photo: 'whiteboard-system', alt: 'Two students filling a whiteboard with a system design' },
-      { key: 'lab', name: 'Lab and research courses', line: 'Learn the methods of the lab first.', photo: 'cabinet-over-shoulder', alt: 'Over a student\'s shoulder into the biosafety cabinet: gloved hands working on a plate with tweezers' },
-      { key: 'clubs', name: 'GEMS Clubs', line: 'One subject in depth, toward international competitions.', photo: 'poster-practice', alt: 'A student rehearsing a poster talk for classmates' },
-      { key: 'tests', name: 'Standardised tests', line: 'SAT, TOEFL and other application exams.', photo: 'classroom-lecture', alt: 'A lesson in the big classroom, students at wooden desks' },
-      { key: 'subjects', name: 'School subjects', line: 'AP, IB and IGCSE, tied to real-world cases.', photo: 'bench-live-data', alt: 'A reactor the students built on the bench, a laptop showing its live data' },
+      { key: 'research', name: 'Research & projects', line: 'iGEM, Innovation Project, research methods and Data Science, through to journal publication.', photo: 'whiteboard-system', alt: 'A whiteboard covered in system design and research workflow' },
+      { key: 'lab', name: 'Lab courses', line: 'In our own biology lab: learn the methods first.', photo: 'cabinet-over-shoulder', alt: 'Over a student\'s shoulder into the biosafety cabinet: gloved hands working on a plate with tweezers' },
+      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: biology, chemistry, physics, math, humanities, economics, one subject in depth.', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook' },
+      { key: 'tests', name: 'Tests & school subjects', line: 'AP / IB / IGCSE, SAT, TOEFL, IELTS, SSAT, and schoolwork.', photo: 'classroom-lecture', alt: 'Students in class seen from behind, wooden desks and a plant by the window' },
     ],
   },
   lab: {
     h2: 'Our own biology lab in Neihu',
     p: 'Students from different schools work at the lab bench together, with a mentor beside them.',
     photos: [
-      { slug: 'mentor-photometer', alt: 'A student pushing a sample into a photometer he built, a mentor sitting beside him' },
+      { slug: 'cabinet-pipette-back', alt: 'Seen from behind, a student pipetting inside the biosafety cabinet' },
       { slug: 'notebook-bluelight', alt: 'A student marking a sample over a blue-light box, a full lab notebook in front' },
       { slug: 'tubing-hands', alt: 'Gloved hands fitting tubing above a measuring cylinder' },
     ],
@@ -82,9 +89,9 @@ export default {
     awards: [['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
     verify: 'Check on the official iGEM site',
     photos: [
-      { slug: 'jam-winners-screen', alt: 'The Grand Jamboree screen naming GEMS-Taiwan the High School winner of Best Integrated Human Practices, the team on stage' },
+      { slug: 'reactor-booth', alt: 'The students’ bioreactor glowing green at their Grand Jamboree booth' },
       { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
-      { slug: 'jam-stage-award', alt: 'Students on the Grand Jamboree stage, holding a trophy up' },
+      { slug: 'jam-audience-blue', alt: 'The Grand Jamboree audience from behind, students in team shirts watching the stage' },
     ],
   },
   portfolio: {
@@ -93,7 +100,7 @@ export default {
     p: 'We record each student’s growth: a dot, then a line, then a plane.',
     steps: [
       { mark: 'Dot', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', photo: 'notebook-page', alt: 'A hand with a pen, writing on a full page of a squared lab notebook' },
-      { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', photo: 'poster-professor-2', alt: 'A student explaining a research poster to a professor at a symposium' },
+      { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', photo: 'poster-professor-2', alt: 'A professor standing close to the students’ research poster, reading it' },
       { mark: 'Plane', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.', photo: 'portfolio-plane', wall: true, alt: 'Nine photographs as one wall: a farmer and students in a field, two backs at a cabinet, hardware the students built, a full notebook, seedlings on a plate, a mentor watching, a whiteboard, the audience in Paris and a forum' },
     ],
   },
@@ -111,7 +118,7 @@ export default {
     h2: 'How a consultation works',
     p: 'Three steps. Tell us about your child first, so our first call gets to the point.',
     steps: ['Send the form and get a reference code.', 'We prepare by grade and programme, then set a time.', 'We talk, then you decide.'],
-    formTitle: 'Start with three questions',
+    formTitle: 'Start with two questions',
     next: 'Continue',
     note: 'About three minutes. Your answers stay on this device.',
     photo: 'window-monstera',
@@ -139,7 +146,7 @@ export default {
       kicker: 'GEMS Academy, 2021–2026',
       h1: 'Six years of iGEM, six problems',
       lead: 'Each year a team of students picks one problem they care about. They work on it for a year: reading, designing, running the lab, talking to the people it affects, and presenting it in the end.',
-      alt: 'The team in their shirts standing with arms raised in the Grand Jamboree audience, seen from behind',
+      alt: 'In the Grand Jamboree audience, students in team shirts on their feet, arms up, backs to the camera',
       record: { date: '2026.11', label: 'Grand Jamboree, Paris: three High School awards' },
     },
     what: {
@@ -175,9 +182,9 @@ export default {
       list: [['Best Measurement', ''], ['Best Hardware', ''], ['Best Integrated Human Practices', '']],
       date: '2026.11',
       photos: [
-        { slug: 'jam-winners-screen', alt: 'The Grand Jamboree screen naming GEMS-Taiwan the High School winner of Best Integrated Human Practices, the team on stage' },
+        { slug: 'reactor-booth', alt: 'The students’ bioreactor glowing green at their Grand Jamboree booth' },
         { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
-        { slug: 'jam-stage-award', alt: 'Students on the Grand Jamboree stage, holding a trophy up' },
+        { slug: 'jam-audience-blue', alt: 'The Grand Jamboree audience from behind, students in team shirts watching the stage' },
       ],
     },
     years: {
@@ -230,7 +237,7 @@ export default {
         { n: '01', h3: 'The question, and the reading', p: 'It starts with something the student cares about, and the reading runs until they can state the problem clearly.', photo: 'whiteboard-system', alt: 'Two students filling a whiteboard with a system design' },
         { n: '02', h3: 'Design and experiment', p: 'They work in our own lab; when it does not work, the design changes and they run it again.', photo: 'plantlets-hand', alt: 'Seedlings on a plate held in one hand' },
         { n: '03', h3: 'Out to the people', p: 'Farmers, researchers and government offices; what they hear goes back into the design.', photo: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside' },
-        { n: '04', h3: 'On the stage', p: 'The year is written up as a wiki, then presented to teams from every country at the Grand Jamboree.', photo: 'jam-stage-walk', alt: 'The team walking off the Grand Jamboree stage with a trophy' },
+        { n: '04', h3: 'On the stage', p: 'The year is written up as a wiki, then presented to teams from every country at the Grand Jamboree.', photo: 'jam-stage-talk', alt: 'The team presenting on a Grand Jamboree stage, their bioreactor on the screen behind them' },
       ],
     },
     close: {
@@ -254,7 +261,7 @@ export default {
       kicker: 'GEMS Academy, G5–G12',
       h1: 'AP, IB, IGCSE, and the tests you apply with',
       lead: 'Research is the centre. But school grades, and what an application asks you to sit, cannot be left to one side.',
-      alt: 'A lecture room in use, students at wooden desks',
+      alt: 'Students in class seen from behind, wooden desks and a plant by the window',
     },
     why: {
       h2: 'Why it sits in the same place',
@@ -273,7 +280,7 @@ export default {
     tests: {
       h2: 'Standardised tests',
       p: 'The SAT, TOEFL and the rest of what an application asks for. The papers have to be sat and the words learned. There is no short way through it.',
-      alt: 'A hand writing on in a squared notebook that is already full',
+      alt: 'The empty classroom: wooden desks, a whiteboard and the window into the lab',
       facts: [
         { k: 'For the application', v: 'A test is the means. The place it leads to is the application.' },
         { k: 'In order', v: 'Which test first, and which can wait, follows the application dates.' },
@@ -302,12 +309,12 @@ export default {
       h1: 'GEMS Clubs, for the ones who go deep in one subject',
       foot: 'G5–G12, Neihu, Taipei, nearly ten years of teaching',
       lead: 'Some children are taken with one subject in particular. GEMS Clubs is for them: go deep in that subject, then compete once at an international level.',
-      alt: 'A student practising a poster talk to classmates',
+      alt: 'Three students from behind, practising answers at the wall screen, a teacher beside them',
     },
     what: {
       h2: 'One subject, a small group',
       p: 'Not the same lessons again. One subject, worked past the textbook: reading the original papers, doing the hard problems, explaining it to each other until it comes out clearly.',
-      alt: 'Three students seen from behind at the biosafety cabinet: one working, one holding a plate, one writing notes',
+      alt: 'Two students from behind, heads together over a laptop',
       facts: [
         { k: 'Deep', v: 'Not a little of everything. One subject, to a depth that surprises them.' },
         { k: 'Together', v: 'Children taken with the same subject sit together, and push each other along.' },
@@ -319,9 +326,9 @@ export default {
       p: 'Every subject is different. The order is much the same.',
       chapters: [
         { n: '01', h3: 'Fill the holes first', p: 'Whatever the course expects, first. A hole left in it stops them later.', photo: 'notebook-page', alt: 'A hand writing on in a squared notebook that is already full' },
-        { n: '02', h3: 'Past the textbook', p: 'The original papers, the hard problems; when something will not go in, they stop and read until it does.', photo: 'coding-bigscreen', alt: 'A student coding at a wooden table, the code on a large screen behind' },
-        { n: '03', h3: 'Explain it to someone', p: 'Knowing it and saying it clearly are two things. One attempt shows what is still empty.', photo: 'present-to-mentors', alt: 'Two students presenting to a mentor, their system diagram on the screen' },
-        { n: '04', h3: 'Compete', p: 'They go and compete once. What they bring back is written into their own record.', photo: 'forum-audience', alt: 'A public forum in the GEMS classroom, every seat taken' },
+        { n: '02', h3: 'Past the textbook', p: 'The original papers, the hard problems; when something will not go in, they stop and read until it does.', photo: 'study-alone', alt: 'A student seen from behind, alone in the classroom in front of a full whiteboard' },
+        { n: '03', h3: 'Explain it to someone', p: 'Knowing it and saying it clearly are two things. One attempt shows what is still empty.', photo: 'poster-backs', alt: 'Three students from behind at a poster, one pointing at a chart' },
+        { n: '04', h3: 'Compete', p: 'They go and compete once. What they bring back is written into their own record.', photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front' },
       ],
     },
     quiet: {
@@ -391,6 +398,7 @@ export default {
     h1: 'Book a consultation',
     intro: 'Three short steps, about three minutes. Tell us about your child first, so our first conversation gets straight to the point.',
     after: { title: 'After you send it', steps: ['You get a reference code.', 'We prepare by grade and programme, then set a time.', 'We talk, then you decide.'] },
+    reach: { title: 'Reach us directly', line: 'LINE ID', phone: 'Phone', address: 'Address' },
     privacyLine: 'Used only to answer this enquiry and arrange a conversation.',
     privacyLink: 'Privacy notice',
     progress: 'Step {n} of 3',
@@ -406,15 +414,20 @@ export default {
       { title: 'How to reach you', next: 'Send request' },
     ],
     role: { label: 'Who is filling this in', options: [['parent', 'Parent'], ['student', 'The student'], ['other', 'Someone else']], error: 'Choose who is filling this in.' },
-    grade: { label: 'Your child’s current grade', labelStudent: 'Your current grade', error: 'Choose the current grade, G5 to G12.' },
-    school: { label: 'Type of school', hint: 'Choose the closest match.', error: 'Choose a type of school.',
-      options: [['international', 'International'], ['bilingual', 'Bilingual'], ['local', 'Local'], ['overseas', 'Overseas'], ['homeschool', 'Homeschool']] },
+    grade: { label: 'Your child’s current grade', labelStudent: 'Your current grade', error: 'Choose the current grade, G4 to G12.' },
+    school: { label: 'School', hint: 'Choose one; if yours is not here, choose “Other” and type it.', error: 'Choose a school, or “Other”.',
+      groups: [
+        { label: 'Taipei · New Taipei', options: [['tas', 'TAS'], ['tes', 'TES'], ['kcis-xiugang', 'KCIS Xiugang'], ['kcis-linkou', 'KCIS Linkou'], ['kcis-qingshan', 'KCIS Qingshan'], ['aaia', 'AAIA'], ['dis', 'DIS'], ['fhjh', 'FHJH (Fuhsing)'], ['wego', 'WEGO'], ['tsaihsing', 'Tsai Hsing'], ['chingshin', 'Chingshin'], ['lihjen', 'Lih-Jen'], ['kss', 'Kuei Shan (KSS)'], ['gca', 'GCA'], ['morrison', 'Morrison'], ['nanshan', 'Nanshan']] },
+        { label: 'Hsinchu', options: [['kcis-hsinchu', 'KCIS Hsinchu'], ['ibsh', 'IBSH'], ['nehs', 'NEHS'], ['pas', 'PAS'], ['his', 'HIS'], ['hcas', 'HCAS']] },
+        { label: 'Other', options: [['public', 'Public junior / senior high'], ['overseas', 'Overseas (online classes)'], ['homeschool', 'Homeschool'], ['other', 'Other (type it)']] },
+      ] },
+    schoolOther: { label: 'School name', hint: 'The full name or the usual short name.', error: 'Type the school’s name.' },
     curriculum: { label: 'School curriculum', hint: 'Skip it if unsure.',
       options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE / A-Level'], ['tw108', 'Taiwan curriculum (108)'], ['other', 'Other / not sure']] },
     interests: { label: 'What would you like to know about', hint: 'Choose any; unsure, pick “Please advise”.', error: 'Choose at least one, or “Not sure, please advise”.',
-      options: [['research', 'Research projects'], ['lab', 'Lab and research courses'], ['competition', 'GEMS Clubs competitions'], ['tests', 'Standardised tests'], ['subjects', 'School subjects'], ['advise', 'Not sure, please advise']] },
+      options: [['research', 'Research & projects (incl. iGEM)'], ['lab', 'Lab courses'], ['competition', 'Academic competitions (GEMS Clubs)'], ['tests', 'Tests for applications'], ['subjects', 'School subjects & English'], ['advise', 'Not sure, please advise']] },
     competition: { label: 'Which subject to compete in', hint: 'Choose any.', options: [['biology', 'Biology'], ['chemistry', 'Chemistry'], ['physics', 'Physics'], ['math', 'Math'], ['humanities', 'Humanities'], ['economics', 'Economics']] },
-    tests: { label: 'Which test', hint: 'Choose any.', options: [['sat', 'SAT'], ['psat', 'PSAT'], ['toefl', 'TOEFL'], ['ielts', 'IELTS'], ['ssat', 'SSAT'], ['isee', 'ISEE']] },
+    tests: { label: 'Which test', hint: 'Choose any.', options: [['ap', 'AP'], ['ib', 'IB'], ['igcse', 'IGCSE / A-Level'], ['sat', 'SAT'], ['psat', 'PSAT'], ['toefl', 'TOEFL'], ['ielts', 'IELTS'], ['ssat', 'SSAT'], ['isee', 'ISEE']] },
     subjects: { label: 'Which subjects', hint: 'Choose any.', options: [['math', 'Math'], ['science', 'Science'], ['social', 'Social studies'], ['english', 'English reading and writing']] },
     topic: { label: 'A topic your child would like to research', hint: 'One line is enough, and none is fine.' },
     start: { label: 'When would you like to start', hint: 'A rough time is enough.', error: 'Choose a rough time.',
@@ -424,7 +437,7 @@ export default {
     studentName: { label: 'Student’s name or nickname', hint: 'Whatever your child likes to be called; leaving it empty is fine.' },
     phone: { label: 'Mobile', hint: '10 digits from 09, or with country code.', error: '10 digits from 09, or with country code.' },
     email: { label: 'Email', hint: 'Only for this enquiry.', error: 'Write the full email, with an @.' },
-    channel: { label: 'How should we contact you', hint: 'The other one is optional; with it we have a second way to reach you.', hintLine: 'On LINE you start the chat: after sending, press the LINE button on the confirmation screen. Your mobile is the back-up.', error: 'Choose one way to contact you.', options: [['line', 'LINE'], ['phone', 'Phone'], ['email', 'Email']] },
+    channel: { label: 'How should we contact you', hint: 'The other one is optional; with it we have a second way to reach you.', hintLine: 'If you choose LINE: after sending, press the button on the confirmation screen to add us, and send us the code. Your mobile is the back-up.', error: 'Choose one way to contact you.', options: [['line', 'LINE'], ['phone', 'Phone'], ['email', 'Email']] },
     times: { label: 'Good times for a call', hint: 'Choose any.', options: [['weekday-day', 'Weekday daytime'], ['weekday-eve', 'Weekday evening'], ['weekend', 'Weekend']] },
     consent: { label: 'I have read the privacy notice and agree that GEMS Academy may contact me to answer this enquiry.', labelStudent: 'My parent has read the privacy notice and agrees that GEMS Academy may contact them to answer this enquiry.', hint: 'Read the privacy notice, then tick.', error: 'Please tick the consent box.' },
     marketing: { label: 'Send me news of GEMS events and courses (optional).' },
@@ -442,10 +455,10 @@ export default {
       nextDays: 'We will contact you within {n} working days, the way you chose, and set a time for the consultation together. We quote this code first so you know it is us. A screenshot is the easiest way to keep it.',
       keep: 'Send it to yourself on LINE', keepText: 'GEMS Academy consultation, reference {ref} ({summary})',
       another: 'Book for another child',
-      line: 'To move faster, send us the code on LINE.',
-      lineChosen: 'You chose LINE: press the button below to send us the code. Once the chat is open, we reply there.',
+      line: 'To move faster, add us on LINE (ID: {id}) and send us the code.',
+      lineChosen: 'You chose LINE: press the button below to add us (ID: {id}) and send us the code; we reply there.',
       nextLine: 'If no LINE message reaches us, we will call the mobile you left, and quote this code first so you know it is us.',
-      lineBtn: 'Send code on LINE',
+      lineBtn: 'Add us on LINE',
       lineText: 'Hello, I have sent the GEMS Academy consultation form. Reference: {ref} ({summary})',
       heard: { label: 'How did you hear about GEMS', hint: 'Optional; one tap.', thanks: 'Thank you, noted.',
         options: [['friend', 'Friend or family'], ['school', 'School or teacher'], ['search', 'Web search'], ['social', 'Social media'], ['event', 'Event or forum'], ['other', 'Other']] },

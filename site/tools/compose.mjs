@@ -9,13 +9,19 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const list = JSON.parse(await fs.readFile(path.join(root, 'tools/photos.json'), 'utf8'));
 const out = path.join(root, 'src/img');
+// photos.json was written on one machine (/Users/timmy/Documents/GEMS Website/Photos/…). On another, set GEMS_PHOTOS to
+// the folder that holds GoodPics and the photo pool, or the default below is tried; a relative src is under site/.
+import fssync from 'node:fs';
+import os from 'node:os';
+const HOME_PHOTOS = (process.env.GEMS_PHOTOS || path.join(os.homedir(), 'Documents/01 iGEM & GEMS/GEMS')) + '/';
+function at(src) { if (!path.isAbsolute(src)) return path.join(root, src); return fssync.existsSync(src) ? src : src.replace('/Users/timmy/Documents/GEMS Website/Photos/', HOME_PHOTOS); }
 
 const GROUND = '#ffffff'; // --p-bg: the wall sits on the page itself, no board behind it
 // [slug, sharp position] by row; the centre cell is the notebook page (the dot), the bottom row has the poster (the line)
 const CELLS = [
   ['field-farmer-kneel', 'attention'], ['incubator-two-backs', 'centre'], ['bench-rig-laptop', 'centre'],
   ['notebook-bluelight', 'south'], ['seedling-plate', 'centre'], ['mentor-watch-cabinet', 'centre'],
-  ['write-whiteboard', 'centre'], ['jam-cheer-backs', 'centre'], ['forum-audience', 'south'],
+  ['write-whiteboard', 'centre'], ['jam-cheer-backs', 'centre'], ['forum-hall', 'centre'],
 ];
 const SETS = { 'portfolio-plane': [0, 1, 2, 3, 4, 5, 6, 7, 8] };
 // two walls: 4:3 for a tablet's wide frame, square (suffix -sq) for a phone and the desktop's tall stage
@@ -28,7 +34,9 @@ for (const { suffix, W, H, GAP, R, widths } of BOARDS) {
   const tiles = await Promise.all(CELLS.map(async ([slug, position]) => {
     const { src, crop } = list[slug] || {}; if (!src) throw new Error('unknown slug ' + slug);
     const pos = position === 'attention' ? sharp.strategy.attention : position;
-    let up = await sharp(src, { failOn: 'none' }).rotate().toBuffer({ resolveWithObject: true });
+    // an original that is not on this machine: its widest prepared file stands in (a tile is a third of the wall)
+    const file = fssync.existsSync(at(src)) ? at(src) : path.join(out, `${slug}-${manifest[slug].widths.at(-1)}.webp`);
+    let up = await sharp(file, { failOn: 'none' }).rotate().toBuffer({ resolveWithObject: true });
     if (crop) { const { width: w, height: h } = up.info, [x0, y0, x1, y1] = crop; up = await sharp(up.data).extract({ left: Math.round(x0 * w), top: Math.round(y0 * h), width: Math.round((x1 - x0) * w), height: Math.round((y1 - y0) * h) }).toBuffer({ resolveWithObject: true }); }
     return sharp(up.data).resize(cw, ch, { fit: 'cover', position: pos })
       .composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();

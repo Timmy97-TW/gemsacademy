@@ -67,3 +67,81 @@ html:lang(zh) .news__body h2 { line-height: 1.4; }
 .post__figure { margin: var(--s-4) 0; display: grid; gap: var(--s-2); }
 .post__figure > div { border-radius: var(--r-md); overflow: hidden; }
 .post__figure figcaption { font-size: var(--t-small); color: var(--muted); }
+
+/* ------------------------------------------------------------------ programs: four groups, each offering with its grades */
+.prog-hero .page-head { margin-bottom: var(--s-7); }
+.prog-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.prog-jump > a { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5) 0 0; border-top: 1px solid var(--ink); color: inherit; text-decoration: none; }
+.prog-jump__n, .prog__n { font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog-jump__t { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; }
+.prog-jump__l { font-size: var(--t-small); line-height: 1.55; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .prog-jump > a:hover .prog-jump__t { color: var(--action); } }
+.prog-hero__foot { margin: var(--s-7) 0 0; max-width: 40em; }
+main > .section.section--flow.prog { padding-block: var(--s-10, 96px); }
+.prog__side { display: grid; gap: var(--s-5); align-content: start; }
+.prog__n { margin: 0; }
+main > .section .prog__side .section-head { margin-bottom: 0; }
+.prog__shot { margin: var(--s-3) 0 0; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 320px; }
+.prog__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.offers { list-style: none; margin: 0; padding: 0; }
+.offer { padding-block: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
+.offer:last-child { border-bottom: 1px solid var(--line); }
+.offer__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+.offer__name { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h4, 1.375rem); line-height: 1.3; letter-spacing: var(--display-tracking); }
+html:lang(zh) .offer__name { line-height: 1.45; }
+.offer__g { flex: none; font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+.offer__note { margin: 0; color: var(--muted); max-width: 40em; }
+@media (max-width: 1023px) {
+  .prog-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+  .prog__side, .offers { grid-column: 1 / -1; }
+  .offers { margin-top: var(--s-6); }
+  main > .section.section--flow.prog { padding-block: var(--s-8); }
+}
+@media (max-width: 479px) { .prog-jump { grid-template-columns: 1fr; } .prog__shot { max-height: 220px; } }
+main > .section .prog__side .section-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+
+/* 2026-12-10 — About: tab bar, spirit list, founder, team list */
+.subtabs { border-bottom: 1px solid var(--line, rgba(0,0,0,.1)); padding-top: calc(var(--header-h, 72px) + 12px); }
+.subtabs__row { display: flex; gap: 28px; }
+.subtabs a { display: inline-block; padding: 14px 0 12px; font-size: .95rem; text-decoration: none; color: inherit; opacity: .6; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.subtabs a:hover { opacity: 1; }
+.subtabs a[aria-current] { opacity: 1; font-weight: 600; border-bottom-color: currentColor; }
+.subtabs + .hero { padding-top: clamp(24px, 4vw, 56px); }
+.subtabs + .section { padding-top: clamp(40px, 6vw, 88px); }
+.spirit__head, .team__head { display: block; }
+.spirit__head p, .team__head p { margin-top: 16px; }
+.spirit__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line, rgba(0,0,0,.12)); }
+.spirit__list li { display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line, rgba(0,0,0,.12)); }
+.spirit__n { grid-row: span 2; font-variant-numeric: tabular-nums; font-size: .85rem; opacity: .5; padding-top: .3em; }
+.spirit__list h3 { margin: 0; font-size: 1.2rem; line-height: 1.4; }
+.spirit__list p { margin: 6px 0 0; opacity: .78; max-width: 34em; }
+.spirit__note { margin-top: 28px; font-size: 1.05rem; line-height: 1.8; max-width: 32em; }
+.founder__grid { align-items: center; }
+.founder__shot { margin: 0; }
+.founder__img { aspect-ratio: var(--ar); border-radius: var(--radius-l, 16px); overflow: hidden; }
+.founder__img img, .founder__img picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+.founder__shot figcaption { margin-top: 12px; }
+.founder__text h2 { margin: 12px 0 0; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.05; }
+.founder__role { margin: 10px 0 0; opacity: .65; }
+.founder__p { margin: 24px 0 24px; font-size: 1.1rem; line-height: 1.85; max-width: 30em; }
+.team__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line, rgba(0,0,0,.12)); }
+.person { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line, rgba(0,0,0,.12)); }
+.person__name { font-size: 1.35rem; font-weight: 600; }
+.person__role { opacity: .65; }
+@media (max-width: 1023px) {
+  .founder__text { margin-top: 28px; }
+  .spirit__list, .team__list { margin-top: 24px; }
+}
+
+/* 2026-12-10 — Programs: a featured offering inside a group (Data Science) */
+.feat { margin-top: clamp(40px, 6vw, 80px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line, rgba(0,0,0,.12)); align-items: start; scroll-margin-top: 96px; }
+.feat__shot { margin: 0; aspect-ratio: var(--ar); border-radius: var(--radius-l, 16px); overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08); }
+.feat__shot img, .feat__shot picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feat__text h3 { margin: 12px 0 20px; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.2; }
+.feat__p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.85; max-width: 32em; }
+.feat__text .facts { margin: 24px 0; }
+@media (max-width: 1023px) { .feat__shot { max-width: 420px; } .feat__text { margin-top: 28px; } }
+
+main .section.team-hero { padding-bottom: 0; }
+main .team-hero .page-head { margin-bottom: 0; }
+main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
