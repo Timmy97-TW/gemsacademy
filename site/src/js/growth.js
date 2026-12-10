@@ -1,6 +1,6 @@
 // 點・線・面 (#portfolio): one stage of photographs moved by the page's scroll through three arrangements.
 //   點  one dated photograph, large, with its date on a single point under it
-//   線  the four other dates of the same study join it in a row; the point under it draws out into a line
+//   線  the four other dates of the same study join it, above and below a line drawn out from its point
 //   面  the row's photographs settle in date order among the year's others, rows of one height edge to edge,
 //       and the line stays threaded through its five photographs
 // Every arrangement keeps each photograph's own shape (no crop): a tile is laid out at the largest size it ever
@@ -32,7 +32,7 @@ function init(sec) {
 
   // where the reading pauses (the middle of each hold), for a click on a step
   const HOLD = [0.04, 0.5, 0.97];
-  let W = 0, H = 0, top = 0, gap = 8, ctr = {}, last = -1;
+  let W = 0, H = 0, top = 0, gap = 8, vertical = false, dotPt = null, last = -1;
 
   // rows of one height, edge to edge: the sequence (in date order) cut into k rows whose ratios are as even as
   // possible; k is the most rows whose total height still fits the stage, so the photographs are as large as it allows
@@ -75,19 +75,40 @@ function init(sec) {
     if (!W || !H) return;
     gap = W < 560 ? 5 : 8;
     top = stage.querySelector('.gr__legend').offsetHeight + (W < 560 ? 10 : 18);
-    const lab = W < 560 ? 54 : 64; // room under the row for the line and its dates
     const h = H - top;
-    const sx = 0, sy = top;
-    // 點: the one photograph, large, a little above the middle
-    const ds = Math.min(W * 0.62 / dot.ar, (h - lab) * 0.86);
-    const D = { x: (W - ds * dot.ar) / 2, y: sy + (h - lab - ds) / 2, w: ds * dot.ar, ar: dot.ar };
-    // 線: the study's five in one row
-    const sum = stops.reduce((a, t) => a + t.ar, 0);
-    const rh = Math.min((W - gap * 4 * 2.2) / sum, (h - lab) * 0.62);
-    const rowW = sum * rh + gap * 4 * 2.2;
-    let x = (W - rowW) / 2; const ry = sy + (h - lab - rh) / 2;
-    const L = new Map();
-    for (const t of stops) { L.set(t, { x, y: ry, w: rh * t.ar, ar: t.ar }); x += rh * t.ar + gap * 2.2; }
+    const sy = top;
+    const half = W < 560 ? 26 : 34; // between a photograph and the line: room for its date
+    // 點: the one photograph, large, with its point under it
+    const ds = Math.min(W * (W < 560 ? 0.84 : 0.62) / dot.ar, (h - half) * 0.84);
+    const D = { x: (W - ds * dot.ar) / 2, y: sy + (h - half - ds) / 2, w: ds * dot.ar, ar: dot.ar };
+    // 線: a timeline with the study's five dates evenly spaced on it, the photographs on either side of it in
+    // turn, so each can be as large as two tiers allow (the largest size at which no two on one side meet).
+    // A wide stage runs it across, the photographs above and below; a tall one (a phone) runs it down, the
+    // photographs left and right, each with its date under it.
+    vertical = h > W * 1.15;
+    const L = new Map(), n = stops.length;
+    const fit = (lo, hi, make) => { lo = Math.min(lo, hi); for (let it = 0; it < 24; it++) { const m = (lo + hi) / 2; if (make(m)) lo = m; else hi = m; } return make(lo); };
+    if (!vertical) {
+      const axis = sy + h / 2;
+      const R = fit(20, (h - 2 * half) / 2, rh => {
+        const ws = stops.map(t => rh * t.ar);
+        const c0 = ws[0] / 2, d = (W - ws[n - 1] / 2 - c0) / (n - 1);
+        const R = stops.map((t, i) => ({ x: c0 + i * d - ws[i] / 2, y: i % 2 ? axis + half : axis - half - rh, w: ws[i], ar: t.ar, A: { x: c0 + i * d, y: axis } }));
+        for (let i = 2; i < n; i++) if (R[i - 2].x + R[i - 2].w + gap * 2 > R[i].x) return null;
+        return R;
+      });
+      R.forEach((r, i) => L.set(stops[i], r));
+    } else {
+      const ax = W / 2, lab = 24;
+      const R = fit(20, ax - half / 2, tw => {
+        const hs = stops.map(t => tw / t.ar);
+        const c0 = hs[0] / 2, d = (h - lab - hs[n - 1] / 2 - c0) / (n - 1);
+        const R = stops.map((t, i) => ({ x: i % 2 ? ax + half / 2 : ax - half / 2 - tw, y: sy + c0 + i * d - hs[i] / 2, w: tw, ar: t.ar, A: { x: ax, y: sy + c0 + i * d } }));
+        for (let i = 2; i < n; i++) if (R[i - 2].y + hs[i - 2] + lab + gap > R[i].y) return null;
+        return R;
+      });
+      R.forEach((r, i) => L.set(stops[i], r));
+    }
     // 面: the year
     const P = wall(tiles, W, h);
     for (const v of P.values()) v.y += sy;
@@ -99,7 +120,7 @@ function init(sec) {
       t.el.style.width = t.base + 'px';
       t.el.style.height = t.base / t.ar + 'px';
     }
-    ctr = { dotY: D.y + D.w / D.ar + 22, rowY: ry + rh + 22 };
+    dotPt = { x: D.x + D.w / 2, y: D.y + D.w / D.ar + half };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     last = -1; frame();
   }
@@ -116,9 +137,11 @@ function init(sec) {
     if (p === last) return;
     last = p;
     stage.classList.add('is-moving'); clearTimeout(idle); idle = setTimeout(() => stage.classList.remove('is-moving'), 160);
-    // hold the dot, draw the line, hold it, lay the plane, hold it
-    const t1 = ease(clamp((p - 0.08) / 0.32));
-    const t2 = ease(clamp((p - 0.56) / 0.32));
+    // hold the dot, draw the line, hold it, lay the plane, hold it. Each move is in two beats, so nothing
+    // arrives on top of something still moving: first what is already there takes its new place, then the
+    // new photographs come in, one after another in date order.
+    const r1 = clamp((p - 0.08) / 0.32), r2 = clamp((p - 0.56) / 0.32);
+    const t1 = ease(clamp(r1 / 0.45)), t2 = ease(clamp(r2 / 0.45));
     const step = p < 0.31 ? 0 : p < 0.73 ? 1 : 2;
     const n = stops.length, N = others.length;
 
@@ -127,13 +150,13 @@ function init(sec) {
       let R, o = 1;
       if (t === dot) R = mix(mix(t.D, t.L, t1), t.P, t2);
       else if (t.stop >= 0) {
-        // the four other dates come in one after another, left to right, as the line reaches them
-        const a = clamp((t1 - (t.stop - 1) / n * 0.55) / 0.45);
+        // the four other dates of the study, left to right, as the line reaches them
+        const a = clamp((r1 - 0.4 - (t.stop - 1) * 0.13) / 0.2);
         R = mix(mix(t.D, t.L, ease(a)), t.P, t2); o = a;
       } else {
-        // the year's other photographs come in in date order
+        // the year's other photographs, in date order, into the places the study's five left between them
         const j = others.indexOf(t);
-        const a = clamp((t2 - j / N * 0.6) / 0.4);
+        const a = clamp((r2 - 0.38 - j / N * 0.42) / 0.2);
         R = mix(t.D, t.P, ease(a)); o = a;
       }
       const k = R.w / t.base;
@@ -142,13 +165,13 @@ function init(sec) {
       s.opacity = o.toFixed(3);
       s.setProperty('--k', (1 / k).toFixed(3));
       // dates on the wall's photographs, where a photograph is wide enough to carry one
-      s.setProperty('--chip', (t2 * clamp((R.w - 58) / 20)).toFixed(3));
+      s.setProperty('--chip', (t2 * clamp((R.w - (W < 560 ? 44 : 58)) / 20)).toFixed(3));
       if (t.stop >= 0) {
         s.setProperty('--ring', t2.toFixed(3));
         const c = { x: R.x + R.w / 2, y: R.y + R.w / t.ar / 2 };
-        // the point under each photograph: on the line under the row, then the photograph's own middle in the wall
-        const under = { x: c.x, y: lerp(ctr.dotY, ctr.rowY, t1) };
-        pts[t.stop] = { x: lerp(under.x, c.x, t2), y: lerp(under.y, c.y, t2), o };
+        // its point: on the line (the dot's starts under the dot), then the photograph's own middle in the wall
+        const A = t === dot ? { x: lerp(dotPt.x, t.L.A.x, t1), y: lerp(dotPt.y, t.L.A.y, t1) } : t.L.A;
+        pts[t.stop] = { x: lerp(A.x, c.x, t2), y: lerp(A.y, c.y, t2), o, R };
       }
     }
     // the thread: from the dot, out through each point as it arrives
@@ -157,9 +180,14 @@ function init(sec) {
     line.setAttribute('points', poly); halo.setAttribute('points', poly);
     halo.style.opacity = t2.toFixed(3);
     marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = i ? clamp(d[i].o * 2).toFixed(3) : 1; });
-    // the dates under the line, gone once the plane is laid
+    // the dates on the line, gone once the plane is laid
     labels.forEach((l, i) => {
-      l.style.transform = `translate3d(${d[i].x.toFixed(1)}px,${(d[i].y + 12).toFixed(1)}px,0) translateX(-50%)`;
+      // across: a photograph above the line has its date just above its point, one below just under it;
+      // down: the date under its photograph, on the side nearer the line
+      const R = pts[i].R, hh = R.w / stops[i].ar;
+      l.style.transform = vertical
+        ? `translate3d(${(i % 2 ? R.x : R.x + R.w).toFixed(1)}px,${(R.y + hh + 4).toFixed(1)}px,0) translateX(${i % 2 ? 0 : '-100%'})`
+        : `translate3d(${d[i].x.toFixed(1)}px,${d[i].y.toFixed(1)}px,0) translate(-50%,${i % 2 ? '9px' : 'calc(-100% - 9px)'})`;
       l.style.opacity = (clamp(i ? d[i].o * 1.6 - 0.4 : 1) * (1 - clamp(t2 * 3))).toFixed(3);
     });
     sec.style.setProperty('--gp', p.toFixed(4));
