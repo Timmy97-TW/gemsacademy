@@ -112,14 +112,14 @@ export default {
           p: '到工廠、農場與展示區看真實的限制：成本、既有流程、現場實際怎麼做。Story Wear、繭裹子與信義房屋是 2025 年大稻埕永續市集一起辦市集、一起擺攤的單位。',
           items: [
             { slug: 'chbio', name: '正瀚生技', note: '農業生技公司', yrs: '2026' },
-            { slug: 'yeshealth', name: '源鮮智慧農場', note: '室內層架水耕農場', yrs: '2026' },
-            { slug: 'agriweather', name: 'Agriweather', note: '田間微氣候資料', yrs: '2026' },
+            { slug: 'yeshealth', name: '源鮮智慧農場', note: '室內垂直水耕農場', yrs: '2026' },
+            { slug: 'agriweather', name: 'Agriweather', note: '微氣候資料', yrs: '2026' },
             { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
             { slug: 'kingwhale', name: 'Kingwhale', note: '從布到成衣的紡織公司', yrs: '2025' },
             { slug: 'jiutai', name: 'Jiutai', note: '舊衣回收廠', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', note: '大稻埕的布品品牌', yrs: '2025' },
+            { slug: 'inblooom', name: 'inBlooom', note: '大稻埕的設計品牌', yrs: '2025' },
             { slug: 'twine', name: '繭裹子', note: '永續時尚品牌', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', note: '把舊衣改製成新衣的品牌', yrs: '2025' },
+            { slug: 'storywear', name: 'Story Wear', note: '把舊布料改製成新衣的品牌', yrs: '2025' },
             { slug: 'sinyi', name: '信義房屋', note: '大稻埕永續市集的合辦單位', yrs: '2025' },
           ],
         },
@@ -154,12 +154,28 @@ export default {
           ],
         },
       ],
-      // note：家長看名字看不出是什麼的那幾個，加一句四五個字的說明，出處是各年 wiki 的 human-practices
-//   （2026：CH Biotech「agricultural biotechnological products」、YesHealth iFarm「stacked vertical hydroponic
-//   systems」、Agriweather「microclimate data」，後者在 milestones 頁；2025：Kingwhale「fabrics to dyeing and
-//   producing finished clothing」、Jiutai「recycler」、inBlooom「founded…in Dadaocheng…brand」、Twine 與
-//   Story Wear「sustainable / circular fashion brand, upcycles discarded textiles」；信義房屋是大稻埕永續市集的
-//   合辦單位，寫在 2025 education 頁）。Owl Lab 在 wiki 上只有名字與日期，找不到說明就不加（規則三）。
+      // note：家長看名字看不出是什麼的那幾個，加一句說明。每一句只寫得出 wiki 原文的，形容詞不自己加。
+//   正瀚生技＝農業生技公司（2026 HP：“specializes in agricultural biotechnological products”）
+//   源鮮智慧農場＝室內垂直水耕農場（2026 HP：“grows leafy vegetables, herbs, and microgreens indoors
+//     using stacked vertical hydroponic systems”。2026-12-11 把「層架」改成「垂直」，兩個都在原文裡，
+//     取和原文逐字對得上的那一個）
+//   Agriweather＝微氣候資料（2026 milestones：“Lu An-Bang of Agriweather on microclimate data”。
+//     原本寫「田間微氣候資料」，「田間」原文沒有，拿掉）
+//   Kingwhale＝從布到成衣的紡織公司（2025 HP：“a Taiwan textile and garment company that manages the
+//     entire process from making fabrics to dyeing and producing finished clothing”）
+//   Jiutai＝舊衣回收廠（2025 HP 的 Jiutai 段：“Jiutai, a textile recycling company in Taiwan that
+//     recycles over hundred tons of used clothing every month”，同段還有 “old clothes”、
+//     “waste clothes factories”。2026-12-11 一度改成「布料回收廠」，是因為先只讀到摘要段的
+//     “Jiu Tai recycler… using fabrics”；找到本段原句後改回，與 /outreach/ 一致）
+//   inBlooom＝大稻埕的設計品牌（2025 HP：“Founded in 2008 by three women in Taipei's historic Dadaocheng
+//     district, inBlooom is a Taiwanese brand known for its modern designs rooted in local culture”。
+//     原本寫「布品品牌」，原文沒有布，改成設計）
+//   繭裹子＝永續時尚品牌（2025 HP：“sustainable fashion showcased by brands like Story Wear and Twine”）
+//   Story Wear＝把舊布料改製成新衣的品牌（2025 HP：“a Taiwan-based circular fashion brand that upcycles
+//     discarded textiles into new clothing”）
+//   信義房屋＝大稻埕永續市集的合辦單位（2025 education：“In collaboration with Story Wear, Twine, and
+//     Xinyi Realty…”）
+//   Owl Lab 在 wiki 上只有名字與日期，找不到說明就不加（規則三）。
 // 只在線上請教過一次的國外大學：牆上每一個名字後面都要撐得起一段紀錄，這幾所收成一行字。
       also: {
         h: '也線上請教過一次：',
@@ -277,14 +293,14 @@ export default {
           p: 'Factories, farms and showrooms, for the limits that matter: cost, existing process, how it is really done. Story Wear, Twine and Xinyi Realty ran and shared a stall with the team at the 2025 Dadaocheng sustainability market.',
           items: [
             { slug: 'chbio', name: 'CH Biotech', note: 'agricultural biotechnology', yrs: '2026' },
-            { slug: 'yeshealth', name: 'YesHealth iFarm', note: 'indoor stacked hydroponic farm', yrs: '2026' },
+            { slug: 'yeshealth', name: 'YesHealth iFarm', note: 'indoor vertical hydroponic farm', yrs: '2026' },
             { slug: 'agriweather', name: 'Agriweather', note: 'microclimate data', yrs: '2026' },
             { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
             { slug: 'kingwhale', name: 'Kingwhale', note: 'fabric to finished garments', yrs: '2025' },
-            { slug: 'jiutai', name: 'Jiutai', note: 'used-clothing recycler', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', note: 'a Dadaocheng fabric brand', yrs: '2025' },
+            { slug: 'jiutai', name: 'Jiutai', note: 'a used-clothing recycler', yrs: '2025' },
+            { slug: 'inblooom', name: 'inBlooom', note: 'a Dadaocheng design brand', yrs: '2025' },
             { slug: 'twine', name: 'Twine', note: 'sustainable fashion brand', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', note: 'upcycles discarded clothing', yrs: '2025' },
+            { slug: 'storywear', name: 'Story Wear', note: 'upcycles discarded textiles', yrs: '2025' },
             { slug: 'sinyi', name: 'Xinyi Realty', note: 'co-host of the Dadaocheng market', yrs: '2025' },
           ],
         },

@@ -13,7 +13,7 @@ export default {
     items: [
       {
         date: '2026.11', tag: 'iGEM',
-        title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10|與三個獎項',
+        title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10 |與三個獎項',
         p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器，過程中訪問了 31 位產官學專家。另有三項提名：Best Presentation、Best Wiki、Best Village。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
@@ -47,7 +47,7 @@ export default {
       },
       {
         date: '2025.11', tag: 'iGEM',
-        title: 'iGEM 2025：|金牌、Top 10|與五項提名',
+        title: 'iGEM 2025：|金牌、Top 10 |與五項提名',
         p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
         photo: 'igem25-clothes', alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
@@ -68,7 +68,7 @@ export default {
       },
       {
         date: '2023.11', tag: 'iGEM',
-        title: 'iGEM 2023：|金牌、Top 10|與 iGEMers Prize',
+        title: 'iGEM 2023：|金牌、Top 10 |與 iGEMers Prize',
         p: '11 月 5 日的 Grand Jamboree，GEMS-Taiwan 拿到金牌、全球高中組 Top 10 與 iGEMers Prize。這一年的隊員來自六所學校。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['iGEMers Prize']],
         href: 'igem', link: '看 iGEM 的六年',
