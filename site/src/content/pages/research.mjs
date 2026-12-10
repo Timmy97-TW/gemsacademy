@@ -58,7 +58,7 @@ export default {
           n: '03',
           h3: '走出去問農民',
           span: '五月到九月',
-          did: '五月在台北花博農民市集，訪了三十多位有機小農；七月到淡水的自然農法農場跟著農友下田；九月和綠媒體合辦「田野對話：氣候變遷的農業解方」論壇，五十多人到場，同一天在水花園有機農夫市集擺攤，一百六十多位來訪者。',
+          did: '五月在台北花博農民市集，訪了三十多位有機小農；七月到淡水的自然農法農場跟著農友下田；九月和綠媒體合辦「田野對話：氣候變遷的農業解方」論壇，五十多人到場，同一天在水花園有機農夫市集擺攤，來了一百六十多位訪客。',
           turn: '農民最常提到的是病蟲害，不是高溫。自然農法的農友說，給太多反而會讓作物失去自己活下去的能力。也有農友當場問：這套東西會不會違反有機認證？',
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
@@ -139,7 +139,7 @@ export default {
       facts: [
         { k: 'Nine months', v: 'The question was set in February; the talk was given in Paris in November.' },
         { k: 'Thirty-one students', v: 'It started as one student’s pitch and ended as the work of thirty-one.' },
-        { k: 'Thirty-one groups consulted', v: 'Farmers, researchers, companies and public bodies, interviewed one by one over those nine months.' },
+        { k: 'Thirty-one people and organisations', v: 'Farmers, researchers, companies and public bodies, interviewed one by one over those nine months.' },
       ],
       labels: { did: 'What they did', turn: 'What they ran into', got: 'Result' },
       steps: [

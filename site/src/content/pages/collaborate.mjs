@@ -84,7 +84,7 @@ export default {
       h2: '走過的|單位',
       p: '分組照的是實際發生的事：請教過的、接待過隊伍的、一起做過事的。',
       // 整格是連結，但一格一個箭頭會太吵，所以用這一句說點了會到哪裡
-      hint: '每一格都是連結。點名字，到〈走出實驗室〉看那一類的紀錄。',
+      hint: '每一格都是連結。點名字，到「走出實驗室」看那一類的紀錄。',
       groups: [
         {
           id: 'uni',
@@ -192,9 +192,9 @@ export default {
         ['保護蛋白的設計', '6 次談話'],
         ['基因線路與選殖', '3 次談話'],
         ['反應器與硬體', '10 次談話'],
-        ['落地與推廣', '12 次談話'],
+        ['實際應用與推廣', '12 次談話'],
       ],
-      note: '次數照 2026 年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教了 31 組專家與單位。',
+      note: '次數照 2026 年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教過 31 組受訪者：農民、業界、學者與公部門。',
     },
     contact: {
       h2: '聯絡',
@@ -352,7 +352,7 @@ export default {
         ['Reactor and hardware', '10 conversations'],
         ['Getting it into the field', '12 conversations'],
       ],
-      note: 'The counts are the ones the 2026 wiki prints itself; one conversation can be counted on two lines. Between February and October that year the team consulted 31 experts and organisations in all.',
+      note: 'The counts are the ones the 2026 wiki prints itself; one conversation can be counted on two lines. Between February and October that year the team consulted 31 people and organisations in all: farmers, industry, academics and the public sector.',
     },
     contact: {
       h2: 'Contact',
