@@ -28,7 +28,7 @@ const IM = {
   bench: ["wk-bench26", "notebook-page", "wk-drylab26*", "wk-measure26", "wk-sem25*", null, "wk-exp24*", null, "wk-plate22", "wk-extract22*", null],
   teach: ["wk-eduweb26*", "wk-cropshield26*", "wk-datamap26", "wk-mahjong25", "wk-cards25*", "wk-game25*", "wk-story25*", null, null, "wk-class25", "wk-stickers25*", "wk-comic24*", "wk-amino24", "wk-cards24*", "wk-bracelet24*", "wk-journal24*", "wk-dday24*", "wk-book23*", "wk-camp23", "wk-street23*", "wk-podcast22*", "wk-info22*", "wk-slides22*", "wk-eduvid22", "wk-slides21*"],
   film: ["wk-v26film", "wk-poster26", "wk-v25film", null, "wk-v24talk", "wk-v24final", "wk-v23film", "wk-v23talk", "wk-v23stats", "wk-v22film", "wk-v22talk", "wk-pres22*", "wk-v21film", "wk-v21talk", null],
-  ask: ["wk-biz26", "wk-interview25", "wk-biz25*", null, null, "wk-map23*", "wk-biz23*", "igem22-park-survey", null, "wk-survey21*", "wk-biz21*"],
+  ask: ["wk-biz26", "igem25-booth", "wk-biz25*", null, null, "wk-map23*", "wk-biz23*", "wk-survey22*", null, "wk-survey21*", "wk-biz21*"],
 };
 
 
