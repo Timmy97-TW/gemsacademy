@@ -21,7 +21,39 @@
  },
  "whiteboard-system": {
   "src": "/Users/timmy/Documents/GEMS Website/Photos/GoodPics/20260518_photo_lab_StudentBoardCircuitDesign.jpg",
-  "desc": "兩位學生在白板上畫滿系統設計與研究流程（橫幅）"
+  "desc": "兩位學生在白板前畫系統設計的背影（橫幅；原檔名 20260518 證明是 2026 年；2026-12-11 gate：白板上讀得出的研究規劃已模糊）",
+  "soften": [
+   [
+    0.0,
+    0.06,
+    0.43,
+    0.82
+   ],
+   [
+    0.33,
+    0.06,
+    1.0,
+    0.41
+   ],
+   [
+    0.33,
+    0.38,
+    0.455,
+    0.62
+   ],
+   [
+    0.57,
+    0.38,
+    0.7,
+    0.8
+   ],
+   [
+    0.85,
+    0.38,
+    1.0,
+    0.8
+   ]
+  ]
  },
  "drylab-hardware": {
   "src": "/Users/timmy/Documents/GEMS Website/Photos/GoodPics/20260528_Photo_Drylab_Hardware_Photometer_AfterSchoolWork_FirstLightbyGirlsfromWetlab3.jpg",
@@ -1293,5 +1325,37 @@
    1
   ],
   "desc": "2026-08-06 中興大學生命科學院：教授在標本桌旁講解，隊員穿 ReLEAF 隊服背對鏡頭圍著聽（業主 12-11 選定；左邊緣切掉 3.5% 入鏡的手指）"
+ },
+ "igem24-beetroot": {
+  "src": "/Users/timmylin/Downloads/photos/2024 Beetroot.jpg",
+  "desc": "2024：窗邊木櫃上堆著一桌甜菜根，隊伍用甜菜根皮做誘引劑（業主 2026-12-11 提供）"
+ },
+ "igem25-recycler-team": {
+  "src": "/Users/timmylin/Downloads/photos/2025舊衣回收.jpg",
+  "desc": "2025：隊員在舊衣回收廠堆成小山的舊衣前合照（業主 2026-12-11 提供）"
+ },
+ "igem23-whiteboard-drawing": {
+  "src": "/Users/timmylin/Downloads/photos/Student drawing Good photo to us.jpg",
+  "desc": "白板上學生畫的 GEMS-Taiwan、獨角鯨 Nixie、章魚與水母（業主 2026-12-11 提供；獨角鯨是 2023 珊瑚故事的角色，放 2023；三處可能是人名的小字已模糊）",
+  "soften": [
+   [
+    0.212,
+    0.432,
+    0.278,
+    0.48
+   ],
+   [
+    0.282,
+    0.452,
+    0.335,
+    0.5
+   ],
+   [
+    0.288,
+    0.53,
+    0.35,
+    0.578
+   ]
+  ]
  }
 }
