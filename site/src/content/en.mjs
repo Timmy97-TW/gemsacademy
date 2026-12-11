@@ -70,7 +70,7 @@ export default {
   lab: {
     h2: 'Our own biology lab in Neihu',
     photos: [
-      { slug: 'cabinet-three-backs', alt: 'Three students seen from behind at a biosafety cabinet, one working, one holding a plate, one taking notes, the protocol handwritten on their lab coats', lead: true },
+      { slug: 'bench-tubes', alt: 'A small centrifuge on the bench, a row of tubes with handwritten labels, and a micropipette', lead: true },
       { slug: 'cabinet-pipette-back', alt: 'A student seen from behind, adding a sample with a micropipette' },
       { slug: 'notebook-bluelight', alt: 'A student bent over samples under blue light, a filled lab notebook in the foreground' },
       { slug: 'tubing-hands', alt: 'Gloved hands connecting tubing above a measuring cylinder' },
