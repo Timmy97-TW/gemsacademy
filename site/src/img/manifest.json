@@ -83,9 +83,9 @@
    1200
   ],
   "fallback": 1200,
-  "desc": "兩位學生在白板上畫滿系統設計與研究流程（橫幅）",
-  "color": "rgb(152,152,152)",
-  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoUAA8APwForE6rJaQiMAgBYCAJZwDMHB4SbqdToX/2d+AAAP3fRYNHEVyqmVmUYzBsOX1Mj2xS4TznMesTO/bZEZAAAA=="
+  "desc": "兩位學生在白板前畫系統設計的背影（橫幅；原檔名 20260518 證明是 2026 年；2026-12-11 gate：白板上讀得出的研究規劃已模糊）",
+  "color": "rgb(184,184,184)",
+  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAA8APwFqrk6rJiQiMAgBYCAJZwAAXBXF/Yk+Xw39gCqwAP3d8eqbI+5UF9U//a3VQ/DeTjGMnfOmEsDdrQ4A"
  },
  "drylab-hardware": {
   "w": 2880,
@@ -3760,5 +3760,50 @@
   "desc": "2026-08-06 中興大學生命科學院：教授在標本桌旁講解，隊員穿 ReLEAF 隊服背對鏡頭圍著聽（業主 12-11 選定；左邊緣切掉 3.5% 入鏡的手指）",
   "color": "rgb(184,168,152)",
   "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUABAAPwFsrU8rJiQiMAgBYCAJZQC7ABqoJrvxjkaY4AD3H4fh+wzsBAJ3SsrSkqHYGoP8sKle6OKlBeswbpIcCQAAAA=="
+ },
+ "igem24-beetroot": {
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2024：窗邊木櫃上堆著一桌甜菜根，隊伍用甜菜根皮做誘引劑（業主 2026-12-11 提供）",
+  "color": "rgb(168,168,168)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAA8APwFsrk+rJiQiMAgBYCAJZQAANMye94UJV1uAAP5fzPQrAnWGbX86TIDG1/yzfmP41ux+kKJUFm+bfQtY0ERIAA=="
+ },
+ "igem25-recycler-team": {
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2025：隊員在舊衣回收廠堆成小山的舊衣前合照（業主 2026-12-11 提供）",
+  "color": "rgb(120,104,88)",
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJYwCdMoACrnDVP/cU1eQAAPre8vPYhnrhd7o94K1jdf+TPpkeQZm4blN4DmAAAAA="
+ },
+ "igem23-whiteboard-drawing": {
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "白板上學生畫的 GEMS-Taiwan、獨角鯨 Nixie、章魚與水母（業主 2026-12-11 提供；獨角鯨是 2023 珊瑚故事的角色，放 2023；三處可能是人名的小字已模糊）",
+  "color": "rgb(200,200,200)",
+  "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA8APwFsrU6rJiQiMAgBYCAJZwAAT4qGp7Rn6IAA/o67Kb4kvwjgXybXQQZeIuEE3KOFAAA="
  }
 }

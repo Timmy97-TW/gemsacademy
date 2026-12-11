@@ -1,0 +1,212 @@
+// iGEM 歷程（/igem/）的文案。2026-12-11 第十批重做（ops/research/igem-1211/方案.md、方案2.md）。
+// 這個檔建置時會取代 zh.mjs／en.mjs 裡舊的 igem 區塊（build.mjs：content/pages/<名稱>.mjs 併進 t.<名稱>）。
+//
+// 事實與出處：
+//   成績：ops/manager/工作流程.md 第五節第 3 條（逐年核對過 competition.igem.org/results/<年>）。
+//   Top 10 那一句：competition.igem.org/results/2023–2026 與其官方 API（api.igem.org/v1/competitions/…/awards/results），
+//     四年的高中組 Top 10 裡只有 GEMS-Taiwan 一支台灣隊伍（2026-12-11 查）。
+//   「iGEM 是什麼」：
+//     2003 MIT 一月課程、2004 暑期競賽 5 隊、2011 高中組、2013 獨立非營利 → community.igem.org/about-us/20th-year-of-igem
+//     2026 年 430+ 隊、74 個國家與地區、5,000 人、350+ 評審 → jamboree.igem.org/2026/home
+//     好幾個月 → competition.igem.org/about（"dedicate months"）；評審是合成生物學專家 → 同頁
+//     獎牌不分名次 → competition.igem.org/judging/medals（"Teams compete only with themselves"；gate 12-11 更正出處）
+//     三組各有 Grand Prize、加權分數、Green BioBrick Trophy → competition.igem.org/judging/awards/project
+//   舞台段：2026 年 5,000 人 → jamboree.igem.org/2026/home；2024 年在巴黎 → jamboree.igem.org/2023/home。
+//   每年的題目描述：沿用舊 igem 文案（各年隊伍公開的 wiki），只合併、刪短。
+// 規則：全頁不寫「題目是學生自己挑的」（業主 12-11 更正）；不連 wiki；不寫人名。
+const AW9_ZH = [
+  ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測'],
+  ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件'],
+  ['iGEMers Prize', '參賽者票選'], ['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型'],
+];
+const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
+
+// 每一年的照片（一列一組，同高、照比例分寬，不裁切）。2026 照時間排：選題 → 實驗 → 走出去 → 上台，各兩張。
+// whiteboard-system 的原檔名是 20260518_…，證明是 2026 年拍的；白板上讀得出的研究規劃已用 soften 模糊（gate 12-11）。
+// whiteboard-flow（整張反應器設計讀得出來）12-11 拿掉，選題與設計只留一張。
+const ROWS = {
+  2026: [['whiteboard-system'], ['seedling-transplant', 'reactor-incubator'], ['field-farmer-kneel', 'forum-hall'], ['jam-stage-talk', 'igem26-group-prizes']],
+  2025: [['igem25-recycler-team', 'igem25-game', 'igem25-school-class']],
+  2024: [['igem24-beetroot', 'igem24-grand-prize', 'igem24-stage-talk']],
+  2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
+  2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
+  2021: [['igem21-meet', 'igem21-gel']],
+};
+const AWARDS = {
+  2026: [['Gold Medal', '金牌'], ['Top 10', ''], ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測']],
+  2025: [['Gold Medal', '金牌'], ['Top 10', '']],
+  2024: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10', ''], ['Gold Medal', '金牌'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件']],
+  2023: [['Gold Medal', '金牌'], ['Top 10', ''], ['iGEMers Prize', '參賽者票選']],
+  2022: [['Gold Medal', '金牌'], ['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型']],
+  2021: [['Gold Medal', '金牌']],
+};
+const NOMS = {
+  2026: ['Best Village Project', 'Best Wiki', 'Best Presentation'],
+  2025: ['Best Village Project', 'Best Wiki', 'Best Education', 'Best Model', 'Best Measurement'],
+  2024: ['Best Presentation', 'Best Education', 'Best Model'],
+  2022: ['Safety and Security Award', 'Best Wiki', 'Best Education'],
+};
+const year = (y, L, name, d, labels) => ({
+  year: y, name, d,
+  awards: L === 'zh' ? AWARDS[y] : AWARDS[y].map(([a]) => [a, '']),
+  noms: NOMS[y] || [],
+  rows: ROWS[y].map((shots, i) => ({ label: labels ? labels[i] : '', shots })),
+});
+
+export default {
+  zh: {
+    navLabel: 'iGEM',
+    meta: {
+      title: 'iGEM 高中組 2021–2026｜GEMS Academy',
+      description: 'GEMS 的隊伍 2021 到 2026 年參加 iGEM 高中組：2024 年 Grand Prize Winner（高中組總冠軍），六年六面金牌，2023 到 2026 年連續四年 Top 10，另有九個單項獎。',
+    },
+    hero: {
+      kicker: 'GEMS Academy · 高中組 · 2021–2026',
+      alt: 'Grand Jamboree 會場入口：發著綠光的 iGEM 立體標誌，穿各隊隊服的人從旁邊走過',
+      gp: '2024 年，iGEM 高中組總冠軍',
+      nums: [['6', '面金牌', '2021–2026，每一年'], ['4', '年 Top 10', '2023–2026，連續四年'], ['9', '個單項獎', '2022–2026']],
+      note: '2023 到 2026 這四年，高中組 Top 10 裡沒有第二支台灣隊伍。',
+      awardsH: '九個單項獎',
+      awards: AW9_ZH,
+    },
+    what: {
+      photo: 'jam-audience-blue',
+      alt: 'Grand Jamboree 觀眾席的背影，藍色的舞台光',
+      h2: 'iGEM 是什麼',
+      p: [
+        'iGEM 2003 年從麻省理工學院（MIT）一門一月的寒假課程開始，2004 年變成暑期競賽，第一年有 5 支隊伍；2011 年開了高中組，2013 年起由獨立的非營利組織 iGEM 基金會主辦。',
+        '2026 年有 430 多支隊伍、來自 74 個國家與地區，約 5,000 人參加。每一隊用好幾個月設計並做出一套生物系統，把設計、實驗與修正寫成公開的網站，秋天到巴黎的 Grand Jamboree 發表。',
+        '評審是合成生物學各領域的專家，2026 年超過 350 位。獎牌不分名次：每一隊對照銅、銀、金三級的標準，各自達標。高中、大學與研究所各有自己的 Grand Prize，依專題、簡報與網站的加權分數評出；高中組的總冠軍獎盃叫 Green BioBrick Trophy。',
+      ],
+      facts: [['2004', '第一屆競賽，5 支隊伍'], ['430+', '2026 年的隊伍，來自 74 個國家與地區'], ['350+', '2026 年的評審']],
+    },
+    stage: {
+      eye: 'Grand Jamboree · Paris',
+      h2: '站上世界的舞台',
+      p: '2026 年，五千人聚到巴黎的 Grand Jamboree。2024 年，GEMS 的隊伍在巴黎拿下高中組總冠軍。',
+      alt: '巴黎 Grand Jamboree 的主會場，舞台、大螢幕與一排排還沒有人的座位',
+      shots: [
+        { slug: 'igem24-grand-prize', y: '2024', cap: '高中組總冠軍，全隊站上頒獎台', alt: '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影' },
+        { slug: 'jam-stage-talk', y: '2026', cap: '在 Grand Jamboree 的舞台上報告', alt: '2026 年隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器' },
+      ],
+    },
+    yearsH: '2026 到 2021',
+    nomsLabel: '提名',
+    works: n => `這一年的成品（${n} 件）`,
+    years: [
+      year('2026', 'zh', 'ReLEAF：作物的高溫與鹽害', '高溫與鹽分讓作物在看得出來之前就先受傷，小農最難即時察覺。隊伍讓綠光開關控制的細菌分泌保護蛋白，菌養在中空纖維反應器裡、只讓製劑流到植物身邊，再由田裡的感測器和一個數學模型決定每天給多少。', ['01 選題與設計', '02 進實驗室', '03 走出去', '04 上台']),
+      year('2025', 'zh', '混紡衣料的回收', '衣服多是棉與聚酯的混紡，回收處理不了混在一起的兩種纖維。隊伍改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶，兩種纖維分開處理。'),
+      year('2024', 'zh', '登革熱的病媒蚊', '登革熱防治靠化學殺蟲劑，蚊子已經演化出抗藥性。隊伍從蚊子的生活史下手：重組的殺幼蟲蛋白、甜菜根皮做的誘引劑，和黏性的產卵誘捕器。'),
+      year('2023', 'zh', '珊瑚礁的益生菌', '珊瑚白化與疾病擴散得比復育快，益生菌很難留在珊瑚身上。改造過的菌先長一層生物膜，把益生菌黏在珊瑚的黏液上；菌一離群就自毀，再用水下噴霧裝置把菌送到珊瑚上。'),
+      year('2022', 'zh', '香蕉的黃葉病', '黃葉病 TR4 從土裡感染香蕉，而出口的香蕉幾乎是同一個品種。隊伍讓枯草桿菌分泌幾丁質酶分解真菌的細胞壁，並以香蕉根部的蘋果酸為訊號，菌一離開根圈就自毀。'),
+      year('2021', 'zh', '維生素 D 的吸收', '全球有超過十億人維生素 D 不足，疫情期間大家待在室內，曬得更少。隊伍改造會產丁酸的益生菌，讓細胞上的維生素 D 受體變多，再把菌做進發酵食品，取名 D-licious。'),
+    ],
+    alts: {
+      'whiteboard-system': '兩位學生的背影，在白板上畫滿系統設計與研究流程',
+      'whiteboard-flow': '白板上的生物反應器流程圖',
+      'seedling-transplant': '兩隻手用鑷子把幼苗移進水耕盒，桌上排著由小到大的幼苗',
+      'reactor-incubator': '培養箱裡接好線路的生物反應器原型，上面是蠕動幫浦',
+      'field-farmer-kneel': '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
+      'forum-hall': '論壇講廳裡聽眾的背影，台上是 ReLEAF 的投影',
+      'jam-stage-talk': '隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器',
+      'igem26-group-prizes': '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影',
+      'igem25-recycler-team': '隊員在舊衣回收廠堆成小山的舊衣前合照',
+      'igem25-game': '隊伍做的桌遊 Genetic Match: Textile Fighters，盒子立在木盤上',
+      'igem25-school-class': '國小教室的廣角：隊員站在螢幕旁上課，學童坐在座位上背對鏡頭',
+      'igem24-beetroot': '窗邊木櫃上堆滿一桌甜菜根',
+      'igem24-grand-prize': '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影',
+      'igem24-stage-talk': '2024 年 Grand Jamboree 的舞台上，隊伍對滿場觀眾報告',
+      'igem23-whiteboard-drawing': '白板上學生畫的 GEMS-Taiwan、獨角鯨 Nixie、章魚與水母',
+      'igem23-professor': '教授站在投影幕前指著珊瑚的圖解，三位隊員背對鏡頭聽',
+      'igem23-coral-model': '桌上擺著編織的珊瑚礁和珊瑚模型，老師和兩位隊員低頭看',
+      'igem22-tbri-visit': '參訪香蕉研究所時，隊員一行人在園區的草地上合影',
+      'igem22-stage': '2022 年 Grand Jamboree 的 Plaza 舞台上，四位隊員站在螢幕兩側報告',
+      'igem22-prize': '觀眾席裡，兩位戴口罩的隊員一起拿著 2022 年的獎座',
+      'igem21-meet': '2021 年隊員在線上對學生上課的畫面',
+      'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
+    },
+    close: {
+      photo: { slug: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
+      h2: '下一個題目，|還沒有人做',
+      p: '想知道孩子適不適合，|先聊聊他現在喜歡什麼。',
+    },
+  },
+
+  en: {
+    navLabel: 'iGEM',
+    meta: {
+      title: 'iGEM High School 2021–2026 | GEMS Academy',
+      description: 'GEMS teams in the iGEM High School division, 2021 to 2026: Grand Prize Winner in 2024, a gold medal every year, the Top 10 four years running from 2023, and nine special awards.',
+    },
+    hero: {
+      kicker: 'GEMS Academy · High School · 2021–2026',
+      alt: 'The Grand Jamboree entrance: the green iGEM sign lit up, people in team shirts walking past',
+      gp: 'iGEM 2024, High School Grand Prize',
+      nums: [['6', 'gold medals', '2021–2026, every year'], ['4', 'years in the Top 10', '2023–2026, running'], ['9', 'special awards', '2022–2026']],
+      note: 'In those four years, no other high school team from Taiwan made the Top 10.',
+      awardsH: 'Nine special awards',
+      awards: AW9_EN,
+    },
+    what: {
+      photo: 'jam-audience-blue',
+      alt: 'The Grand Jamboree audience seen from behind under blue stage light',
+      h2: 'What iGEM is',
+      p: [
+        'iGEM began in 2003 as a January course at MIT and became a summer competition in 2004, with five teams. A High School division opened in 2011, and since 2013 the competition has been run by the independent, non-profit iGEM Foundation.',
+        'In 2026 more than 430 teams from 74 countries and regions took part, about 5,000 people in all. Over several months each team designs and builds a biological system, documents the design, the experiments and the changes on a public website, and presents it at the Grand Jamboree in Paris in the autumn.',
+        'Projects are judged by experts in synthetic biology, more than 350 of them in 2026. Medals are not a ranking: each team is measured against the bronze, silver and gold criteria. High school, undergraduate and overgraduate teams each have their own Grand Prize, decided by weighted scores for the project, the presentation and the wiki; the high school trophy is the Green BioBrick Trophy.',
+      ],
+      facts: [['2004', 'The first competition, five teams'], ['430+', 'Teams in 2026, from 74 countries and regions'], ['350+', 'Judges in 2026']],
+    },
+    stage: {
+      eye: 'Grand Jamboree · Paris',
+      h2: 'On the world stage',
+      p: 'In 2026, five thousand people came to the Grand Jamboree in Paris. In 2024, a GEMS team won the High School Grand Prize there.',
+      alt: 'The main hall of the Grand Jamboree in Paris: the stage, the giant screens and rows of still-empty seats',
+      shots: [
+        { slug: 'igem24-grand-prize', y: '2024', cap: 'High School Grand Prize, the whole team on stage', alt: 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage' },
+        { slug: 'jam-stage-talk', y: '2026', cap: 'Presenting on a Grand Jamboree stage', alt: 'The 2026 team presenting on a Grand Jamboree stage, the bioreactor on the screen behind them' },
+      ],
+    },
+    yearsH: '2026 back to 2021',
+    nomsLabel: 'Nominated',
+    works: n => `The work from that year (${n})`,
+    years: [
+      year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows, and a small farm is the least able to catch it in time. Bacteria under a green-light switch secrete protective proteins; they stay inside a hollow-fibre reactor and only the protectant flows to the plants, while sensors in the field and a model decide the dose for the day.', ['01 Choosing the problem', '02 In the lab', '03 Out in the field', '04 On stage']),
+      year('2025', 'en', 'Recycling blended textiles', 'Most clothes blend cotton and polyester, and recyclers cannot separate the two. The team engineered enzymes that cut the polyester, three of six faster than the original, and left the cotton to cellulases.'),
+      year('2024', 'en', 'The dengue mosquito', 'Dengue control leans on insecticides the mosquitoes have evolved resistance to. The team aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant and a sticky egg trap.'),
+      year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics will not stay on coral. A biofilm holds the probiotics in the coral’s mucus and switches itself off after a set time, and an underwater sprayer delivers them.'),
+      year('2022', 'en', 'Fusarium wilt in bananas', 'Panama disease (TR4) lives in the soil, and nearly all exported bananas are a single cultivar. Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.'),
+      year('2021', 'en', 'Taking up vitamin D', 'More than a billion people are short of vitamin D, and the pandemic kept people indoors. Probiotics engineered to make butyrate increase the vitamin D receptors on cells, and went into a fermented food called D-licious.'),
+    ],
+    alts: {
+      'whiteboard-system': 'Two students seen from behind, filling a whiteboard with the system design',
+      'whiteboard-flow': 'A whiteboard flow diagram of the bioreactor',
+      'seedling-transplant': 'Two hands moving seedlings into a hydroponic box with tweezers',
+      'reactor-incubator': 'The wired bioreactor prototype inside an incubator, a peristaltic pump on top',
+      'field-farmer-kneel': 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her',
+      'forum-hall': 'The audience at the forum seen from behind, ReLEAF on the screen',
+      'jam-stage-talk': 'The team presenting on a Grand Jamboree stage, the bioreactor on the screen behind',
+      'igem26-group-prizes': 'The whole team holding their trophies after the 2026 award ceremony in Paris',
+      'igem25-recycler-team': 'The team in front of a mountain of used clothes at a recycling plant',
+      'igem25-game': 'The team’s board game, Genetic Match: Textile Fighters, standing on a wooden tray',
+      'igem25-school-class': 'A primary classroom: a team member teaching by the screen, pupils seated with their backs to the camera',
+      'igem24-beetroot': 'A table by the window piled with beetroot',
+      'igem24-grand-prize': 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage',
+      'igem24-stage-talk': 'The 2024 team presenting to a full hall at the Grand Jamboree',
+      'igem23-whiteboard-drawing': 'A whiteboard drawn by students: GEMS-Taiwan, Nixie the narwhal, an octopus and a jellyfish',
+      'igem23-professor': 'A professor pointing at a coral diagram on the screen, three team members listening from behind',
+      'igem23-coral-model': 'A knitted coral reef and coral models on a table, a teacher and two team members looking down',
+      'igem22-tbri-visit': 'The team photographed on the lawn at the banana research institute',
+      'igem22-stage': 'Four team members on either side of the screen on the Plaza stage, Grand Jamboree 2022',
+      'igem22-prize': 'Two masked team members holding the 2022 trophy in the audience',
+      'igem21-meet': 'The 2021 team teaching students online',
+      'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
+    },
+    close: {
+      photo: { slug: 'class-lesson', alt: 'A class in session, students at wooden desks seen from behind' },
+      h2: 'The next problem is not taken yet',
+      p: 'To find out whether it suits your child, start with what they like now.',
+    },
+  },
+};
