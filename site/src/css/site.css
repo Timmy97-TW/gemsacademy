@@ -1355,13 +1355,25 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
 /* 2026-12-11 晚：640px 以下也維持左右拼法（原本三張直排，約 1480px 高，超過一屏）；375 寬時整塊約 300px 高。 */
 /* 2026-12-11 晚（業主）：「內湖，自己的生物實驗室」連照片要壓在一個視窗高度裡。640 以上整段高 100svh，
    標題之外剩下的高度交給 .lab__fit（size container）；拼圖的寬度由這個高度反推：
-   左欄寬 = (高 − 間距) / S，右邊直幅寬 = 高 / (D − S)，加起來再加一個間距，和版心寬取小的。拼圖靠右，跟標題對齊。 */
-@media (min-width: 640px) {
+   左欄寬 = (高 − 間距) / S，右邊直幅寬 = 高 / (D − S)，加起來再加一個間距，和版心寬取小的。拼圖靠右，跟標題對齊。
+   直立的螢幕（直立平板）寬度先用完，固定一屏高只會在下面留一大片白，所以只在橫向螢幕上這樣做；直立時拼圖佔滿版心寬，整段照內容高。 */
+@media (min-width: 640px) and (orientation: landscape) {
   main:not(.page) > #lab.section { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; }
   main:not(.page) > #lab.section > .wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   main:not(.page) > #lab .lab__fit { flex: 1 1 auto; min-height: 0; container-type: size; }
   main:not(.page) > #lab .lab__mosaic { margin-left: auto;
     width: min(100cqw, calc((100cqh - var(--g)) / var(--S) + var(--g) + 100cqh / (var(--D) - var(--S)))); }
+}
+/* 有 lead 的時候（2026-12-11 晚）：整塊寬 = 高 × K + 兩個間距 − 間距 / S；lead 的寬 = (整塊寬 − 兩個間距 + 間距 / S) × L / K。
+   右邊那塊（.lab__rest）原本的拼法不變。640 以下 lead 自己一列佔滿寬，右邊那塊排在下面。 */
+#lab .lab__rest { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-start; gap: var(--g); }
+#lab .lab__mosaic--lead .lab__lead { flex: none; width: calc((100% - 2 * var(--g) + var(--g) / var(--S)) * var(--L) / var(--K)); }
+@media (min-width: 640px) and (orientation: landscape) {
+  main:not(.page) > #lab .lab__mosaic--lead { width: min(100cqw, calc(100cqh * var(--K) + 2 * var(--g) - var(--g) / var(--S))); }
+}
+@media (max-width: 639px) {
+  #lab .lab__mosaic--lead { flex-direction: column; }
+  #lab .lab__mosaic--lead .lab__lead, #lab .lab__mosaic--lead .lab__rest { flex: none; width: 100%; }
 }
 
 /* C. #programmes 四類課程：編號拿掉後，主打那一格不再留編號的欄位 */

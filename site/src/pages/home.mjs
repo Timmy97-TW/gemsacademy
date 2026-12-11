@@ -98,26 +98,34 @@ function programmes(ctx) {
   </section>`;
 }
 
-// #lab（2026-12-10 改排）：三張照片拼成一塊，兩張橫幅疊在左邊，直幅那張站在右邊，左右等高；每張都是自己的比例，不裁切。
+// #lab（2026-12-10 改排；2026-12-11 晚加左邊一張大的 lead）：lead 在最左，再來兩張疊一欄，直幅那張站在最右，三欄等高；每張都是自己的比例，不裁切。
 // 右欄的寬度由三張的比例算出來（--S 是左邊兩張的 1/比例 相加，--D 再加上右邊那張的），所以換照片不用改 CSS。
 // 手機上也是左右拼法（2026-12-11 晚）。640 以上整段壓在一個視窗高度裡，拼圖寬度由剩下的高度反推。規則在 site.css 的 #lab。
 export function lab(ctx) {
   const t = ctx.t.lab;
-  const ph3 = t.photos.map(p => ({ ...p, ar: shape(ctx, p.slug).ar }));
+  const all = t.photos.map(p => ({ ...p, ar: shape(ctx, p.slug).ar }));
+  const lead = all.find(p => p.lead), ph3 = all.filter(p => !p.lead);
   const tall = ph3.reduce((a, b) => (b.ar < a.ar ? b : a)), stack = ph3.filter(p => p !== tall);
   const S = stack.reduce((n, p) => n + 1 / p.ar, 0), D = S + 1 / tall.ar;
-  const fr = S / D; // the right column's share of the block (the gap aside); the left takes the rest
-  // the block is the wrap: 1280 at most, the window less 160 on a desktop, less 96 on a tablet, less 48 on a phone (measured 2026-12-11)
-  const sizes = k => `(min-width:1440px) ${Math.ceil(1280 * k)}px, (min-width:1024px) calc((100vw - 160px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 96px) * ${k.toFixed(3)}), calc((100vw - 48px) * ${k.toFixed(3)})`;
-  const fig = (p, k, cls = '') => `<figure${cls ? ` class="${cls}"` : ''} style="--ar:${p.ar}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(k) })}</figure>`;
+  // 2026-12-11 晚：左邊加一張大的（lead）。一欄的寬 = 高 × 係數（＋間距項）：lead 是 L，右邊兩欄合起來是 1/S + 1/(D − S)。
+  // K 是三欄係數相加；site.css 用 K、L、S 由高度反推整塊的寬，或由寬度反推 lead 的寬。
+  const L = lead ? lead.ar : 0, K = L + 1 / S + 1 / (D - S);
+  const rest = (1 / S + 1 / (D - S)) / K; // 右邊兩欄佔整塊的比例（間距不計）
+  const fr = S / D; // the tall photo's share of the right-hand block
+  // k：桌機上佔整塊寬的比例；km：手機上（lead 一列、右邊那塊一列，各佔滿寬）佔的比例
+  const sizes = (k, km) => `(min-width:1440px) ${Math.ceil(1280 * k)}px, (min-width:1024px) calc((100vw - 160px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 96px) * ${k.toFixed(3)}), calc((100vw - 48px) * ${km.toFixed(3)})`;
+  const fig = (p, k, cls = '', km = k) => `<figure${cls ? ` class="${cls}"` : ''} style="--ar:${p.ar}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(k, km) })}</figure>`;
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
-      <div class="lab__fit"><div class="lab__mosaic" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)}">
-        <div class="lab__stack">
-          ${stack.map(p => fig(p, 1 - fr)).join('\n          ')}
+      <div class="lab__fit"><div class="lab__mosaic${lead ? ' lab__mosaic--lead' : ''}" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)};--L:${L.toFixed(4)};--K:${K.toFixed(4)}">
+        ${lead ? fig(lead, 1 - rest, 'lab__lead', 1) : ''}
+        <div class="lab__rest">
+          <div class="lab__stack">
+            ${stack.map(p => fig(p, rest * (1 - fr), '', 1 - fr)).join('\n            ')}
+          </div>
+          ${fig(tall, rest * fr, 'lab__tall', fr)}
         </div>
-        ${fig(tall, fr, 'lab__tall')}
       </div></div>
     </div>
   </section>`;
