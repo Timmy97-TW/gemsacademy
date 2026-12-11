@@ -55,7 +55,8 @@ const tagOf = (t, i) => i.tag ? `<span class="wk-tag wk-tag--${i.tag}">${esc(i.t
 const anchorOf = (g, i) => `${g.id}-${i.y}-${g.items.filter(x => x.y === i.y).indexOf(i) + 1}`;
 const markOf = (g, i) => ` id="${anchorOf(g, i)}" data-y="${i.y}"${i.tag === 'win' || i.tag === 'nom' ? ' data-aw="1"' : ''}`;
 // 只有不在 iGEM 網域上的成品才是連結；其餘整格是不能點的 <div>，沒有箭頭、沒有另開分頁的提示。
-const live = i => !!i.url && !/(^|\.)igem\.(wiki|org)\//.test(i.url.replace(/^https?:\/\//, ''));
+// 2026-12-11 晚（業主）：影片連結恢復：video.igem.org 的影片照常連出去，其他 iGEM 網域仍只顯示。
+const live = i => !!i.url && (/^https?:\/\/video\.igem\.org\//.test(i.url) || !/(^|\.)igem\.(wiki|org)\//.test(i.url.replace(/^https?:\/\//, '')));
 // 種類標記：「影片」說的是這件東西是什麼，照留；「PDF」「網站」說的是連過去會打開什麼，不能點的就不寫。
 const kindOf = (t, i) => i.kind && t.ui[i.kind] && (live(i) || i.kind === 'video') ? `<span class="wk-kind">${esc(t.ui[i.kind])}</span>` : '';
 const linkOpen = (i, cls) => live(i) ? `<a class="${cls}" href="${esc(i.url)}" target="_blank" rel="noopener">` : `<div class="${cls}">`;
