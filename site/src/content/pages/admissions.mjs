@@ -90,10 +90,11 @@ export default {
     comp: {
       id: 'awards', nav: '獎項',
       h2: '國際學科競賽的|獎項',
-      p: 'iGEM 之外，學生也在生物、物理、化學與經濟的國際學科競賽得獎。',
+      // 2026-12-11（ops/polish/iGEM-用法-1211.md 第 6 條）：不拿 iGEM 當開頭的參照，直接講學科競賽；連結只留一個。
+      p: '學生在生物、物理、化學與經濟的國際學科競賽得獎。',
       p2: `這裡是其中 ${CERTS.length} 項，2024 到 2026 年。`,
       groups: awards('zh'),
-      links: [{ href: 'igem', label: '看 iGEM 的六年' }, { href: 'works', label: '看研究成果' }],
+      links: [{ href: 'works', label: '看研究成果' }],
     },
     close: { h2: '想知道|孩子適合|從哪裡開始？', p: '先說說孩子|現在的年級和興趣。' },
   },
@@ -120,10 +121,10 @@ export default {
     comp: {
       id: 'awards', nav: 'Awards',
       h2: 'Awards from international subject competitions',
-      p: 'Beyond iGEM, students win awards in international biology, physics, chemistry and economics competitions.',
+      p: 'Students win awards in international biology, physics, chemistry and economics competitions.',
       p2: `Here are ${CERTS.length} of them, from 2024 to 2026.`,
       groups: awards('en'),
-      links: [{ href: 'igem', label: 'Six years of iGEM' }, { href: 'works', label: 'See the research' }],
+      links: [{ href: 'works', label: 'See the research' }],
     },
     close: { h2: 'Wondering where your child should start?', p: 'Tell us your child’s grade and what they enjoy.' },
   },

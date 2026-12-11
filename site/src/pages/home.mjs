@@ -73,6 +73,9 @@ function programmes(ctx) {
   // 2026-12-10 架構重整後：clubs/ 與 courses/ 已併進課程頁，三類直接連到課程頁上各自的錨點；研究與專題有自己的頁面。
   const to = { research: ctx.href('research'), lab: ctx.href('programs') + '#lab', clubs: ctx.href('programs') + '#clubs', tests: ctx.href('programs') + '#tests' };
   const [lead, ...rest] = t.rows;
+  // 2026-12-11（polish 巡檢第 8 條）：右欄三張小圖照照片自己的比例（--ar），不裁切；欄寬 1024 以上 168px、640–1023 112px、
+  // 手機 96px。英文在 1024–1180px 標題排不進一行，小圖改用 112px（site.css #programmes 那一段），sizes 跟著寫。
+  const thumbSizes = ctx.lang.code === 'en' ? '(min-width:1181px) 168px, (min-width:640px) 112px, 96px' : '(min-width:1024px) 168px, (min-width:640px) 112px, 96px';
   return `<section class="section plate plate--mist" id="programmes" aria-labelledby="programmes-h">
     <div class="wrap">
       <div class="section-head"><h2 id="programmes-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
@@ -84,7 +87,7 @@ function programmes(ctx) {
         </a>
         <ul class="prog__list">
           ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${to[r.key]}">
-            <figure class="prog__thumb">${img(ctx, r.photo, { alt: r.alt, sizes: '(min-width:1024px) 168px, 112px' })}</figure>
+            <figure class="prog__thumb" style="--ar:${shape(ctx, r.photo).ar}">${img(ctx, r.photo, { alt: r.alt, sizes: thumbSizes })}</figure>
             <span class="prog__name">${esc(r.name)}${arrow}</span>
             <span class="prog__line">${esc(r.line)}</span>
           </a></li>`).join('\n          ')}
@@ -174,6 +177,33 @@ function proof(ctx) {
   </section>`;
 }
 
+// 「面」的拼法（2026-12-11）：一棵 H／V 樹，每張照片照自己的比例，不裁切。js/growth.js 裡有同一段算法（動態版），
+// 這裡算的是沒有動畫時的靜態版（.gr__still--plane）。一個節點的寬 = a × 高 + b（b 是裡面的間距），
+// 一列（H）把子節點的 a、b 相加；一欄（V）是 1 / Σ(1/a)。整面牆放進 boxW × boxH 的框：太高就等比縮小；
+// 桌機靠右（右緣對齊版心，和原本的格子牆一樣），手機置中（align = 'center'）。
+const wallMeasure = (n, ar, g) => {
+  if (!Array.isArray(n)) return { a: ar[n], b: 0 };
+  const k = n.slice(1).map(c => wallMeasure(c, ar, g));
+  if (n[0] === 'H') return { a: k.reduce((s, c) => s + c.a, 0), b: k.reduce((s, c) => s + c.b, 0) + (k.length - 1) * g };
+  const a = 1 / k.reduce((s, c) => s + 1 / c.a, 0);
+  return { a, b: a * (k.reduce((s, c) => s + c.b / c.a, 0) - (k.length - 1) * g) };
+};
+const wallPlace = (n, ar, g, x, y, w, h, out) => {
+  if (!Array.isArray(n)) { out.set(n, { x, y, w, h }); return out; }
+  for (const c of n.slice(1)) {
+    const m = wallMeasure(c, ar, g);
+    if (n[0] === 'H') { const cw = m.a * h + m.b; wallPlace(c, ar, g, x, y, cw, h, out); x += cw + g; }
+    else { const ch = (w - m.b) / m.a; wallPlace(c, ar, g, x, y, w, ch, out); y += ch + g; }
+  }
+  return out;
+};
+export function wallLayout(tree, ar, boxW, boxH, g, align = 'end') {
+  const m = wallMeasure(tree, ar, g);
+  let w = boxW, h = (w - m.b) / m.a;
+  if (h > boxH) { h = boxH; w = m.a * h + m.b; }
+  return wallPlace(tree, ar, g, align === 'center' ? (boxW - w) / 2 : boxW - w, 0, w, h, new Map());
+}
+
 // 點・線・面 (#portfolio, on the home page and on /research/): one dated photograph is a dot; the four dates of
 // the same study it belongs to draw a line from it; the line's photographs then settle among the year's others,
 // in date order, into a plane: a regular grid with two lead photographs, the study's five each keeping its point. js/growth.js moves one stage of the
@@ -197,10 +227,16 @@ export function portfolio(ctx) {
   const label = x => x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : '';
   // a lead photograph's one line on the wall: its month and what it is
   const cap = x => `<span class="gr__date"><time datetime="${x.date.slice(0, 7)}">${esc(g.month(+x.date.slice(5, 7)))}</time></span><span>${esc(x.cap)}</span>`;
-  const area = a => a ? `${a[1] + 1}/${a[0] + 1}/span ${a[3]}/span ${a[2]}` : 'auto';
   // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
   const fig = (x, sizes) => `<figure class="gr__f" style="--ar:${x.ar}">${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
-  const cell = x => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${x.atm ? '' : ' is-wide'}${x.at ? '' : ' is-narrow'}" style="--at:${area(x.at)};--atm:${area(x.atm)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: x.cap ? '(min-width:1024px) 420px, 66vw' : '(min-width:1024px) 210px, 33vw' })}</figure>`;
+  // the wall (面): each photograph at its own shape, placed by g.wall (desktop, tablet) and g.wallm (phone); see wallLayout()
+  const idx = slug => tiles.findIndex(x => x.slug === slug);
+  const tree = t => Array.isArray(t) ? [t[0], ...t.slice(1).map(tree)] : idx(t);
+  const wallT = tree(g.wall), wallM = tree(g.wallm), ars = tiles.map(x => x.ar);
+  // the still plane keeps its box (4:3, a phone 4:5) and its gap (8px of about 737, 5px of about 327)
+  const PD = wallLayout(wallT, ars, 1, 3 / 4, 0.011), PM = wallLayout(wallM, ars, 1, 5 / 4, 0.0153, 'center');
+  const pct = (r, bh, k) => r ? `--x${k}:${(r.x * 100).toFixed(3)}%;--y${k}:${(r.y / bh * 100).toFixed(3)}%;--w${k}:${(r.w * 100).toFixed(3)}%;--h${k}:${(r.h / bh * 100).toFixed(3)}%` : '';
+  const cell = (x, i) => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${PM.has(i) ? '' : ' is-wide'}${PD.has(i) ? '' : ' is-narrow'}" style="${[pct(PD.get(i), 3 / 4, ''), pct(PM.get(i), 5 / 4, 'm')].filter(Boolean).join(';')}">${img(ctx, x.slug, { alt: x.alt, sizes: x.cap ? '(min-width:1024px) 300px, 40vw' : '(min-width:1024px) 240px, 33vw' })}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
     `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
@@ -208,7 +244,7 @@ export function portfolio(ctx) {
   ];
   // the stage: every photograph once; the dot is the largest it is ever shown, the leads and the line's next, the rest a cell of the wall
   const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : x.at && x.at[3] > 1 ? '(min-width:1024px) 240px, 33vw' : '(min-width:1024px) 210px, 33vw';
-  const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}">
+  const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}" data-wall="${esc(JSON.stringify(wallT))}" data-wallm="${esc(JSON.stringify(wallM))}">
           <div class="gr__legend" aria-hidden="true"></div>
           ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.at ? ` data-at="${x.at}"` : ''}${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}</figure>`).join('\n          ')}
           <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__line"/>${stops.map(() => '<circle r="5"/>').join('')}</svg>
@@ -288,7 +324,7 @@ function faq(ctx) {
   </section>`;
 }
 
-// The doorway to the enquiry wizard: what happens next, and the first three questions. The answers
+// The doorway to the enquiry wizard: what happens next, and two of its first questions (grade, interests). The answers
 // are kept on the device (never in the URL) and the wizard page opens with them filled in. It is a
 // group of choices and a link, not a form: nothing is sent from here.
 // GEMS Academy 的動態 logo（首屏右側與頁尾諮詢區塊共用）：字標是原圖，寶石是照原圖描的一筆線。
@@ -316,11 +352,11 @@ function door(ctx) {
         </div>
         <div class="door span-6 start-7" role="group" aria-labelledby="door-title" data-door>
           <p class="door__title" id="door-title">${esc(t.formTitle)}</p>
-          <fieldset class="chips"><legend>${esc(f.role.label)}</legend>
-            <div class="chips__row">${f.role.options.map(o => chip('role', o)).join('')}</div>
-          </fieldset>
-          <fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
+          ${''/* 2026-12-11：兩題對上諮詢表單的第一步（年級、方向）；學校留給家長在表單裡補 */}<fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
             <div class="chips__row chips__row--grades">${[5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
+          </fieldset>
+          <fieldset class="chips"><legend>${esc(f.interests.label)}<span class="opt">${esc(f.multi)}</span></legend>
+            <div class="chips__row">${f.interests.options.map(o => chip('interests', o, 'checkbox')).join('')}</div>
           </fieldset>
           <div class="door__go"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.next)}${arrow}</a></div>
         </div>

@@ -76,7 +76,7 @@ export default {
       map: '交流對象在哪裡',
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
       unit: '次', who: '個',
-      note: n26 => `同一個人或單位跨年只算一個交流對象，個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；2021 年的交流沒有逐筆整理，不在兩張長條圖裡。`,
+      note: n26 => `同一個人或單位跨年只算一個交流對象，個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；那一年的交流沒有逐筆整理，不在兩張長條圖裡。`,
     },
     year: {
       h2: '一年的|樣子',
@@ -88,7 +88,7 @@ export default {
         ['反應器與硬體', '10 次談話'],
         ['實際應用與推廣', '12 次談話'],
       ],
-      note: '次數照 2026 年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教過 31 組受訪者：農民、業界、學者與公部門。',
+      note: '次數照那一年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教過 31 組受訪者：農民、業界、學者與公部門。',
     },
     contact: {
       h2: '聯絡',
@@ -157,7 +157,7 @@ export default {
         ['Reactor and hardware', '10 conversations'],
         ['Getting it into the field', '12 conversations'],
       ],
-      note: 'The counts are the ones the 2026 wiki prints itself; one conversation can be counted on two lines. Between February and October that year the team consulted 31 people and organisations in all: farmers, industry, academics and the public sector.',
+      note: 'The counts are the ones that year’s wiki prints itself; one conversation can be counted on two lines. Between February and October that year the team consulted 31 people and organisations in all: farmers, industry, academics and the public sector.',
     },
     contact: {
       h2: 'Contact',

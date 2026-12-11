@@ -50,11 +50,26 @@ const en = {
   'jam-cheer-backs': ['The team in the Grand Jamboree audience, on their feet with arms raised, seen from behind', '', 'Grand Jamboree, Paris'],
 };
 
+// 2026-12-11（polish 巡檢第 2 條，manager 派工）：「面」不再切成等大的格子，每張照片照自己的比例拼起來，不裁切。
+// wall／wallm 是拼法：'H' 是一列（同高，寬度照比例），'V' 是一欄（同寬，高度照比例），葉子是照片。位置和 at／atm 一樣
+// （主角照片在左上與右下、研究的五張在原來的位置），只是格子大小照照片比例算。wall 給桌機與平板，wallm 給手機。
+// 照片、順序與段落都沒有變；整面牆放在原本那面格子牆的範圍裡（太高就整面等比縮小、左右置中），所以段落高度不變。
+// at／atm 仍決定哪張照片在哪種螢幕出現（沒有 at 的桌機不出現，沒有 atm 的手機不出現）。
+const wall = ['V',
+  ['H', 'mentor-shows-plate', ['V', ['H', 'gel-bluelight', 'cabinet-over-shoulder'], ['H', 'field-farmer-kneel', 'seedling-plate']]],
+  ['H', ['V', 'poster-professor-2', 'booth-explain-backs'], 'reactor-booth', 'jam-cheer-backs'],
+];
+const wallm = ['V',
+  ['H', 'mentor-shows-plate', ['V', 'gel-bluelight', 'cabinet-over-shoulder']],
+  ['H', 'field-farmer-kneel', 'seedling-plate', 'plant-stakes'],
+  ['H', ['V', 'poster-professor-2', 'booth-explain-backs'], 'jam-cheer-backs'],
+];
+
 const join = words => tiles.map(x => ({ ...x, alt: words[x.slug][0], stop: x.stop ? words[x.slug][1] : '', cap: x.cap ? words[x.slug][2] : '' }));
 
 export default {
   zh: {
-    tiles: join(zh),
+    tiles: join(zh), wall, wallm,
     stage: '2026 年 5 月到 11 月的照片，依日期排列',
     // {n} is the number of dates the stage shows at that step
     legend: ['一個日期', '一項研究，{n} 個日期', '一整年'],
@@ -62,7 +77,7 @@ export default {
     month: m => `${m} 月`,
   },
   en: {
-    tiles: join(en),
+    tiles: join(en), wall, wallm,
     stage: 'Photographs from May to November 2026, in date order',
     legend: ['One date', 'One study, {n} dates', 'One year'],
     key: 'The same study',

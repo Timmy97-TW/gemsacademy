@@ -39,18 +39,15 @@ const KEYS = COLS.map(c => c[0]);
 const col = key => KEYS.indexOf(key) + 1;
 
 // 表單選項 → 試算表上顯示的中文。網站改了選項，這裡要跟著改。
+// 2026-12-11（業主定案）：網站的表單收成兩步，只送 school（文字）、grade、interests、message、parent_name、phone。
+// 填表人、課程體系、研究主題、競賽學科、考試、學科、開始時間、學生姓名、Email、聯絡方式、方便時段、行銷同意都不再送；
+// 試算表的欄位不動（舊資料還在），這些欄新的一筆留空。下面還留著的對照表只給舊格式的資料或測試用。
 const L = {
   role: { parent: '家長', student: '學生本人', other: '其他' },
-  // 學校選擇題（2026-12-10）。網站的選項在 site/src/content/zh.mjs 的 form.school.groups，兩邊代碼要一致。
-  // 選「其他」時，家長打的校名在 d.school_other，寫進同一欄。
-  school: {
-    tas: 'TAS', tes: 'TES', 'kcis-xiugang': 'KCIS 秀岡', 'kcis-linkou': 'KCIS 林口', 'kcis-qingshan': 'KCIS 青山', aaia: 'AAIA', dis: 'DIS', fhjh: 'FHJH 復興', wego: 'WEGO 薇閣',
-    tsaihsing: '再興', chingshin: '靜心', lihjen: '立人', kss: '奎山 KSS', gca: 'GCA 恩慈', morrison: 'Morrison', nanshan: '南山',
-    'kcis-hsinchu': 'KCIS 新竹', ibsh: 'IBSH', nehs: 'NEHS 竹科實中', pas: 'PAS', his: 'HIS', hcas: 'HCAS',
-    public: '公立國中／高中', overseas: '海外（線上）', homeschool: '自學', other: '其他',
-  },
   curriculum: { ap: 'AP', ib: 'IB', igcse: 'IGCSE／A-Level', tw108: '108 課綱', other: '其他／不確定' },
-  interests: { research: '研究與專題', lab: '實驗課程', competition: '學科競賽', tests: '升學考試', subjects: '學校學科與英文', advise: '請給建議' },
+  // 網站的「想了解的方向」：四類加「還不確定」。subjects 是舊表單的選項，新表單併進 tests。
+  // 「分派規則」工作表的「方向」欄要寫這裡的中文（例如「升學考試與學科」）才比對得到。
+  interests: { research: '研究與專題', lab: '實驗課程', competition: '學科競賽', tests: '升學考試與學科', subjects: '學校學科與英文', advise: '還不確定' },
   competition: { biology: '生物', chemistry: '化學', physics: '物理', math: '數學', humanities: '人文', economics: '經濟' },
   tests: { ap: 'AP', ib: 'IB', igcse: 'IGCSE／A-Level', sat: 'SAT', psat: 'PSAT', toefl: 'TOEFL', ielts: 'IELTS', ssat: 'SSAT', isee: 'ISEE' },
   subjects: { math: '數學', science: '自然', social: '社會', english: '英文閱讀與寫作' },
@@ -99,24 +96,16 @@ function saveEnquiry(d) {
   const email = clean(d.email, 120).normalize('NFKC').toLowerCase();
   const errors = [];
   if (!/^GEMS-\d{6}-[A-Z2-9]{4}$/.test(String(d.ref_id || ''))) errors.push('ref_id');
-  if (!L.role[d.role]) errors.push('role');
+  // 必填五項：學校（家長自己打，網站給建議清單）、年級、方向、稱呼、手機；另有個資同意。
+  // 拿掉的欄位（role、start、channel、email……）讀不到時不算錯：沒送就是空字串。
   if (!/^(5|6|7|8|9|10|11|12)$/.test(grade)) errors.push('grade');
-  if (!L.school[d.school]) errors.push('school');
-  const schoolName = d.school === 'other' ? clean(d.school_other, 80) : one(L.school, d.school);
-  if (d.school === 'other' && !schoolName) errors.push('school_other');
+  const schoolName = clean(d.school, 80);
+  if (!schoolName) errors.push('school');
   if (!many(L.interests, d.interests)) errors.push('interests');
-  if (!L.start[d.start]) errors.push('start');
   if (!clean(d.parent_name)) errors.push('parent_name');
-  // 聯絡資料跟著家長選的方式走：選 Email 只需要 Email；選 LINE 或電話只需要手機。另一項有填才檢查格式。
+  if (!phone) errors.push('phone');
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  if (!L.channel[d.channel]) errors.push('channel');
-  if (d.channel === 'email') {
-    if (!emailOk) errors.push('email');
-    if (clean(d.phone) && !phone) errors.push('phone');
-  } else {
-    if (!phone) errors.push('phone');
-    if (email && !emailOk) errors.push('email');
-  }
+  if (email && !emailOk) errors.push('email');
   if (d.consent !== 'yes') errors.push('consent');
   if (errors.length) return { ok: false, error: 'invalid', fields: errors };
 
@@ -201,7 +190,6 @@ function makeTags(grade, d, interests) {
   if (d.role === 'student') tags.push('學生自己填');
   if (d.role === 'other') tags.push('非家長填');
   if (clean(d.topic)) tags.push('有研究主題');
-  if (d.school === 'overseas') tags.push('海外');
   if (d.lang === 'en') tags.push('英文溝通');
   return tags;
 }
@@ -286,21 +274,21 @@ function notify(row, ownerEmail, siblingOf) {
   const subject = '[GEMS 諮詢] ' + (row.urgency === '高' ? '【優先】' : '') + row.summary + '｜' + row.ref_id;
   const blocks = [
     [
-      '學生：' + (row.student_name || '（沒留名字）') + '（' + row.grade + '，' + row.school_type + (row.curriculum ? '，' + row.curriculum : '') + '）',
+      '學生：' + (row.student_name ? row.student_name + '，' : '') + row.grade + '，' + row.school_type + (row.curriculum ? '，' + row.curriculum : ''),
       '想了解：' + row.interests,
       row.research_topic ? '想研究的主題：' + row.research_topic : '',
       row.competition ? '競賽學科：' + row.competition : '',
       row.test_target ? '考試：' + row.test_target : '',
       row.subjects ? '學科：' + row.subjects : '',
-      '希望開始：' + row.start_when,
+      row.start_when ? '希望開始：' + row.start_when : '',
       row.message ? '留言：' + row.message : '',
     ],
     [
-      '聯絡人：' + row.parent_name + '（' + row.filler_role + '）',
-      '希望用 ' + row.contact_channel + ' 聯絡' + (row.contact_times ? '，方便時段：' + row.contact_times : ''),
+      '聯絡人：' + row.parent_name + (row.filler_role ? '（' + row.filler_role + '）' : ''),
+      row.contact_channel ? '希望用 ' + row.contact_channel + ' 聯絡' + (row.contact_times ? '，方便時段：' + row.contact_times : '') : '',
       [row.phone ? '手機：' + row.phone : '', row.email ? 'Email：' + row.email : ''].filter(Boolean).join('　'),
-      // LINE 官方帳號不能先傳訊息給家長：家長要在確認畫面按 LINE 按鈕，把編號傳進對話
-      row.contact_channel === 'LINE' ? '家長選 LINE：先看 LINE 官方帳號有沒有收到這組編號；沒有收到，就改打手機。' : '',
+      // 2026-12-11 起表單不問聯絡方式；確認畫面請家長加 LINE 好友，LINE 沒有收到這組編號就打手機
+      '先看 LINE 有沒有收到這組編號；沒有，就打手機。',
     ],
     [
       row.owner ? '建議負責人：' + row.owner : '',
@@ -394,8 +382,8 @@ function setup() {
     rules = ss.insertSheet(RULES);
     rules.getRange(1, 1, 1, 5).setValues([['方向（留空＝不限）', '最低年級', '最高年級', '負責人', '通知信箱（選填）']]).setFontWeight('bold');
     rules.getRange(2, 1, 6, 5).setValues([
-      ['研究專案', 5, 12, '', ''], ['實驗與研究課程', 5, 12, '', ''], ['國際學科競賽', 5, 12, '', ''],
-      ['標準化測驗', 5, 12, '', ''], ['學校學科', 5, 12, '', ''], ['', 5, 12, '', ''],
+      ['研究與專題', 5, 12, '', ''], ['實驗課程', 5, 12, '', ''], ['學科競賽', 5, 12, '', ''],
+      ['升學考試與學科', 5, 12, '', ''], ['還不確定', 5, 12, '', ''], ['', 5, 12, '', ''],
     ]);
     rules.getRange(9, 1).setValue('說明：在「負責人」欄填名字就會生效；「通知信箱」填了，這位負責人也會直接收到通知信（請填工作信箱）。由上往下比對，第一條符合的規則決定建議負責人；最後一列方向留空，當作其他情況的預設。');
     rules.setColumnWidths(1, 5, 160);
@@ -412,9 +400,9 @@ function installTriggers() {
 // 選用：自己測一筆（不經過網站），確認試算表和通知信都正常。測完把那一列刪掉
 function testOnce() {
   const out = saveEnquiry({
-    action: 'enquiry', ref_id: 'GEMS-000000-TEST', lang: 'zh', role: 'parent', grade: '9', school: 'tas', curriculum: 'ib',
-    interests: ['research', 'tests'], tests: ['sat'], topic: '（測試）', start: 'month', message: '這是一筆測試資料，可以刪除。',
-    parent_name: '測試家長', student_name: '測試學生', phone: '0900000000', email: 'test@example.com', channel: 'email',
+    action: 'enquiry', ref_id: 'GEMS-000000-TEST', lang: 'zh', grade: '9', school: 'TAS 台北美國學校',
+    interests: ['research', 'tests'], message: '這是一筆測試資料，可以刪除。',
+    parent_name: '測試家長', phone: '0900000000',
     consent: 'yes', consent_version: 'test', consent_at: new Date().toISOString(), elapsed_s: 99, website: '',
   });
   console.log(JSON.stringify(out));

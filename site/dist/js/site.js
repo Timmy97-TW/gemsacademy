@@ -1,8 +1,8 @@
 // Small page behaviours the design kit does not cover.
-// 1. The doorway on the home page: its three answers are kept on this device (never in the URL) and the
-//    enquiry page opens with them filled in.
+// 1. The doorway on the home page: its two answers (grade, interests: the enquiry's first step without the school)
+//    are kept on this device (never in the URL) and the enquiry page opens with them filled in.
 // 2. The language switch lands on the same section of the other language's page.
-const KEY = 'gems.enquiry.v1';
+const KEY = 'gems.enquiry.v2'; // the same key as js/wizard.js
 
 function readDraft() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
@@ -17,11 +17,17 @@ function writeDraft(patch) {
 const door = document.querySelector('[data-door]');
 if (door) {
   const saved = readDraft().values || {};
-  for (const name of ['role', 'grade', 'school']) {
-    const el = saved[name] && door.querySelector(`input[name="${name}"][value="${CSS.escape(saved[name])}"]`);
-    if (el) el.checked = true;
+  for (const name of ['grade', 'interests']) {
+    const want = [].concat(saved[name] || []);
+    door.querySelectorAll(`input[name="${name}"]`).forEach(el => { el.checked = want.includes(el.value); });
   }
-  door.addEventListener('change', e => { if (e.target.name) writeDraft({ [e.target.name]: e.target.value }); });
+  door.addEventListener('change', e => {
+    const t = e.target; if (!t.name) return;
+    if (t.type !== 'checkbox') { writeDraft({ [t.name]: t.value }); return; }
+    // "not sure yet" stands alone, as on the enquiry page: picking it clears the others, and the other way round
+    if (t.checked) door.querySelectorAll(`input[name="${t.name}"]`).forEach(i => { if ((t.value === 'advise') !== (i.value === 'advise')) i.checked = false; });
+    writeDraft({ [t.name]: [...door.querySelectorAll(`input[name="${t.name}"]:checked`)].map(i => i.value) });
+  });
 }
 
 // carry the section the reader is on across the language switch

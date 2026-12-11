@@ -37,7 +37,7 @@ function hero(ctx) {
 function group(ctx, g, i) {
   const t = ctx.t.programs;
   const plate = i === 1 ? ' plate plate--mist' : i === 3 ? ' plate plate--sage' : '';
-  const to = g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href);
+  const to = g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '');
   return `<section class="section section--flow prog${plate}" id="${g.id}" aria-labelledby="${g.id}-h">
     <div class="wrap">
       <div class="grid grid--top prog__grid">

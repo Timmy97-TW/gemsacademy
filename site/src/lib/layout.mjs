@@ -1,6 +1,6 @@
 // The page shell: <head>, the fixed nav, and the footer (the closing screen on the home page, a plain
 // dark footer on inner pages). Built on the design kit in /assets: its classes, tokens and scripts.
-import { esc, ph, plain, img, arrow, lineUrl } from './h.mjs';
+import { esc, ph, plain, img, shape, arrow, lineUrl } from './h.mjs';
 
 // Palette: the owner asked for a white ground (2026-12-07), then for other colours between sections so the page
 // reads in layers. The page stays white; a light colour is a panel laid on it (--g-mist from the lab's cool
@@ -171,7 +171,8 @@ export function closing(ctx, { cta = true, blend = null } = {}) {
       </div>
       ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
       ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1500px) 420px, (min-width:1072px) 28vw, (min-width:1024px) 300px, (min-width:480px) 320px, 63vw' })}</figure>` : ''}
-      ${t.close.photo ? `<figure class="closing__photo">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 620px, (min-width:1024px) 45vw, 100vw' })}</figure>` : ''}
+      ${''/* 2026-12-11（polish 巡檢第 6 條）：框照照片自己的比例（class-lesson 是 4:3，原本 3:2 的框裁掉 11%）；寬度不變，sizes 照實際寬度：
+             1440 以上 628px，1024–1439 約 41–43vw，640–1023 是內容寬（100vw − 96），手機 100vw − 48 */}${t.close.photo ? `<figure class="closing__photo" style="aspect-ratio:${shape(ctx, t.close.photo.slug).ar}">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 43vw, (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>` : ''}
     </div>
     ${footerLinks(ctx)}
   </div>

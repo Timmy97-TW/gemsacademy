@@ -1,11 +1,12 @@
 // 點・線・面 (#portfolio): one stage of photographs moved by the page's scroll through three arrangements.
 //   點  one dated photograph, large, with its date on a single point under it
 //   線  the four other dates of the same study join it, above and below a line drawn out from its point
-//   面  the row's photographs settle in date order among the year's others on a regular grid (4 × 4, or 3 × 5 on
-//       a phone): two lead photographs over four cells each, the rest one cell. The line lets go; each of its five
-//       photographs keeps its point, in its corner. Only the two leads carry words (a month and what it is).
-// The dot and the line show each photograph's own shape; the grid cuts them to its cells (object-fit: cover), so a
-// tile's box is set in px each frame rather than scaled. The section is pinned for its length (CSS, .is-live), and
+//   面  the row's photographs settle in date order among the year's others on a wall: rows and columns pieced
+//       from the photographs' own shapes (the stage's data-wall, data-wallm on a phone), two lead photographs the
+//       largest. The line lets go; each of its five photographs keeps its point, in its corner. Only the two leads
+//       carry words (a month and what it is).
+// Every arrangement shows each photograph's own shape: nothing is cut (2026-12-11; the wall used to be a regular
+// grid that cut them to its cells). A tile's box is set in px each frame rather than scaled. The section is pinned for its length (CSS, .is-live), and
 // the inline script in home.mjs adds .is-live only where motion is welcome; without it the stills show instead.
 const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
@@ -37,16 +38,36 @@ function init(sec) {
   const HOLD = [0.04, 0.5, 0.97];
   let W = 0, H = 0, top = 0, gap = 8, vertical = false, dotPt = null, last = -1, pin = 16;
 
-  // the grid of the year: equal cells, a photograph over one or over four of them
+  // the wall of the year: a tree of rows ('H', one height, widths by shape) and columns ('V', one width, heights by
+  // shape) with the photographs as leaves (their index). A node's width is a × its height + b (b: the gaps inside).
+  // The same reckoning builds the still in home.mjs (wallLayout). The wall keeps the box the old grid took (4 × 4
+  // cells, 3 × 5 on a phone, each cell no taller than 0.86 of its width): too tall for it, the whole wall is scaled
+  // down, its right edge where the grid's was (a phone: centred).
+  const trees = { wall: JSON.parse(stage.dataset.wall), wallm: JSON.parse(stage.dataset.wallm) };
+  function measure(n) {
+    if (!Array.isArray(n)) return { a: tiles[n].ar, b: 0 };
+    const k = n.slice(1).map(measure);
+    if (n[0] === 'H') return { a: k.reduce((s, c) => s + c.a, 0), b: k.reduce((s, c) => s + c.b, 0) + (k.length - 1) * gap };
+    const a = 1 / k.reduce((s, c) => s + 1 / c.a, 0);
+    return { a, b: a * (k.reduce((s, c) => s + c.b / c.a, 0) - (k.length - 1) * gap) };
+  }
+  function place(n, x, y, w, h, out) {
+    if (!Array.isArray(n)) { out.set(tiles[n], { x, y, w, h }); return; }
+    for (const c of n.slice(1)) {
+      const m = measure(c);
+      if (n[0] === 'H') { const cw = m.a * h + m.b; place(c, x, y, cw, h, out); x += cw + gap; }
+      else { const ch = (w - m.b) / m.a; place(c, x, y, w, ch, out); y += ch + gap; }
+    }
+  }
   function wall(w, h, y0) {
     const phone = w < 560, cols = phone ? 3 : 4, rows = phone ? 5 : 4;
     const cw = (w - gap * (cols - 1)) / cols;
-    const ch = Math.min((h - gap * (rows - 1)) / rows, cw * 0.86);
+    const boxH = rows * Math.min((h - gap * (rows - 1)) / rows, cw * 0.86) + (rows - 1) * gap;
+    const tree = phone ? trees.wallm : trees.wall, m = measure(tree);
+    let ww = w, wh = (ww - m.b) / m.a;
+    if (wh > boxH) { wh = boxH; ww = m.a * wh + m.b; }
     const out = new Map();
-    for (const t of tiles) {
-      const a = phone ? t.atm : t.at;
-      if (a) out.set(t, { x: a[0] * (cw + gap), y: y0 + a[1] * (ch + gap), w: a[2] * cw + (a[2] - 1) * gap, h: a[3] * ch + (a[3] - 1) * gap });
-    }
+    place(tree, phone ? (w - ww) / 2 : w - ww, y0, ww, wh, out);
     return out;
   }
 

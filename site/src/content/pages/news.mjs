@@ -1,13 +1,13 @@
-// 最新消息（/news/）。只記有日期、查得到的事：首頁「成果」那份紀錄（2026.09 學術研討會、2026.11 iGEM Grand Jamboree）
+// GEMS 消息（/news/；2026-12-11 業主改名）。只記有日期、查得到的事：首頁「成果」那份紀錄（2026.09 學術研討會、2026.11 iGEM Grand Jamboree）
 // 與 iGEM 頁寫過的事（2026 年的公開論壇）。2021–2025 各年的題目沿用 iGEM 頁的內容（t.igem.years）。
 // 要加一則消息：在 items 最前面加一筆（date 寫 'YYYY.MM'），中英各一份。不要寫業主沒給過的事。
 export default {
   zh: {
     meta: {
-      title: '最新消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
-      description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇，以及每一年 iGEM 的題目與成績。',
+      title: 'GEMS 消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
+      description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇、每一年 iGEM 的成績，以及國際學科競賽的得獎。',
     },
-    kicker: '最新消息',
+    kicker: 'GEMS 消息',
     h1: '比賽、報告|與活動',
     lead: 'GEMS 學生最近做的事。',
     items: [
@@ -43,6 +43,14 @@ export default {
         title: '花博農民市集：|向三十多位有機小農請教',
         p: '隊伍到花博農民市集訪問三十多位有機小農。農民最常提到的是病蟲害，隊伍因此把病蟲害也放進考量。',
         href: 'outreach', link: '看學生見了誰',
+      },
+      // 2026-12-11（polish iGEM 用法第 5 條）：學科競賽。事實只取自 admissions 頁（2026 生物、物理、化學；經濟 2024、2025），
+      // 只寫年份與學科，不寫獎名（中譯名還沒和業主對過）
+      {
+        date: '2026', tag: '學科競賽',
+        title: '國際學科競賽：|生物、物理與化學',
+        p: '學生在生物、物理與化學的國際學科競賽得獎。經濟的國際學科競賽，2024 與 2025 年也有學生得獎。',
+        href: 'admissions', hash: 'awards', link: '看學科競賽的獎項',
       },
       {
         date: '2025.11', tag: 'iGEM',
@@ -86,7 +94,8 @@ export default {
         p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up。',
       },
     ],
-    archive: { all: '看 iGEM 的六年' },
+    // 結尾兩個連結：iGEM 是研究與專題的成績，學科競賽的獎項在升學與競賽成果頁
+    archive: { links: [{ href: 'igem', label: '看 iGEM 的六年' }, { href: 'admissions', label: '看升學與競賽成果' }] },
     close: {
       h2: '下一則消息，|也許有|您的孩子',
       p: '先聊聊他|現在喜歡什麼。',
@@ -94,10 +103,10 @@ export default {
   },
   en: {
     meta: {
-      title: 'News: student research, teaching and competitions | GEMS Academy',
-      description: 'What GEMS students have been doing: presenting research posters at a symposium at National Chung Hsing University, teaching in five schools, asking organic smallholders at a farmers’ market, holding a public forum, and each year’s iGEM project and results.',
+      title: 'GEMS News: student research, teaching and competitions | GEMS Academy',
+      description: 'What GEMS students have been doing: presenting research posters at a symposium at National Chung Hsing University, teaching in five schools, asking organic smallholders at a farmers’ market, holding a public forum, each year’s iGEM results, and awards in international subject competitions.',
     },
-    kicker: 'News',
+    kicker: 'GEMS News',
     h1: 'Competitions, talks and events',
     lead: 'What GEMS students have been doing lately.',
     items: [
@@ -133,6 +142,12 @@ export default {
         title: 'Taipei Expo Farmers Market: asking more than thirty organic smallholders',
         p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team added them to what it considers.',
         href: 'outreach', link: 'Who the students went to see',
+      },
+      {
+        date: '2026', tag: 'Subject competitions',
+        title: 'International subject competitions: biology, physics and chemistry',
+        p: 'Students won awards in international biology, physics and chemistry competitions. In economics, students also won awards in 2024 and 2025.',
+        href: 'admissions', hash: 'awards', link: 'Awards in subject competitions',
       },
       {
         date: '2025.11', tag: 'iGEM',
@@ -176,7 +191,7 @@ export default {
         p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022.',
       },
     ],
-    archive: { all: 'See six years of iGEM' },
+    archive: { links: [{ href: 'igem', label: 'See six years of iGEM' }, { href: 'admissions', label: 'Admissions and competition results' }] },
     close: {
       h2: 'The next entry may be your child’s',
       p: 'Start by telling us what they like now.',
