@@ -1,10 +1,10 @@
 // The enquiry wizard. Plain DOM, no framework.
-//  - three steps; each is checked when its "next" is pressed, then field by field as it is corrected
+//  - two steps (2026-12-11); each is checked when its "next" is pressed, then field by field as it is corrected
 //  - answers are saved on this device as they are typed and restored on return (cleared after sending)
-//  - conditional follow-ups appear under the chip that asked for them; nothing above the finger moves
+//  - the home page's two questions (grade, interests) are written to the same draft and arrive filled in
 //  - sends one JSON document to the configured endpoint; success is shown only after it answers
 //  - a honeypot field and a minimum time on the page stop most bots without a CAPTCHA
-const KEY = 'gems.enquiry.v1';
+const KEY = 'gems.enquiry.v2'; // v1 was the three-step form (2026-12-10); its drafts are not read
 const form = document.querySelector('[data-wizard]');
 if (form) init();
 
@@ -31,11 +31,10 @@ function init() {
     if (els[0].type === 'radio' || els[0].type === 'checkbox') { const a = [].concat(v); els.forEach(e => { e.checked = a.includes(e.value); }); }
     else els[0].value = v;
   }
-  const NAMES = ['role', 'grade', 'school', 'school_other', 'curriculum', 'interests', 'topic', 'competition', 'tests', 'subjects', 'start', 'message',
-    'parent_name', 'student_name', 'phone', 'email', 'channel', 'times', 'marketing'];
+  // what the form sends (ops/apps-script/Code.gs reads the same names)
+  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'message'];
   const values = () => Object.fromEntries(NAMES.map(n => [n, get(n)]));
-  // what is sent: a follow-up that is not on screen sends nothing (its answer stays in the form, so a mistaken tap loses nothing)
-  const sendable = () => Object.fromEntries(NAMES.map(n => { const v = get(n); return [n, wrap(n)?.hidden ? (Array.isArray(v) ? [] : '') : v]; }));
+  const sendable = values;
 
   // ------------------------------------------------------------ autosave (consent is never restored)
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ values: values(), step, ts: Date.now() })); } catch {} }
@@ -46,8 +45,9 @@ function init() {
     if (Date.now() - (d.ts || 0) > 30 * 864e5) { try { localStorage.removeItem(KEY); } catch {} return false; }
     let any = false;
     for (const n of NAMES) { const v = d.values[n]; if (v && (!Array.isArray(v) || v.length)) { set(n, v); any = true; } }
-    savedStep = [1, 2, 3].includes(d.step) ? d.step : 1;
-    return any;
+    savedStep = steps.map((_, i) => i + 1).includes(d.step) ? d.step : 1;
+    // the home page's two answers alone are not "your earlier answers": the note shows only for what was typed here
+    return any && ['school', 'parent_name', 'phone', 'message'].some(n => d.values[n]);
   }
   const savedNote = form.querySelector('[data-saved]');
   if (restore()) savedNote.hidden = false;
@@ -64,60 +64,24 @@ function init() {
     form.reset(); tried.clear(); savedNote.hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__line').forEach(l => { l.textContent = l.dataset.hint || ''; l.classList.remove('is-error'); });
-    sync(false); go(1, -1);
+    go(1, -1);
     steps[0].querySelector('h2').focus({ preventScroll: true });
   });
 
-  // ------------------------------------------------------------ conditional fields and wording
+  // ------------------------------------------------------------ fields
+  // (2026-12-11: no follow-up questions and no choice of channel any more, so nothing appears or changes its wording)
   const wrap = name => form.querySelector(`[data-field="${name}"]`);
-  function show(name, on, animate) {
-    const el = wrap(name); if (!el || el.hidden === !on) return;
-    el.hidden = !on;
-    if (on && animate && !reduce) el.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  }
-  // which contact detail is needed follows the channel the visitor chose: an email for email, a mobile otherwise
-  function need(name, on) {
-    const el = wrap(name); if (!el || el.hasAttribute('data-required') === on) return;
-    el.toggleAttribute('data-required', on);
-    const input = el.querySelector('input, textarea'); if (input) input.required = on;
-    const tag = el.querySelector('label > span, legend > span');
-    if (tag) { tag.className = on ? 'req' : 'opt'; tag.textContent = on ? T.required : T.optional; }
-    if (tried.has(name)) mark(name);
-  }
-  function sync(animate = true) {
-    const v = values();
-    need('phone', v.channel !== 'email');
-    need('email', v.channel === 'email');
-    // the name is typed only when the school is not one of the chips; the curriculum question follows any answer
-    show('school_other', v.school === 'other', animate);
-    show('curriculum', !!v.school, animate);
-    show('topic', v.interests.includes('research'), animate);
-    show('competition', v.interests.includes('competition'), animate);
-    show('tests', v.interests.includes('tests'), animate);
-    show('subjects', v.interests.includes('subjects'), animate);
-    show('times', v.channel === 'phone' || v.channel === 'line', animate);
-    const student = v.role === 'student';
-    const gl = wrap('grade')?.querySelector('legend'); if (gl) gl.firstChild.textContent = student ? T.gradeLabelStudent : T.gradeLabel;
-    const pl = wrap('parent_name')?.querySelector('label'); if (pl) pl.firstChild.textContent = v.role === 'other' ? T.parentLabelOther : T.parentLabel;
-    const note = form.querySelector('[data-student-note]'); if (note) note.hidden = !student;
-    // a student cannot consent for a parent: the box then records the parent's agreement
-    const cl = form.querySelector('[name="consent"]')?.nextElementSibling; if (cl && T.consentStudent) cl.firstChild.textContent = (student ? T.consentStudent : T.consent) + ' ';
-  }
-  sync(false);
 
   // ------------------------------------------------------------ validation
   // numbers as people really type them: full-width digits, long dashes, 00886 or 886 for +886
   const tidyPhone = s => s.normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/^\s*00/, '+').replace(/[\s\-().]/g, '').replace(/^886(?=9\d{8}$)/, '+886');
-  const tidyEmail = s => s.normalize('NFKC').trim();
   const phoneOk = s => { const d = tidyPhone(s); return /^09\d{8}$/.test(d) || /^\+\d{8,15}$/.test(d); };
-  const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(tidyEmail(s));
   function valid(name) {
     const el = wrap(name); if (!el || el.hidden) return true;
     const v = name === 'consent' ? (form.querySelector('[name="consent"]').checked ? 'yes' : '') : get(name);
     const empty = Array.isArray(v) ? !v.length : !v;
     if (empty) return !el.hasAttribute('data-required');
     if (name === 'phone') return phoneOk(v);
-    if (name === 'email') return emailOk(v);
     return true;
   }
   function mark(name) {
@@ -159,7 +123,7 @@ function init() {
     if (e.target.name === 'interests' && e.target.checked) {
       fieldEls('interests').forEach(i => { if ((e.target.value === 'advise') !== (i.value === 'advise')) i.checked = false; });
     }
-    sync(!keys); if (n && tried.has(n)) mark(n); recount(); save();
+    if (n && tried.has(n)) mark(n); recount(); save();
   });
   form.addEventListener('focusout', e => {
     const f = e.target.closest('[data-field][data-kind="text"]'); if (!f) return;
@@ -178,7 +142,7 @@ function init() {
     if (push && !quiet) { try { history.pushState({ step: n }, ''); } catch {} }
     steps.forEach((s, i) => s.classList.toggle('is-current', i === n - 1));
     progress.textContent = T.progress.replace('{n}', n);
-    bar.style.transform = `scaleX(${n / 3})`;
+    bar.style.transform = `scaleX(${n / steps.length})`;
     status.textContent = ''; delete status.dataset.kind;
     const s = steps[n - 1];
     place(s);
@@ -196,7 +160,7 @@ function init() {
     else if (e.target.closest('[data-back]')) go(step - 1, -1);
   });
   // back and forward in the browser move between the steps (never past a step that is not filled in yet)
-  const firstOpen = () => [1, 2, 3].find(n => namesIn(n).some(x => !valid(x))) || 3;
+  const firstOpen = () => steps.map((_, i) => i + 1).find(n => namesIn(n).some(x => !valid(x))) || steps.length;
   try { history.replaceState({ step: 1 }, ''); } catch {}
   window.addEventListener('popstate', e => {
     if (form.hidden) return;
@@ -208,7 +172,7 @@ function init() {
   // Enter in a text field or on a chip moves on instead of submitting half a form
   form.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.isComposing) return;
-    if (step < 3) { e.preventDefault(); if (checkStep(step)) go(step + 1, 1); return; }
+    if (step < steps.length) { e.preventDefault(); if (checkStep(step)) go(step + 1, 1); return; }
     // the last step: the keyboard's "next" goes to the next blank to fill, then to the consent box, then to Send.
     // It never sends a half-filled form (four red fields for pressing "next" once)
     if (e.target.type === 'checkbox' || e.target.type === 'radio') return;
@@ -217,7 +181,7 @@ function init() {
     const consent = form.querySelector('[name="consent"]');
     (nx || (consent.checked ? sendBtn : consent)).focus();
   });
-  const lastStepInputs = () => [...steps[2].querySelectorAll('.field input')].filter(i => !i.closest('[hidden]'));
+  const lastStepInputs = () => [...steps[steps.length - 1].querySelectorAll('.field input')].filter(i => !i.closest('[hidden]'));
   // the key on a phone's keyboard says what it will do: "next" until the last blank, then "done"
   function hints() { const f = lastStepInputs(); f.forEach((i, k) => { i.enterKeyHint = k === f.length - 1 ? 'done' : 'next'; }); }
   hints(); form.addEventListener('change', hints);
@@ -232,14 +196,13 @@ function init() {
   }
   function summary(v) {
     const S = T.summary, L = T.labels;
-    return [S.grade.replace('{g}', v.grade), (v.school === 'other' && v.school_other) || L.school[v.school], S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
+    return [S.grade.replace('{g}', v.grade), v.school, S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
   }
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    for (const n of [1, 2, 3]) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
+    for (let n = 1; n <= steps.length; n++) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
     const v = sendable();
     if (v.phone) v.phone = tidyPhone(v.phone);
-    if (v.email) v.email = tidyEmail(v.email);
     const ref = refCode();
     const payload = {
       action: 'enquiry', ref_id: ref, lang: cfg.lang, ...v,
@@ -281,10 +244,10 @@ function init() {
     // a reload of this screen shows it again (kept for this tab only). The ref is internal: it keys the
     // spreadsheet row and the "how did you hear of us" answer, and is never shown to the parent (owner, 2026-12-10).
     // what a second child's form can start from: who is asking and how to reach them, nothing about the first child
-    const contact = payload.contact || Object.fromEntries(['role', 'parent_name', 'phone', 'email', 'channel', 'times'].map(n => [n, payload[n]]));
+    const contact = payload.contact || Object.fromEntries(['parent_name', 'phone'].map(n => [n, payload[n]]));
     if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, summary: payload.summary, contact })); } catch {} }
     form.hidden = true; done.hidden = false;
-    // the page's opening line ("three steps, about three minutes") is over once the form is sent
+    // the page's opening line ("tell us about your child, then how to reach you") is over once the form is sent
     document.querySelector('.enq__side .t-lead')?.setAttribute('hidden', '');
     done.querySelector('[data-preview]').hidden = !preview;
     const line = done.querySelector('[data-line]');
@@ -294,11 +257,6 @@ function init() {
       // and the message is put on the clipboard so the parent only has to paste it
       if (cfg.lineId.startsWith('@')) line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
       else line.addEventListener('click', () => { try { navigator.clipboard.writeText(text); } catch {} });
-      // for a parent who chose LINE the button is the way in, so it comes before the rest and says so
-      if (contact.channel === 'line') {
-        const box = line.closest('.done__line'), next = done.querySelector('.done__next');
-        box.firstElementChild.textContent = T.lineChosen; next.textContent = T.nextLine; next.before(box);
-      }
     }
     if (!reduce && !again) [...done.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: Math.min(i, 3) * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
     done.querySelector('h2').focus({ preventScroll: true });

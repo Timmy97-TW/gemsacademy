@@ -14,7 +14,7 @@
 //
 // 文案與來源：src/content/pages/works.mjs（圖的對應表 IM 也在那裡，和 items 同順序）。
 // 樣式用 .wk- 前綴，在 pages.css 的「研究成果 /works/」那一段。
-import { esc, ph, plain, img, arrow } from '../lib/h.mjs';
+import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
@@ -44,6 +44,9 @@ const SIZES = {
   side2: '(min-width: 1024px) 23vw, 46vw',
 };
 
+// 拼貼一列裡某一張佔的寬度比例 → sizes。整列在桌機約 88vw、平板 92vw；手機一張一張疊著，整寬。
+const rowSizes = share => `(min-width: 1280px) ${Math.round(1150 * share)}px, (min-width: 1024px) ${Math.round(88 * share)}vw, (min-width: 640px) ${Math.round(92 * share)}vw, 92vw`;
+
 const ext = '<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
 
 const tagOf = (t, i) => i.tag ? `<span class="wk-tag wk-tag--${i.tag}">${esc(i.tagText || t.tags[i.tag])}</span>` : '';
@@ -61,13 +64,17 @@ const extOf = i => live(i) ? ext : '';
 const newTab = (t, i) => live(i) ? `<span class="wk-sr">${esc(t.ui.newTab)}</span>` : '';
 
 // 圖卡：圖、年份、名稱、一句話。圖名尾端的星號表示畫面或圖表，完整放在底色上不裁切。
+// 2026-12-11（巡檢第 1 條）：照片的框就是照片自己的比例（--ar），不再把直幅放進橫框、16:9 放進方框。
+// 畫面與圖表（星號）照舊放在固定比例的白底框裡完整顯示（contain），本來就沒有裁切。
+const arOf = (ctx, raw) => raw && !raw.endsWith('*') ? shape(ctx, raw).ar : null;
 function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}) {
   const t = ctx.t.works;
   const i = g.items[k];
   const raw = slug || g.im[k];
   const shot = raw.endsWith('*');
   const s = shot ? raw.slice(0, -1) : raw;
-  return `<li class="wk-tile${shot ? ' wk-tile--shot' : ''}${cls ? ' ' + cls : ''}"${markOf(g, i)}>${linkOpen(i, 'wk-tile__a')}
+  const ar = arOf(ctx, raw);
+  return `<li class="wk-tile${shot ? ' wk-tile--shot' : ''}${cls ? ' ' + cls : ''}"${markOf(g, i)}${ar ? ` style="--ar:${ar}"` : ''}>${linkOpen(i, 'wk-tile__a')}
             <span class="wk-tile__pic">${img(ctx, s, { alt: '', sizes, lqip: !shot, eager, pos })}</span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
@@ -102,11 +109,22 @@ const BODY = {
         ${g.items.map((_, k) => tile(ctx, g, k, { sizes: SIZES.third })).join('\n        ')}
       </ul>`,
 
-  // 照片拼貼：一張大的、四張小的；其餘進清單
-  mosaic: (ctx, g, p) => `<ul class="wk-mosaic${p.flip ? ' wk-mosaic--flip' : ''}">
-        ${p.tiles.map((k, n) => tile(ctx, g, k, n === 0 ? { sizes: SIZES.lead, slug: p.lead, cls: 'wk-tile--lead' } : { sizes: SIZES.third })).join('\n        ')}
-      </ul>
-      ${rows(ctx, g, p.tiles, { fold: p.fold })}`,
+  // 照片拼貼（2026-12-11 巡檢第 1 條改版）：兩列，每一列的照片同高、寬度照各自的比例分配，所以每一張都完整。
+  // 第一列是大的那張加一張（flip 時大的在右），第二列三張；其餘進清單。
+  mosaic: (ctx, g, p) => {
+    const list = p.tiles.map((k, n) => ({ k, slug: n === 0 ? p.lead : null, lead: n === 0 }));
+    const rowsOf = [p.flip ? [list[1], list[0]] : [list[0], list[1]], list.slice(2)];
+    const ar = x => arOf(ctx, x.slug || g.im[x.k]) || 4 / 3;
+    return `<div class="wk-mosaic${p.flip ? ' wk-mosaic--flip' : ''}">
+        ${rowsOf.map(r => {
+          const sum = r.reduce((s, x) => s + ar(x), 0);
+          return `<ul class="wk-mrow">
+          ${r.map(x => tile(ctx, g, x.k, { sizes: rowSizes(ar(x) / sum), slug: x.slug || undefined, cls: x.lead ? 'wk-tile--lead' : '' })).join('\n          ')}
+        </ul>`;
+        }).join('\n        ')}
+      </div>
+      ${rows(ctx, g, p.tiles, { fold: p.fold })}`;
+  },
 
   // 四張圖板，其餘收合
   plates: (ctx, g, p) => `<ul class="wk-plates">
@@ -134,7 +152,12 @@ const BODY = {
   // 照片在左、清單在右
   side: (ctx, g, p) => `<div class="wk-side wk-side--${p.tiles.length}">
         <ul class="wk-side__tiles">
-          ${p.tiles.map(k => tile(ctx, g, k, { sizes: p.tiles.length === 1 ? SIZES.side1 : SIZES.side2, pos: p.pos })).join('\n          ')}
+          ${p.tiles.map(k => {
+            if (p.tiles.length === 1) return tile(ctx, g, k, { sizes: SIZES.side1, pos: p.pos });
+            // 兩張的那一節（bench）同高並排、寬度照比例分；手機上一張一張疊著
+            const ars = p.tiles.map(j => arOf(ctx, g.im[j]) || 4 / 3), share = (arOf(ctx, g.im[k]) || 4 / 3) / ars.reduce((a, b) => a + b, 0);
+            return tile(ctx, g, k, { sizes: `(min-width: 1024px) ${Math.round(46 * share)}vw, (min-width: 640px) ${Math.round(92 * share)}vw, 92vw`, pos: p.pos });
+          }).join('\n          ')}
         </ul>
         ${rows(ctx, g, p.tiles, { cols: p.tiles.length === 1 ? 2 : 1 })}
       </div>`,
@@ -183,8 +206,16 @@ function numeral(ctx, groups, count) {
   if (pics.length < cells.length) throw new Error('works: 拼數字的圖不夠');
   cells.sort((a, b) => a.c - b.c || a.r - b.r);
   const cols = String(count).length * 4 - 1;
-  return `<div class="wk-num107" style="--cols:${cols}" role="img" aria-label="${esc(ctx.t.works.ui.numeral(count))}">
-          ${cells.map((cl, k) => `<span style="--r:${cl.r};--c:${cl.c}">${img(ctx, pics[(k * 7) % cells.length], { alt: '', sizes: '(min-width: 768px) 80px, 9vw', lqip: false })}</span>`).join('\n          ')}
+  // 手機（639 以下）十一欄每格只有 27px（巡檢第 3 條），所以手機改排兩行：前兩個數字一行（7 欄），
+  // 其餘的數字在第二行置中。--r2、--c2 是手機上的位置，pages.css 在 639 以下改用它們。
+  const n1 = Math.min(2, String(count).length), cols2 = n1 * 4 - 1;
+  cells.forEach(cl => {
+    const d = Math.floor((cl.c - 1) / 4), within = (cl.c - 1) % 4;
+    if (d < n1) { cl.r2 = cl.r; cl.c2 = cl.c; }
+    else { const rest = String(count).length - n1, w = rest * 4 - 1, off = Math.floor((cols2 - w) / 2); cl.r2 = cl.r + 6; cl.c2 = off + (d - n1) * 4 + within + 1; }
+  });
+  return `<div class="wk-num107" style="--cols:${cols};--cols2:${cols2}" role="img" aria-label="${esc(ctx.t.works.ui.numeral(count))}">
+          ${cells.map((cl, k) => `<span style="--r:${cl.r};--c:${cl.c};--r2:${cl.r2};--c2:${cl.c2}">${img(ctx, pics[(k * 7) % cells.length], { alt: '', sizes: '(min-width: 768px) 80px, 13vw', lqip: false })}</span>`).join('\n          ')}
         </div>`;
 }
 

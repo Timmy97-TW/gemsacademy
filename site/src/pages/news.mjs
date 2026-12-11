@@ -1,12 +1,16 @@
 // News (/news/): the menu's second item. A dated record, newest first, a year at a time: the year stands in the
 // left column (as on the iGEM page) and its entries run beside it. Each entry is a date, what happened, one
-// photograph at its own ratio, and where to read more. Under it, only a link to the iGEM page (2026-12-11: the
+// photograph at its own ratio, and where to read more. Under it, two links: the iGEM page and the admissions and
+// competitions page (2026-12-11: the
 // earlier-years section repeated the yearly iGEM entries above, so it went). Nothing here is written that the owner has not given
 // (src/content/pages/news.mjs). The page runs at its natural height: it is a list, and it will grow.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const iso = d => d.replace(/\./g, '-');
+// 2026-12-11（polish 巡檢第 10 條「字和日期不要多」）：左欄已有大字年份，每一則只寫月份；只有年份的那幾則不寫日期，只留類別。
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const month = (ctx, d) => { const m = Number(d.split('.')[1]); return m ? (ctx.lang.code === 'zh' ? `${m} 月` : MONTHS[m - 1]) : ''; };
 
 // Entries grouped by year (the first four characters of the date), in the order given: newest first.
 function byYear(items) {
@@ -23,11 +27,11 @@ const GOLD = /^(Gold Medal|Grand Prize)/;
 function entry(ctx, e, i) {
   return `<li class="news__item${e.photo ? ' has-shot' : ''}${i === 0 ? ' is-lead' : ''}">
           <div class="news__body">
-            <p class="news__when"><time datetime="${iso(e.date)}">${esc(e.date)}</time><span class="news__tag">${esc(e.tag)}</span></p>
+            <p class="news__when">${month(ctx, e.date) ? `<time datetime="${iso(e.date)}">${esc(month(ctx, e.date))}</time>` : ''}<span class="news__tag">${esc(e.tag)}</span></p>
             <h3>${ph(e.title)}</h3>
             <p>${esc(e.p)}</p>
             ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-            ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}">${esc(e.link)}${arrow}</a></p>` : ''}
+            ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}${e.hash ? '#' + e.hash : ''}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
           ${e.photo ? `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: i === 0 ? '(min-width:1440px) 520px, (min-width:1024px) 36vw, (min-width:640px) 40vw, calc(100vw - 48px)' : '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)', eager: i === 0 })}</figure>` : ''}
         </li>`;
@@ -49,7 +53,7 @@ export function render(ctx) {
         ${list.map(([e, i]) => entry(ctx, e, i)).join('\n        ')}
         </ol>
       </section>`).join('\n      ')}
-      <p class="news__all"><a class="link" href="${ctx.href('igem')}">${esc(t.archive.all)}${arrow}</a></p>
+      <p class="news__all">${t.archive.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</p>
     </div>
   </section>
 </main>`;

@@ -228,7 +228,7 @@ main > section#record { height: auto; min-height: 0; padding-block: var(--s-9); 
 main > section#record > .wrap { flex: none; height: auto; min-height: 0; }
 @media (max-width: 1023px) { main > section#record { padding-block: var(--s-8); } }
 
-/* 最新消息 2026-12-10：條目按年份分組。年份是 h2，條目標題降為 h3（樣式同原本的 .news__body h2）；沒有照片的條目只有文字欄 */
+/* GEMS 消息（/news/）2026-12-10：條目按年份分組。年份是 h2，條目標題降為 h3（樣式同原本的 .news__body h2）；沒有照片的條目只有文字欄 */
 .news__year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; margin-top: var(--s-9); padding-bottom: var(--s-5); }
 .page-head + .news__year { margin-top: 0; }
 .news__body h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; letter-spacing: var(--display-tracking); }
@@ -286,6 +286,16 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
     height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
   }
   main.page--research > .hero--split .hero__media > img { object-fit: contain; }
+}
+
+/* 2026-12-11（巡檢第 7 條）：1024 以上的首屏也照內容決定高度。撐滿一屏時，1366×1024 內容下面空 253px、
+   1920×1080 空 266px。左下那行「台北內湖・自己的生物實驗室」原本放在灰底圓角框（.hero__foot）裡，
+   框拿掉、只留字，接在按鈕下面。首屏文案不動。 */
+@media (min-width: 1024px) {
+  main.page--research > .hero--split { height: auto; min-height: 0; }
+  main.page--research > .hero--split > .wrap,
+  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
+  main.page--research > .hero--split .hero__text > .hero__foot { margin: var(--s-6) 0 0; padding: 0; border-radius: 0; background: none; }
 }
 
 main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom: var(--s-7); }
@@ -375,7 +385,7 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 }
 @media (max-width: 639px) { .qa__item { padding-block: var(--s-5); } .qa__item :is(h2, h3) { font-size: 20px; } }
 
-/* ------------------------------------------------------------------ 最新消息 2026-12-10（美編）：一年一組的版面
+/* ------------------------------------------------------------------ GEMS 消息（/news/）2026-12-10（美編）：一年一組的版面
    年份站在左欄（字級同 iGEM 頁的 .year__no），該年的條目排在右邊；條目是「日期・類別／標題／說明／獎項／連結」
    一欄，照片在右，全部裁成同一個 3:2 框，所以有圖、無圖的條目左緣與行距都一樣。獎項由整寬表格改成一排小標籤，
    金牌與 Grand Prize 前面有首頁 #proof 用的金色圓點。全頁第一則是主角：照片大一級、標題大一級。 */
@@ -393,6 +403,9 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 .news__when time, .news__tag { font: 400 13px/1.6 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .news__when time { color: var(--ink); }
 .news__tag::before { content: "·"; margin-right: var(--s-3); }
+/* 2026-12-11：只有年份的消息不寫日期，類別在第一個，前面不放點；結尾兩個連結並排，換行時各自成行 */
+.news__when > .news__tag:first-child::before { content: none; }
+.news__all { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
 .news__body h3 { font-size: var(--t-card); line-height: 1.35; }
 .news__item.is-lead .news__body h3 { font-size: var(--t-h3); line-height: 1.3; }
 .news__body > p { max-width: 36em; }
@@ -605,7 +618,8 @@ html:lang(zh) .wk-head h2 { line-height: 1.3; }
 /* 圖卡 */
 .wk-sites, .wk-mosaic, .wk-plates, .wk-side__tiles, .wk-strip, .wk-rows, .wk-nums { list-style: none; margin: 0; padding: 0; }
 .wk-tile__a { display: block; }
-.wk-tile__pic { display: block; overflow: hidden; border-radius: var(--r-md); background: var(--surface); aspect-ratio: 4 / 3; }
+/* 框照照片自己的比例（--ar 由頁面依照片寫在 li 上）；沒有 --ar 的是畫面與圖表，放在 4:3 的白底框裡完整顯示 */
+.wk-tile__pic { display: block; overflow: hidden; border-radius: var(--r-md); background: var(--surface); aspect-ratio: var(--ar, 4 / 3); }
 .wk-tile__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 480ms var(--ease, ease); }
 .wk-tile--shot .wk-tile__pic { background: #fff; }
 .wk-tile--shot .wk-tile__pic img { object-fit: contain; padding: 10px; }
@@ -626,13 +640,12 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 .wk-sites .wk-tile__pic { aspect-ratio: 3 / 2; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 14px 32px -22px color-mix(in srgb, var(--ink) 40%, transparent); }
 
 /* 照片拼貼：一張大的佔兩列，四張小的排成 2 × 2，字壓在照片下緣 */
-.wk-mosaic { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr); gap: var(--gutter); }
-.wk-mosaic .wk-tile--lead { grid-row: span 2; }
-.wk-mosaic--flip .wk-tile--lead { grid-column: 3; grid-row: 1 / span 2; }
-.wk-mosaic--flip { grid-template-columns: minmax(0, 3.5fr) minmax(0, 3.5fr) minmax(0, 5fr); }
-.wk-mosaic .wk-tile__a { position: relative; height: 100%; overflow: hidden; border-radius: var(--r-md); color: #fff; }
+/* 2026-12-11（巡檢第 1 條）：拼貼改成兩列，每一列同高、寬度照各自的比例分（flex-grow 吃 --ar），每一張都完整。 */
+.wk-mosaic { display: grid; gap: var(--gutter); }
+.wk-mrow { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gutter); align-items: flex-start; }
+.wk-mrow > .wk-tile { flex: var(--ar, 1.3333) 1 0; min-width: 0; }
+.wk-mosaic .wk-tile__a { position: relative; overflow: hidden; border-radius: var(--r-md); color: #fff; }
 .wk-mosaic .wk-tile__pic { border-radius: 0; }
-.wk-mosaic .wk-tile--lead .wk-tile__pic { aspect-ratio: auto; height: 100%; min-height: 320px; }
 .wk-mosaic .wk-tile__cap { position: absolute; inset: auto 0 0 0; margin: 0; padding: 64px var(--s-4) var(--s-4); background: linear-gradient(to bottom, rgba(9, 16, 15, 0), rgba(9, 16, 15, .62) 46%, rgba(9, 16, 15, .86)); }
 .wk-mosaic .wk-tile--lead .wk-tile__cap { padding: 96px var(--s-5) var(--s-5); }
 .wk-mosaic .wk-tile--lead .wk-tile__h { font-size: var(--t-h3, 24px); }
@@ -660,13 +673,15 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 .wk-side > .wk-rows { grid-column: span 6; }
 .wk-side--1 .wk-side__tiles { grid-column: span 4; grid-template-columns: minmax(0, 1fr); }
 .wk-side--1 > .wk-rows { grid-column: span 8; }
-.wk-side__tiles .wk-tile__pic { aspect-ratio: 1; }
-.wk-side--1 .wk-side__tiles .wk-tile__pic { aspect-ratio: 4 / 3; }
+/* 兩張的那一節：同高並排、寬度照比例分（原本是兩個正方框，16:9 的照片被裁掉 44%） */
+.wk-side--2 .wk-side__tiles { display: flex; align-items: flex-start; }
+.wk-side--2 .wk-side__tiles > .wk-tile { flex: var(--ar, 1.3333) 1 0; min-width: 0; }
 
 /* 影片：橫向一排 */
 .wk-strip { display: flex; gap: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--wk-bleed, 0px)); padding: 4px var(--wk-bleed, 0px) var(--s-4); scroll-padding-inline: var(--wk-bleed, 0px); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 24%, transparent) transparent; }
-.wk-strip > li { flex: 0 0 calc((100% - 4 * var(--gutter)) / 4.4); scroll-snap-align: start; }
-.wk-strip .wk-tile__pic { position: relative; aspect-ratio: 16 / 9; }
+/* 每張至少 236px 寬（巡檢第 12 條：768 寬原本縮成 131px，比手機還小），一屏放不下的靠橫向捲動 */
+.wk-strip > li { flex: 0 0 max(236px, calc((100% - 4 * var(--gutter)) / 4.4)); scroll-snap-align: start; }
+.wk-strip .wk-tile__pic { position: relative; }
 .wk-tile--play .wk-tile__pic::after { content: ""; position: absolute; left: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(9, 16, 15, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M14 11.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* 清單：一行一件 */
@@ -712,17 +727,18 @@ main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp
   .wk-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wk-side__tiles, .wk-side > .wk-rows, .wk-side--1 .wk-side__tiles, .wk-side--1 > .wk-rows { grid-column: 1 / -1; }
-  /* 2026-12-11 巡檢：這一張是 4:3 的現場照片，手機上壓成 16:9 會裁掉四分之一，所以維持桌機的 4:3 */
-  .wk-side--1 .wk-side__tiles .wk-tile__pic { aspect-ratio: 4 / 3; }
+}
+/* 2026-12-11（巡檢第 3 條）：1024–1279 首屏原本是兩欄，「107」每格 45px，比 768 寬的 58px 還小。
+   這段寬度改成和平板一樣的單欄，「107」撐到 780px，每格約 64px。 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wk-hero__grid { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s-6); }
 }
 
-/* 平板與手機：拼貼的小圖放不下壓在照片上的字，改成一大四小、字放回照片下面 */
+/* 平板與手機：拼貼的小圖放不下壓在照片上的字，字放回照片下面（兩列等高的排法不變） */
 @media (max-width: 1023px) {
-  .wk-mosaic, .wk-mosaic--flip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
-  .wk-mosaic .wk-tile--lead, .wk-mosaic--flip .wk-tile--lead { grid-column: 1 / -1; grid-row: auto; }
-  .wk-mosaic .wk-tile__a { height: auto; overflow: visible; border-radius: 0; color: inherit; }
+  .wk-mosaic { gap: var(--s-5); }
+  .wk-mosaic .wk-tile__a { overflow: visible; border-radius: 0; color: inherit; }
   .wk-mosaic .wk-tile__pic { border-radius: var(--r-md); }
-  .wk-mosaic .wk-tile--lead .wk-tile__pic { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
   .wk-mosaic .wk-tile__cap, .wk-mosaic .wk-tile--lead .wk-tile__cap { position: static; margin-top: var(--s-3); padding: 0; background: none; }
   .wk-mosaic .wk-y, .wk-mosaic .wk-kind, .wk-mosaic .wk-tile__p { color: var(--muted); }
   .wk-mosaic .wk-tag--nom { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
@@ -744,9 +760,8 @@ main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp
   .wk-dots i { width: 5px; height: 5px; }
   .wk-map__key i { width: 6px; height: 6px; }
   .wk-head { margin-bottom: var(--s-5); }
-  .wk-sites, .wk-mosaic, .wk-mosaic--flip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
+  .wk-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
   .wk-plates, .wk-side__tiles { gap: var(--s-5) var(--s-3); }
-  .wk-mosaic .wk-tile--lead .wk-tile__pic { aspect-ratio: 4 / 3; }
   .wk-tag { white-space: normal; border-radius: 10px; }
   .wk-tile__h, .wk-row__h { font-size: 16px; }
   .wk-tile__p, .wk-row__p, .wk-num__p { font-size: 13.5px; }
@@ -758,6 +773,21 @@ main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp
   .wk-strip { --wk-bleed: var(--wk-pad, 16px); gap: var(--s-3); }
   .wk-strip > li { flex-basis: 236px; }
   .wk-filter { font-size: 13.5px; }
+}
+/* 2026-12-11（巡檢第 1、3 條）手機：
+   拼貼改成和影片一樣的橫向一排：照片同高 220px、寬度照自己的比例，往旁邊滑看其他張（疊成一欄的話，一節就要好幾屏）；
+   量測那兩張一張一張疊著，高度封頂 300px；
+   「107」改排兩行（前兩個數字一行、7 在下一行置中），每格約 44px，位置是頁面寫在每一格上的 --r2、--c2。 */
+@media (max-width: 639px) {
+  .wk-mosaic { --wk-bleed: var(--wk-pad, 16px); display: flex; gap: var(--s-3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--wk-bleed)); padding: 4px var(--wk-bleed) var(--s-4); scroll-padding-inline: var(--wk-bleed); scrollbar-width: thin; }
+  .wk-mrow { display: contents; }
+  .wk-mrow > .wk-tile { flex: 0 0 auto; width: max(200px, calc(220px * var(--ar, 1.3333))); scroll-snap-align: start; }
+  .wk-mrow .wk-tile__pic { width: calc(220px * var(--ar, 1.3333)); }
+  .wk-side--2 .wk-side__tiles { flex-direction: column; gap: var(--s-5); }
+  .wk-side--2 .wk-side__tiles > .wk-tile { flex: none; width: 100%; }
+  .wk-side--2 .wk-tile__pic { width: min(100%, calc(300px * var(--ar, 1.3333))); }
+  .wk-num107 { grid-template-columns: repeat(var(--cols2), minmax(0, 1fr)); grid-template-rows: repeat(5, auto) 4px repeat(5, auto); }
+  .wk-num107 > span { grid-row: var(--r2); grid-column: var(--c2); }
 }
 
 /* 2026-12-11 — 合作紀錄 /collaborate/ (src/pages/collaborate.mjs)，第三輪（業主）。全部掛在 .page--co 底下。

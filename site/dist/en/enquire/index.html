@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a consultation | GEMS Academy</title>
-<meta name="description" content="Book a consultation with GEMS Academy in three steps: getting to know your child, what you are looking for, and how to reach you.">
+<meta name="description" content="Book a consultation with GEMS Academy in two steps: tell us about your child, then how to reach you. No school reports needed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GEMS Academy">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Book a consultation | GEMS Academy">
-<meta property="og:description" content="Book a consultation with GEMS Academy in three steps: getting to know your child, what you are looking for, and how to reach you.">
+<meta property="og:description" content="Book a consultation with GEMS Academy in two steps: tell us about your child, then how to reach you. No school reports needed.">
 <meta property="og:image" content="../../share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../brand/gem.png" type="image/png">
@@ -100,7 +100,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="../../en/programs/" aria-current="false">Programmes</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../en/news/" aria-current="false">News</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../en/news/" aria-current="false">GEMS News</a></div>
       <div class="nav__item"><a class="nav__link" href="../../en/faq/" aria-current="false">FAQ</a></div>
     </nav>
     <div class="nav__actions">
@@ -121,26 +121,12 @@
       <div class="grid grid--top">
         <div class="span-5 enq__side">
           <h1 id="enq-h">Book a consultation</h1>
-          <p class="t-lead">Three short steps, about three minutes. Tell us about your child, and our first conversation can start right where it matters.</p>
-          <div class="enq__before">
-            <h2 class="t-label muted">Before you start</h2>
-            <ul><li>No school reports needed; the form does not ask for them.</li><li>Not knowing yet what your child likes is fine; we find a starting point together.</li><li>The reply comes from the administrative staff who handle scheduling and contact.</li></ul>
-          </div>
-          <div class="enq__after">
-            <h2 class="t-label muted">After you send it</h2>
-            <ol class="door__steps">
-              <li><span class="step-num" aria-hidden="true">1</span><span>We prepare for your child’s grade and interests.</span></li>
-              <li><span class="step-num" aria-hidden="true">2</span><span>We find a time that suits you.</span></li>
-              <li><span class="step-num" aria-hidden="true">3</span><span>We talk, then you decide.</span></li>
-            </ol>
-          </div>
-          <p class="t-small muted">Used only to answer this enquiry and arrange a conversation. <a href="../../en/privacy/">Privacy notice</a></p>
+          <p class="t-lead">Tell us about your child, then how to reach you. No school reports needed, and it is fine not to know yet what your child likes.</p>
           <div class="enq__reach">
             <h2 class="t-label muted">Reach us directly</h2>
             <dl class="reach">
               <div><dt>LINE ID</dt><dd><a href="https://line.me/ti/p/~0931050195" target="_blank" rel="noopener">0931050195</a></dd></div>
               <div><dt>Phone</dt><dd><a href="tel:0287924755">02-8792-4755</a></dd></div>
-              <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" target="_blank" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></dd></div>
             </dl>
           </div>
         </div>
@@ -151,132 +137,56 @@
                 data-endpoint="" data-line-id="0931050195" data-min-seconds="4"
                 data-consent-version="2026-12" data-lang="en">
             <div class="wizard__top">
-              <p class="wizard__progress" data-progress>Step 1 of 3</p>
+              <p class="wizard__progress" data-progress>Step 1 of 2</p>
               <div class="wizard__bar" aria-hidden="true"><i data-bar></i></div>
             </div>
             <p class="wizard__saved" data-saved hidden>Your earlier answers are still here · <button type="button" class="linklike" data-clear>Clear and start again</button></p>
 
             <section class="wizard__step is-current" data-step="1" aria-labelledby="s1-h">
-              <h2 id="s1-h" tabindex="-1">Getting to know your child</h2>
-              <fieldset class="chips " id="f-role" data-field="role" data-kind="radio" data-required role="radiogroup" aria-describedby="f-role-line">
-            <legend>Who is filling this in<span class="req">Required</span></legend>
-            <div class="chips__row"><label class="chip"><input type="radio" name="role" value="parent"><span>Parent</span></label><label class="chip"><input type="radio" name="role" value="student"><span>The student</span></label><label class="chip"><input type="radio" name="role" value="other"><span>Someone else</span></label></div>
-            <p class="field__line" id="f-role-line" data-hint="" data-error="Please choose one."></p>
-          </fieldset>
-              <fieldset class="chips " id="f-grade" data-field="grade" data-kind="radio" data-required role="radiogroup" aria-describedby="f-grade-line">
-            <legend>Your child’s current grade<span class="req">Required</span></legend>
+              <h2 id="s1-h" tabindex="-1">About your child</h2>
+              <div class="field field--line" data-field="school" data-kind="text" data-required>
+            <label for="f-school">School</label>
+            <input type="text" id="f-school" name="school" required autocomplete="off" enterkeyhint="next" maxlength="80" list="school-list" spellcheck="false" aria-describedby="f-school-line">
+            <p class="field__line" id="f-school-line" data-hint="" data-error="Please write your child’s school."></p>
+          </div>
+              <datalist id="school-list"><option value="TAS"><option value="TES"><option value="KCIS Xiugang"><option value="KCIS Linkou"><option value="KCIS Qingshan"><option value="AAIA"><option value="DIS"><option value="FHJH (Fuhsing)"><option value="WEGO"><option value="Tsai Hsing"><option value="Chingshin"><option value="Lih-Jen"><option value="Kuei Shan (KSS)"><option value="GCA"><option value="Morrison"><option value="Nanshan"><option value="KCIS Hsinchu"><option value="IBSH"><option value="NEHS"><option value="PAS"><option value="HIS"><option value="HCAS"><option value="Public junior / senior high"><option value="Homeschool"></datalist>
+              <fieldset class="chips" id="f-grade" data-field="grade" data-kind="radio" data-required role="radiogroup" aria-describedby="f-grade-line">
+            <legend>Your child’s current grade</legend>
             <div class="chips__row chips__row--grades"><label class="chip"><input type="radio" name="grade" value="5"><span>G5</span></label><label class="chip"><input type="radio" name="grade" value="6"><span>G6</span></label><label class="chip"><input type="radio" name="grade" value="7"><span>G7</span></label><label class="chip"><input type="radio" name="grade" value="8"><span>G8</span></label><label class="chip"><input type="radio" name="grade" value="9"><span>G9</span></label><label class="chip"><input type="radio" name="grade" value="10"><span>G10</span></label><label class="chip"><input type="radio" name="grade" value="11"><span>G11</span></label><label class="chip"><input type="radio" name="grade" value="12"><span>G12</span></label></div>
             <p class="field__line" id="f-grade-line" data-hint="" data-error="Please choose a grade."></p>
           </fieldset>
-              <fieldset class="chips chips--groups" id="f-school" data-field="school" data-kind="radio" data-required role="radiogroup" aria-describedby="f-school-line">
-            <legend>School<span class="req">Required</span></legend>
-            <div class="chips__group"><p class="chips__sub">Taipei · New Taipei</p>
-              <div class="chips__row"><label class="chip"><input type="radio" name="school" value="tas"><span>TAS</span></label><label class="chip"><input type="radio" name="school" value="tes"><span>TES</span></label><label class="chip"><input type="radio" name="school" value="kcis-xiugang"><span>KCIS Xiugang</span></label><label class="chip"><input type="radio" name="school" value="kcis-linkou"><span>KCIS Linkou</span></label><label class="chip"><input type="radio" name="school" value="kcis-qingshan"><span>KCIS Qingshan</span></label><label class="chip"><input type="radio" name="school" value="aaia"><span>AAIA</span></label><label class="chip"><input type="radio" name="school" value="dis"><span>DIS</span></label><label class="chip"><input type="radio" name="school" value="fhjh"><span>FHJH (Fuhsing)</span></label><label class="chip"><input type="radio" name="school" value="wego"><span>WEGO</span></label><label class="chip"><input type="radio" name="school" value="tsaihsing"><span>Tsai Hsing</span></label><label class="chip"><input type="radio" name="school" value="chingshin"><span>Chingshin</span></label><label class="chip"><input type="radio" name="school" value="lihjen"><span>Lih-Jen</span></label><label class="chip"><input type="radio" name="school" value="kss"><span>Kuei Shan (KSS)</span></label><label class="chip"><input type="radio" name="school" value="gca"><span>GCA</span></label><label class="chip"><input type="radio" name="school" value="morrison"><span>Morrison</span></label><label class="chip"><input type="radio" name="school" value="nanshan"><span>Nanshan</span></label></div></div>
-            <div class="chips__group"><p class="chips__sub">Hsinchu</p>
-              <div class="chips__row"><label class="chip"><input type="radio" name="school" value="kcis-hsinchu"><span>KCIS Hsinchu</span></label><label class="chip"><input type="radio" name="school" value="ibsh"><span>IBSH</span></label><label class="chip"><input type="radio" name="school" value="nehs"><span>NEHS</span></label><label class="chip"><input type="radio" name="school" value="pas"><span>PAS</span></label><label class="chip"><input type="radio" name="school" value="his"><span>HIS</span></label><label class="chip"><input type="radio" name="school" value="hcas"><span>HCAS</span></label></div></div>
-            <div class="chips__group"><p class="chips__sub">Other</p>
-              <div class="chips__row"><label class="chip"><input type="radio" name="school" value="public"><span>Public junior / senior high</span></label><label class="chip"><input type="radio" name="school" value="overseas"><span>Overseas (online classes)</span></label><label class="chip"><input type="radio" name="school" value="homeschool"><span>Homeschool</span></label><label class="chip"><input type="radio" name="school" value="other"><span>Other (type it)</span></label></div></div>
-            <p class="field__line" id="f-school-line" data-hint="Every school is welcome. If yours is not listed, choose “Other”." data-error="Please choose your child’s school.">Every school is welcome. If yours is not listed, choose “Other”.</p>
-          </fieldset>
-              <div class="field field--line is-follow" data-field="school_other" data-kind="text" data-required hidden>
-            <label for="f-school_other">School name<span class="req">Required</span></label>
-            <input type="text" id="f-school_other" name="school_other" required autocomplete="organization" enterkeyhint="next" maxlength="80" aria-describedby="f-school_other-line">
-            <p class="field__line" id="f-school_other-line" data-hint="" data-error="Please type the school’s name."></p>
-          </div>
-              <fieldset class="chips is-follow" id="f-curriculum" data-field="curriculum" data-kind="radio" hidden role="radiogroup" aria-describedby="f-curriculum-line">
-            <legend>School curriculum<span class="opt">Optional</span></legend>
-            <div class="chips__row"><label class="chip"><input type="radio" name="curriculum" value="ap"><span>AP</span></label><label class="chip"><input type="radio" name="curriculum" value="ib"><span>IB</span></label><label class="chip"><input type="radio" name="curriculum" value="igcse"><span>IGCSE / A-Level</span></label><label class="chip"><input type="radio" name="curriculum" value="tw108"><span>Taiwan curriculum (108)</span></label><label class="chip"><input type="radio" name="curriculum" value="other"><span>Other / not sure</span></label></div>
-            <p class="field__line" id="f-curriculum-line" data-hint="" data-error=""></p>
+              <fieldset class="chips" id="f-interests" data-field="interests" data-kind="checkbox" data-required role="group" aria-describedby="f-interests-line">
+            <legend>What interests you<span class="opt">Choose any</span></legend>
+            <div class="chips__row"><label class="chip"><input type="checkbox" name="interests" value="research"><span>Research &amp; projects</span></label><label class="chip"><input type="checkbox" name="interests" value="lab"><span>Lab courses</span></label><label class="chip"><input type="checkbox" name="interests" value="competition"><span>Academic competitions</span></label><label class="chip"><input type="checkbox" name="interests" value="tests"><span>Tests &amp; school subjects</span></label><label class="chip"><input type="checkbox" name="interests" value="advise"><span>Not sure yet</span></label></div>
+            <p class="field__line" id="f-interests-line" data-hint="" data-error="Please choose at least one."></p>
           </fieldset>
               <div class="wizard__actions">
-                <button class="btn btn--primary" type="button" data-next>Next: your interests<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+                <button class="btn btn--primary" type="button" data-next>Next<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
               </div>
             </section>
 
             <section class="wizard__step" data-step="2" aria-labelledby="s2-h">
-              <h2 id="s2-h" tabindex="-1">What you are looking for</h2>
-              <fieldset class="chips " id="f-interests" data-field="interests" data-kind="checkbox" data-required role="group" aria-describedby="f-interests-line">
-            <legend>What would you like to know about<span class="req">Required</span></legend>
-            <div class="chips__row"><label class="chip"><input type="checkbox" name="interests" value="research"><span>Research &amp; projects (incl. iGEM)</span></label><label class="chip"><input type="checkbox" name="interests" value="lab"><span>Lab courses</span></label><label class="chip"><input type="checkbox" name="interests" value="competition"><span>Academic competitions (GEMS Clubs)</span></label><label class="chip"><input type="checkbox" name="interests" value="tests"><span>Tests for applications</span></label><label class="chip"><input type="checkbox" name="interests" value="subjects"><span>School subjects &amp; English</span></label><label class="chip"><input type="checkbox" name="interests" value="advise"><span>Not sure, please advise</span></label></div>
-            <p class="field__line" id="f-interests-line" data-hint="Choose any." data-error="Please choose at least one.">Choose any.</p>
-          </fieldset>
-              <div class="field field--line is-follow" data-field="topic" data-kind="text" hidden>
-            <label for="f-topic">A topic your child would like to research<span class="opt">Optional</span></label>
-            <input type="text" id="f-topic" name="topic" autocomplete="off" enterkeyhint="next" maxlength="200" aria-describedby="f-topic-line">
-            <p class="field__line" id="f-topic-line" data-hint="None yet is fine." data-error="">None yet is fine.</p>
-          </div>
-              <fieldset class="chips is-follow" id="f-competition" data-field="competition" data-kind="checkbox" hidden role="group" aria-describedby="f-competition-line">
-            <legend>Which subject to compete in<span class="opt">Optional</span></legend>
-            <div class="chips__row"><label class="chip"><input type="checkbox" name="competition" value="biology"><span>Biology</span></label><label class="chip"><input type="checkbox" name="competition" value="chemistry"><span>Chemistry</span></label><label class="chip"><input type="checkbox" name="competition" value="physics"><span>Physics</span></label><label class="chip"><input type="checkbox" name="competition" value="math"><span>Maths</span></label><label class="chip"><input type="checkbox" name="competition" value="humanities"><span>Humanities</span></label><label class="chip"><input type="checkbox" name="competition" value="economics"><span>Economics</span></label></div>
-            <p class="field__line" id="f-competition-line" data-hint="Choose any." data-error="">Choose any.</p>
-          </fieldset>
-              <fieldset class="chips is-follow" id="f-tests" data-field="tests" data-kind="checkbox" hidden role="group" aria-describedby="f-tests-line">
-            <legend>Which test<span class="opt">Optional</span></legend>
-            <div class="chips__row"><label class="chip"><input type="checkbox" name="tests" value="ap"><span>AP</span></label><label class="chip"><input type="checkbox" name="tests" value="ib"><span>IB</span></label><label class="chip"><input type="checkbox" name="tests" value="igcse"><span>IGCSE / A-Level</span></label><label class="chip"><input type="checkbox" name="tests" value="sat"><span>SAT</span></label><label class="chip"><input type="checkbox" name="tests" value="psat"><span>PSAT</span></label><label class="chip"><input type="checkbox" name="tests" value="toefl"><span>TOEFL</span></label><label class="chip"><input type="checkbox" name="tests" value="ielts"><span>IELTS</span></label><label class="chip"><input type="checkbox" name="tests" value="ssat"><span>SSAT</span></label><label class="chip"><input type="checkbox" name="tests" value="isee"><span>ISEE</span></label></div>
-            <p class="field__line" id="f-tests-line" data-hint="Choose any." data-error="">Choose any.</p>
-          </fieldset>
-              <fieldset class="chips is-follow" id="f-subjects" data-field="subjects" data-kind="checkbox" hidden role="group" aria-describedby="f-subjects-line">
-            <legend>Which subjects<span class="opt">Optional</span></legend>
-            <div class="chips__row"><label class="chip"><input type="checkbox" name="subjects" value="math"><span>Maths</span></label><label class="chip"><input type="checkbox" name="subjects" value="science"><span>Science</span></label><label class="chip"><input type="checkbox" name="subjects" value="social"><span>Social studies</span></label><label class="chip"><input type="checkbox" name="subjects" value="english"><span>English reading and writing</span></label></div>
-            <p class="field__line" id="f-subjects-line" data-hint="Choose any." data-error="">Choose any.</p>
-          </fieldset>
-              <fieldset class="chips " id="f-start" data-field="start" data-kind="radio" data-required role="radiogroup" aria-describedby="f-start-line">
-            <legend>When would you like to start<span class="req">Required</span></legend>
-            <div class="chips__row"><label class="chip"><input type="radio" name="start" value="asap"><span>As soon as possible</span></label><label class="chip"><input type="radio" name="start" value="month"><span>Within a month</span></label><label class="chip"><input type="radio" name="start" value="term"><span>Next term</span></label><label class="chip"><input type="radio" name="start" value="summer"><span>Summer</span></label><label class="chip"><input type="radio" name="start" value="exploring"><span>Still exploring</span></label></div>
-            <p class="field__line" id="f-start-line" data-hint="" data-error="Please choose a time."></p>
-          </fieldset>
-              <div class="field field--line " data-field="message" data-kind="text">
-            <label for="f-message">Anything else we should know first<span class="opt">Optional</span></label>
-            <textarea id="f-message" name="message" autocomplete="off" enterkeyhint="enter" maxlength="1000" aria-describedby="f-message-line" rows="3"></textarea>
-            <p class="field__line" id="f-message-line" data-hint="Their interests, or anything they find hard right now." data-error="">Their interests, or anything they find hard right now.</p>
-          </div>
-              <div class="wizard__actions">
-                <button class="btn btn--secondary" type="button" data-back>Back</button>
-                <button class="btn btn--primary" type="button" data-next>Next: contact details<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-              </div>
-            </section>
-
-            <section class="wizard__step" data-step="3" aria-labelledby="s3-h">
-              <h2 id="s3-h" tabindex="-1">How to reach you</h2>
-              <p class="wizard__note" data-student-note hidden>Please fill in this step with a parent; we contact your parent first.</p>
+              <h2 id="s2-h" tabindex="-1">How to reach you</h2>
               <div class="wizard__pair">
-                <div class="field field--line " data-field="parent_name" data-kind="text" data-required>
-            <label for="f-parent_name">Parent’s name<span class="req">Required</span></label>
+                <div class="field field--line" data-field="parent_name" data-kind="text" data-required>
+            <label for="f-parent_name">What should we call you</label>
             <input type="text" id="f-parent_name" name="parent_name" required autocomplete="name" enterkeyhint="next" maxlength="80" aria-describedby="f-parent_name-line">
-            <p class="field__line" id="f-parent_name-line" data-hint="A surname is enough." data-error="Write the contact person’s name.">A surname is enough.</p>
+            <p class="field__line" id="f-parent_name-line" data-hint="" data-error="Please write a name we can use."></p>
           </div>
-                <div class="field field--line " data-field="student_name" data-kind="text">
-            <label for="f-student_name">Student’s name or nickname<span class="opt">Optional</span></label>
-            <input type="text" id="f-student_name" name="student_name" autocomplete="off" enterkeyhint="next" maxlength="80" aria-describedby="f-student_name-line">
-            <p class="field__line" id="f-student_name-line" data-hint="" data-error=""></p>
-          </div>
-              </div>
-              <fieldset class="chips " id="f-channel" data-field="channel" data-kind="radio" data-required role="radiogroup" aria-describedby="f-channel-line">
-            <legend>How should we contact you<span class="req">Required</span></legend>
-            <div class="chips__row"><label class="chip"><input type="radio" name="channel" value="line"><span>LINE</span></label><label class="chip"><input type="radio" name="channel" value="phone"><span>Phone</span></label><label class="chip"><input type="radio" name="channel" value="email"><span>Email</span></label></div>
-            <p class="field__line" id="f-channel-line" data-hint="If you choose LINE, just add us after you send the form." data-error="Choose one way to contact you.">If you choose LINE, just add us after you send the form.</p>
-          </fieldset>
-              <div class="wizard__pair">
-                <div class="field field--line " data-field="phone" data-kind="text" data-required>
-            <label for="f-phone">Mobile<span class="req">Required</span></label>
+                <div class="field field--line" data-field="phone" data-kind="text" data-required>
+            <label for="f-phone">Mobile</label>
             <input type="tel" id="f-phone" name="phone" required autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20" aria-describedby="f-phone-line">
             <p class="field__line" id="f-phone-line" data-hint="" data-error="Please enter a 10-digit number starting 09, or add a country code."></p>
           </div>
-                <div class="field field--line " data-field="email" data-kind="text">
-            <label for="f-email">Email<span class="opt">Optional</span></label>
-            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" maxlength="120" aria-describedby="f-email-line">
-            <p class="field__line" id="f-email-line" data-hint="" data-error="Please enter the full email address."></p>
-          </div>
               </div>
-              <fieldset class="chips is-follow" id="f-times" data-field="times" data-kind="checkbox" hidden role="group" aria-describedby="f-times-line">
-            <legend>Good times for a call<span class="opt">Optional</span></legend>
-            <div class="chips__row"><label class="chip"><input type="checkbox" name="times" value="weekday-day"><span>Weekday daytime</span></label><label class="chip"><input type="checkbox" name="times" value="weekday-eve"><span>Weekday evening</span></label><label class="chip"><input type="checkbox" name="times" value="weekend"><span>Weekend</span></label></div>
-            <p class="field__line" id="f-times-line" data-hint="Choose any." data-error="">Choose any.</p>
-          </fieldset>
+              <div class="field field--line" data-field="message" data-kind="text">
+            <label for="f-message">Anything you would like us to know first<span class="opt">Optional</span></label>
+            <textarea id="f-message" name="message" autocomplete="off" enterkeyhint="enter" maxlength="1000" aria-describedby="f-message-line" rows="2"></textarea>
+            <p class="field__line" id="f-message-line" data-hint="" data-error=""></p>
+          </div>
               <div class="wizard__consent" data-field="consent" data-kind="check" data-required>
-                <label class="check"><input type="checkbox" name="consent" value="yes" aria-describedby="f-consent-line"><span>I have read the privacy notice and agree that GEMS Academy may contact me to answer this enquiry. <a href="../../en/privacy/" target="_blank" rel="noopener">Privacy notice</a></span></label>
+                <label class="check"><input type="checkbox" name="consent" value="yes" aria-describedby="f-consent-line"><span>I have read the <a href="../../en/privacy/" target="_blank" rel="noopener">privacy notice</a> and agree to be contacted about this enquiry.</span></label>
                 <p class="field__line" id="f-consent-line" data-hint="" data-error="Please tick the consent box."></p>
-                <label class="check"><input type="checkbox" name="marketing" value="yes"><span>Send me news of GEMS events and courses (optional).</span></label>
               </div>
               <div class="wizard__hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="wizard__actions">
@@ -291,7 +201,7 @@
           <div class="wizard__done" data-done hidden>
             <p class="wizard__preview" data-preview hidden>Preview mode: nothing was actually sent this time.</p>
             <h2 id="done-h" tabindex="-1">Thank you, we have it</h2>
-            <p class="done__next">We will contact you the way you chose and find a time for the consultation together.</p>
+            <p class="done__next">We will call the mobile you left and find a time for the consultation together.</p>
             <div class="done__line"><p>For a quicker reply, you can also add us on LINE (ID: 0931050195).</p><a class="btn btn--primary" data-line href="https://line.me/ti/p/~0931050195" target="_blank" rel="noopener">Add us on LINE<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
             <div class="done__more">
               <button class="btn btn--secondary" type="button" data-another>Book for another child</button>
@@ -308,14 +218,14 @@
     </div>
   </section>
 </main>
-<script type="application/json" id="wizard-i18n">{"progress":"Step {n} of 3","fix":"{n} fields need another look.","consent":"I have read the privacy notice and agree that GEMS Academy may contact me to answer this enquiry.","consentStudent":"My parent has read the privacy notice and agrees that GEMS Academy may contact them to answer this enquiry.","required":"Required","optional":"Optional","clear":"Clear and start again","clearConfirm":"Tap again to clear everything","sending":"Sending…","failed":"The connection dropped, so it was not sent. Your answers are still here; please try again.","notConnected":"The form cannot send just now. Your answers are kept for you.","preview":"Preview mode: nothing was actually sent this time.","lineText":"Hello, I have just filled in the GEMS Academy consultation form ({summary}).","lineChosen":"Press the button below to add us on LINE (ID: 0931050195); we will reply there.","nextLine":"If we do not hear from you on LINE, we will call the mobile you left.","heardThanks":"Thank you, noted.","gradeLabel":"Your child’s current grade","gradeLabelStudent":"Your current grade","parentLabel":"Parent’s name","parentLabelOther":"Contact name","summary":{"grade":"G{g}","sep":" · ","join":", ","interests":"Interested in: "},"steps":["Getting to know your child","What you are looking for","How to reach you"],"labels":{"school":{"tas":"TAS","tes":"TES","kcis-xiugang":"KCIS Xiugang","kcis-linkou":"KCIS Linkou","kcis-qingshan":"KCIS Qingshan","aaia":"AAIA","dis":"DIS","fhjh":"FHJH (Fuhsing)","wego":"WEGO","tsaihsing":"Tsai Hsing","chingshin":"Chingshin","lihjen":"Lih-Jen","kss":"Kuei Shan (KSS)","gca":"GCA","morrison":"Morrison","nanshan":"Nanshan","kcis-hsinchu":"KCIS Hsinchu","ibsh":"IBSH","nehs":"NEHS","pas":"PAS","his":"HIS","hcas":"HCAS","public":"Public junior / senior high","overseas":"Overseas (online classes)","homeschool":"Homeschool","other":"Other (type it)"},"interests":{"research":"Research & projects (incl. iGEM)","lab":"Lab courses","competition":"Academic competitions (GEMS Clubs)","tests":"Tests for applications","subjects":"School subjects & English","advise":"Not sure, please advise"},"start":{"asap":"As soon as possible","month":"Within a month","term":"Next term","summer":"Summer","exploring":"Still exploring"},"channel":{"line":"LINE","phone":"Phone","email":"Email"}}}</script>
+<script type="application/json" id="wizard-i18n">{"progress":"Step {n} of 2","fix":"{n} fields need another look.","optional":"Optional","clear":"Clear and start again","clearConfirm":"Tap again to clear everything","sending":"Sending…","failed":"The connection dropped, so it was not sent. Your answers are still here; please try again.","notConnected":"The form cannot send just now. Your answers are kept for you.","preview":"Preview mode: nothing was actually sent this time.","lineText":"Hello, I have just filled in the GEMS Academy consultation form ({summary}).","heardThanks":"Thank you, noted.","summary":{"grade":"G{g}","sep":" · ","join":", ","interests":"Interested in: "},"steps":["About your child","How to reach you"],"labels":{"interests":{"research":"Research & projects","lab":"Lab courses","competition":"Academic competitions","tests":"Tests & school subjects","advise":"Not sure yet"}}}</script>
 <script>(function(){// The enquiry wizard. Plain DOM, no framework.
-//  - three steps; each is checked when its "next" is pressed, then field by field as it is corrected
+//  - two steps (2026-12-11); each is checked when its "next" is pressed, then field by field as it is corrected
 //  - answers are saved on this device as they are typed and restored on return (cleared after sending)
-//  - conditional follow-ups appear under the chip that asked for them; nothing above the finger moves
+//  - the home page's two questions (grade, interests) are written to the same draft and arrive filled in
 //  - sends one JSON document to the configured endpoint; success is shown only after it answers
 //  - a honeypot field and a minimum time on the page stop most bots without a CAPTCHA
-const KEY = 'gems.enquiry.v1';
+const KEY = 'gems.enquiry.v2'; // v1 was the three-step form (2026-12-10); its drafts are not read
 const form = document.querySelector('[data-wizard]');
 if (form) init();
 
@@ -342,11 +252,10 @@ function init() {
     if (els[0].type === 'radio' || els[0].type === 'checkbox') { const a = [].concat(v); els.forEach(e => { e.checked = a.includes(e.value); }); }
     else els[0].value = v;
   }
-  const NAMES = ['role', 'grade', 'school', 'school_other', 'curriculum', 'interests', 'topic', 'competition', 'tests', 'subjects', 'start', 'message',
-    'parent_name', 'student_name', 'phone', 'email', 'channel', 'times', 'marketing'];
+  // what the form sends (ops/apps-script/Code.gs reads the same names)
+  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'message'];
   const values = () => Object.fromEntries(NAMES.map(n => [n, get(n)]));
-  // what is sent: a follow-up that is not on screen sends nothing (its answer stays in the form, so a mistaken tap loses nothing)
-  const sendable = () => Object.fromEntries(NAMES.map(n => { const v = get(n); return [n, wrap(n)?.hidden ? (Array.isArray(v) ? [] : '') : v]; }));
+  const sendable = values;
 
   // ------------------------------------------------------------ autosave (consent is never restored)
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ values: values(), step, ts: Date.now() })); } catch {} }
@@ -357,8 +266,9 @@ function init() {
     if (Date.now() - (d.ts || 0) > 30 * 864e5) { try { localStorage.removeItem(KEY); } catch {} return false; }
     let any = false;
     for (const n of NAMES) { const v = d.values[n]; if (v && (!Array.isArray(v) || v.length)) { set(n, v); any = true; } }
-    savedStep = [1, 2, 3].includes(d.step) ? d.step : 1;
-    return any;
+    savedStep = steps.map((_, i) => i + 1).includes(d.step) ? d.step : 1;
+    // the home page's two answers alone are not "your earlier answers": the note shows only for what was typed here
+    return any && ['school', 'parent_name', 'phone', 'message'].some(n => d.values[n]);
   }
   const savedNote = form.querySelector('[data-saved]');
   if (restore()) savedNote.hidden = false;
@@ -375,60 +285,24 @@ function init() {
     form.reset(); tried.clear(); savedNote.hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__line').forEach(l => { l.textContent = l.dataset.hint || ''; l.classList.remove('is-error'); });
-    sync(false); go(1, -1);
+    go(1, -1);
     steps[0].querySelector('h2').focus({ preventScroll: true });
   });
 
-  // ------------------------------------------------------------ conditional fields and wording
+  // ------------------------------------------------------------ fields
+  // (2026-12-11: no follow-up questions and no choice of channel any more, so nothing appears or changes its wording)
   const wrap = name => form.querySelector(`[data-field="${name}"]`);
-  function show(name, on, animate) {
-    const el = wrap(name); if (!el || el.hidden === !on) return;
-    el.hidden = !on;
-    if (on && animate && !reduce) el.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  }
-  // which contact detail is needed follows the channel the visitor chose: an email for email, a mobile otherwise
-  function need(name, on) {
-    const el = wrap(name); if (!el || el.hasAttribute('data-required') === on) return;
-    el.toggleAttribute('data-required', on);
-    const input = el.querySelector('input, textarea'); if (input) input.required = on;
-    const tag = el.querySelector('label > span, legend > span');
-    if (tag) { tag.className = on ? 'req' : 'opt'; tag.textContent = on ? T.required : T.optional; }
-    if (tried.has(name)) mark(name);
-  }
-  function sync(animate = true) {
-    const v = values();
-    need('phone', v.channel !== 'email');
-    need('email', v.channel === 'email');
-    // the name is typed only when the school is not one of the chips; the curriculum question follows any answer
-    show('school_other', v.school === 'other', animate);
-    show('curriculum', !!v.school, animate);
-    show('topic', v.interests.includes('research'), animate);
-    show('competition', v.interests.includes('competition'), animate);
-    show('tests', v.interests.includes('tests'), animate);
-    show('subjects', v.interests.includes('subjects'), animate);
-    show('times', v.channel === 'phone' || v.channel === 'line', animate);
-    const student = v.role === 'student';
-    const gl = wrap('grade')?.querySelector('legend'); if (gl) gl.firstChild.textContent = student ? T.gradeLabelStudent : T.gradeLabel;
-    const pl = wrap('parent_name')?.querySelector('label'); if (pl) pl.firstChild.textContent = v.role === 'other' ? T.parentLabelOther : T.parentLabel;
-    const note = form.querySelector('[data-student-note]'); if (note) note.hidden = !student;
-    // a student cannot consent for a parent: the box then records the parent's agreement
-    const cl = form.querySelector('[name="consent"]')?.nextElementSibling; if (cl && T.consentStudent) cl.firstChild.textContent = (student ? T.consentStudent : T.consent) + ' ';
-  }
-  sync(false);
 
   // ------------------------------------------------------------ validation
   // numbers as people really type them: full-width digits, long dashes, 00886 or 886 for +886
   const tidyPhone = s => s.normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/^\s*00/, '+').replace(/[\s\-().]/g, '').replace(/^886(?=9\d{8}$)/, '+886');
-  const tidyEmail = s => s.normalize('NFKC').trim();
   const phoneOk = s => { const d = tidyPhone(s); return /^09\d{8}$/.test(d) || /^\+\d{8,15}$/.test(d); };
-  const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(tidyEmail(s));
   function valid(name) {
     const el = wrap(name); if (!el || el.hidden) return true;
     const v = name === 'consent' ? (form.querySelector('[name="consent"]').checked ? 'yes' : '') : get(name);
     const empty = Array.isArray(v) ? !v.length : !v;
     if (empty) return !el.hasAttribute('data-required');
     if (name === 'phone') return phoneOk(v);
-    if (name === 'email') return emailOk(v);
     return true;
   }
   function mark(name) {
@@ -470,7 +344,7 @@ function init() {
     if (e.target.name === 'interests' && e.target.checked) {
       fieldEls('interests').forEach(i => { if ((e.target.value === 'advise') !== (i.value === 'advise')) i.checked = false; });
     }
-    sync(!keys); if (n && tried.has(n)) mark(n); recount(); save();
+    if (n && tried.has(n)) mark(n); recount(); save();
   });
   form.addEventListener('focusout', e => {
     const f = e.target.closest('[data-field][data-kind="text"]'); if (!f) return;
@@ -489,7 +363,7 @@ function init() {
     if (push && !quiet) { try { history.pushState({ step: n }, ''); } catch {} }
     steps.forEach((s, i) => s.classList.toggle('is-current', i === n - 1));
     progress.textContent = T.progress.replace('{n}', n);
-    bar.style.transform = `scaleX(${n / 3})`;
+    bar.style.transform = `scaleX(${n / steps.length})`;
     status.textContent = ''; delete status.dataset.kind;
     const s = steps[n - 1];
     place(s);
@@ -507,7 +381,7 @@ function init() {
     else if (e.target.closest('[data-back]')) go(step - 1, -1);
   });
   // back and forward in the browser move between the steps (never past a step that is not filled in yet)
-  const firstOpen = () => [1, 2, 3].find(n => namesIn(n).some(x => !valid(x))) || 3;
+  const firstOpen = () => steps.map((_, i) => i + 1).find(n => namesIn(n).some(x => !valid(x))) || steps.length;
   try { history.replaceState({ step: 1 }, ''); } catch {}
   window.addEventListener('popstate', e => {
     if (form.hidden) return;
@@ -519,7 +393,7 @@ function init() {
   // Enter in a text field or on a chip moves on instead of submitting half a form
   form.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.isComposing) return;
-    if (step < 3) { e.preventDefault(); if (checkStep(step)) go(step + 1, 1); return; }
+    if (step < steps.length) { e.preventDefault(); if (checkStep(step)) go(step + 1, 1); return; }
     // the last step: the keyboard's "next" goes to the next blank to fill, then to the consent box, then to Send.
     // It never sends a half-filled form (four red fields for pressing "next" once)
     if (e.target.type === 'checkbox' || e.target.type === 'radio') return;
@@ -528,7 +402,7 @@ function init() {
     const consent = form.querySelector('[name="consent"]');
     (nx || (consent.checked ? sendBtn : consent)).focus();
   });
-  const lastStepInputs = () => [...steps[2].querySelectorAll('.field input')].filter(i => !i.closest('[hidden]'));
+  const lastStepInputs = () => [...steps[steps.length - 1].querySelectorAll('.field input')].filter(i => !i.closest('[hidden]'));
   // the key on a phone's keyboard says what it will do: "next" until the last blank, then "done"
   function hints() { const f = lastStepInputs(); f.forEach((i, k) => { i.enterKeyHint = k === f.length - 1 ? 'done' : 'next'; }); }
   hints(); form.addEventListener('change', hints);
@@ -543,14 +417,13 @@ function init() {
   }
   function summary(v) {
     const S = T.summary, L = T.labels;
-    return [S.grade.replace('{g}', v.grade), (v.school === 'other' && v.school_other) || L.school[v.school], S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
+    return [S.grade.replace('{g}', v.grade), v.school, S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
   }
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    for (const n of [1, 2, 3]) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
+    for (let n = 1; n <= steps.length; n++) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
     const v = sendable();
     if (v.phone) v.phone = tidyPhone(v.phone);
-    if (v.email) v.email = tidyEmail(v.email);
     const ref = refCode();
     const payload = {
       action: 'enquiry', ref_id: ref, lang: cfg.lang, ...v,
@@ -592,10 +465,10 @@ function init() {
     // a reload of this screen shows it again (kept for this tab only). The ref is internal: it keys the
     // spreadsheet row and the "how did you hear of us" answer, and is never shown to the parent (owner, 2026-12-10).
     // what a second child's form can start from: who is asking and how to reach them, nothing about the first child
-    const contact = payload.contact || Object.fromEntries(['role', 'parent_name', 'phone', 'email', 'channel', 'times'].map(n => [n, payload[n]]));
+    const contact = payload.contact || Object.fromEntries(['parent_name', 'phone'].map(n => [n, payload[n]]));
     if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, summary: payload.summary, contact })); } catch {} }
     form.hidden = true; done.hidden = false;
-    // the page's opening line ("three steps, about three minutes") is over once the form is sent
+    // the page's opening line ("tell us about your child, then how to reach you") is over once the form is sent
     document.querySelector('.enq__side .t-lead')?.setAttribute('hidden', '');
     done.querySelector('[data-preview]').hidden = !preview;
     const line = done.querySelector('[data-line]');
@@ -605,11 +478,6 @@ function init() {
       // and the message is put on the clipboard so the parent only has to paste it
       if (cfg.lineId.startsWith('@')) line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
       else line.addEventListener('click', () => { try { navigator.clipboard.writeText(text); } catch {} });
-      // for a parent who chose LINE the button is the way in, so it comes before the rest and says so
-      if (contact.channel === 'line') {
-        const box = line.closest('.done__line'), next = done.querySelector('.done__next');
-        box.firstElementChild.textContent = T.lineChosen; next.textContent = T.nextLine; next.before(box);
-      }
     }
     if (!reduce && !again) [...done.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: Math.min(i, 3) * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
     done.querySelector('h2').focus({ preventScroll: true });
@@ -645,7 +513,7 @@ function init() {
           <a class="nav__logo" href="../../en/#top"><img src="../../brand/logo-inverse-320.png" srcset="../../brand/logo-inverse-160.png 160w, ../../brand/logo-inverse-320.png 320w, ../../brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">A student science research incubator in Neihu, Taipei</p>
         </div>
-        <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/about/team/">Research team</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/news/">News</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/about/team/">Research team</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/news/">GEMS News</a></li></ul></div>
         <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">How research runs</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/outreach/">Outside the lab</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Getting started</h3><ul><li><a href="../../en/programs/">Programmes</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/enquire/" aria-current="page">Book a consultation</a></li></ul></div>
         <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:0287924755">02-8792-4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>

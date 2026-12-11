@@ -18,7 +18,8 @@ const groups = {
       link: '先和我們談一次', linkTo: 'enquire', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上',
     },
     {
-      id: 'clubs', href: 'igem', title: '學科競賽', grades: 'G7–G12（國一到高三）',
+      // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
+      id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: 'G7–G12（國一到高三）',
       line: 'GEMS Clubs（學科競賽社團）：在一個學科裡走深。',
       h2: '學科競賽',
       p: 'GEMS Clubs 給對單一學科著迷的學生：挑一個學科往課本後面走，讀原文、做難的題目、彼此講解，講到清楚為止，再到國際的場合上比一次。',
@@ -27,8 +28,8 @@ const groups = {
         { k: '有人一起', v: '對同一科著迷的孩子在一起，彼此帶著往前。' },
         { k: '上場', v: '練到最後，到場上比一次，比完的收穫留在他的成長檔案裡。' },
       ],
-      p2: '適合哪一個比賽，要看孩子的學科、年級和現在的程度，見面時一起看。公開查得到的成果，都在 iGEM 那一頁。',
-      link: '看 iGEM 的六年', more: { href: 'admissions', label: '看其他學科的競賽成績' }, photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
+      p2: '適合哪一個比賽，要看孩子的學科、年級和現在的程度，見面時一起看。學生在生物、物理、化學與經濟的國際學科競賽拿過的獎，列在升學與競賽成果頁。',
+      link: '看學科競賽的獎項', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: 'G6–G12（小六到高三）',
@@ -60,7 +61,7 @@ const groups = {
       link: 'Talk with us first', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
     },
     {
-      id: 'clubs', href: 'igem', title: 'Academic competitions', grades: 'Grades 7–12',
+      id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: 'Grades 7–12',
       line: 'GEMS Clubs: going deep in one subject.',
       h2: 'Academic competitions',
       p: 'GEMS Clubs are for students captivated by a single subject: a small group goes past the textbook, reads the primary literature, works the hard problems and explains them to each other until they are clear, then competes once on an international stage.',
@@ -69,8 +70,8 @@ const groups = {
         { k: 'Companions', v: 'Students captivated by the same subject, carrying each other forward.' },
         { k: 'The stage', v: 'After the practice, one competition. What they bring back goes into their portfolio.' },
       ],
-      p2: 'Which competition suits a student depends on the subject, the student’s year and where they are now, and we work that out when we meet. Publicly verifiable results are on the iGEM page.',
-      link: 'Six years of iGEM', more: { href: 'admissions', label: 'Results in other subject competitions' }, photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook',
+      p2: 'Which competition suits a student depends on the subject, the student’s year and where they are now, and we work that out when we meet. The awards students have won in international biology, physics, chemistry and economics competitions are listed on the admissions and competitions page.',
+      link: 'Awards in subject competitions', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: 'Grades 6–12',
@@ -107,7 +108,8 @@ export default {
       items: [
         { k: '小五、小六', v: '從實驗課程開始，在實驗室把基本功練穩。小六起，也可以上升學考試與學科。', to: 'lab', link: '看實驗課程' },
         { k: '國中', v: '四類都可以：研究與專題、實驗課程、學科競賽，以及升學考試與學科。', to: 'research', link: '看研究與專題' },
-        { k: '高中', v: '四類都可以，研究與專題到高二。每年的 iGEM 隊伍，參加的是高中組。', to: 'clubs', link: '看學科競賽' },
+        // 2026-12-11（polish iGEM 用法第 2 條）：高中生的起點帶到學科競賽和考試，不用 iGEM 回答
+        { k: '高中', v: '四類都可以，研究與專題到高二。也可以在學科競賽裡專攻一科，或準備申請要用的考試。', to: 'clubs', link: '看學科競賽' },
       ],
     },
     gradesLabel: '適合年級',
@@ -133,7 +135,7 @@ export default {
       items: [
         { k: 'Grades 5–6', v: 'Lab courses come first, getting the basics steady in the lab. From Grade 6, tests and school subjects too.', to: 'lab', link: 'Lab courses' },
         { k: 'Grades 7–9', v: 'All four: research and projects, lab courses, academic competitions, and tests and school subjects.', to: 'research', link: 'Research & projects' },
-        { k: 'Grades 10–12', v: 'All four, with research and projects running to Grade 11. Each year’s iGEM team enters the high-school section.', to: 'clubs', link: 'Academic competitions' },
+        { k: 'Grades 10–12', v: 'All four, with research and projects running to Grade 11. A student can also specialise in one subject through academic competitions, or prepare for the tests applications require.', to: 'clubs', link: 'Academic competitions' },
       ],
     },
     gradesLabel: '',

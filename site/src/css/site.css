@@ -311,18 +311,19 @@ main > .section.section--flow > .wrap { height: auto; }
 .is-inner main h1 { font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .enq__side { display: grid; gap: var(--s-5); align-content: start; }
-.enq__after { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-5); }
-.enq__after > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
-/* 2026-12-11：填表之前的三句（手機也顯示，三句短話放心用） */
-.enq__before { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
-.enq__before > h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .01em; }
-.enq__before > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-.enq__before > ul > li { position: relative; padding-left: 1.1em; line-height: 1.6; }
-.enq__before > ul > li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--action); }
+/* 2026-12-11（業主定案）：「填表之前」併進頁首那一句，「送出之後」拿掉，兩塊的樣式一起刪 */
 .enq__side a:not(.link), .wizard a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 @media (min-width: 1024px) { .enq__side { position: sticky; top: calc(var(--nav) + var(--s-8)); } }
 @media (max-width: 1023px) { .enq__main, .prose { margin-top: var(--s-6); } }
-@media (max-width: 639px) { main > .section.section--flow { padding-top: calc(var(--nav) + var(--s-6)); } .enq__after { display: none; } }
+@media (max-width: 639px) { main > .section.section--flow { padding-top: calc(var(--nav) + var(--s-6)); } }
+/* 2026-12-11：手機上每一步要一屏放得下。每題下面預留給錯誤訊息的那一行（.field__line 的 1.6em）沒有字時不佔高度，
+   出現錯誤才撐開（wizard.js 會把畫面捲到第一個錯誤）。桌機照舊預留。 */
+@media (max-width: 639px) { html .wizard .field__line.field__line:empty { min-height: 0; } }
+/* 英文的四類名稱比較長，手機上一個點選鈕佔一排（五排）。改成兩欄、字可以折行，三排放得下，名稱照全站用的不縮寫 */
+@media (max-width: 479px) {
+  html:lang(en) .wizard [data-field="interests"] .chips__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:lang(en) .wizard [data-field="interests"] .chip { white-space: normal; padding-inline: 12px; }
+} /* 選擇器加重，蓋過英文 479 以下的 3.2em */
 
 .wizard, .wizard__done { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); display: grid; gap: var(--s-6); padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-mist); }
 .wizard__top { display: grid; gap: var(--s-2); }
@@ -344,7 +345,7 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .wizard .field { font-size: var(--t-body); }
 .wizard .field > label { display: block; line-height: 1.5; }
 .wizard .field :is(input, textarea) { height: 48px; background: var(--p-bg); font-size: 16px; }
-.wizard .field textarea { height: auto; min-height: 96px; }
+.wizard .field textarea { height: auto; min-height: 72px; } /* 2026-12-11：兩步的表單，留言框兩行高（原 96px），第二步不比第一步長 */
 .wizard .field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
 .wizard__consent { display: grid; gap: var(--s-2); padding-top: var(--s-5); }
 .check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; font-size: var(--t-small); line-height: 1.6; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -361,7 +362,16 @@ html:lang(zh) .is-inner main h1 { line-height: 1.3; }
   /* on a phone "back" is a quiet text link under the one filled button; the kit's tonal fill (and its hover) would make two buttons of them */
   .wizard__actions > .btn--secondary { background: none !important; border-color: transparent !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
   .wizard__actions > .btn--secondary:active { opacity: .6; }
+  /* 2026-12-11（gate 退回第九批 B）：兩步的表單，第二步「上一步」排在送出鈕下面會多一行，第二步就比第一步長。
+     改成同一列：左邊是文字的「上一步」，右邊的送出鈕吃掉剩下的寬度 */
+  .wizard__actions:has(> [data-back]) { flex-direction: row; align-items: center; gap: var(--s-4); }
+  .wizard__actions:has(> [data-back]) > .btn--secondary { width: auto; flex: none; padding-inline: 4px; }
+  .wizard__actions:has(> [data-back]) > .btn--primary { width: auto; flex: 1 1 auto; }
 }
+/* 同日（C）：1024–1279 寬表單欄只有 420–540px，年級八顆排一排每顆只剩 45px 上下；改成兩排四顆。1280 以上照舊一排 */
+@media (min-width: 1024px) and (max-width: 1279px) { .wizard .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 同日（A）：enquire 只有一段，表單變短以後「至少一屏高」在 1024×1366 下面空出 401px；照內容決定高度 */
+main.page--enquire > .section.section--flow { min-height: 0; }
 /* both labels share one grid cell, so "sending" never resizes the button */
 .wizard__send { display: inline-grid; }
 .wizard__send > span { grid-area: 1 / 1; }
@@ -890,7 +900,7 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
    the year on a regular grid: two lead photographs over four cells each, the rest one cell, the study's five
    each keeping its point in a corner. Only the leads carry words. The section is pinned while it plays
    (.is-live, set before paint where motion is welcome); otherwise each step stands with a still of its own
-   (.gr__still). The dot and the line show a photograph's own shape; the grid cuts it to its cells. */
+   (.gr__still). Every step shows each photograph's own shape (2026-12-11: the wall is pieced from the shapes, no longer cut to a grid). */
 main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: block; }
 .growth .gr__pin { box-sizing: border-box; padding: var(--padt) 0 calc(var(--padb) + var(--bar)); }
 .growth .gr__head { margin-bottom: 0; }
@@ -913,8 +923,10 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
 .gr__still--line { display: flex; gap: var(--s-3); align-items: start; }
 .gr__still--line > .gr__f { flex: var(--ar) 1 0; min-width: 0; }
 .gr__still--line > .gr__f > figcaption { display: grid; gap: 0; }
-.gr__still--plane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; aspect-ratio: 4 / 3; }
-.gr__still--plane > .gr__f { grid-area: var(--at); position: relative; min-height: 0; }
+/* the still wall (2026-12-11): each photograph at its own shape, placed by home.mjs (wallLayout) as percentages of the
+   plane's box; the box keeps its old shape (4:3, a phone 4:5), so the section keeps its height. Nothing is cut. */
+.gr__still--plane { position: relative; aspect-ratio: 4 / 3; }
+.gr__still--plane > .gr__f { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
 @media (min-width: 640px) { .gr__still--plane > .gr__f.is-narrow { display: none; } }
 .gr__still--plane > .gr__f > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .gr__still--plane > .gr__f > figcaption, .gr__chip { position: absolute; left: 10px; bottom: 10px; right: auto; display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 4px 8px; border-radius: 5px; background: rgb(255 255 255 / .92); color: var(--ink); font-size: 12px; line-height: 1.4; white-space: nowrap; }
@@ -930,8 +942,8 @@ main > #portfolio.growth { height: auto; min-height: 0; padding: 0; display: blo
   .growth:not(.is-live) .gr__step > .gr__still { grid-column: 6 / -1; grid-row: 1 / span 2; margin: 0; }
 }
 @media (max-width: 639px) {
-  .gr__still--plane { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 5px; aspect-ratio: 4 / 5; }
-  .gr__still--plane > .gr__f { grid-area: var(--atm); }
+  .gr__still--plane { aspect-ratio: 4 / 5; }
+  .gr__still--plane > .gr__f { left: var(--xm); top: var(--ym); width: var(--wm); height: var(--hm); }
   .gr__still--plane > .gr__f.is-wide { display: none; }
   .gr__still--plane > .gr__f > figcaption, .gr__chip { left: 6px; bottom: 6px; gap: 6px; padding: 3px 6px; font-size: 11px; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; }
   .gr__still--plane > .gr__f .gr__date, .gr__chip .gr__date { font-size: 11px; }
@@ -1135,7 +1147,7 @@ main > #programmes .programmes__go { margin-top: var(--s-5); }
 }
 
 /* 2026-12-10（美編）：結尾區塊右側可以放一張照片（目前只有 iGEM 頁用） */
-.closing__photo { margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); aspect-ratio: 3 / 2; }
+.closing__photo { margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); aspect-ratio: 3 / 2; } /* 比例由 layout.mjs 照照片寫在 style 上；這裡的 3:2 只是後備 */
 .closing__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 1024px) {
   .closing__cta--photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-6); align-items: center; justify-items: start; }
@@ -1340,10 +1352,18 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
 .prog__lead { grid-template-columns: minmax(0, 1fr); }
 .prog__lead > .prog__line { grid-column: 1; }
 .prog__item { grid-template-rows: auto auto; }
+/* E. #programmes 右欄小圖照照片自己的比例（2026-12-11，polish 巡檢第 8 條）：框寬不變，高度照比例，16:9 那張不再被 4:3 裁掉。
+   1024–1180px 標題不斷行：中文「升學考試與學科」在 1024–1033 差 2–6px，用 nowrap 收住（多出的幾 px 落在版心右邊的留白裡）；
+   英文「Tests & school subjects」「Academic competitions」差到 67px，小圖改用平板的 112px、間距 16px。其他寬度不動。 */
+.prog__item > .prog__thumb { aspect-ratio: var(--ar, 4 / 3); }
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .prog__item > .prog__name { white-space: nowrap; }
+  html:lang(en) .prog__item { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); }
+}
 
-/* D. 諮詢步驟（首頁 #enquire 與 /enquire/ 的 .enq__after）：數字不要圓框 */
-:is(#enquire, .enq__after) .door__steps .step-num { border: 0; background: none; box-shadow: none; width: auto; height: auto; justify-content: flex-start; color: var(--muted); font-variant-numeric: tabular-nums; }
-:is(#enquire, .enq__after) .door__steps > li { grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }  /* a step on two lines: its number stays on the first */
+/* D. 諮詢步驟（首頁 #enquire；/enquire/ 的 .enq__after 2026-12-11 拿掉了）：數字不要圓框 */
+:is(#enquire) .door__steps .step-num { border: 0; background: none; box-shadow: none; width: auto; height: auto; justify-content: flex-start; color: var(--muted); font-variant-numeric: tabular-nums; }
+:is(#enquire) .door__steps > li { grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }  /* a step on two lines: its number stays on the first */
 
 /* 首頁（2026-12-11，首頁 session）：首屏輪播（.strip）和頁尾淡入的照片（.closing__blend）是照 100vw 排的，視窗有實體捲軸時
    （Windows、macOS 設成「一律顯示捲軸」）會比頁面寬出半條捲軸，整頁可以橫向捲 7.5px。各自的區塊把橫向多出來的裁掉。 */
