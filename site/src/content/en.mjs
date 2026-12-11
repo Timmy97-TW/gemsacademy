@@ -16,6 +16,7 @@ export default {
     contact: 'Contact us', contactShort: 'Contact', courses: 'Tests & subjects', home: 'Home',
     items: [
       { href: 'about', label: 'About', cols: [
+        { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and how research is done.' },
         { id: 'team', href: 'about/team', title: 'Research team', line: 'The teachers who lead research, and the staff here every day.' },
         { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'Where students were admitted, and their subject competition results.' },
       ] },
@@ -126,7 +127,7 @@ export default {
     items: [
       { to: 'igem', name: 'Six years of iGEM', line: 'One problem each year, worked on for a year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
       { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
-      { to: 'outreach', name: 'Outside the lab', line: 'To fields, universities, companies and schools, explaining the research to others.', photo: 'wk-datamap26', alt: 'At a 2026 exhibition, visitors gathered at a stand around a raised map' },
+      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.', photo: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind' },
     ],
   },
   admit: {
@@ -170,218 +171,7 @@ export default {
     share: 'Share on LINE', motto: 'Passion · Vision · Mission',
   },
 
-  // ───────────── the iGEM years (/en/igem/) ─────────────
-  // Facts come from the teams' own public wikis, 2021-2026 (each year's row links to its page).
-  igem: {
-    meta: {
-      title: 'iGEM 2021–2026: six years at GEMS Academy',
-      description: 'From crop stress in 2026 back to vitamin D in 2021: GEMS students build a team every year and work on one real problem for a year, writing all of it up as a public wiki. A gold medal every year; Grand Prize Winner in 2024.',
-    },
-    navLabel: 'iGEM',
-    hero: {
-      kicker: 'GEMS Academy, 2021–2026',
-      h1: 'Six years of iGEM, six problems',
-      lead: 'Each year a team of students works on one problem for a year: reading, designing, running the lab, talking to the people it affects, and presenting it in the end.',
-      alt: 'In the Grand Jamboree audience, students in team shirts on their feet, arms up, backs to the camera',
-      record: { date: '2026.11', label: 'Grand Jamboree, Paris: three High School awards' },
-    },
-    what: {
-      photo: { slug: 'igem-venue', alt: 'The entrance to the Grand Jamboree: a glowing green iGEM sign, people in team shirts walking past' },
-      h2: 'What iGEM is',
-      p: 'The international synthetic biology competition that began at MIT. A team spends a year designing a biological system. The design, the data, the failures and the fixes go into a public wiki, and the team presents it at the Grand Jamboree.',
-      p2: 'Every one of those wikis is still online; the links below go straight to the pages the students wrote.',
-      alt: 'The main hall of the iGEM venue in Paris, empty',
-      facts: [
-        { k: 'A whole year', v: 'From picking the question to the stage, a team goes through one full research cycle.' },
-        { k: 'In the open', v: 'The design, the data and the corrections are all in the wiki, for anyone to read.' },
-        { k: 'High School', v: 'The team names in iGEM’s official records: KCIS_NewTaipei in 2021, GEMS_Taiwan in 2022, GEMS-Taiwan from 2023.' },
-      ],
-    },
-    qLabel: 'Problem',
-    aLabel: 'Results',
-    nLabel: 'Nominated',
-    dLabel: 'What they built',
-    uLabel: 'Designed for',
-    now: {
-      year: '2026', team: 'GEMS-Taiwan',
-      name: 'ReLEAF: heat and salt stress in crops',
-      h2: '2026: ReLEAF',
-      q: 'Heat and salt hurt a crop before the damage shows. A small farm is the least able to catch it early, or to pay for a biological product.',
-      d: 'Bacteria under a green-light switch secrete several protective proteins that lower the plant’s stress signal. The bacteria stay inside a hollow-fibre reactor and only the protectant flows out. Sensors in the field and a model decide the dose for the day. The design was rebuilt after visiting farms and holding a public forum.',
-      u: 'Crops in the field. The bacteria stay in the reactor and the protectant flows out to the plants.',
-      tags: ['optogenetic switch', 'ACC deaminase', 'perfusion bioreactor', 'field sensors'],
-      link: 'Read the 2026 wiki',
-      url: 'https://2026.igem.wiki/gems-taiwan/description',
-      photos: [
-        { slug: 'field-line-walk', alt: 'Students in ReLEAF team shirts walking in a line along a field path, seen from behind' },
-        { slug: 'bench-rig-laptop', alt: 'A reactor and wiring the students built on a wooden desk, a laptop showing its readings' },
-        { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers, seedlings laid out from small to large' },
-      ],
-    },
-    awards: {
-      h2: 'Gold and the Top 10 in Paris',
-      p: 'The sixth team won a gold medal, made the Top 10, and took three awards in the High School section of the Grand Jamboree: measurement, hardware, and the one for tying the research to the people it is for.',
-      list: [['Gold Medal', ''], ['Top 10', ''], ['Best Measurement', ''], ['Best Hardware', ''], ['Best Integrated Human Practices', '']],
-      noms: ['Best Village Project', 'Best Wiki', 'Best Presentation'],
-      date: '2026.11',
-      photos: [
-        { slug: 'reactor-booth', alt: 'The students’ bioreactor glowing green at their Grand Jamboree booth' },
-        { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
-        { slug: 'jam-audience-blue', alt: 'The Grand Jamboree audience from behind, students in team shirts watching the stage' },
-      ],
-    },
-    years: {
-      h2: 'And five years before that',
-      p: 'From 2025 back to 2021.',
-      link: 'Read the wiki',
-      note: 'Each year’s photographs are on that year’s wiki.',
-      items: [
-        {
-          year: '2025', team: 'GEMS-Taiwan', name: 'Recycling blended textiles',
-          q: 'Most clothes blend cotton and polyester, and recyclers cannot separate the two.',
-          d: 'Engineered enzymes cut the polyester, three of six faster than the original; cellulases break down the cotton.',
-          u: 'Recycling worn-out and blended fabric, with the polyester and the cotton handled separately.',
-          tags: ['PET-degrading enzyme', 'cellulases', 'blended textiles'],
-          url: 'https://2025.igem.wiki/gems-taiwan/description',
-          awards: [['Gold Medal'], ['Top 10']],
-          noms: ['Best Village Project', 'Best Wiki', 'Best Education', 'Best Model', 'Best Measurement'],
-        },
-        {
-          year: '2024', team: 'GEMS-Taiwan', name: 'The dengue mosquito',
-          q: 'Dengue control leans on insecticides the mosquitoes have evolved resistance to.',
-          d: 'Aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant, a sticky egg trap.',
-          u: 'Catching mosquitoes as they lay: a sticky trap, with an attractant made from beetroot peel.',
-          tags: ['larvicidal proteins', 'beetroot-peel attractant', 'sticky ovitrap'],
-          url: 'https://2024.igem.wiki/gems-taiwan/',
-          awards: [['Grand Prize Winner'], ['Finalist'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
-          noms: ['Best Presentation', 'Best Education', 'Best Model'],
-        },
-        {
-          year: '2023', team: 'GEMS-Taiwan', name: 'Probiotics for coral',
-          q: 'Bleaching outruns reef restoration, and probiotics will not stay on coral.',
-          d: 'A biofilm acts as a temporary glue, holding the probiotics in the coral’s mucus; its production switches itself off after a set time, and an underwater sprayer delivers them.',
-          u: 'Coral. An underwater device that carries the probiotics onto the coral.',
-          tags: ['coral probiotics', 'biofilm', 'kill switch', 'underwater hardware'],
-          url: 'https://2023.igem.wiki/gems-taiwan/description',
-          awards: [['Gold Medal'], ['Top 10'], ['iGEMers Prize']],
-        },
-        {
-          year: '2022', team: 'GEMS_Taiwan', name: 'Fusarium wilt in bananas',
-          q: 'Panama disease (TR4) lives in the soil, and nearly all exported bananas are a single cultivar.',
-          d: 'Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.',
-          u: 'Banana farmers. A pourable bottle of inoculant, and an injector that attaches to existing drip irrigation.',
-          tags: ['Bacillus subtilis', 'chitinase', 'root-zone switch'],
-          url: 'https://2022.igem.wiki/gems-taiwan/description',
-          awards: [['Gold Medal'], ['Best Supporting Entrepreneurship'], ['Best Model']],
-          noms: ['Safety and Security Award', 'Best Wiki', 'Best Education'],
-        },
-        {
-          year: '2021', team: 'KCIS_NewTaipei', name: 'Taking up vitamin D',
-          q: 'More than a billion people are short of vitamin D, and a supplement only works while it is taken. The pandemic kept people indoors.',
-          d: 'Probiotics engineered to make butyrate, which increases the number of vitamin D receptors on cells, so the body makes use of the vitamin D it already has, then put into fermented food under the name D-licious. With schools closed, the talks moved online in three versions: advanced, general and Chinese.',
-          u: 'The home kitchen. A kit for fermenting food, with a recipe book.',
-          tags: ['probiotics', 'butyrate', 'vitamin D receptor', 'fermented food'],
-          url: 'https://2021.igem.org/Team:KCIS_NewTaipei/Description',
-          awards: [['Gold Medal']],
-        },
-      ],
-    },
-    // 2026-12-10 redesign: the six years in order, each with photographs, the problem, the results and its wiki.
-    story: {
-      kicker: 'GEMS Academy, 2021–2026',
-      h1: 'Six years of iGEM, six problems',
-      lead: 'Each year a team of students works on one problem for a year. Every team has won a gold medal. The 2024 team took the Grand Prize in the High School track, and the team has been in the Top 10 four years running since 2023.',
-      sum: {
-        team: 'GEMS-Taiwan · High School',
-        gp: '2024 · High School', gold: ['gold medals', '2021–2026, every year'], top: '2023–2026, four years running', noms: ['nominations', '2022–2026'],
-        // 2026-12-10: checked against iGEM's own results (competition.igem.org/results/2023–2026). Scoped to these
-        // four years on purpose: the High School Top 10 only exists from 2021, and a scoped claim needs no upkeep.
-        topNote: 'No other Taiwanese high-school team made the Top 10 in those four years.',
-        prizes: 'special prizes',
-        facts: [['Competition', 'iGEM, the international synthetic biology competition that began at MIT'], ['Presented', 'Each autumn at the Grand Jamboree'], ['Team', 'GEMS-Taiwan, High School, one team a year']],
-      },
-      tiles: [
-        { n: '6', k: 'gold medals', v: 'Every year, 2021–2026' },
-        { n: 'Grand Prize', k: 'Winner', v: '2024, High School' },
-        { n: 'Top 10', k: 'four years running', v: '2023–2026' },
-      ],
-      heroPhoto: { slug: 'igem26-group-prizes', alt: 'The whole team holding their trophies in the venue after the 2026 awards ceremony in Paris' },
-      h2: 'From 2026 back to 2021, one problem a year',
-      p: 'Each year below says what the problem was, who the work was designed for, what the students did, and what the team won.',
-      jump: 'The six questions',
-      jumpH: 'Six questions',
-      threads: {
-        h2: 'Three things that came back every year',
-        items: [
-          { p: 'Every question came from outside the lab: a crop in the field, worn-out clothes, the mosquitoes that carry dengue, a coral reef.', to: 'research', text: 'How a question becomes a project' },
-          { p: 'Three of the six years worked on the same thing in different ways: keeping the modified bacteria out of anywhere they do not belong. In 2022 they self-destruct once they leave the root zone, in 2023 once they leave the group, and in 2026 they stay inside a closed reactor altogether.', to: 'faq', text: 'Parents’ questions on safety' },
-          { p: 'From 2022 on, every year turned what it had learned into teaching material and took it into schools.', to: 'outreach', text: 'The record outside the lab' },
-        ],
-      },
-      // The row of outside links under each year. Each official results page was opened in a browser on
-      // 2026-12-11 and the team's name confirmed on it; in 2021 the team was registered as KCIS_NewTaipei,
-      // so that year's link says so.
-      links: {
-        wiki: 'The wiki for that year',
-        res: team => team ? `iGEM’s official results (${team})` : 'iGEM’s official results',
-        works: n => `The work from that year (${n})`,
-      },
-      marks: {
-        2021: 'The first gold medal',
-        2022: 'The first special prizes',
-        2023: 'The first Top 10',
-        2024: 'Grand Prize Winner',
-        2025: 'Top 10 for the third year running',
-        2026: 'Gold, Top 10 and three special prizes',
-      },
-      photos: {
-        2021: [
-          { slug: 'igem21-meet', alt: 'A 2021 online lesson: a slide about vitamin D, with the video tiles of the class down the right' },
-          { slug: 'igem21-gel', alt: 'The 2021 team’s gel: colony PCR results, most lanes with a bright band at the same position' },
-        ],
-        2022: [
-          { slug: 'igem22-stage', alt: 'Four team members presenting either side of a screen on a Plaza stage at the 2022 Grand Jamboree' },
-          { slug: 'igem22-prize', alt: 'Two masked team members in the audience holding the 2022 trophy together' },
-        ],
-        2023: [
-          { slug: 'igem23-professor', alt: 'A professor at a projection screen pointing at a diagram of coral, three team members listening with their backs to the camera' },
-          { slug: 'igem23-coral-model', alt: 'A crocheted coral reef and coral models on a table, a teacher and two team members looking down at them' },
-        ],
-        2024: [
-          { slug: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree, the screen reads Grand Prize, High School, Winner: GEMS-Taiwan, with the whole team below it' },
-          { slug: 'igem24-talk', alt: 'A full classroom seen from the back, team members presenting beside the projection screen' },
-          { slug: 'igem24-stage-talk', alt: 'The team presenting to a full hall at the 2024 Grand Jamboree, the egg-laying results on the screen' },
-        ],
-        2025: [
-          { slug: 'igem25-clothes', alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant' },
-          { slug: 'igem25-game', alt: 'The team’s board game, Genetic Match: Textile Fighters, its box standing on a wooden tray' },
-          { slug: 'igem25-school-class', alt: 'A primary school classroom: team members teaching beside the screen, pupils in yellow uniforms seated with their backs to the camera' },
-        ],
-        2026: [
-          { slug: 'jam-winners-screen', pos: '18% 50%', alt: 'On the awards stage in Paris, the screen reads Best Integrated Human Practices, High School, GEMS-Taiwan, with the team on stage' },
-          { slug: 'reactor-booth', alt: 'The ReLEAF bioreactor glowing green at the team’s booth in Paris' },
-          { slug: 'igem26-booth-crowd', alt: 'A crowd around the screen at the ReLEAF booth in the Paris venue' },
-          { slug: 'seedling-rack', alt: 'Rows of Arabidopsis seedlings in a blue propagation tray, seen from directly above' },
-        ],
-      },
-    },
-    shape: {
-      h2: 'How a year goes',
-      p: 'Every year takes the same path: find the problem, turn it into something you can test, then explain it to someone else.',
-      steps: [
-        { n: '01', h3: 'The question, and the reading', p: 'The reading runs until the problem can be stated clearly.', photo: 'whiteboard-system', alt: 'Two students filling a whiteboard with a system design' },
-        { n: '02', h3: 'Design and experiment', p: 'They work in our own lab; when it does not work, the design changes and they run it again.', photo: 'plantlets-hand', alt: 'Seedlings on a plate held in one hand' },
-        { n: '03', h3: 'Out to the people', p: 'Farmers, researchers and government offices; what they hear goes back into the design.', photo: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside' },
-        { n: '04', h3: 'On the stage', p: 'The year is written up as a wiki, then presented to teams from every country at the Grand Jamboree.', photo: 'jam-stage-talk', alt: 'The team presenting on a Grand Jamboree stage, their bioreactor on the screen behind them' },
-      ],
-    },
-    close: {
-      photo: { slug: 'class-lesson', alt: 'A class in session, students at wooden desks seen from behind' },
-      h2: 'The next problem is not taken yet',
-      p: 'To find out whether it suits your child, start with what they like now.',
-    },
-  },
-
+  // 2026-12-11：iGEM 頁的文案搬到 src/content/pages/igem.mjs（建置時整塊取代 t.igem），原本這裡的整段刪除。
 
   // 2026-12-10 架構調整：/courses/ 與 /clubs/ 併進 /programs/（src/content/pages/programs.mjs 的 tests、clubs 兩段），
   // 原本這裡的兩整段文案隨之刪除；舊網址留成轉址頁（src/pages/redirect.mjs）。

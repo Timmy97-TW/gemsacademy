@@ -158,8 +158,8 @@ function footerLinks(ctx) {
 
 // cta: false 拿掉大按鈕（2026-12-10 首頁，使用者要求；其他頁照舊）
 // blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
-// blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 clamp(300px, 28vw, 420px)，
-// 以下是內容寬的 72%、最多 320px（375 寬約 235px，約 63vw）。2026-12-11 由 60vw／100vw 改成實際寬度。
+// blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 min(68vw, 1120px)，以下滿版。
+// 2026-12-11 晚業主要「做回 blend、大一些」，從 28vw 的小框改回淡入版。
 export function closing(ctx, { cta = true, blend = null } = {}) {
   const { t } = ctx;
   return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -170,7 +170,7 @@ export function closing(ctx, { cta = true, blend = null } = {}) {
         <p>${ph(t.close.p)}</p>
       </div>
       ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
-      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1500px) 420px, (min-width:1072px) 28vw, (min-width:1024px) 300px, (min-width:480px) 320px, 63vw' })}</figure>` : ''}
+      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1648px) 1120px, (min-width:1024px) 68vw, 100vw' })}</figure>` : ''}
       ${''/* 2026-12-11（polish 巡檢第 6 條）：框照照片自己的比例（class-lesson 是 4:3，原本 3:2 的框裁掉 11%）；寬度不變，sizes 照實際寬度：
              1440 以上 628px，1024–1439 約 41–43vw，640–1023 是內容寬（100vw − 96），手機 100vw − 48 */}${t.close.photo ? `<figure class="closing__photo" style="aspect-ratio:${shape(ctx, t.close.photo.slug).ar}">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 43vw, (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>` : ''}
     </div>
