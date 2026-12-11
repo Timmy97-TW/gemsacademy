@@ -100,7 +100,7 @@ function programmes(ctx) {
 
 // #lab（2026-12-10 改排）：三張照片拼成一塊，兩張橫幅疊在左邊，直幅那張站在右邊，左右等高；每張都是自己的比例，不裁切。
 // 右欄的寬度由三張的比例算出來（--S 是左邊兩張的 1/比例 相加，--D 再加上右邊那張的），所以換照片不用改 CSS。
-// 手機上三張直排，各佔整個寬度。規則在 site.css 的 #lab .lab__mosaic。
+// 手機上也是左右拼法（2026-12-11 晚）。640 以上整段壓在一個視窗高度裡，拼圖寬度由剩下的高度反推。規則在 site.css 的 #lab。
 export function lab(ctx) {
   const t = ctx.t.lab;
   const ph3 = t.photos.map(p => ({ ...p, ar: shape(ctx, p.slug).ar }));
@@ -108,17 +108,17 @@ export function lab(ctx) {
   const S = stack.reduce((n, p) => n + 1 / p.ar, 0), D = S + 1 / tall.ar;
   const fr = S / D; // the right column's share of the block (the gap aside); the left takes the rest
   // the block is the wrap: 1280 at most, the window less 160 on a desktop, less 96 on a tablet, less 48 on a phone (measured 2026-12-11)
-  const sizes = k => `(min-width:1440px) ${Math.ceil(1280 * k)}px, (min-width:1024px) calc((100vw - 160px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 96px) * ${k.toFixed(3)}), calc(100vw - 48px)`;
+  const sizes = k => `(min-width:1440px) ${Math.ceil(1280 * k)}px, (min-width:1024px) calc((100vw - 160px) * ${k.toFixed(3)}), (min-width:640px) calc((100vw - 96px) * ${k.toFixed(3)}), calc((100vw - 48px) * ${k.toFixed(3)})`;
   const fig = (p, k, cls = '') => `<figure${cls ? ` class="${cls}"` : ''} style="--ar:${p.ar}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(k) })}</figure>`;
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
-      <div class="lab__mosaic" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)}">
+      <div class="lab__fit"><div class="lab__mosaic" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)}">
         <div class="lab__stack">
           ${stack.map(p => fig(p, 1 - fr)).join('\n          ')}
         </div>
         ${fig(tall, fr, 'lab__tall')}
-      </div>
+      </div></div>
     </div>
   </section>`;
 }

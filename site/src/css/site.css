@@ -1302,14 +1302,22 @@ main:not(.page) > #lab.section .section-head > h2 { max-width: none; margin-left
    兩版示意在 ops/home/寶石段-示意-A.png（這一版）與 -B.png。 */
 .closing__cta--blend { position: relative; isolation: isolate; }
 .closing__cta--blend > .section-head { position: relative; z-index: 1; }
-.closing__blend { margin: 0; overflow: clip; border-radius: var(--r-md); box-shadow: 0 0 90px 6px rgba(255, 214, 150, .10), 0 28px 60px -24px rgba(0, 0, 0, .55); }
-.closing__blend img { display: block; width: 100%; height: auto; background: none !important; }
+/* 2026-12-11 晚（業主）：「做回 blend，大一些，有質感一些」。回到第八批以前的淡入版，照片放大：
+   桌機貼著視窗右緣，寬 min(68vw, 1120px)，上下各多伸出一段，左緣與上下緣用遮罩淡進深色底；
+   一層淡淡的暖光與暗角壓在照片上，讓它和底色接在一起。手機與平板：照片排在文字下面，滿版，上下淡入。 */
+.closing__blend { margin: 0; overflow: hidden; }
+.closing__blend img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 42%; opacity: .92; filter: saturate(.92) contrast(1.04); background: none !important; }
+.closing__blend::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 70% 45%, rgba(255, 210, 150, .08), transparent 60%), radial-gradient(140% 120% at 60% 50%, transparent 55%, rgba(0, 0, 0, .28)); }
 @media (min-width: 1024px) {
-  .closing__cta--blend { min-height: clamp(300px, 44vh, 460px); display: flex; align-items: center; }
-  .closing__blend { position: absolute; z-index: 0; top: 50%; right: 0; width: clamp(300px, 28vw, 420px); transform: translateY(-50%); }
+  .closing__cta--blend { min-height: clamp(360px, 58vh, 600px); display: flex; align-items: center; }
+  .closing__blend { position: absolute; z-index: 0; top: calc(-1 * var(--s-8, 96px)); bottom: calc(-1 * var(--s-5, 24px)); right: calc((100% - 100vw) / 2); width: min(68vw, 1120px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent); mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
 }
 @media (max-width: 1023px) {
-  .closing__blend { margin: var(--s-6) 0 0; width: min(72%, 320px); }
+  .closing__blend { position: relative; margin: var(--s-6) calc(50% - 50vw) 0; height: clamp(240px, 64vw, 420px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent); }
 }
 @media (min-width: 1024px) {
   .closing .closing__cta--blend { justify-content: flex-start; justify-items: start; text-align: left; }
@@ -1344,9 +1352,17 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
 #lab .lab__mosaic figure { margin: 0; aspect-ratio: var(--ar); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
 #lab .lab__mosaic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 @media (max-width: 1023px) { #lab .lab__mosaic { --g: var(--s-3); } #lab .lab__mosaic figure { border-radius: var(--r-md); } }
-/* 640px 以下三張直排、各佔整個寬度。直排時左欄（.lab__stack）的 flex: 1 1 0 管的是高度，寬度會變成照片的內在寬度，
-   2026-12-11 換成一橫兩直後在 375 撐到 551px、整頁橫向溢出；這裡把寬度固定成容器寬。 */
-@media (max-width: 639px) { #lab .lab__mosaic { flex-direction: column; } #lab .lab__stack { flex: none; width: 100%; } #lab .lab__tall { width: 100%; } }
+/* 2026-12-11 晚：640px 以下也維持左右拼法（原本三張直排，約 1480px 高，超過一屏）；375 寬時整塊約 300px 高。 */
+/* 2026-12-11 晚（業主）：「內湖，自己的生物實驗室」連照片要壓在一個視窗高度裡。640 以上整段高 100svh，
+   標題之外剩下的高度交給 .lab__fit（size container）；拼圖的寬度由這個高度反推：
+   左欄寬 = (高 − 間距) / S，右邊直幅寬 = 高 / (D − S)，加起來再加一個間距，和版心寬取小的。拼圖靠右，跟標題對齊。 */
+@media (min-width: 640px) {
+  main:not(.page) > #lab.section { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; }
+  main:not(.page) > #lab.section > .wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  main:not(.page) > #lab .lab__fit { flex: 1 1 auto; min-height: 0; container-type: size; }
+  main:not(.page) > #lab .lab__mosaic { margin-left: auto;
+    width: min(100cqw, calc((100cqh - var(--g)) / var(--S) + var(--g) + 100cqh / (var(--D) - var(--S)))); }
+}
 
 /* C. #programmes 四類課程：編號拿掉後，主打那一格不再留編號的欄位 */
 .prog__lead { grid-template-columns: minmax(0, 1fr); }
