@@ -48,7 +48,6 @@ export default {
           did: '他們改造枯草桿菌，讓它分泌三種保護蛋白，用綠光當開關；蛋白要到得了植物身邊，菌又不能跑出去，所以菌養在中空纖維膜的後面。同時種阿拉伯芥、跑電泳、送定序、連續量菌的生長。',
           turn: '四月，陳教授直接說不要把改造過的菌放進土裡。整套設計從「把菌灑到田裡」改成「菌留在容器裡，保護劑流出去」。',
           got: '他們在運轉之前先寫下對生長速率的預測，後來真的量到的值落在自己寫的區間裡。另一次運轉十小時就中斷，這一次沒有算進去。',
-          link: { text: '基因構築、生長速率與感測器的完整數字', url: 'https://2026.igem.wiki/gems-taiwan/results' },
           photos: [
             { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗，旁邊排著量測用的幼苗' },
             { slug: 'membrane-tray', alt: '從上方看戴手套的雙手在紅色托盤裡處理轉漬膜' },
@@ -92,8 +91,7 @@ export default {
         },
       ],
       src: '這五步的事實，都寫在 2026 年隊伍自己的 wiki 上。',
-      srcLink: '看 ReLEAF 的 wiki',
-      srcUrl: 'https://2026.igem.wiki/gems-taiwan/human-practices',
+      // 2026-12-11 業主要求少連 wiki：原本接「看 ReLEAF 的 wiki」連到 human-practices 頁，拿掉；來源這句照留。
     },
     // 2026-12-10：出自 0618 簡報「Shaping Change-Makers for a Lifetime」（第 30、33 頁），使用者說明這一段是 Pak 的分享。
     // 原文是英文的條列，中文是翻譯，原文並列。
@@ -107,12 +105,8 @@ export default {
     },
     record: {
       h2: '其他年份的題目，|在 iGEM 那一頁',
-      p: '2021 到 2026，六年六個題目。每一年都連到學生自己寫的 wiki。',
+      p: '2021 到 2026，六年六個題目。',
       link: '看 iGEM 的六年',
-      more: [
-        { to: 'join', text: '怎麼加入下一年的隊伍' },
-        { to: 'safety', text: '改造過的菌是怎麼管的' },
-      ],
       alt: '桌上三座 iGEM 2026 獎座',
     },
     close: {
@@ -162,7 +156,6 @@ export default {
           did: 'They engineered the bacteria to secrete three protective proteins, with green light as the switch. The proteins had to reach the plant while the bacteria stayed put, so the culture was kept behind a hollow-fibre membrane. Alongside that: growing Arabidopsis, running gels, sending constructs for sequencing, and monitoring growth continuously.',
           turn: 'In April Prof. Chen told them plainly not to release modified bacteria into soil. The whole design moved from spreading bacteria on a field to keeping them inside a bioreactor and letting the protectant out.',
           got: 'Before a run they wrote down what they expected the growth rate to be, and the value they went on to measure fell inside their own interval. Another run broke down after ten hours, and that one was left out.',
-          link: { text: 'The constructs, the growth rates and the sensor readings in full', url: 'https://2026.igem.wiki/gems-taiwan/results' },
           photos: [
             { slug: 'seedling-roots', alt: 'Gloved hands lifting a long-rooted seedling with tweezers, measured seedlings laid out beside it' },
             { slug: 'membrane-tray', alt: 'Gloved hands handling a blotting membrane in a red tray, seen from above' },
@@ -206,8 +199,6 @@ export default {
         },
       ],
       src: 'Every fact in these five steps is on the wiki the 2026 team wrote themselves.',
-      srcLink: 'Read the ReLEAF wiki',
-      srcUrl: 'https://2026.igem.wiki/gems-taiwan/human-practices',
     },
     voice: {
       kicker: 'From our advising professor',
@@ -219,12 +210,8 @@ export default {
     },
     record: {
       h2: 'The other years are on the iGEM page',
-      p: 'Six years, six projects, 2021 to 2026. Each year links to the wiki the students wrote themselves.',
+      p: 'Six years, six projects, 2021 to 2026.',
       link: 'See six years of iGEM',
-      more: [
-        { to: 'join', text: 'How to join next year’s team' },
-        { to: 'safety', text: 'How the modified bacteria are kept in check' },
-      ],
       alt: 'Three iGEM 2026 trophies on a table',
     },
     close: {

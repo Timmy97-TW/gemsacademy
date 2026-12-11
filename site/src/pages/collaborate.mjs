@@ -1,96 +1,111 @@
-// 合作紀錄（/collaborate/）。2026-12-11 大改：這一頁現在是一份紀錄，不是一封邀請信。
-// 文案與來源：src/content/pages/collaborate.mjs。
+// 合作紀錄（/collaborate/）。文案：src/content/pages/collaborate.mjs；單位、交流數與地點：src/content/pages/collab-atlas.mjs
+// （由 ops/research/collab/atlas.mjs 從業主整理的 GEMS_Stakeholder 產生，不含人名）。
 //
-// 段落順序（2026-12-11 第二輪，依 ops/scout/合作頁參考.md）：
-//   首屏 → 這六年（三個數字）→ 三件具體的事（一件一張現場照片）→ 走過的單位（牆）→ 一年的樣子 → 聯絡。
-//   先看到「中興大學給了一株菌」這種具體的事，再看整面牆，牆上的名字才會被讀成同一類的事。
+// 2026-12-11 第三輪（業主）：首屏改成「走出教室」的標題，右邊四張現場照片（原本的「三件具體的事」併進來）；
+// 拿掉段落導覽與「這六年」三個數字；「走過的單位」改成一屏看得完的標誌集合；新增每年交流數、交流對象分類與世界地圖。
+// 段落：首屏 → 走過的單位 → 交流的次數與地方 → 一年的樣子 → 聯絡。
 //
-// 開頭的三個數字照文案檔的清單實算（count()），不手寫：單位數＝大學與研究機構＋企業與現場＋政府單位
-//   ＋只線上請教過一次的那幾所（wall.also），不含 iGEM 隊伍；標 off 的不算。清單改了，數字自己跟著改。
-//
-// 單位牆（.co-wall）：每一格預設是「名稱＋年份」的文字格。只要 src/static/partners/<slug>.{svg,png,webp}
-// 或 src/static/crests/<slug>.{svg,png,webp} 有檔案，那一格就改放標誌——但**整組都有檔案時才切換**，
-// 免得一組裡兩格有圖、八格沒圖，看起來像圖沒載出來。所以標誌是一組一組補上去的，中途的每一個狀態都是整齊的。
-// crests/ 是 /admissions/ 已經在用的校徽（業主先前核准），stanford 與 berkeley 本來就在裡面。
-// 標誌的大小看面積不看高度：方形的校徽吃滿高度，橫長的字標先撞到寬度上限（格寬七成）、高度自己變矮；
-// 某一個還是看起來過大或過小時，在文案檔那一筆加 k（預設 1）。標誌的替代文字留空：單位全名就在它正下方，
-// 是真的文字，讀螢幕的人會聽到一次，不必再唸一次圖片。
-// 有對應 /outreach/ 段落的組別（to），整格是連結，連到本站那一段的紀錄，不連對方官網。
-//
-// 現場照片：一件事一張，照片維持原比例，高度封頂（寬度跟著比例走），所以三張看起來一樣重。
-//
-// 規則：不寫學生姓名；受訪者只寫到機構；牆上的單位不寫成夥伴或背書（文案檔的註解寫了原因）。
-// 不做跑馬燈、輪播、灰階變色。聯絡區沒有 email，因為 site.config.mjs 還沒有（contact.email is null）。
-import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+// 標誌：src/static/partners/<org_id>.webp。大小看面積不看高度（size()），方的校徽和橫長的字標看起來一樣重。
+// 沒有標誌的單位用小字排在同一組的最後。標誌不是連結；名字放在替代文字，滑鼠移上去也看得到。
+// 規則：不寫人名；這些單位沒有為 GEMS 背書（牆下一句話說明標誌只用來標示）。
 import { esc, ph, img, shape, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import atlas from '../content/pages/collab-atlas.mjs';
 
-const DIRS = ['partners', 'crests'].map(d => fileURLToPath(new URL(`../static/${d}/`, import.meta.url)));
-// 找得到檔案就回傳網站上的路徑（partners/x.svg 這種），找不到回傳 null
-const markFile = slug => {
-  for (const [i, dir] of DIRS.entries()) {
-    const f = ['svg', 'png', 'webp'].map(e => `${slug}.${e}`).find(n => fs.existsSync(dir + n));
-    if (f) return `${['partners', 'crests'][i]}/${f}`;
-  }
-  return null;
-};
+const ORDER = ['uni', 'biz', 'gov', 'school', 'ngo', 'igem'];
+const HIDE = new Set(['igem-syn-bio-summer-camp-participants']);   // GEMS 自己的營隊，不算外部單位
+// 地圖的投影要和 atlas.mjs 一致；2021 年才有的國家（日本）用國家中心點
+const { w: MW, h: MH } = atlas.map;
+const MX = lon => ((lon < -170 ? lon + 360 : lon) + 170) / 360 * MW, MY = lat => (78 - lat) / 134 * MH;
+const CENTER = { JP: [36.2, 138.3], TW: [23.7, 121], US: [39, -98] };
 
-const live = g => g.items.filter(i => !i.off);
-// 開頭的數字：單位數不含 iGEM 隊伍（那是別的隊伍，不是請教或接待的單位）
-function count(t) {
-  const also = t.also?.names.length || 0;
-  const orgs = t.groups.filter(g => g.id !== 'igem').reduce((n, g) => n + live(g).length, 0) + also;
-  const uni = t.groups.find(g => g.id === 'uni');
-  return { orgs, unis: (uni ? live(uni).length : 0) + also };
+// 單位清單：atlas（2022–2026）＋文案檔的 extra（atlas 沒有、這一頁先前查證過的）
+function orgs(ctx) {
+  const L = ctx.lang.code, w = ctx.t.collaborate.wall;
+  const list = atlas.orgs.filter(o => o.g !== 'people' && !HIDE.has(o.id)).map(o => ({
+    g: o.g, name: L === 'en' ? o.en : o.zh, yrs: o.yrs, cc: o.cc,
+    logo: o.logo ? { src: `partners/${o.id}.webp`, r: o.logo.w / o.logo.h } : null,
+  }));
+  for (const e of w.extra) list.push({ ...e, logo: e.logo ? { src: e.logo, r: 1 } : null });
+  return list;
 }
 
-const fig = (ctx, p, sizes, eager = false) => `<figure class="out-fig" style="--ar:${shape(ctx, p.slug).ar}">
-            <div class="out-fig__pic" style="aspect-ratio:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes, eager })}</div>
-            ${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}
-          </figure>`;
+// 地點：atlas 的國家點加上 extra 的國家
+function places(ctx, list) {
+  const L = ctx.lang.code;
+  const names = new Intl.DisplayNames([L === 'en' ? 'en' : 'zh-Hant-TW'], { type: 'region' });
+  const out = atlas.places.map(p => ({ ...p, name: L === 'en' ? p.en : p.zh }));
+  for (const e of ctx.t.collaborate.wall.extra) {
+    if (!e.cc) continue;
+    let p = out.find(x => x.cc === e.cc);
+    if (!p) { const [lat, lng] = CENTER[e.cc]; p = { cc: e.cc, name: names.of(e.cc), n: 0, x: +MX(lng).toFixed(1), y: +MY(lat).toFixed(1) }; out.push(p); }
+    p.n++;
+  }
+  return out.sort((a, b) => b.n - a.n);
+}
 
-// 一件具體的事：左邊一張現場照片（原比例、高度封頂），右邊年份、標題、一句話
-const cases = (ctx, t) => `<ol class="co-cases">
-        ${t.entries.map(e => `<li class="co-case">
-          <figure class="co-case__fig" style="--ar:${shape(ctx, e.slug).ar}">
-            ${img(ctx, e.slug, { alt: e.alt, sizes: '(min-width:1024px) 42vw, calc(100vw - 48px)' })}
-            ${e.cap ? `<figcaption>${esc(e.cap)}</figcaption>` : ''}
-          </figure>
-          <div class="co-case__text">
-            <span class="co-case__k">${esc(e.k)}</span>
-            <h3>${esc(e.h3)}</h3>
-            <p>${esc(e.p)}</p>
-          </div>
-        </li>`).join('\n        ')}
-      </ol>`;
+// 標誌的寬高（以 --logo 為單位）：面積相同，寬不超過 2.3、高不超過 1.15
+function size(r) {
+  let w = Math.sqrt(r), h = 1 / Math.sqrt(r);
+  if (w > 2.3) { w = 2.3; h = w / r; }
+  if (h > 1.15) { h = 1.15; w = h * r; }
+  return `--w:${w.toFixed(3)};--h:${h.toFixed(3)}`;
+}
 
-function wall(ctx, t) {
+function wall(ctx, list) {
+  const t = ctx.t.collaborate.wall, sep = ctx.lang.code === 'en' ? ', ' : '・';
   const group = g => {
-    const items = live(g);
-    const marks = items.map(i => markFile(i.slug));
-    const all = marks.length > 0 && marks.every(Boolean);   // 整組都有檔案時才換成標誌
-    const href = g.to ? `${ctx.href('outreach')}#${g.to}` : null;
-    const cell = (it, k) => {
-      const inner = `${all ? `<img class="co-cell__mark" style="--k:${it.k || 1}" src="${ctx.rel}${marks[k]}" alt="" loading="lazy" decoding="async">` : ''}
-                <span class="co-cell__name">${esc(it.name)}</span>${it.note ? `<span class="co-cell__note">${esc(it.note)}</span>` : ''}
-                <span class="co-cell__yrs">${esc(it.yrs)}</span>`;
-      return `<li class="co-cell">${href ? `<a class="co-cell__a" href="${esc(href)}">${inner}</a>` : inner}</li>`;
-    };
-    return `<section class="co-group" aria-labelledby="g-${g.id}">
-          <div class="co-group__head">
-            <h3 id="g-${g.id}">${esc(g.h3)}</h3>
-            <p>${esc(g.p)}</p>
-          </div>
-          <ul class="co-grid${all ? ' co-grid--marks' : ''}">
-            ${items.map(cell).join('\n            ')}
+    const items = list.filter(o => o.g === g);
+    const marks = items.filter(o => o.logo), words = items.filter(o => !o.logo);
+    return `<section class="co-cluster co-cluster--${g}" aria-labelledby="cl-${g}">
+          <h3 id="cl-${g}"><span>${esc(t.groups[g])}</span><span class="co-cluster__n">${items.length}</span></h3>
+          <ul class="co-logos">
+            ${marks.map(o => `<li class="co-logo" data-tip="${esc(`${o.name}${sep}${o.yrs.join(sep)}`)}"><img src="${ctx.rel}${o.logo.src}" alt="${esc(o.name)}" style="${size(o.logo.r)}" loading="lazy" decoding="async"></li>`).join('')}
+            ${words.map(o => `<li class="co-logo co-logo--word">${esc(o.name.replace(/\s*[（(][^）)]*[）)]\s*$/, ''))}</li>`).join('')}
           </ul>
         </section>`;
   };
-  return `<div class="co-wall">
-        ${t.groups.map(group).join('\n        ')}
-      </div>
-      ${t.also ? `<p class="co-also"><span class="co-also__h">${esc(t.also.h)}</span>${t.also.names.map(n => `<span>${esc(n)}</span>`).join('')}</p>` : ''}`;
+  return `<div class="co-atlas">
+        ${ORDER.map(group).join('\n        ')}
+      </div>`;
+}
+
+const CATS = ['uni', 'biz', 'school', 'ngo', 'igem', 'people', 'gov'];
+function charts(ctx) {
+  const t = ctx.t.collaborate.exchange;
+  const max = Math.max(...atlas.years.map(y => y.total));
+  const years = `<div class="co-chart">
+            <h3>${esc(t.years)}</h3>
+            <ol class="co-cols" aria-label="${esc(t.years)}">
+              ${atlas.years.map(y => `<li>
+                <span class="co-cols__n">${y.total}</span>
+                <span class="co-cols__bar" style="height:${(y.total / max * 100).toFixed(1)}%">${CATS.filter(c => y.by[c]).map(c => `<i class="co-c--${c}" style="flex-grow:${y.by[c]}" title="${esc(t.labels[c])} ${y.by[c]}"></i>`).join('')}</span>
+                <span class="co-cols__y">${y.y}</span>
+              </li>`).join('')}
+            </ol>
+            <ul class="co-key">${CATS.map(c => `<li><i class="co-c--${c}"></i>${esc(t.labels[c])}</li>`).join('')}</ul>
+          </div>`;
+  const cmax = Math.max(...atlas.cats.map(c => c[1]));
+  const cats = `<div class="co-chart">
+            <h3>${esc(t.cats)}</h3>
+            <ul class="co-hbars">
+              ${atlas.cats.map(([c, n]) => `<li><span class="co-hbars__k">${esc(t.labels[c])}</span><span class="co-hbars__t"><i class="co-c--${c}" style="width:${(n / cmax * 100).toFixed(1)}%"></i></span><span class="co-hbars__n">${n}</span></li>`).join('')}
+            </ul>
+          </div>`;
+  return { years, cats };
+}
+
+function map(ctx, pl) {
+  const t = ctx.t.collaborate.exchange;
+  return `<div class="co-chart co-chart--map">
+          <h3>${esc(t.map)}</h3>
+          <div class="co-map" style="aspect-ratio:${MW}/${MH}">
+            <img src="${ctx.rel}partners/world.svg" alt="" width="${MW}" height="${MH}" loading="lazy" decoding="async">
+            ${pl.map(p => `<span class="co-spot${p.n >= 3 ? ' is-big' : ''}" style="left:${(p.x / MW * 100).toFixed(2)}%;top:${(p.y / MH * 100).toFixed(2)}%;--d:${(9 + 3.4 * Math.sqrt(p.n)).toFixed(1)}px" data-tip="${esc(`${p.name} ${p.n}`)}" aria-hidden="true">${p.n >= 3 ? `<b>${esc(p.name)} ${p.n}</b>` : ''}</span>`).join('')}
+          </div>
+          <ul class="co-places">${pl.map(p => `<li><span>${esc(p.name)}</span><b>${p.n}</b></li>`).join('')}</ul>
+          <p class="co-ex__note">${esc(t.note(atlas.years.find(y => y.y === '2026')?.total ?? 0))}</p>
+        </div>`;
 }
 
 // 電話用設定檔裡的本地號碼推出國際格式（頁面設了 telephone=no，不自己連就不會變連結）
@@ -112,65 +127,61 @@ function contact(ctx) {
 
 export function render(ctx) {
   const t = ctx.t.collaborate;
-  const n = count(t.wall);
+  const list = orgs(ctx), pl = places(ctx, list);
+  const nEx = atlas.years.reduce((n, y) => n + y.total, 0);
+  const ch = charts(ctx);
+  // 首屏照片兩列，每列等高、寬度照比例分（flex-grow 吃 --ar），照片完整不裁切
+  const rows = [t.shots.slice(0, 2), t.shots.slice(2, 4)];
+  const shots = rows.map(r => `<div class="co-shots__row">
+            ${r.map((p, k) => `<figure class="co-shot" style="--ar:${shape(ctx, p.slug).ar}">
+              ${img(ctx, p.slug, { alt: p.alt, sizes: `(min-width:1024px) ${Math.round(46 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw, calc(${Math.round(100 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw - 30px)`, eager: true })}
+              <figcaption><span class="co-shot__y">${esc(p.y)}</span>${esc(p.cap)}</figcaption>
+            </figure>`).join('\n            ')}
+          </div>`).join('\n          ');
   const main = `<main id="top" class="page page--co">
   <section class="section section--flow co-hero" aria-labelledby="co-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <header class="page-head span-7">
+      <div class="co-hero__grid">
+        <header class="page-head co-hero__text">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h1 id="co-h">${ph(t.h1)}</h1>
           <p class="t-lead">${ph(t.lead)}</p>
-          <nav class="qa-jump" aria-label="${esc(t.jump)}">
-            ${t.jumps.map(([h, l]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}
-          </nav>
         </header>
-        <div class="span-5 start-8 co-hero__shot">${fig(ctx, t.hero, '(min-width:1440px) 520px, (min-width:1024px) 40vw, calc(100vw - 48px)', true)}</div>
+        <div class="co-shots">
+          ${shots}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--flow co-cases-sec" id="cases" aria-labelledby="cases-h">
+  <section class="section section--flow co-wall-sec" id="wall" aria-labelledby="wall-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-5">
-          <h2 id="cases-h">${ph(t.cases.h2)}</h2>
-          <p>${esc(t.cases.p)}</p>
-        </div>
+      <div class="co-wall__head">
+        <h2 id="wall-h">${ph(t.wall.h2)}</h2>
+        <p>${esc(t.wall.p)}<span class="co-wall__count">${esc(t.wall.count(list.length, pl.length))}</span></p>
       </div>
-      ${cases(ctx, t.cases)}
-    </div>
-  </section>
-
-  <section class="section section--flow co-record" aria-labelledby="rec-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-4">
-          <h2 id="rec-h">${esc(t.record.h2)}</h2>
-          <p><a class="link" href="${ctx.href(t.record.link[0])}">${esc(t.record.link[1])}${arrow}</a></p>
-        </div>
-        <dl class="facts span-7 start-6">
-          ${t.record.facts.map(f => `<div><dt>${esc(f.count ? `${n[f.count]} ${f.unit}` : f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--flow plate plate--mist co-wall-sec" id="wall" aria-labelledby="wall-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-5">
-          <h2 id="wall-h">${ph(t.wall.h2)}</h2>
-          <p>${esc(t.wall.p)}</p>
-          ${t.wall.hint ? `<p class="co-wall__hint">${esc(t.wall.hint)}</p>` : ''}
-        </div>
-      </div>
-      ${wall(ctx, t.wall)}
+      ${wall(ctx, list)}
       <p class="co-wall__note">${esc(t.wall.note)}<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a></p>
     </div>
   </section>
 
-  <section class="section section--flow plate plate--mist co-year" id="year" aria-labelledby="year-h">
+  <section class="section section--flow plate plate--mist co-ex" id="exchange" aria-labelledby="ex-h">
+    <div class="wrap">
+      <div class="co-ex__head">
+        <h2 id="ex-h">${ph(t.exchange.h2)}</h2>
+        <p>${esc(t.exchange.p(nEx))}</p>
+      </div>
+      <div class="co-ex__grid">
+        ${map(ctx, pl)}
+        <div class="co-ex__charts">
+          ${ch.years}
+          ${ch.cats}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flow co-year" id="year" aria-labelledby="year-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="section-head span-4">

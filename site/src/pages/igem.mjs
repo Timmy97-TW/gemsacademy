@@ -114,25 +114,15 @@ function photos(ctx, year, list) {
   }).join('\n      ');
 }
 
-// 每一年底下一列對外連結：這一年的 wiki、那一年隊伍自己的影片、iGEM 官方成績、這一年的成品。
-// 影片與件數都從 /works/ 的同一份資料算出來，網址不在這裡寫第二次（影片用資料裡的 talk 標記挑，
-// 連結文字就用那一筆自己的標題，中英各自正確）。沒有的那一年就少一個連結，不補假的。
-// 官方成績頁 2026-12-11 逐年用瀏覽器打開確認隊名出現在頁面上：
-// 2021（KCIS_NewTaipei）與 2022 的隊伍在「Medals」那一分頁，網址帶 ?tab=medals；
-// 2023 與 2025、2026 在預設分頁的 Top 10 名單，2024 在 Grand Prize Winners 名單。
-const results = y => `https://competition.igem.org/results/${y}${y === '2021' || y === '2022' ? '?tab=medals' : ''}`;
-const talkOf = (ctx, year) => (ctx.t.works.groups.find(g => g.id === 'film')?.items || []).find(i => i.y === year && i.talk);
+// 每一年底下一個站內連結：這一年的成品（/works/?y=）。
+// 2026-12-11 業主決定全站不連 iGEM 的 wiki：原本每年還有「這一年的 wiki」、隊伍影片（video.igem.org）與
+// iGEM 官方成績（competition.igem.org）三個外連，都拿掉了。網址仍留在文案檔（y.url），要恢復看 git 紀錄裡這一段的上一版。
 const worksOf = (ctx, year) => ctx.t.works.groups.reduce((n, g) => n + g.items.filter(i => i.y === year).length, 0);
 
 function links(ctx, y) {
   const L = ctx.t.igem.story.links;
-  const out = `<a class="link" href="${esc(y.url)}" target="_blank" rel="noopener">${esc(L.wiki)}${arrow}</a>`;
-  const talk = talkOf(ctx, y.year);
-  const film = talk ? `<a class="link" href="${esc(talk.url)}" target="_blank" rel="noopener">${esc(talk.h3)}${arrow}</a>` : '';
-  const res = `<a class="link" href="${esc(results(y.year))}" target="_blank" rel="noopener">${esc(L.res(y.year === '2021' ? y.team : ''))}${arrow}</a>`;
   const n = worksOf(ctx, y.year);
-  const works = n ? `<a class="link" href="${ctx.href('works')}?y=${y.year}">${esc(L.works(n))}${arrow}</a>` : '';
-  return `<p class="ig-year__links">${out}${film}${res}${works}</p>`;
+  return n ? `<p class="ig-year__links"><a class="link" href="${ctx.href('works')}?y=${y.year}">${esc(L.works(n))}${arrow}</a></p>` : '';
 }
 
 function chapter(ctx, y) {

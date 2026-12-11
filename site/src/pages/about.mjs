@@ -22,6 +22,31 @@ const SHOW_INQUIRY = process.env.SHOW_INQUIRY === '1';
 // 出處記在 ops/about/不做的事-出處.md。業主還沒看過，預設不顯示；本機預覽：SHOW_NOTDO=1 node build.mjs。
 // 位置在創辦人那一段下面，不搶它的位置。
 const SHOW_NOTDO = process.env.SHOW_NOTDO === '1';
+// 「GEMS 的故事」（2026-12-11 業主：之後給文字）：創辦人段後面。content 的 story.paras 有內容、
+// 而且建置時 SHOW_STORY=1 才出現；兩個條件少一個就不出現，頁面和現在一樣。
+const SHOW_STORY = process.env.SHOW_STORY === '1';
+
+// GEMS 的故事：白底、沒有線和框，一張照片（原比例，不裁切）配文字；沒有照片就只有文字。
+// 照片在左五欄、文字在右六欄；639 以下照片在上、文字在下。sizes 跟 css/pages.css 的 .ab-story 一起改。
+function story(ctx) {
+  const t = ctx.t.about.story;
+  if (!t || !t.paras?.length) return '';
+  const s = t.photo && ctx.manifest[t.photo] ? t.photo : '';
+  const head = `${t.kicker ? `<p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>` : ''}
+          ${t.h2 ? `<h2 id="story-h">${ph(t.h2)}</h2>` : ''}`;
+  const body = t.paras.map(p => `<p>${ph(p)}</p>`).join('');
+  return `<section class="section section--flow ab-story${s ? '' : ' ab-story--text'}" id="story"${t.h2 ? ' aria-labelledby="story-h"' : ''}>
+    <div class="wrap">
+      <div class="grid ab-story__grid">
+        ${s ? `<figure class="span-5 ab-story__shot"><div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt: t.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 37vw, (min-width:640px) 40vw, calc(100vw - 48px)' })}</div></figure>` : ''}
+        <div class="${s ? 'span-6 start-7' : 'span-8 start-3'} ab-story__text">
+          ${head}
+          <div class="ab-story__body">${body}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
 
 function notdo(ctx) {
   const t = ctx.t.about.notdo;
@@ -132,29 +157,32 @@ function motto(ctx) {
           <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">0${i + 1}</span><h3 lang="en">${esc(f.k)}</h3><p>${esc(f.v)}</p></div>
         </li>`).join('\n        ')}
       </ol>
-      ${attrib(ctx.t.about.motto.attrib)}
     </div>
   </section>`;
 }
 
-// 各年 wiki 的 Attributions 頁：只給連結，不摘錄上面的名字（頁上不寫學生姓名）。
-// 2026-12-11 每一年都實際打開確認過，只有 2021、2022、2025 的頁上真的寫了分工，見 content/pages/about.mjs 的 ATTRIB。
-function attrib(t) {
-  return `<div class="ab-attrib">
-    <p>${esc(t.label)}</p>
-    <ul>${t.years.map(([y, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(y + ' ' + t.aria)}">${esc(y)}${ext}</a></li>`).join('')}</ul>
-  </div>`;
-}
+// 2026-12-11：Attributions 連結列（about 的 Mission 下面、team 最後一組下面）業主嫌連結太多，拿掉了。
+// 網址記在 content/pages/about.mjs 開頭的註解，要改回再加一個函式即可。
 
-// results: one sentence of record and the two ways on (iGEM, admissions). No photograph; existing classes only.
+// results（2026-12-11 改寫）：用 iGEM 的六年寫 GEMS 的做法。左欄標題與導言，右欄六條（小標＋一兩行），
+// 底下一行註、一行成績、一個連結。照片可有可無：content 的 results.shot 有值才出現（原比例，不裁切）。
 function results(ctx) {
   const t = ctx.t.about.results;
+  const s = t.shot && ctx.manifest[t.shot] ? t.shot : '';
   return `<section class="section section--flow ab-results" id="results" aria-labelledby="results-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-8">
+        <div class="span-4 ab-res__head">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <div class="section-head"><h2 id="results-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+          ${s ? `<figure class="ab-res__shot"><div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt: t.alt, sizes: '(min-width:1440px) 400px, (min-width:1024px) 30vw, calc(100vw - 48px)' })}</div></figure>` : ''}
+        </div>
+        <div class="span-7 start-6 ab-res__body">
+          <ul class="ab-nots ab-res__rows">
+            ${t.rows.map(r => `<li><p class="ab-nots__k">${esc(r.k)}</p><p class="ab-nots__v">${esc(r.v)}</p></li>`).join('\n            ')}
+          </ul>
+          ${t.note ? `<p class="ab-res__note">${esc(t.note)}</p>` : ''}
+          <p class="ab-res__record">${esc(t.record)}</p>
           <div class="btn-row">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
         </div>
       </div>
@@ -178,12 +206,7 @@ function days(ctx) {
   </section>`;
 }
 
-// the link from one About page to the other, at the foot of each
-const across = (t, href) => `<a class="ab-across" href="${href}">
-        <span class="ab-across__k">${esc(t.kicker)}</span>
-        <span class="ab-across__p">${ph(t.p)}</span>
-        <span class="ab-across__go">${esc(t.link)}${arrow}</span>
-      </a>`;
+// 2026-12-11 業主：team 頁底部回到關於頁的出口（ab-across）拿掉，不要一直連回關於頁。
 
 export function render(ctx) {
   const t = ctx.t.about;
@@ -191,7 +214,7 @@ export function render(ctx) {
   ${hero(ctx)}
 
   ${founder(ctx)}
-${SHOW_NOTDO ? `\n  ${notdo(ctx)}\n` : ''}
+${SHOW_STORY && ctx.t.about.story?.paras?.length ? `\n  ${story(ctx)}\n` : ''}${SHOW_NOTDO ? `\n  ${notdo(ctx)}\n` : ''}
   ${motto(ctx)}
 ${SHOW_INQUIRY ? `
   ${inquiry(ctx)}
@@ -253,7 +276,7 @@ export function renderTeam(ctx) {
           ${g.people.map(person).join('\n          ')}
         </ul>
       </div>
-      ${i === t.groups.length - 1 ? helpers(t.helpers, ctx.href('collaborate')) + attrib(t.attrib) + across(t.back, ctx.href('about')) : ''}
+      ${i === t.groups.length - 1 ? helpers(t.helpers, ctx.href('collaborate')) : ''}
     </div>
   </section>`).join('\n\n  ')}
 </main>`;

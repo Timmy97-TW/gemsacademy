@@ -341,10 +341,12 @@ main > .section.section--flow.qa-hero { min-height: 0; padding-bottom: var(--s-8
 .qa-hero .page-head { margin-bottom: 0; }
 .qa-hero__shot { margin: 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
 .qa-hero__shot > img, .qa__shot > img, .qa__shot > picture, .qa__shot > picture > img, .out-fig > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* .qa-jump：admissions、outreach 頂端的跳轉膠囊（faq 12-11 起不用，樣式留給這兩頁） */
 .qa-jump { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); margin-top: var(--s-3); }
 .qa-jump > a { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 8px 14px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: 999px; color: inherit; text-decoration: none; font-size: var(--t-small); line-height: 1.4; }
 .qa-jump > a > span { font: 500 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (hover: hover) and (pointer: fine) { .qa-jump > a:hover { color: var(--action); } }
+.qa-jump a[hidden] { display: none; }
 main > .section.section--flow.qa { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
 main > .section.section--flow.qa.plate { padding-top: calc(var(--s-9) + var(--nav)); }
 .qa__side { display: grid; gap: var(--s-6); align-content: start; }
@@ -354,8 +356,13 @@ html:lang(zh) .qa__side h2 { line-height: 1.3; }
 .qa__list { display: grid; }
 .qa__item { display: grid; gap: var(--s-3); padding-block: var(--s-6); }
 .qa__item:last-child { }
-.qa__item h3 { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
-html:lang(zh) .qa__item h3 { line-height: 1.45; }
+.qa__item :is(h2, h3) { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
+/* 2026-12-11：六題一列，題目改成 h2 */
+/* 同日（gate 退回）：少了分組標題，首圖到第一題變遠。第一題不留上距；1023 以下左欄只剩不顯示的照片，整欄拿掉。
+   距離收回到 dff8297 首圖到第一組標題的數字（375／768 是 128，1024 以上 160）。 */
+#list .qa__list > .qa__item:first-child { padding-top: 0; }
+@media (max-width: 1023px) { #list .qa__side { display: none; } }
 .qa__item p { margin: 0; max-width: 36em; line-height: 1.75; }
 .qa__more { margin-top: var(--s-1); }
 @media (max-width: 1023px) {
@@ -366,7 +373,7 @@ html:lang(zh) .qa__item h3 { line-height: 1.45; }
   main > .section.section--flow.qa { padding-block: var(--s-8); }
   main > .section.section--flow.qa.plate { padding-top: var(--s-8); }
 }
-@media (max-width: 639px) { .qa__item { padding-block: var(--s-5); } .qa__item h3 { font-size: 20px; } }
+@media (max-width: 639px) { .qa__item { padding-block: var(--s-5); } .qa__item :is(h2, h3) { font-size: 20px; } }
 
 /* ------------------------------------------------------------------ 最新消息 2026-12-10（美編）：一年一組的版面
    年份站在左欄（字級同 iGEM 頁的 .year__no），該年的條目排在右邊；條目是「日期・類別／標題／說明／獎項／連結」
@@ -417,7 +424,7 @@ html:lang(zh) .qa__item h3 { line-height: 1.45; }
   .news__item.has-shot .news__shot { grid-column: 2; order: 0; }
 }
 
-/* 2026-12-10 — 走出實驗室 /outreach/ 與 加入研究隊伍 /join/ (src/pages/outreach.mjs, join.mjs)。紀錄頁，照內容高度。 */
+/* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
 main > .section.section--flow.out-hero { padding-bottom: var(--s-8); }
 .out-hero .page-head { margin-bottom: 0; }
@@ -454,10 +461,10 @@ html:lang(zh) .out-list h3 { line-height: 1.45; }
 .out-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .out-photos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .out-photos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-/* 2026-12-11 巡檢 2-8、6-3、6-4：/outreach/ 與 /join/ 的照片列改成等高——每一張都完整不裁切，寬度照自己的
+/* 2026-12-11 巡檢 2-8、6-3、6-4：/outreach/ 的照片列改成等高——每一張都完整不裁切，寬度照自己的
    長寬比分配（flex-grow 吃 figure 上的 --ar），所以一列的高度自然相同，不會一張 404、一張 243。
    一張獨照的那一段（農友）放大到八欄，右邊不再空一大塊。各頁的 sizes 跟著這個比例算，見頁面檔。
-   只掛在 .page--out（/outreach/ 與 /join/）底下：/teachers/ 是 .page--tc，版面沒有跟著動。 */
+   只掛在 .page--out（/outreach/）底下。 */
 .page--out .out-photos { display: flex; flex-wrap: nowrap; align-items: flex-start; }
 .page--out .out-photos > .out-fig { flex: var(--ar, 1) 1 0; min-width: 0; }
 .page--out .out-photos--1 { max-width: 66%; }
@@ -608,9 +615,10 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 .wk-tile__h .wk-ext { display: inline-block; margin-left: 6px; vertical-align: .02em; }
 .wk-tile__p { font-size: 14px; line-height: 1.6; color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
-  .wk-tile__a:hover .wk-tile__pic img { transform: scale(1.035); }
-  .wk-tile--shot .wk-tile__a:hover .wk-tile__pic img { transform: none; }
-  .wk-tile__a:hover .wk-ext, .wk-row__a:hover .wk-ext, .wk-num__a:hover .wk-ext { opacity: 1; transform: translate(2px, -2px); }
+  /* 只有真的連出去的那幾件（a）有 hover；不能點的 div 不放大、不換底色 */
+  a.wk-tile__a:hover .wk-tile__pic img { transform: scale(1.035); }
+  .wk-tile--shot a.wk-tile__a:hover .wk-tile__pic img { transform: none; }
+  a.wk-tile__a:hover .wk-ext, a.wk-row__a:hover .wk-ext, a.wk-num__a:hover .wk-ext { opacity: 1; transform: translate(2px, -2px); }
 }
 
 /* wiki：六個網站，三個一排 */
@@ -671,7 +679,7 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 html:lang(zh) .wk-row__h { line-height: 1.5; }
 .wk-row__p { flex-basis: 100%; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .wk-row__go { display: inline-flex; align-items: center; gap: 8px; }
-@media (hover: hover) and (pointer: fine) { .wk-row__a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); } }
+@media (hover: hover) and (pointer: fine) { a.wk-row__a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); } }
 
 /* 收合的長清單 */
 .wk-fold > summary { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-size: 14px; line-height: 1.5; cursor: pointer; list-style: none; transition: background-color 160ms var(--ease, ease); }
@@ -694,7 +702,7 @@ main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp
 
 @media (prefers-reduced-motion: reduce) {
   .wk-tile__pic img, .wk-ext, .wk-map td, .wk-map thead th, .wk-yr, .wk-row__a, .wk-fold > summary, .wk-fold > summary::before, .wk-map tbody th a { transition: none; }
-  .wk-tile__a:hover .wk-tile__pic img, .wk-tile__a:hover .wk-ext, .wk-row__a:hover .wk-ext { transform: none; }
+  a.wk-tile__a:hover .wk-tile__pic img, a.wk-tile__a:hover .wk-ext, a.wk-row__a:hover .wk-ext { transform: none; }
 }
 
 @media (max-width: 1023px) {
@@ -752,80 +760,86 @@ main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp
   .wk-filter { font-size: 13.5px; }
 }
 
-/* 2026-12-11 — 合作紀錄 /collaborate/ (src/pages/collaborate.mjs)。沿用 .out-fig / .facts / .plate，
-   這裡只補自己的部分，全部掛在 .page--co 底下。能力表（.co-mat、.co-legend、.co-dot）與「想請您做什麼」
-   那幾段 2026-12-11 隨改版刪掉，原文備份在 ops/research/collab/能力表-備份.md。
-   單位牆：每一格是「名稱＋年份」；一組裡每一個單位都有標誌檔時才加 .co-grid--marks，整組一起換成標誌，
-   不會出現兩格有圖、八格沒圖的畫面（判斷在 src/pages/collaborate.mjs 的 markFile）。
-   現場照片一列等高、寬度照各自的比例分配（flex-grow 吃 --ar），所以照片完整不裁切，也不會高低不齊。 */
-main > .section.section--flow:is(.co-hero, .co-record, .co-wall-sec, .co-cases-sec, .co-year, .co-reach-sec) { min-height: 0; padding-block: var(--s-9); }
-main > .section.section--flow.co-hero { padding-bottom: var(--s-8); }
-main > .section.section--flow.co-record { padding-block: var(--s-7); }
-main > .section.section--flow.plate:is(.co-wall-sec, .co-year) { padding-top: calc(var(--s-9) + var(--nav)); scroll-margin-top: 0; }
-main > .section.section--flow.co-reach-sec { scroll-margin-top: calc(var(--nav) + 8px); }
-.co-hero .page-head { margin-bottom: 0; }
-.co-hero__shot { align-self: end; }
-main > .section :is(.co-record, .co-wall-sec, .co-cases-sec, .co-year, .co-reach-sec) .section-head { margin-bottom: 0; }
-/* 開頭的三個數字（年數、單位數、其中大學與研究機構數，由頁面檔照清單實算）要三秒看得懂，
-   所以這一頁的 dt 用標題字排，比共用的 .facts 大一號；欄位也寬一點，中文的「個是大學或研究機構」不會斷成兩行。 */
-.co-record .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-.co-record .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); padding-block: 0; align-content: start; }
-.co-record .facts dt { font: var(--display-weight) 21px/1.35 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
-html:lang(zh) .co-record .facts dt { line-height: 1.5; }
-.co-record .facts dd { font-size: var(--t-small); line-height: 1.65; color: var(--muted); }
-@media (max-width: 767px) { .co-record .facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+/* 2026-12-11 — 合作紀錄 /collaborate/ (src/pages/collaborate.mjs)，第三輪（業主）。全部掛在 .page--co 底下。
+   首屏：左邊標題，右邊四張現場照片兩列；每列等高、寬度照比例分（flex-grow 吃 --ar），照片完整不裁切。
+   照片區的寬度由視窗高度反推（.co-shots 的 width），1440×900 一屏放得下標題和四張照片。
+   走過的單位：五欄的格子，大學、企業、中小學、協會各佔兩欄，公部門與 iGEM 隊伍各佔一欄，1440×900 一屏看完。
+   標誌的大小看面積：頁面算好 --w、--h（以 --logo 為單位），方的校徽和橫長的字標一樣重。
+   交流的次數與地方：左邊點陣世界地圖（每個國家一個點，大小照交流對象數），右邊兩張長條圖。
+   分類顏色取自網站的青綠、夜藍、鼠尾草綠與沙色，七色在 .co-c--* 。 */
+main.page--co > .section.section--flow { min-height: 0; padding-block: var(--s-9); }
+main.page--co > .section.section--flow.co-hero { padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-8); }
+main.page--co > .section.section--flow.co-reach-sec { scroll-margin-top: calc(var(--nav) + 8px); }
+/* 單位牆要在 1440×900 一屏看完：上下留白比別段少一級 */
+main.page--co > .section.section--flow.co-wall-sec { padding-block: var(--s-7) var(--s-8); }
+main.page--co .section-head { margin-bottom: 0; }
 
-/* 單位牆 */
-.co-wall { margin-top: clamp(32px, 3.4vw, 56px); display: grid; gap: clamp(40px, 4.5vw, 72px); }
-.co-group__head { display: grid; gap: var(--s-2); }
-.co-group__head h3 { margin: 0; font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
-html:lang(zh) .co-group__head h3 { line-height: 1.4; }
-.co-group__head p { margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); max-width: 34em; }
-/* 一排四個、格與格之間留得比贊助條寬（56px 起跳）：少而大才有份量 */
-.co-grid { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) clamp(32px, 4.4vw, 64px); }
-.co-cell { display: grid; gap: 3px; align-content: start; }
-.co-cell__a { display: grid; gap: 3px; align-content: start; color: inherit; text-decoration: none; }
-/* 標誌看的是面積不是高度：方的校徽吃滿 72px，橫長的字標先撞到寬度上限、高度自己變矮。
-   某一個還是不對時，在文案檔那一筆加 k（預設 1）。 */
-.co-cell__mark { display: block; width: auto; max-width: 70%; height: calc(72px * var(--k, 1)); margin-bottom: var(--s-3); object-fit: contain; object-position: left center; }
-.co-cell__name { font: 500 17px/1.5 var(--font-text); letter-spacing: 0; }
-.co-cell__a:hover .co-cell__name, .co-cell__a:focus-visible .co-cell__name { color: var(--action); }
-/* 名字看不出是什麼的那幾個，底下一句四五個字的說明（出處在文案檔的註解） */
-.co-cell__note { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-.co-cell__yrs { font: 400 12px/1.5 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
-/* 只線上請教過一次的那幾所：收成一行字，牆上每一個名字後面才都撐得起一段紀錄 */
-.co-also { margin: clamp(32px, 3.4vw, 56px) 0 0; font-size: var(--t-small); line-height: 1.9; color: var(--muted); max-width: 52em; }
-.co-also__h { color: var(--ink); }
-/* 2026-12-11（複查第五批 4、5）：中文版的學校和年份是一個名字，中間不能斷行——390 寬原本把「（2021）」
-   丟到行首，也把「薩塞克斯／大學」拆開。所以中文每一個名字自己不換行，換行只發生在兩個名字之間。
-   分隔符號因此掛在前一個名字的後面：原本掛在後一個名字前面，和名字綁成一塊之後行首會出現「・」。
-   英文不跟著 nowrap：英文的換行機會來自空格，名字之間只有逗號就整列排成一行，寬度溢出畫面。
-   英文的逗號後面本來就帶一個空格（換行機會），缺的是標籤那個半形冒號後面的間距：once each:University。 */
-html:lang(zh) .co-also > span + span { white-space: nowrap; }
-.co-also__h ~ span:not(:last-child)::after { content: "・"; }
-html:lang(en) .co-also__h ~ span:not(:last-child)::after { content: ", "; }
-html:lang(en) .co-also__h { margin-right: .3em; }
-.co-wall__note { margin: clamp(32px, 3.4vw, 56px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
+.co-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4.5vw, 80px); align-items: center; }
+.co-hero .page-head { margin: 0; }
+/* 寬度由視窗高度反推：四張照片兩列的總高約是寬度的 0.74 倍（2026-12-11 中興那張換成橫幅 out-nchu-croc 後），1 / 0.74 ≈ 1.36 */
+.co-shots { display: grid; gap: 14px; justify-self: end; width: min(100%, calc((100svh - var(--nav) - 230px) * 1.36)); }
+.co-shots__row { display: flex; gap: 14px; align-items: flex-start; }
+.co-shot { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
+.co-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
+.co-shot figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.co-shot__y { margin-right: 8px; font: 400 12px/1.5 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 標題列：左邊大標，右邊一句話和總數 */
+:is(.co-wall__head, .co-ex__head) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: end; }
+:is(.co-wall__head, .co-ex__head) h2 { margin: 0; }
+:is(.co-wall__head, .co-ex__head) p { margin: 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 40em; }
+.co-wall__count { display: block; margin-top: 4px; font: var(--display-weight) 21px/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 走過的單位 */
+.co-atlas { --logo: 40px; margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 44px) clamp(24px, 3vw, 52px); }
+.co-cluster--uni, .co-cluster--biz, .co-cluster--school, .co-cluster--ngo { grid-column: span 2; }
+.co-cluster h3 { margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; }
+.co-cluster__n { font: 400 12px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
+.co-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.co-logo { position: relative; display: grid; place-items: center; height: calc(var(--logo) * 1.15); }
+.co-logo img { display: block; width: calc(var(--logo) * var(--w, 1)); height: calc(var(--logo) * var(--h, 1)); object-fit: contain; }
+.co-logo--word { display: block; height: auto; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+/* 滑鼠移到標誌上看名字和年份；讀螢幕的人聽到的是替代文字 */
+:is(.co-logo, .co-spot)[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 5px 9px; border-radius: 8px; background: var(--ink); color: #fff; font: 400 12px/1.35 var(--font-text); white-space: nowrap; pointer-events: none; z-index: 3; display: none; }
+/* 平常不畫出來（透明的也會把頁面撐寬），滑鼠移上去才出現 */
+@media (hover: hover) and (pointer: fine) { :is(.co-logo, .co-spot)[data-tip]:hover::after { display: block; } }
+.co-wall__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
 .co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
 
-/* 三件具體的事：一件一列，左邊是那一天的現場照片，右邊是年份、標題與一句話。
-   照片保持原比例，高度封頂（寬度＝比例×高度），所以三張看起來一樣重，也沒有一張被裁。 */
-.co-cases { list-style: none; margin: clamp(32px, 3.4vw, 56px) 0 0; padding: 0; display: grid; gap: clamp(40px, 4.5vw, 72px); }
-.co-case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gutter); align-items: center; }
-.co-case__fig { margin: 0; width: min(100%, calc(var(--ar) * clamp(240px, 25vw, 360px))); }
-.co-case__fig img { display: block; width: 100%; height: auto; border-radius: var(--r-lg, 20px); }
-.co-case__fig figcaption { margin-top: var(--s-3); font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-.co-case__text { display: grid; gap: 2px; align-content: center; }
-.co-case__k { font: 400 13px/1.6 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.co-case h3 { margin: 0; font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
-html:lang(zh) .co-case h3 { line-height: 1.45; }
-.co-case p { margin: var(--s-2) 0 0; line-height: 1.75; max-width: 34em; }
+/* 交流的次數與地方 */
+.co-c--uni { --c: #12808a; } .co-c--biz { --c: #0e2c3a; } .co-c--school { --c: #7fc3c8; } .co-c--ngo { --c: #c8a76a; }
+.co-c--igem { --c: #6f9461; } .co-c--people { --c: #d9ceb6; } .co-c--gov { --c: #9db3b6; }
+.co-ex__grid { margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4.5vw, 80px); align-items: start; }
+.co-ex__charts { display: grid; gap: clamp(32px, 3vw, 48px); }
+.co-chart h3 { margin: 0 0 16px; font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; }
+.co-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 22px); height: 210px; }
+.co-cols > li { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; text-align: center; min-height: 0; }
+.co-cols__n { font: var(--display-weight) 17px/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
+.co-cols > li { position: relative; }
+.co-cols__bar { align-self: end; display: flex; flex-direction: column-reverse; margin-top: 6px; border-radius: 6px; overflow: hidden; }
+.co-cols__bar i { display: block; min-height: 0; flex-basis: 0; background: var(--c); }
+.co-cols__y { margin-top: 8px; font: 400 12px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
+.co-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.co-key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; background: var(--c); }
+.co-hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.co-hbars li { display: grid; grid-template-columns: 11em minmax(0, 1fr) 2.2em; gap: 12px; align-items: center; font-size: 13px; line-height: 1.35; }
+html:lang(en) .co-hbars li { grid-template-columns: 13.5em minmax(0, 1fr) 2.2em; }
+.co-hbars__t { height: 10px; border-radius: 5px; background: rgb(14 44 58 / .07); overflow: hidden; }
+.co-hbars__t i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
+.co-hbars__n { text-align: right; font-variant-numeric: tabular-nums; }
+.co-map { position: relative; }
+.co-map img { display: block; width: 100%; height: 100%; }
+.co-spot { position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: rgb(44 160 168 / .28); box-shadow: inset 0 0 0 1.5px #12808a; }
+.co-spot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #12808a; }
+.co-spot b { position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); font: 500 12px/1 var(--font-text); white-space: nowrap; color: var(--ink); }
+.co-places { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.co-places b { margin-left: 5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.co-ex__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 52em; }
 
 /* 一年的樣子 */
 .co-pipe__note { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); max-width: 34em; }
 .co-pipe__list { list-style: none; margin: 0; padding: 0; }
 .co-pipe__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-5); align-items: baseline; padding-block: var(--s-3); }
-.co-pipe__list > li:last-child { }
 .co-pipe__k { font-size: var(--t-small); line-height: 1.5; }
 .co-pipe__n { font: var(--display-weight) 19px/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -833,34 +847,29 @@ html:lang(zh) .co-case h3 { line-height: 1.45; }
 .co-reach__note { display: block; margin-top: 4px; font-size: var(--t-small); line-height: 1.55; color: var(--muted); }
 .co-reach dd a { color: inherit; text-underline-offset: 3px; }
 
-@media (max-width: 1023px) {
-  :is(.co-hero, .co-record, .co-wall-sec, .co-cases-sec, .co-year, .co-reach-sec) > .wrap > .grid > * { grid-column: 1 / -1; }
-  .co-hero__shot, .co-record .facts, .co-reach-sec .facts, .co-year .span-7 { margin-top: var(--s-6); }
-  main > .section.section--flow:is(.co-record, .co-wall-sec, .co-cases-sec, .co-year, .co-reach-sec) { padding-block: var(--s-8); }
-  main > .section.section--flow.plate:is(.co-wall-sec, .co-year) { padding-top: calc(var(--s-8) + var(--nav)); }
-  .co-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); }
-  .co-case__fig { width: min(100%, calc(var(--ar) * 280px)); }
-}
-/* 一排四個是給桌機的；1024–1279 放三個，手機兩個（名稱才不會每一格都斷行） */
 @media (max-width: 1279px) {
-  .co-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .co-atlas { --logo: 36px; }
 }
-@media (max-width: 767px) {
-  .co-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); }
-}
-/* 窄手機上兩欄會把單位名稱斷在名字中間（國立陽明交通／大學），所以 420px 以下改單欄。
-   英文的單位名稱更長，兩欄到 560px 都還會斷成三四行，英文版的門檻拉高。 */
-@media (max-width: 419px) {
-  .co-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-}
-@media (max-width: 559px) {
-  html:lang(en) .co-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+@media (max-width: 1023px) {
+  :is(.co-year, .co-reach-sec) > .wrap > .grid > * { grid-column: 1 / -1; }
+  .co-reach-sec .facts, .co-year .span-7 { margin-top: var(--s-6); }
+  main.page--co > .section.section--flow:not(.co-hero) { padding-block: var(--s-8); }
+  .co-hero__grid, :is(.co-wall__head, .co-ex__head), .co-ex__grid { grid-template-columns: minmax(0, 1fr); }
+  .co-hero__grid { gap: var(--s-6); }
+  .co-shots { width: 100%; justify-self: stretch; }
+  :is(.co-wall__head, .co-ex__head) { gap: var(--s-3); }
+  .co-atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .co-cluster--uni, .co-cluster--biz { grid-column: 1 / -1; }
+  .co-cluster--school, .co-cluster--ngo { grid-column: span 1; }
 }
 @media (max-width: 639px) {
-  .co-case { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-  .co-case__fig { width: 100%; }
-  .co-cell__mark { height: calc(52px * var(--k, 1)); max-width: 86%; }
-
+  .co-shots, .co-shots__row { gap: 10px; }
+  .co-atlas { --logo: 32px; grid-template-columns: minmax(0, 1fr); }
+  .co-cluster--school, .co-cluster--ngo { grid-column: 1 / -1; }
+  .co-logos { gap: 12px 14px; }
+  .co-logo--word { white-space: normal; }
+  .co-hbars li, html:lang(en) .co-hbars li { grid-template-columns: 8.5em minmax(0, 1fr) 2em; font-size: 12px; }
+  .co-spot b { display: none; }   /* 手機上地圖太小，國家和數字看地圖下面的清單 */
 }
 
 /* album, three photographs and two cards: a wide | head ; b tall + e card ; f wide + h card */
@@ -884,7 +893,7 @@ html:lang(zh) .co-case h3 { line-height: 1.45; }
 .out-counts--hero dt { font-size: var(--t-h3, var(--t-card)); }
 .out-wikis { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
 .out-wikis > span { font-size: var(--t-small); color: var(--muted); }
-.out-wikis > a { font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, Menlo, monospace); font-variant-numeric: tabular-nums; }
+.out-wikis > .out-wikis__y { font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, Menlo, monospace); font-variant-numeric: tabular-nums; color: inherit; }
 /* 走出實驗室：條目左欄是「年份／日期」兩行，各自不換行 */
 .out-list__k > span { display: block; white-space: nowrap; }
 
@@ -901,10 +910,9 @@ html:lang(zh) .co-case h3 { line-height: 1.45; }
 .ab-vpm__n { font: 400 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .06em; color: var(--muted); }
 .ab-vpm__text h3 { margin: 0; font: var(--display-weight, 400) clamp(1.5rem, .8vw + 1.2rem, 1.9rem)/1.15 var(--font-display); }
 .ab-vpm__text p { grid-column: 2; margin: 8px 0 0; font-size: 1rem; line-height: 1.75; max-width: 22em; }
-/* 各年 wiki 的 Attributions 連結列（about/ 的 Mission 下面、team/ 最後一組下面） */
 /* about/「有幾件事，我們不做」：四條各兩行，沒有框線，靠留白分開。業主確認前預設不顯示（SHOW_NOTDO）。 */
 .ab-nots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
-.ab-nots > li { display: grid; gap: var(--s-2); }
+.ab-nots > li { display: grid; gap: var(--s-2); align-content: start; }
 .ab-nots__k { margin: 0; font: var(--display-weight) clamp(18px, 1.35vw, 23px)/1.5 var(--font-display); letter-spacing: var(--display-tracking); }
 .ab-nots__v { margin: 0; line-height: 1.8; color: var(--muted); max-width: 34em; }
 @media (min-width: 1024px) { .ab-nots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); } }
@@ -940,10 +948,10 @@ html:lang(zh) .co-case h3 { line-height: 1.45; }
 .team__helpers { margin: var(--s-7) 0 0; font-size: var(--t-small, .9rem); line-height: 1.8; color: var(--muted); }
 @media (max-width: 767px) { .team__list:has(.person--rich) { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
 
-.ab-attrib { margin-top: var(--s-7); }
-.ab-attrib p { margin: 0 0 var(--s-3); font-size: var(--t-small, .9rem); color: var(--muted); }
-.ab-attrib ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; }
-.ab-attrib a { display: inline-flex; align-items: center; font: 400 14px/1.6 var(--font-mono); letter-spacing: .04em; }
+/* 2026-12-11：Attributions 連結列（.ab-attrib）拿掉了，樣式一起刪。 */
+/* 同一天：少了那一行，site.css 給首頁 #motto 的「矮的桌機視窗至少一屏高」也套到這裡（id 相同），
+   1440×900 下面會空 240px。關於頁這一段改成照內容的高度，和 1920×1080 一樣。 */
+main.page--about > section#motto.ab-vpm { min-height: 0; }
 .ab-ext { width: 12px; height: 12px; margin-left: 6px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; }
 @media (max-width: 899px) {
   .ab-vpm__head { grid-template-columns: 1fr; } .ab-vpm__head h2 { font-size: clamp(1.25rem, 6.2vw, 2rem); }
@@ -1054,10 +1062,37 @@ main > .section.section--flow.ab-results { min-height: 0; padding-top: var(--s-6
   .ab-results .btn-row .link, .founder__text .link { display: inline-flex; width: auto; min-height: 0; padding-block: 6px; background-image: none !important; text-decoration: none; }
 }
 main.page--team > .section.section--flow.team:last-child { min-height: 0; padding-bottom: var(--s-8); }
-.ab-across { display: grid; justify-items: start; gap: 8px; margin-top: clamp(48px, 6vw, 88px); color: inherit; text-decoration: none; }
-.ab-across__k { font-size: 13px; letter-spacing: .04em; color: var(--muted); }
-.ab-across__p { font: var(--display-weight, 400) clamp(1.4rem, 1vw + 1.1rem, 2rem)/1.3 var(--font-display); }
-.ab-across__go { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-top: 6px; }
+/* 2026-12-11：team 頁底部回到關於頁的出口（.ab-across）拿掉了，樣式一起刪。 */
+/* 同一天（gate 退回第八批）：team 頁的頁尾（聯絡）不撐滿一屏，照內容決定高度。site.css 給 footer.closing 的
+   min-height: min(100svh, 900px) 讓 en/about/team 在 1440×900 下方空 232px（頁尾少了三個刪頁的連結，每頁都多約 67px，
+   team 頁原本就有 165px）。選擇器只抓緊接在 team 頁 main 後面的頁尾，別頁不受影響。 */
+main.page--team + footer.closing { min-height: 0; }
+
+/* 2026-12-11 about/「成績」改寫成「iGEM 的六年」：左欄標題與導言，右欄六條（沿用 .ab-nots 的小標＋說明），
+   下面一行註、一行成績、一個連結。高度照內容（上面那條 .ab-results 已經是 min-height: 0），不套一屏高。 */
+.ab-results .ab-res__head .section-head { margin-bottom: 0; }
+.ab-res__rows { gap: var(--s-6); }
+.ab-res__note { margin: var(--s-6) 0 0; font-size: var(--t-small, .9rem); color: var(--muted); }
+.ab-res__record { margin: var(--s-6) 0 0; font: var(--display-weight) clamp(18px, 1.35vw, 23px)/1.5 var(--font-display); letter-spacing: var(--display-tracking); }
+.ab-res__shot { margin: var(--s-6) 0 0; }
+.ab-res__shot > div { aspect-ratio: var(--ar); border-radius: var(--r-md, 12px); overflow: hidden; }
+.ab-res__shot img { display: block; width: 100%; height: 100%; }
+@media (min-width: 1024px) { .ab-res__rows { gap: var(--s-6) var(--gutter); } }
+@media (max-width: 1023px) { .ab-res__body { margin-top: var(--s-6); } }
+
+/* 2026-12-11 about/「GEMS 的故事」：業主給文字前不顯示（SHOW_STORY）。白底、沒有線和框，
+   左五欄一張照片（原比例，不裁切）、右六欄文字；沒有照片就是置中的八欄文字。高度照內容，不套一屏高。
+   欄寬改了，src/pages/about.mjs 的 story() 那張照片的 sizes 要一起改。 */
+main > .section.section--flow.ab-story { min-height: 0; padding-bottom: var(--s-8); }
+.ab-story__grid { align-items: center; row-gap: var(--s-6); }
+.ab-story__shot { margin: 0; }
+.ab-story__shot > div { aspect-ratio: var(--ar); border-radius: var(--r-md, 12px); overflow: hidden; }
+.ab-story__shot img { display: block; width: 100%; height: 100%; }
+.ab-story__text h2 { margin: var(--s-3) 0 0; }
+.ab-story__body { margin-top: var(--s-5); }
+.ab-story__body p { margin: 0; font-size: 1.05rem; line-height: 1.9; max-width: 32em; }
+.ab-story__body p + p { margin-top: var(--s-4); }
+@media (min-width: 640px) and (max-width: 1023px) { .ab-story__shot { max-width: 40vw; } }
 /* 2026-12-10 (owner): the album fits one window with its heading, no scrolling. Five prints packed edge to edge:
    every cell is its photograph's own shape (four at 16:9, the corridor at 1200:2132), so nothing is cropped.
    --h is one landscape's height: the smaller of what the width allows and what the window's height leaves.
@@ -1141,113 +1176,6 @@ main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(-
 .rs-voice__fig blockquote > p { margin: 0; font: var(--display-weight) var(--t-h3)/1.5 var(--font-display); letter-spacing: var(--display-tracking); }
 .rs-voice__fig blockquote > p.rs-voice__orig { font: 400 var(--t-small)/1.7 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-5); }
 .rs-voice__fig figcaption { margin-top: var(--s-5); font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
-
-/* 2026-12-11 — 給學校老師 /teachers/ (src/pages/teachers.mjs)。首屏、照片、清單沿用 .out-hero / .out-fig / .out-list /
-   .out-note；這裡只有教材卡片。卡片不畫框線，用留白和底色分開；一張卡是年份與年段、名稱、一句話、檔案連結。 */
-.tc-group__head { max-width: 40rem; margin-bottom: var(--s-7); }
-/* 2026-12-11：卡片不畫底色也不畫框，靠留白分開（回看第四輪第 4 點） */
-.tc-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--s-7); }
-.tc-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); }
-.tc-card__meta { display: flex; align-items: baseline; gap: var(--s-3); margin: 0; font: 400 13px/1.6 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tc-card__lv { font: 500 13px/1.6 var(--font-text); letter-spacing: 0; color: var(--ink, inherit); }
-.tc-card h3 { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); overflow-wrap: anywhere; }
-html:lang(zh) .tc-card h3 { line-height: 1.45; }
-.tc-card__p { margin: 0; line-height: 1.7; color: var(--muted); }
-.tc-files { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-1); }
-.tc-files a { display: flex; align-items: baseline; gap: var(--s-3); padding-block: 6px; min-height: 44px; align-items: center; color: inherit; text-decoration: none; font-weight: 500; line-height: 1.4; }
-.tc-files a > span:nth-child(2) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
-.tc-files a:hover > span:nth-child(2) { text-decoration-color: currentColor; }
-.tc-files__k { flex: none; min-width: 3.2em; font: 400 13px/1.6 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.tc-ext { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .45; transition: transform 200ms var(--ease, ease), opacity 200ms var(--ease, ease); }
-.tc-files a:hover .tc-ext { opacity: 1; transform: translate(1px, -1px); }
-.tc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.tc-files__lang { flex: none; font: 400 12px/1.6 var(--font-text); letter-spacing: .02em; color: var(--muted); white-space: nowrap; }
-.tc-card[hidden], .tc-group[hidden], .qa-jump a[hidden] { display: none; }
-/* 按年段找（2026-12-11）。沒有 JavaScript 時整排是 hidden。 */
-.tc-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-2); }
-.tc-filter[hidden] { display: none; }
-.tc-filter__k, .tc-filter__n, .tc-filter__note { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-.tc-filter__set { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.tc-filter__set > button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: var(--t-small); line-height: 1.4; cursor: pointer; }
-.tc-filter__set > button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.tc-filter__set > button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.tc-filter__note { flex-basis: 100%; display: none; max-width: 34em; }
-.tc-filter.is-on .tc-filter__note { display: block; }
-.tc-used__side { display: grid; gap: var(--s-6); }
-.tc-used__more { margin: var(--s-5) 0 0; }
-@media (max-width: 1023px) {
-  .tc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
-  .tc-used .out-list { margin-top: var(--s-6); }
-}
-/* 手機：卡片壓成緊湊的列。年份、年段和名稱同一行，說明一行，檔案連結並排；不畫底色，用留白分開。 */
-@media (max-width: 639px) {
-  .tc-group.section { padding-block: var(--s-7); }
-  .tc-cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
-  .tc-group__head { margin-bottom: var(--s-4); }
-  .tc-group__head > p { display: none; }
-  .tc-card { display: block; }
-  .tc-card__meta { display: inline; margin-right: var(--s-2); font-size: 12px; }
-  .tc-card__meta > span + span { margin-left: var(--s-2); }
-  .tc-card h3, html:lang(zh) .tc-card h3 { display: inline; font: 500 17px/1.5 var(--font-text); letter-spacing: 0; }
-  .tc-card__p { margin-top: 2px; font-size: 14px; line-height: 1.55; }
-  .tc-files { margin-top: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
-  .tc-files a { gap: var(--s-2); font-size: 15px; }
-  .tc-files__k { display: none; }
-  .tc-filter__set > button { padding-inline: 14px; }
-  /* 首屏的照片在手機上不顯示：老師是來找檔案的，照片會把清單往下推一整屏 */
-  .page--tc .out-hero__shot { display: none; }
-  .page--tc .out-hero.section { padding-bottom: var(--s-6); }
-  .tc-used.section, .page--tc .out-note.section { padding-block: var(--s-7); }
-  .tc-used__side { gap: var(--s-5); }
-  .tc-used .out-list { margin-top: var(--s-5); }
-  .tc-used .out-list > li { padding-block: var(--s-3); gap: 0; }
-  .tc-used .out-list h3, html:lang(zh) .tc-used .out-list h3 { font: 500 17px/1.5 var(--font-text); letter-spacing: 0; }
-  .tc-used .out-list p { margin-top: 2px; font-size: 14px; line-height: 1.55; }
-}
-@media (prefers-reduced-motion: reduce) { .tc-ext { transition: none; } }
-
-/* 2026-12-11 實驗安全與研究倫理（/safety/）。沿用 .facts、.section-head、.page-head；只有下面這些是這一頁自己的。
-   白底與淺色底交替，沒有框線；開頭的照片照原比例。 */
-.sf-hero__grid { align-items: center; }
-/* 2026-12-11（複查第五批 #1）：中文大標是兩句「孩子碰的是什麼，／規矩是誰訂的」，每句 8、6 個字，要各佔一行。
-   1024–1340 文字欄只有 346–480px，原字級放不下 8 個字，會拆出單字一行。字級不超過欄寬的 1/8.4，
-   寬的螢幕仍是原本的 --t-h1。 */
-.sf-hero__grid > .page-head { container-type: inline-size; }
-html:lang(zh) .sf-hero h1 { font-size: min(var(--t-h1), 11.9cqi); }
-/* 英文同理：最長的一行「who sets the rules」約 6.9 個字級寬，字級不超過欄寬的 1/7.3，1024–1340 就是三行而不是四行。 */
-html:lang(en) .sf-hero h1 { font-size: min(var(--t-h1), 13.6cqi); }
-.sf-hero__shot { margin: 0; }
-.sf-hero__shot > div { aspect-ratio: var(--ar); border-radius: var(--r-lg, 16px); overflow: clip; background: var(--surface); }
-.sf-hero__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sf-ext { width: 12px; height: 12px; margin-left: 6px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; }
-.sf-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
-.sf-rows > li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: var(--s-5); align-items: baseline; }
-.sf-rows__y { margin: 0; font: 400 14px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
-.sf-rows > li > p:last-child { margin: 0; line-height: 1.75; }
-.sf-note + .sf-note { margin-top: var(--s-2); }
-/* 2026-12-11（複查第三批 #9）：外連的連結本來就有斜箭頭，套件的 .link::after 又補一個「→」。
-   套件只替 .m-arrow 關掉那個「→」（assets/system.css 471），斜箭頭用的是 .sf-ext，所以在這裡關。 */
-.link:has(> .sf-ext)::after { content: none; display: none; }
-.sf-note { margin: var(--s-6) 0 0; padding-left: calc(4.5em + var(--s-5)); color: var(--muted); font-size: var(--t-small, .9rem); }
-.sf-years__links { margin-top: var(--s-7); padding-left: calc(4.5em + var(--s-5)); }
-.sf-years__links p { margin: 0 0 var(--s-3); font-size: var(--t-small, .9rem); color: var(--muted); }
-.sf-years__links ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; }
-.sf-years__links a { display: inline-flex; align-items: center; font: 400 14px/1.6 var(--font-mono); letter-spacing: .04em; }
-.sf-models__go { margin: var(--s-6) 0 0; }
-main > .section.section--flow.sf-models { min-height: 0; padding-bottom: var(--s-8); }
-@media (max-width: 1023px) {
-  .sf-hero__grid > .page-head, .sf-hero__grid > .sf-hero__shot { grid-column: 1 / -1; }
-  .sf-hero__shot { margin-top: var(--s-6); }
-}
-@media (max-width: 639px) {
-  .sf-rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
-  .sf-note, .sf-years__links { padding-left: 0; }
-}
-
-/* 給學校老師 /teachers/（2026-12-11）：首屏換成直幅 3:4 的卡牌照片，照片欄縮成五欄、最寬 420px，不讓首屏被照片撐高；
-   平板照片在文字下面，靠左、同樣最寬 420px；手機原本就不顯示。檔案類型小字由 11px 放大到 13px（上面 .tc-files__k）。 */
-.page--tc .out-hero__shot { width: 100%; max-width: 420px; justify-self: end; }
-@media (max-width: 1023px) { .page--tc .out-hero__shot { justify-self: start; } }
 
 /* 走出實驗室 /outreach/（2026-12-11，首頁 session 代做）：一段只展開幾則，其餘在清單下面按年份列名稱（.out-more）；
    日期欄只留年份（.out-list__d 是月日，所有寬度都不顯示）。只作用在 .page--out 底下。 */

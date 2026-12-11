@@ -6,7 +6,7 @@ export default {
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
     title: 'GEMS Academy: a student science research incubator in Neihu, Taipei',
-    description: 'GEMS Academy in Neihu, Taipei: students in Grades 5 to 12, from different schools, do real research in our own biology lab. Each team picks its own question and publishes the whole record. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
+    description: 'GEMS Academy in Neihu, Taipei: students in Grades 5 to 12, from different schools, do real research in our own biology lab. Each year’s team publishes its whole record. A gold medal at iGEM in each of six years, 2021 to 2026; Grand Prize Winner in 2024, and in the Top 10 four years running, 2023 to 2026.',
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu', expand: 'Show %s links',
@@ -16,19 +16,14 @@ export default {
     contact: 'Contact us', contactShort: 'Contact', courses: 'Tests & subjects', home: 'Home',
     items: [
       { href: 'about', label: 'About', cols: [
-        { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and how research is done.' },
         { id: 'team', href: 'about/team', title: 'Research team', line: 'The teachers who lead research, and the staff here every day.' },
         { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'Where students were admitted, and their subject competition results.' },
       ] },
       { href: 'research', label: 'Research', cols: [
         { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six problems and six gold medals, 2021 to 2026.' },
-        { id: 'research', href: 'research', title: 'How research runs', line: 'How one problem gets from February to November.' },
         { id: 'works', href: 'works', title: 'Research output', line: 'What six years of teams left behind, all of it public.' },
         { id: 'outreach', href: 'outreach', title: 'Outside the lab', line: 'Who the students went to see, and what changed because of it.' },
         { id: 'collaborate', href: 'collaborate', title: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.' },
-        { id: 'teachers', href: 'teachers', title: 'For teachers', line: 'Lesson plans, card games and story books made by students, free to download.' },
-        { id: 'safety', href: 'safety', title: 'Safety & research ethics', line: 'The rules the competition sets, and what each year’s team wrote down in public.' },
-        { id: 'join', href: 'join', title: 'Joining a research team', line: 'For students: the roles on a team, and how to start.' },
       ] },
       { href: 'programs', label: 'Programmes' },
       { href: 'news', label: 'News' },
@@ -74,32 +69,30 @@ export default {
   lab: {
     h2: 'Our own biology lab in Neihu',
     photos: [
-      { slug: 'mentor-watch-cabinet', alt: 'A mentor standing behind a student at work, both seen from behind' },
+      { slug: 'cabinet-pipette-back', alt: 'A student seen from behind, adding a sample with a micropipette' },
       { slug: 'notebook-bluelight', alt: 'A student bent over samples under blue light, a filled lab notebook in the foreground' },
-      { slug: 'colony-plates', alt: 'Two culture dishes side by side, one with white colonies, one with blue' },
+      { slug: 'tubing-hands', alt: 'Gloved hands connecting tubing above a measuring cylinder' },
     ],
   },
   field: {
     h2: 'Outside the lab',
-    p: 'Students ask farmers in the field, visit universities, companies and public forums, and go back to schools to teach. Listening is research too.',
     p2: 'After one full project, a student knows whether they like the bench, the code, or talking with farmers.',
-    wiki: '{where}: the {y} team’s public wiki (opens in a new tab)',
     rows: [
       [
-        { photo: 'field-farmer-kneel', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'In the field', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
-        { photo: 'out-nchu-poster', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'Academia', alt: 'At a symposium, a student seen from behind pointing at a poster for two professors' },
-        { photo: 'out-chbio-showroom', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: 'Industry', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom' },
+        { photo: 'field-farmer-kneel', where: 'In the field', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
+        { photo: 'out-nchu-poster', where: 'Academia', alt: 'At a symposium, a student seen from behind pointing at a poster for two professors' },
+        { photo: 'out-chbio-showroom', where: 'Industry', alt: 'Two students in team shirts, seen from behind, looking at products in a company showroom' },
       ],
       [
-        { photo: 'out-forum-dadaocheng-wide', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/human-practices', where: 'Public forums', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
-        { photo: 'out-school-luzhou', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/education', where: 'Teaching', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
+        { photo: 'out-forum-dadaocheng-wide', where: 'Public forums', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
+        { photo: 'out-school-luzhou', where: 'Teaching', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
       ],
     ],
   },
 
   proof: {
     h2: 'Six years of iGEM, six gold medals',
-    p: 'iGEM is the international synthetic biology competition that began at MIT. Teams present their work at its Grand Jamboree each year. GEMS students have entered a team every year since 2021, on a problem they chose themselves.',
+    p: 'iGEM is the international synthetic biology competition that began at MIT. Teams present their work at its Grand Jamboree each year. GEMS students have entered a team every year since 2021.',
     shot: { slug: 'igem24-grand-prize', cap: '2024 · Grand Jamboree · Paris', title: 'Grand Prize Winner', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
     medal: 'Gold Medal',
     years: [
@@ -131,16 +124,14 @@ export default {
   paths: {
     h2: 'The research students have done',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'A problem of their own each year. Six years, six gold medals.' },
-      { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.' },
-      { to: 'outreach', name: 'Outside the lab', line: 'To fields, universities, companies and schools, explaining the research to others.' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One problem each year, worked on for a year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
+      { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
+      { to: 'outreach', name: 'Outside the lab', line: 'To fields, universities, companies and schools, explaining the research to others.', photo: 'wk-datamap26', alt: 'At a 2026 exhibition, visitors gathered at a stand around a raised map' },
     ],
   },
-  // The one line of results under the first screen (2026-12-11). Same facts as the iGEM page.
-  record: { label: 'iGEM results: six gold medals; Grand Prize Winner, High School, 2024; Top 10 four years running, 2023 to 2026. See the six years of iGEM', items: ['Six gold medals', 'Grand Prize Winner, High School, 2024', 'Top 10 four years running, 2023–2026'] },
   admit: {
     h2: 'Where students were admitted',
-    p: 'The admissions page lists {n} of the universities that have admitted GEMS students. We don’t publish students’ names.',
+    p: 'The admissions page lists {n} of the universities that have admitted GEMS students.',
     link: 'See all {n}, and competition awards',
     wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',
   },
@@ -160,7 +151,6 @@ export default {
     steps: ['Fill in a short form.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk, then you decide.'],
     formTitle: 'Start with two questions',
     next: 'Continue',
-    note: 'About three minutes. If you stop halfway, your answers wait for you.',
     photo: 'hallway-gems-board',
     alt: 'The glass board in the hallway, with GEMS Academy written on it by hand',
   },
@@ -168,10 +158,15 @@ export default {
     h2: 'Every child is a gem, polished layer by layer',
     p: 'Not sure yet is fine. Start with what your child likes now.',
   },
-  redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes' },
+  redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes',
+    teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Outside the lab.', link: 'Go to Outside the lab' },
+    join: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Book a consultation.', link: 'Go to Book a consultation' },
+    safety: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to the home page.', link: 'Go to the home page' },
+  },
   footer: {
     lede: 'A student science research incubator in Neihu, Taipei',
     who: 'Who we are', what: 'The research', start: 'Getting started', contact: 'Contact', privacy: 'Privacy',
+    about: 'GEMS', research: 'How research runs',
     share: 'Share on LINE', motto: 'Passion · Vision · Mission',
   },
 
@@ -180,13 +175,13 @@ export default {
   igem: {
     meta: {
       title: 'iGEM 2021–2026: six years at GEMS Academy',
-      description: 'From crop stress in 2026 back to vitamin D in 2021: GEMS students build a team every year, pick a real problem and work on it for a year, writing all of it up as a public wiki. A gold medal every year; Grand Prize Winner in 2024.',
+      description: 'From crop stress in 2026 back to vitamin D in 2021: GEMS students build a team every year and work on one real problem for a year, writing all of it up as a public wiki. A gold medal every year; Grand Prize Winner in 2024.',
     },
     navLabel: 'iGEM',
     hero: {
       kicker: 'GEMS Academy, 2021–2026',
       h1: 'Six years of iGEM, six problems',
-      lead: 'Each year a team of students picks one problem they care about. They work on it for a year: reading, designing, running the lab, talking to the people it affects, and presenting it in the end.',
+      lead: 'Each year a team of students works on one problem for a year: reading, designing, running the lab, talking to the people it affects, and presenting it in the end.',
       alt: 'In the Grand Jamboree audience, students in team shirts on their feet, arms up, backs to the camera',
       record: { date: '2026.11', label: 'Grand Jamboree, Paris: three High School awards' },
     },
@@ -237,7 +232,7 @@ export default {
     },
     years: {
       h2: 'And five years before that',
-      p: 'The students picked every one of these — the problem of that year, and what they built for it.',
+      p: 'From 2025 back to 2021.',
       link: 'Read the wiki',
       note: 'Each year’s photographs are on that year’s wiki.',
       items: [
@@ -295,7 +290,7 @@ export default {
     story: {
       kicker: 'GEMS Academy, 2021–2026',
       h1: 'Six years of iGEM, six problems',
-      lead: 'Each year a team of students picks one problem they care about and works on it for a year. Every team has won a gold medal. The 2024 team took the Grand Prize in the High School track, and the team has been in the Top 10 four years running since 2023.',
+      lead: 'Each year a team of students works on one problem for a year. Every team has won a gold medal. The 2024 team took the Grand Prize in the High School track, and the team has been in the Top 10 four years running since 2023.',
       sum: {
         team: 'GEMS-Taiwan · High School',
         gp: '2024 · High School', gold: ['gold medals', '2021–2026, every year'], top: '2023–2026, four years running', noms: ['nominations', '2022–2026'],
@@ -312,14 +307,14 @@ export default {
       ],
       heroPhoto: { slug: 'igem26-group-prizes', alt: 'The whole team holding their trophies in the venue after the 2026 awards ceremony in Paris' },
       h2: 'From 2026 back to 2021, one problem a year',
-      p: 'The students picked every one of these. Each year below says what the problem was, who the work was designed for, what the students did, and what the team won.',
+      p: 'Each year below says what the problem was, who the work was designed for, what the students did, and what the team won.',
       jump: 'The six questions',
       jumpH: 'Six questions',
       threads: {
         h2: 'Three things that came back every year',
         items: [
           { p: 'Every question came from outside the lab: a crop in the field, worn-out clothes, the mosquitoes that carry dengue, a coral reef.', to: 'research', text: 'How a question becomes a project' },
-          { p: 'Three of the six years worked on the same thing in different ways: keeping the modified bacteria out of anywhere they do not belong. In 2022 they self-destruct once they leave the root zone, in 2023 once they leave the group, and in 2026 they stay inside a closed reactor altogether.', to: 'safety', text: 'Safety, year by year' },
+          { p: 'Three of the six years worked on the same thing in different ways: keeping the modified bacteria out of anywhere they do not belong. In 2022 they self-destruct once they leave the root zone, in 2023 once they leave the group, and in 2026 they stay inside a closed reactor altogether.', to: 'faq', text: 'Parents’ questions on safety' },
           { p: 'From 2022 on, every year turned what it had learned into teaching material and took it into schools.', to: 'outreach', text: 'The record outside the lab' },
         ],
       },
@@ -374,7 +369,7 @@ export default {
       h2: 'How a year goes',
       p: 'Every year takes the same path: find the problem, turn it into something you can test, then explain it to someone else.',
       steps: [
-        { n: '01', h3: 'The question, and the reading', p: 'It starts with something the student cares about, and the reading runs until they can state the problem clearly.', photo: 'whiteboard-system', alt: 'Two students filling a whiteboard with a system design' },
+        { n: '01', h3: 'The question, and the reading', p: 'The reading runs until the problem can be stated clearly.', photo: 'whiteboard-system', alt: 'Two students filling a whiteboard with a system design' },
         { n: '02', h3: 'Design and experiment', p: 'They work in our own lab; when it does not work, the design changes and they run it again.', photo: 'plantlets-hand', alt: 'Seedlings on a plate held in one hand' },
         { n: '03', h3: 'Out to the people', p: 'Farmers, researchers and government offices; what they hear goes back into the design.', photo: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside' },
         { n: '04', h3: 'On the stage', p: 'The year is written up as a wiki, then presented to teams from every country at the Grand Jamboree.', photo: 'jam-stage-talk', alt: 'The team presenting on a Grand Jamboree stage, their bioreactor on the screen behind them' },

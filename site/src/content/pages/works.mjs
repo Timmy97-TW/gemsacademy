@@ -42,7 +42,7 @@ export default {
     },
     kicker: '研究成果 · 2021–2026',
     h1: '件公開的|成品',
-    lead: '六年的研究隊伍留在網路上的東西，分成八類。每一件都連到原始頁面。',
+    lead: '六年的研究隊伍留在網路上的東西，分成八類。',
     ui: {
       video: '影片', pdf: 'PDF', newTab: '（另開分頁）',
       more: (n, unit) => `其餘 ${n} ${unit}`,
@@ -55,7 +55,7 @@ export default {
     },
     note: {
       h2: '這一頁怎麼寫的',
-      p: '每一件都連到學生自己寫的頁面、公開的 PDF，或 iGEM 官方的影片與紀錄。2024 年的分頁網址開不起來，那一年多數項目連到 wiki 首頁；2021 年的舊網域有時會擋連線。生物元件以每年的元件頁計一件。',
+      p: '每一件都出自學生自己寫的頁面、公開的 PDF，或 iGEM 官方的影片與紀錄。生物元件以每年的元件頁計一件。',
     },
     tags: { win: '得獎', nom: '提名', share: '給其他隊伍' },
     groups: [
@@ -204,7 +204,7 @@ export default {
           { y: '2026', h3: '創業計畫', p: '產品、商業模式、市場、法規與財務推估，另附一本使用手冊。', url: W(2026, 'entrepreneurship') },
           { y: '2025', h3: '社會研究報告', p: '題目是「採用永續時尚的障礙」：文獻回顧、方法、結果與結論，另有 706 人的公眾問卷。', url: W(2025, 'social-research') },
           { y: '2025', h3: '創業計畫', p: '決選版的商業計畫。', url: S('5729/entrepreneurship/2025-igem-textile-fighters-business-plan-finalists.pdf'), kind: 'pdf' },
-          { y: '2024', h3: '三份問卷', p: '一般問卷 342 份、登革熱問卷 295 份，產品訪談 33 人。這裡是一般問卷的題目。', url: S('5066/pdfs/general-questionnaire.pdf'), kind: 'pdf' },
+          { y: '2024', h3: '三份問卷', p: '一般問卷 342 份、登革熱問卷 295 份，產品訪談 33 人。', url: S('5066/pdfs/general-questionnaire.pdf'), kind: 'pdf' },
           { y: '2024', h3: '創業計畫', url: W24 },
           { y: '2023', h3: '亞洲珊瑚保育組織名錄', p: '把亞洲各地的珊瑚保育組織整理成一張表，附連結與簡介，給後面的隊伍找合作對象用。', url: W(2023, 'coral-alliance-map'), tag: 'share' },
           { y: '2023', h3: '創業計畫', p: '目標市場、競品比較、獲利模式、法規與時程。', url: W(2023, 'entrepreneurship') },
@@ -226,7 +226,7 @@ export default {
     },
     kicker: 'Research output · 2021–2026',
     h1: 'pieces of public work',
-    lead: 'What six years of research teams left online, in eight kinds. Every piece links to its original page.',
+    lead: 'What six years of research teams left online, in eight kinds.',
     ui: {
       video: 'Video', pdf: 'PDF', newTab: ' (opens in a new tab)',
       more: (n, unit) => `The other ${n}`,
@@ -239,7 +239,7 @@ export default {
     },
     note: {
       h2: 'How this page was put together',
-      p: 'Every piece links to a page the students wrote, a public PDF, or a film or record on iGEM’s own platform. The 2024 sub-page addresses do not open, so most of that year links to the wiki’s front page; the old 2021 domain sometimes refuses connections. Genetic parts count as one piece per year’s parts page.',
+      p: 'Every piece comes from a page the students wrote, a public PDF, or a film or record on iGEM’s own platform. Genetic parts count as one piece per year’s parts page.',
     },
     tags: { win: 'Award', nom: 'Nominated', share: 'For other teams' },
     groups: [
@@ -388,7 +388,7 @@ export default {
           { y: '2026', h3: 'A business plan', p: 'Product, business model, market, regulation and financial estimates, with a user manual.', url: W(2026, 'entrepreneurship') },
           { y: '2025', h3: 'A social research report', p: '“Barriers to adopting sustainable fashion practices”: literature, method, results and conclusions, with a public survey of 706 people.', url: W(2025, 'social-research') },
           { y: '2025', h3: 'A business plan', p: 'The finalists’ version.', url: S('5729/entrepreneurship/2025-igem-textile-fighters-business-plan-finalists.pdf'), kind: 'pdf' },
-          { y: '2024', h3: 'Three surveys', p: '342 general replies, 295 on dengue, and 33 people interviewed about the product. This link opens the general questionnaire itself.', url: S('5066/pdfs/general-questionnaire.pdf'), kind: 'pdf' },
+          { y: '2024', h3: 'Three surveys', p: '342 general replies, 295 on dengue, and 33 people interviewed about the product.', url: S('5066/pdfs/general-questionnaire.pdf'), kind: 'pdf' },
           { y: '2024', h3: 'A business plan', url: W24 },
           { y: '2023', h3: 'A directory of coral organisations in Asia', p: 'Who works on coral across the region, with links and a note on each, for the teams that came after.', url: W(2023, 'coral-alliance-map'), tag: 'share' },
           { y: '2023', h3: 'A business plan', p: 'Target market, competitors, revenue model, regulation and timeline.', url: W(2023, 'entrepreneurship') },

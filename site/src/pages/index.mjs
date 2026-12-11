@@ -8,12 +8,9 @@ import { render as research } from './research.mjs';
 import { render as news } from './news.mjs';
 import { render as questions } from './questions.mjs';
 import { render as outreach } from './outreach.mjs';
-import { render as join } from './join.mjs';
 import { render as works } from './works.mjs';
 import { render as collaborate } from './collaborate.mjs';
 import { render as admissions } from './admissions.mjs';
-import { render as teachers } from './teachers.mjs';
-import { render as safety } from './safety.mjs';
 import { redirect } from './redirect.mjs';
 
 // path is the folder under the language root; '' is the home page.
@@ -33,12 +30,7 @@ export const pages = [
   { id: 'research', path: 'research', render: research },
   { id: 'works', nav: 'research', path: 'works', render: works },
   { id: 'outreach', nav: 'research', path: 'outreach', render: outreach },
-  // 2026-12-11：給學校老師，學生做的教材（提案 S2）
-  { id: 'teachers', nav: 'research', path: 'teachers', render: teachers },
-  { id: 'join', nav: 'research', path: 'join', render: join },
   { id: 'collaborate', nav: 'research', path: 'collaborate', render: collaborate },
-  // 2026-12-11：實驗安全與研究倫理（提案 S1）。家長看安不安全，學者看懂不懂規矩；不進主選單由共用檔決定
-  { id: 'safety', nav: 'research', path: 'safety', render: safety },
   { id: 'programs', path: 'programs', render: programs },
   { id: 'questions', nav: 'faq', path: 'faq', render: questions },
   { id: 'news', path: 'news', render: news },
@@ -47,6 +39,11 @@ export const pages = [
   // 舊網址：內容已經在 /programs/ 的段落裡，這兩頁只把訪客帶過去
   { id: 'clubs', nav: 'programs', path: 'clubs', render: redirect('programs', 'clubs') },
   { id: 'courses', nav: 'programs', path: 'courses', render: redirect('programs', 'tests') },
+  // 2026-12-11（業主）：給學校老師、加入研究隊伍、實驗安全與研究倫理三頁刪除。舊網址各自轉到最接近的一頁，
+  // 轉址頁上的一句話在 zh.mjs／en.mjs 的 redirect.teachers／join／safety。safety 帶到首頁（faq 12-11 起沒有安全那一題）。
+  { id: 'teachers', path: 'teachers', render: redirect('outreach', null, 'teachers') },
+  { id: 'join', path: 'join', render: redirect('enquire', null, 'join') },
+  { id: 'safety', path: 'safety', render: redirect('', null, 'safety') },
 ];
 
 export const pagesFor = () => [];

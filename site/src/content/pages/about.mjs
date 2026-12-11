@@ -2,19 +2,16 @@
 // 加一段「探究與實作」說明研究做得紮實；整頁要有溫度。方案與每句話的出處在 ops/about/方案.md。
 // 這裡不替任何人編一句話：
 // ・創辦人那一格先放查得到的事。Jason 自己的話到了，填進 founder.letter（一段一個字串）；簽名的照片登記後填 founder.sign。
-// ・「探究與實作」已收成四行（5→1、31、改、684），每一行的出處記在 ops/about/探究與實作-來源.md。
+// ・「探究與實作」已收成三行（31、改、684），每一行的出處記在 ops/about/探究與實作-來源.md。
+//   2026-12-11 業主：題目不一定是學生自己挑的（「我們有些題目也是我們訂的，也沒有不好」），
+//   講學生自己選題的句子全站拿掉：inquiry 的「五個點子收成一個」、notdo 的「研究題目不替學生挑」、成績段的「題目，學生自己挑」。
 //   這一段業主還沒決定要不要放，所以 pages/about.mjs 預設不顯示（本機預覽：SHOW_INQUIRY=1 node build.mjs）。
 // ・探究那七行與相簿裡的兩張字卡，出自 2026 年團隊 wiki（Milestones、Human Practices、Wet Lab Notebook、Education、Jamboree），2026-12-10 對過原文。
 // ・相簿照片的說明只寫照片裡看得到的事，加上檔名裡的日期。
 // ・團隊頁只有稱呼與職稱。每個人自己寫的一句話到了，填進 people[].line；全部到齊再填。
 const WIKI = 'https://2026.igem.wiki/gems-taiwan/';
-// 各年 wiki 的 Attributions 頁（誰做了什麼）。2026-12-11 每一頁都用瀏覽器打開確認過：
-// 2024 沒有這一頁（404）；2023 與 2026 的頁存在但上面只有導覽與授權條款，沒有分工內容，所以這三年不連。
-const ATTRIB = [
-  ['2021', 'https://2021.igem.org/Team:KCIS_NewTaipei/Attributions'],
-  ['2022', 'https://2022.igem.wiki/gems-taiwan/attributions'],
-  ['2025', 'https://2025.igem.wiki/gems-taiwan/attributions'],
-];
+// 2026-12-11 業主嫌連結太多：about 與 team 的 Attributions 連結列（2021、2022、2025）拿掉。要改回，
+// 這三個網址是 2021.igem.org/Team:KCIS_NewTaipei/Attributions、2022 與 2025 的 igem.wiki/gems-taiwan/attributions。
 const YEARS = [
   ['2021', 'https://2021.igem.org/Team:KCIS_NewTaipei/Description'],
   ['2022', 'https://2022.igem.wiki/gems-taiwan/description'],
@@ -47,13 +44,20 @@ export default {
       link: '認識整個團隊',
       alt: 'Jason 站在投影幕前，拿著麥克風說話',
     },
+    // 「GEMS 的故事」：2026-12-11 業主說之後會給文字，位置在創辦人段後面。現在全部留空，頁面上不出現。
+    // 要出現需要兩件事：paras 有內容（一段一個字串，可用 | 標斷行點），建置時加 SHOW_STORY=1。
+    // photo 填 photos.json 的 slug（原比例，不裁切），alt 一起填；不填就只有文字。
+    story: {
+      kicker: '', h2: '',
+      paras: [],
+      photo: null, alt: '',
+    },
     // 「有幾件事，我們不做」：四句全部用站上已有的話改寫，出處記在 ops/about/不做的事-出處.md。
     // 業主還沒看過，pages/about.mjs 預設不顯示（本機預覽：SHOW_NOTDO=1 node build.mjs）。
     notdo: {
       kicker: '說在前面',
       h2: '有幾件事，|我們不做',
       rows: [
-        { k: '研究題目不替學生挑', v: '六年的題目都是學生自己選的。' },
         { k: '網站上不寫學生的名字', v: '錄取的學校和拿到的獎都列出來，但不綁到哪一個孩子。' },
         { k: '不知道的事不猜', v: '知道的就說，沒有紀錄的就空著。' },
         { k: '成績只寫查得到的', v: '每一項都連得到學生自己寫的頁面、公開的檔案，或 iGEM 官方的紀錄。' },
@@ -66,7 +70,6 @@ export default {
       alt: '一隻手扶著小盆，另一隻手用湯匙把土裝進去',
       caption: '2026 年 6 月 13 日，把土一匙一匙裝進小盆。',
       rows: [
-        { n: '5', u: '→ 1', k: '五個點子，收成一個題目', v: '2025 年 12 月第一次見面，隊員各自提案。到隔年 2 月，五個點子收成一個。' },
         { n: '31', u: '組', k: '走出去，問了 31 組受訪者', v: '農民、業界、學者與公部門。學生帶著自己的問題去，把聽到的話帶回實驗室。' },
         { n: '改', u: '', k: '被問倒了，就改', v: '3 月和台大的老師談完，換了目標植物，也把測試改到幼苗階段。5 月在花博的農民市集，農民說病蟲害才是最大的問題，題目於是把它也納進來。' },
         { n: '684', u: '筆', k: '每一次實驗都留下紀錄', v: '七個月裡，實驗紀錄寫了 684 筆，做成功的和做失敗的都在裡面。' },
@@ -85,14 +88,27 @@ export default {
         { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
-      attrib: { label: '哪一年誰做了什麼，寫在當年 wiki 的 Attributions 頁：', years: ATTRIB, aria: '年的 Attributions 頁（另開視窗）' },
       alt: '講廳裡聽眾的背影，台上的學生正在報告',
     },
+    // 2026-12-11 業主：不要只是炫耀成績，要藉 iGEM 六年寫出 GEMS 的做法。每一句的出處在 ops/about/成績段-草稿.md：
+    // 標題與導言第一句、第 3、4 條出自業主 12-11 的話；第 1、2 條沿用隱藏段 inquiry 的兩行（2026 wiki）；
+    // 第 3 條（打卡、貢獻紀錄）沒有公開資料，只寫到業主說的程度，待補的細節在 ops/about/成績段-待業主確認.md。
+    // 業主 12-11 裁示刪掉「題目，學生自己挑」與「被問倒了，就改」兩條，剩四條。
     results: {
-      kicker: '成績',
-      h2: '2021 年起|每年參加 iGEM，|六屆都拿到金牌',
-      p: '2024 年是 Grand Prize Winner。',
-      links: [{ href: 'igem', label: '看 iGEM 的六年' }, { href: 'admissions', label: '升學與競賽成果' }],
+      kicker: 'iGEM 的六年',
+      h2: '想做研究，|在這裡找得到|自己的舞台',
+      p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。\n2021 年起，|他們每年組隊參加 iGEM。',
+      rows: [
+        { k: '自己走出去問', v: '問了 31 組受訪者，農民、業界、學者與公部門都有，聽到的話帶回實驗室。' },
+        { k: '每一次實驗都寫下來', v: '七個月，實驗紀錄寫了 684 筆，做失敗的也在裡面。' },
+        { k: '來了打卡，做了什麼都記下來', v: '每個人來實驗室都打卡，每個人做了什麼，都有具體的紀錄。' },
+        { k: '一起拼，但不代做', v: '老師陪到做完；動手和做決定的，是學生自己。' },
+      ],
+      note: '前兩條以 2026 年的隊伍為例，出自他們的公開 wiki。',
+      record: '六屆都拿到金牌，2024 年是 Grand Prize Winner。',
+      // 照片：可以不放；要放就填 slug（已上線、背影或手為主、原比例），alt 一起填，並記進 ops/about/照片變更紀錄.md
+      shot: '', alt: '',
+      links: [{ href: 'igem', label: '看 iGEM 的六年' }],
     },
     days: {
       kicker: '在這裡的日子',
@@ -147,8 +163,6 @@ export default {
           { name: 'Elyeen', role: '行政人員' },
         ] },
       ],
-      attrib: { label: '哪一年誰做了什麼，寫在當年 wiki 的 Attributions 頁：', years: ATTRIB, aria: '年的 Attributions 頁（另開視窗）' },
-      back: { kicker: '關於 GEMS', p: 'GEMS 相信什麼，|怎麼做研究。', link: '看關於 GEMS' },
       close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或傳 LINE 都可以。' },
     },
   },
@@ -174,11 +188,15 @@ export default {
       link: 'Meet the whole team',
       alt: 'Jason standing in front of a projection screen, speaking into a microphone',
     },
+    story: {
+      kicker: '', h2: '',
+      paras: [],
+      photo: null, alt: '',
+    },
     notdo: {
       kicker: 'Before anything else',
       h2: 'A few things we do not do',
       rows: [
-        { k: 'We do not pick the research question', v: 'All six years of projects were chosen by the students themselves.' },
         { k: 'We do not put students’ names on this site', v: 'The universities and the awards are listed; neither is tied to a particular child.' },
         { k: 'We do not guess', v: 'What we know, we say; where there is no record, we leave it blank.' },
         { k: 'We write down only results that can be checked', v: 'Each one links to a page the students wrote, a public file, or iGEM’s own record.' },
@@ -191,7 +209,6 @@ export default {
       alt: 'One hand steadies a small pot while the other spoons soil into it',
       caption: '13 June 2026: filling small pots with soil, a spoonful at a time.',
       rows: [
-        { n: '5', u: '→ 1', k: 'Five ideas became one question', v: 'The team first met in December 2025 and each member pitched an idea. By February, five had become one.' },
         { n: '31', u: '', k: 'They went out and asked 31 people and organisations', v: 'Farmers, industry, academics and the public sector. Students brought their own questions and took the answers back to the lab.' },
         { n: 'Redo', u: '', k: 'When the answer was no, they changed it', v: 'After talking with a researcher at National Taiwan University in March, they changed the target plant and moved testing to the seedling stage. At a farmers’ market in May, farmers said pests and disease were the bigger problem, so the project took that in too.' },
         { n: '684', u: 'entries', k: 'Every experiment was written down', v: 'Over seven months the lab notebook reached 684 entries, the ones that worked and the ones that did not.' },
@@ -210,14 +227,22 @@ export default {
         { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
       ],
       note: 'After every round of research, students report to people outside the lab.',
-      attrib: { label: 'Who did what in a given year is on that year’s wiki, under Attributions:', years: ATTRIB, aria: 'attributions (opens in a new window)' },
       alt: 'A lecture hall from the back rows, students presenting at the front',
     },
     results: {
-      kicker: 'Results',
-      h2: 'GEMS teams have entered iGEM every year since 2021 and won a gold medal each time',
-      p: 'In 2024 the team was the Grand Prize Winner.',
-      links: [{ href: 'igem', label: 'Six years of iGEM' }, { href: 'admissions', label: 'Admissions & competition results' }],
+      kicker: 'Six years of iGEM',
+      h2: 'Students who want to do research find their own stage here',
+      p: 'Students with research potential or real enthusiasm are not held back here by school grades or the usual framework. Since 2021 they have entered iGEM as a team every year.',
+      rows: [
+        { k: 'They go out and ask', v: '31 interviewees: farmers, industry, academics and the public sector. What they heard came back to the lab.' },
+        { k: 'Every experiment is written down', v: 'Over seven months the lab notebook reached 684 entries, the failures included.' },
+        { k: 'Everyone checks in, and each person’s work is on record', v: 'Everyone checks in when they come to the lab, and what each person did is recorded in concrete terms.' },
+        { k: 'We work hard alongside them, but never do it for them', v: 'Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.' },
+      ],
+      note: 'The first two are from the 2026 team, as written in their public wiki.',
+      record: 'A gold medal in all six years; Grand Prize Winner in 2024.',
+      shot: '', alt: '',
+      links: [{ href: 'igem', label: 'Six years of iGEM' }],
     },
     days: {
       kicker: 'Days at GEMS',
@@ -267,8 +292,6 @@ export default {
           { name: 'Elyeen', role: 'Administration' },
         ] },
       ],
-      attrib: { label: 'Who did what in a given year is on that year’s wiki, under Attributions:', years: ATTRIB, aria: 'attributions (opens in a new window)' },
-      back: { kicker: 'About GEMS', p: 'What GEMS believes, and how research is done here.', link: 'Read about GEMS' },
       close: { h2: 'Want to talk with us?', p: 'The form, a phone call or LINE all work.' },
     },
   },

@@ -1283,5 +1283,15 @@
  "plate-tray-cabinet": {
   "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Discord_General - gallery/IMG_2759-afe5c78163329941.jpg",
   "desc": "穿實驗衣、戴手套的學生背對鏡頭，雙手捧著一盒透明培養盤，送進玻璃門的櫃子（橫幅，巡檢備用 #153）"
+ },
+ "out-nchu-croc": {
+  "src": "/Users/timmy/Documents/GEMS Website/Photos/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/iGEM2026_Images/2026-08/HP/W35  8_2-8_9/20260806_HP_Photo_Outreach_NCHU黃介成_ProfessorShowingStudentsAroundTheMuseumInLifeScienceDepartmentLargeCrocodileSkinBehind.jpg",
+  "crop": [
+   0.035,
+   0,
+   1,
+   1
+  ],
+  "desc": "2026-08-06 中興大學生命科學院：教授在標本桌旁講解，隊員穿 ReLEAF 隊服背對鏡頭圍著聽（業主 12-11 選定；左邊緣切掉 3.5% 入鏡的手指）"
  }
 }

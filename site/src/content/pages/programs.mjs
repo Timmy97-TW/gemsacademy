@@ -7,7 +7,7 @@ const groups = {
       id: 'research', href: 'research', title: '研究與專題', grades: 'G7–G11（國一到高二）',
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
-      p: 'GEMS 的重心。學生從自己的問題出發，學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
+      p: 'GEMS 的重心。學生從一個問題出發，學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
       link: '看研究怎麼做', photo: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒',
     },
     {
@@ -49,7 +49,7 @@ const groups = {
       id: 'research', href: 'research', title: 'Research & projects', grades: 'Grades 7–11',
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
-      p: 'The centre of GEMS. Students start from a question of their own, learn the methods, work in the lab, analyse the data, then write it up and present it.',
+      p: 'The centre of GEMS. Students start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
       link: 'See how research is done', photo: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers',
     },
     {

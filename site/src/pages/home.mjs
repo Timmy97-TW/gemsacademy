@@ -64,14 +64,6 @@ function hero(ctx) {
   </section>`;
 }
 
-// 2026-12-11（manager 轉達）：首屏正下方的一行成績，整行連到 igem/。只有一行字，沒有框線和圖示。
-// 業主先前拿掉過首頁「iGEM 六年成績」那一整屏，所以這裡不能長大；要拿掉的話，刪掉 render() 裡的 ${record(ctx)}
-// 即可（文案在 zh.mjs / en.mjs 的 record，樣式是 site.css 的 .hrec 那一段，留著也不影響別處）。
-function record(ctx) {
-  const t = ctx.t.record;
-  return `<p class="hrec"><a class="m-nolift" href="${ctx.href('igem')}" aria-label="${esc(t.label)}">${t.items.map(x => `<span>${esc(x)}</span>`).join('<i aria-hidden="true"></i>')}${arrow}</a></p>`;
-}
-
 // The four groups of programs (2026-12-10): research leads, as a wide photograph with its name in the display
 // face; the other three stand beside it as a short list, each with a small photograph. Every entry is a link
 // to its own page. The three small frames are one shape (4:3) so the list reads as a list; their photographs
@@ -130,16 +122,17 @@ export function lab(ctx) {
 
 // 走出實驗室 (2026-12-10 重排，使用者意見：不寫具體地點、原本左右兩欄的排法很怪)：標題與說明並排在上，
 // 下面兩列照片等高、各照自己的比例（不裁切）：第一列三張，第二列是那句話加兩張。圖說只留類別。
+// 2026-12-11（業主）：圖說的詞不再連到 wiki，只留文字；標題旁的說明（field.p）刪掉。
 export function field(ctx) {
   const t = ctx.t.field;
-  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption>${f.url ? `<a class="out__wiki" href="${f.url}" target="_blank" rel="noopener" aria-label="${esc(t.wiki.replace('{where}', f.where).replace('{y}', f.y))}"><b>${esc(f.where)}</b></a>` : `<b>${esc(f.where)}</b>`}</figcaption></figure>`;
+  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b></figcaption></figure>`;
   const [a, b] = t.rows;
   const sum = a.reduce((n, f) => n + shape(ctx, f.photo).ar, 0).toFixed(4);
   return `<section class="section section--flow plate plate--sage" id="field" aria-labelledby="field-h">
     <div class="wrap">
       <div class="grid grid--top out2__head">
-        <div class="section-head span-5"><h2 id="field-h">${ph(t.h2)}</h2></div>
-        <p class="out2__lead span-6 start-7">${ph(t.p)}</p>
+        <div class="section-head span-5"><h2 id="field-h">${ph(t.h2)}</h2></div>${t.p ? `
+        <p class="out2__lead span-6 start-7">${ph(t.p)}</p>` : ''}
       </div>
       <div class="out2" style="--sum:${sum}">
         <div class="out2__row">
@@ -239,14 +232,20 @@ export function portfolio(ctx) {
   <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>`;
 }
 
-// 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：沒有框線、沒有照片，一個名稱加一句話，整塊可點。
+// 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：沒有框線，一個名稱加一句話，整塊可點。
+// 2026-12-11（業主）：每個入口在標題上面加一張照片，不要太大；整段（標題到最後一個項目）要在一個視窗內看完。
+// 照片不裁切：三張用同一個高度，寬度照各自的比例（--ar），最寬的那張剛好是一欄寬（--armax）。
+// 768px 以上三欄，照片在名稱上面；767px 以下直排，照片縮成左邊 128px 寬的小圖，名稱和那句話在右邊（規則在 site.css 的 #paths）。
+// sizes 照實際顯示寬度：一欄是 (wrap − 2 × gutter) / 3，wrap 在 1440 以上是 1280，以下是視窗減 160（桌機）／96（平板）。
 function paths(ctx) {
   const t = ctx.t.paths;
+  const ars = t.items.map(i => shape(ctx, i.photo).ar), armax = Math.max(...ars);
+  const sizes = ar => { const k = ar / armax; return `(min-width:1440px) ${Math.ceil(1232 / 3 * k)}px, (min-width:1024px) calc((100vw - 208px) * ${(k / 3).toFixed(4)}), (min-width:768px) calc((100vw - 144px) * ${(k / 3).toFixed(4)}), ${Math.ceil(128 * k)}px`; };
   return `<section class="section paths" id="paths" aria-labelledby="paths-h">
     <div class="wrap">
       <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
-      <ul class="paths__list">
-        ${t.items.map(i => `<li><a class="paths__item m-nolift" href="${ctx.href(i.to)}"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></a></li>`).join('\n        ')}
+      <ul class="paths__list" style="--armax:${armax.toFixed(4)}">
+        ${t.items.map((i, n) => `<li><a class="paths__item m-nolift" href="${ctx.href(i.to)}"><figure class="paths__shot" style="--ar:${ars[n].toFixed(4)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(ars[n]) })}</figure><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></a></li>`).join('\n        ')}
       </ul>
     </div>
   </section>`;
@@ -323,7 +322,7 @@ function door(ctx) {
           <fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
             <div class="chips__row chips__row--grades">${[5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
           </fieldset>
-          <div class="door__go"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.next)}${arrow}</a><p class="t-small muted">${esc(t.note)}</p></div>
+          <div class="door__go"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.next)}${arrow}</a></div>
         </div>
       </div>
     </div>
@@ -334,7 +333,6 @@ export function render(ctx) {
   const { t, config, lang } = ctx;
   const main = `<main id="top">
   ${hero(ctx)}
-  ${record(ctx)}
 
   ${lab(ctx)}
 

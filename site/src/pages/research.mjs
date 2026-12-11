@@ -55,7 +55,7 @@ function intro(ctx) {
           ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
         </dl>
       </div>
-      <p class="rs-src">${esc(t.src)} <a class="link" href="${esc(t.srcUrl)}" target="_blank" rel="noopener">${esc(t.srcLink)}${arrow}</a></p>
+      <p class="rs-src">${esc(t.src)}${t.srcUrl ? ` <a class="link" href="${esc(t.srcUrl)}" target="_blank" rel="noopener">${esc(t.srcLink)}${arrow}</a>` : ''}</p>
     </div>
   </section>`;
 }

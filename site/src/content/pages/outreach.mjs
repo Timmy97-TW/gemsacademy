@@ -10,6 +10,7 @@
 //     亞蔬—世界蔬菜中心 5/22｜東海大學 6/18、9/4（wiki 記的是東海大學／成功大學的教授）｜史丹佛大學 6/27、9/12
 //     ｜源鮮智慧農場 8/11｜法國在台協會 10/20（正式中文名稱，Bureau français de Taipei）。
 //   香蕉研究所本來就在「學者與研究機構」段（2022 年 wiki 的 description 頁）。
+// 各年的出處頁（2026-12-11 業主：頁面上不再連過去，年份只留文字；網址留在這裡當出處紀錄）
 const URLS = {
   2026: 'https://2026.igem.wiki/gems-taiwan/human-practices',
   2025: 'https://2025.igem.wiki/gems-taiwan/human-practices',
@@ -21,7 +22,7 @@ const URLS = {
 //   那幾條在 entries 裡的位置），其餘只列名稱與年份；沒有 keep 的那一段全部展開。2025 年蘆洲國小與一所高中的前後測數字
 //   出自 2025 wiki 的 education 頁（Post Surveys & Reflection、Summary of education impact），2026-12-11 逐句對過。
 const YEARS = [2026, 2025, 2024, 2023, 2022];
-const wikis = YEARS.map(y => ({ year: String(y), url: URLS[y] }));
+const wikis = YEARS.map(y => ({ year: String(y), source: URLS[y] }));
 
 export default {
   zh: {
@@ -104,7 +105,6 @@ export default {
       {
         id: 'public', span: '2022–2026', h2: '學校|與大眾', keep: [0, 1, 2, 4],
         p: '學到的東西要講得出去。這五年裡隊伍進了國小、國中與高中的教室，也到街頭、海邊與公園向大眾說明、向大眾打聽。',
-        link: { to: 'teachers', text: '這些課用的教材' },
         entries: [
           { k: '2026・6 月至 9 月', h3: '到五所學校上課', p: '三所國小、一所國中、一所高中，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。' },
           { k: '2025・6 月 26 日', h3: '蘆洲國小', p: '四到六年級的工作坊，有故事、回收遊戲和舊衣改造。隊伍量了上課前後的答對率：認出人造纖維的從約四成到全對；認出聚酯製品的只從約 33% 到約 48%。' },
@@ -220,7 +220,6 @@ export default {
       {
         id: 'public', span: '2022–2026', h2: 'Schools and the public', keep: [0, 1, 2, 4],
         p: 'What they learn has to be carried out again. Over these five years the teams taught in primary, junior high and high school classrooms, and went to the street, the shore and the park both to explain and to ask.',
-        link: { to: 'teachers', text: 'The materials used in these lessons' },
         entries: [
           { k: '2026 · June–September', h3: 'Lessons in five schools', p: 'Three primary schools, one junior high and one high school: 140 students. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.' },
           { k: '2025 · 26 June', h3: 'Luzhou Elementary School', p: 'A workshop for grades 4 to 6: a story, a recycling game and upcycling old cloth. The team measured answers before and after: identifying man-made fibres went from about 40% correct to 100%; identifying polyester products only from about 33% to about 48%.' },

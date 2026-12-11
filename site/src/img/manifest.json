@@ -3745,5 +3745,20 @@
   "desc": "穿實驗衣、戴手套的學生背對鏡頭，雙手捧著一盒透明培養盤，送進玻璃門的櫃子（橫幅，巡檢備用 #153）",
   "color": "rgb(8,8,8)",
   "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUAA0APwFssE+rJiSiMAgBYCAJZwAAWQzemH9/tKF0AADdUEH0jww8iD9NoDGkuaeE7j5K346DdeoP/unST9PMH+Dl5j1+AAA="
+ },
+ "out-nchu-croc": {
+  "w": 3937,
+  "h": 3072,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "2026-08-06 中興大學生命科學院：教授在標本桌旁講解，隊員穿 ReLEAF 隊服背對鏡頭圍著聽（業主 12-11 選定；左邊緣切掉 3.5% 入鏡的手指）",
+  "color": "rgb(184,168,152)",
+  "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUABAAPwFsrU8rJiQiMAgBYCAJZQC7ABqoJrvxjkaY4AD3H4fh+wzsBAJ3SsrSkqHYGoP8sKle6OKlBeswbpIcCQAAAA=="
  }
 }

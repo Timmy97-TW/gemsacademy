@@ -2,11 +2,11 @@
 // 語氣：老師寫給家長的信。只寫學生做了什麼、何時做的；不用驚嘆號，不用「菁英、名師、保證」。
 export default {
   cta: '預約諮詢',
-  // 2026-12-11（G4）：內文的聯絡按鈕用 join/ 已有的「先和我們談一次」；導覽列、首頁（首屏與內文）、頁尾連結照舊用 cta
+  // 2026-12-11（G4）：內文的聯絡按鈕（關於、研究頁、頁尾結尾那一屏）用「先和我們談一次」，連到 enquire/；導覽列、首頁（首屏與內文）、頁尾連結照舊用 cta
   talk: '先和我們談一次',
   meta: {
     title: 'GEMS Academy｜台北內湖的學生科學研究孵化中心',
-    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究：題目自己挑，每一年的紀錄都公開。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
+    description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。G5–G12 的學生來自不同學校，在這裡一起做真實的研究，每一年的紀錄都公開。2021 到 2026 年參加 iGEM，六年都拿到金牌；2024 年獲得 Grand Prize Winner，2023 到 2026 年連續四年進入 Top 10。',
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單', expand: '展開「%s」選單',
@@ -15,19 +15,14 @@ export default {
     contact: '聯絡我們', courses: '升學考試與學科', home: '首頁',
     items: [
       { href: 'about', label: '關於', cols: [
-        { id: 'about', href: 'about', title: 'GEMS', line: '我們相信什麼，怎麼做研究。' },
         { id: 'team', href: 'about/team', title: '研究團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
         { id: 'admissions', href: 'admissions', title: '升學與競賽成果', line: '學生錄取的學校，和各學科的競賽成績。' },
       ] },
       { href: 'research', label: '研究', cols: [
         { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
-        { id: 'research', href: 'research', title: '研究歷程', line: '一個題目從二月做到十一月，怎麼走完。' },
         { id: 'works', href: 'works', title: '研究成果', line: '六年留下來的東西，每一項都打得開。' },
         { id: 'outreach', href: 'outreach', title: '走出實驗室', line: '學生見了誰、教了誰，因此改了什麼。' },
         { id: 'collaborate', href: 'collaborate', title: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。' },
-        { id: 'teachers', href: 'teachers', title: '給學校老師', line: '學生做的教案、卡牌和故事書，可以直接下載。' },
-        { id: 'safety', href: 'safety', title: '實驗安全與研究倫理', line: '競賽訂的規矩，和歷年隊伍公開寫下的做法。' },
-        { id: 'join', href: 'join', title: '加入研究隊伍', line: '寫給學生：隊伍裡的分工，以及怎麼開始。' },
       ] },
       { href: 'programs', label: '課程' },
       { href: 'news', label: '最新消息' },
@@ -74,34 +69,31 @@ export default {
   lab: {
     h2: '內湖，|自己的|生物實驗室',
     photos: [
-      { slug: 'mentor-watch-cabinet', alt: '老師站在學生身後看他操作，兩人都背對鏡頭' },
+      { slug: 'cabinet-pipette-back', alt: '從身後看一位學生用微量吸管加樣' },
       { slug: 'notebook-bluelight', alt: '學生低頭在藍光下標記樣本，前景是一本寫滿的實驗記錄本' },
-      { slug: 'colony-plates', alt: '兩個並排的培養皿，一個長著白色菌落，一個長著藍色菌落' },
+      { slug: 'tubing-hands', alt: '戴手套的雙手在量筒上方接管線' },
     ],
   },
   field: {
     h2: '走出|實驗室',
-    p: '學生到田裡向農民請教，也去大學、企業和公共論壇，再回中小學教課。聽人說話，也是研究的一部分。',
     p2: '做過一輪研究，|孩子才知道|自己喜歡的是|做實驗、|寫程式，|還是到田裡|找農民聊。',
-    // 2026-12-11：每張照片下的那個詞連到當年隊伍的公開 wiki（y、url）。網址都實際打開過，頁面裡找得到這張照片的場合：
-    // 2026 human-practices（農民、中興大學研討會、正瀚生技）、2025 human-practices（大稻埕）、2025 education（蘆洲國小）。
-    wiki: '{where}：{y} 年隊伍的公開 wiki（另開視窗）',
+    // 2026-12-11（業主）：照片下的詞只留文字，不連到 wiki。
     rows: [
       [
-        { photo: 'field-farmer-kneel', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '田間', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
-        { photo: 'out-nchu-poster', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '學術界', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明' },
-        { photo: 'out-chbio-showroom', y: 2026, url: 'https://2026.igem.wiki/gems-taiwan/human-practices', where: '產業界', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
+        { photo: 'field-farmer-kneel', where: '田間', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
+        { photo: 'out-nchu-poster', where: '學術界', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明' },
+        { photo: 'out-chbio-showroom', where: '產業界', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
       ],
       [
-        { photo: 'out-forum-dadaocheng-wide', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/human-practices', where: '實務界', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
-        { photo: 'out-school-luzhou', y: 2025, url: 'https://2025.igem.wiki/gems-taiwan/education', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
+        { photo: 'out-forum-dadaocheng-wide', where: '實務界', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
+        { photo: 'out-school-luzhou', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
       ],
     ],
   },
 
   proof: {
     h2: 'iGEM 六年，|六面金牌',
-    p: 'iGEM 是源自 MIT 的國際合成生物學競賽，|各國隊伍每年在 Grand Jamboree 發表成果。|GEMS 的學生從 2021 年起每年組隊參賽，|題目自己挑。',
+    p: 'iGEM 是源自 MIT 的國際合成生物學競賽，|各國隊伍每年在 Grand Jamboree 發表成果。|GEMS 的學生從 2021 年起每年組隊參賽。',
     shot: { slug: 'igem24-grand-prize', cap: '2024・Grand Jamboree・巴黎', title: 'Grand Prize Winner', alt: '2024 年 Grand Jamboree 舞台上，大螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合影' },
     medal: '金牌',
     years: [
@@ -129,22 +121,20 @@ export default {
       { mark: '面', h3: '一整年的成果', p: '一年的實驗、報告與競賽匯集起來，成為專屬於孩子的真實 portfolio。' },
     ],
   },
-  // 首頁通往「研究」的一列三個入口（2026-12-10，使用者選定 B）
+  // 首頁通往「研究」的一列三個入口（2026-12-10，使用者選定 B）。2026-12-11 每個入口加一張照片；備選見 ops/home/研究入口-照片候選.jpg
   paths: {
     h2: '學生做出來的|研究',
     items: [
-      { to: 'igem', name: 'iGEM 六年', line: '每年一個自己挑的題目，六年六面金牌。' },
-      { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。' },
-      { to: 'outreach', name: '走出實驗室', line: '到田裡、大學、企業和中小學，把研究講給別人聽。' },
+      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'igem24-grand-prize', alt: '2024 年 Grand Jamboree 舞台上，大螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合影' },
+      { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'wk-spectro25', alt: '2025 年隊伍自製的光譜儀，放在實驗桌上' },
+      { to: 'outreach', name: '走出實驗室', line: '到田裡、大學、企業和中小學，把研究講給別人聽。', photo: 'wk-datamap26', alt: '2026 年展覽現場，參觀的人圍在攤位前看一張立體地圖' },
     ],
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
-  // 首屏正下方的一行成績（2026-12-11）。事實同 igem 頁：六年金牌、2024 高中組 Grand Prize、2023–2026 連續四年 Top 10。
-  record: { label: 'iGEM 成績：六面金牌，2024 年高中組 Grand Prize Winner，2023 到 2026 年連續四年 Top 10。看 iGEM 六年', items: ['六面金牌', '2024 高中組 Grand Prize Winner', '2023–2026 連續四年 Top 10'] },
   admit: {
     h2: '學生|錄取的大學',
-    p: '歷年錄取的大學有 {n} 所列在升學頁，另有其他學校。不列學生姓名。',
+    p: '歷年錄取的大學有 {n} 所列在升學頁，另有其他學校。',
     link: '看全部 {n} 所與競賽獎項',
     wall: 'GEMS 學生歷年錄取的大學校徽，這裡是其中 {k} 所，全部 {n} 所在升學頁',
   },
@@ -164,7 +154,6 @@ export default {
     steps: ['填一份簡單的表單。', '我們依年級與方向準備，再約時間。', '一起談孩子的狀況，再決定要不要開始。'],
     formTitle: '先從兩個問題開始',
     next: '繼續填寫',
-    note: '約三分鐘，填到一半也會幫您留著。',
     photo: 'hallway-gems-board',
     alt: '走廊的玻璃白板上手寫著 GEMS Academy 與勤思國際',
   },
@@ -172,10 +161,16 @@ export default {
     h2: '每個孩子|都是|一顆寶石，\n一層一層|琢磨',
     p: '還不確定也可以。|先聊聊孩子現在喜歡什麼。',
   },
-  redirect: { title: '這一頁搬家了｜GEMS Academy', line: '這一頁的內容已經併進「課程」那一頁。', link: '前往課程' },
+  redirect: { title: '這一頁搬家了｜GEMS Academy', line: '這一頁的內容已經併進「課程」那一頁。', link: '前往課程',
+    teachers: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「走出實驗室」。', link: '前往走出實驗室' },
+    join: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到預約諮詢。', link: '前往預約諮詢' },
+    safety: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您回到首頁。', link: '前往首頁' },
+  },
   footer: {
     lede: '學生科學研究|孵化中心・|台北內湖',
     who: '我們是誰', what: '我們做的研究', start: '怎麼開始', contact: '聯絡', privacy: '隱私權政策',
+    // 2026-12-11：選單的下拉不再重複頂層那一頁（關於→GEMS、研究→研究歷程），頁尾這兩項的名稱改放這裡
+    about: 'GEMS', research: '研究歷程',
     share: 'LINE 傳給家人', motto: 'Passion · Vision · Mission',
   },
 
@@ -184,13 +179,13 @@ export default {
   igem: {
     meta: {
       title: 'iGEM 高中組 2021–2026：六個題目，每個做滿一年｜GEMS Academy',
-      description: '從 2026 年的作物逆境往回看到 2021 年的維生素 D：GEMS 的學生每年組一支隊伍，挑一個真實問題做一整年，並把全部過程寫成公開的 wiki。六年都拿到金牌，2024 年獲得 Grand Prize Winner。',
+      description: '從 2026 年的作物逆境往回看到 2021 年的維生素 D：GEMS 的學生每年組一支隊伍，把一個真實問題做滿一年，並把全部過程寫成公開的 wiki。六年都拿到金牌，2024 年獲得 Grand Prize Winner。',
     },
     navLabel: 'iGEM',
     hero: {
       kicker: 'GEMS Academy・2021–2026',
       h1: 'iGEM 的六年，|六個題目',
-      lead: '每一年，學生組一支隊伍，|挑一個自己在意的問題做一整年：|讀文獻、設計、進實驗室、|走出去問人，最後上台報告。',
+      lead: '每一年，學生組一支隊伍，|把一個問題做滿一年：|讀文獻、設計、進實驗室、|走出去問人，最後上台報告。',
       alt: 'Grand Jamboree 的觀眾席裡，穿隊服的學生站起來高舉雙手，背對鏡頭',
       record: { date: '2026.11', label: 'Grand Jamboree・巴黎・高中組三個獎項' },
     },
@@ -243,7 +238,7 @@ export default {
     },
     years: {
       h2: '在那之前，|還有五年',
-      p: '題目都是學生自己挑的。從 2025 往回到 2021。',
+      p: '從 2025 往回到 2021。',
       link: '看 wiki',
       note: '每一年的照片，都在當年的 wiki 上。',
       items: [
@@ -302,7 +297,7 @@ export default {
     story: {
       kicker: 'GEMS Academy・2021–2026',
       h1: 'iGEM 的六年，|六個題目',
-      lead: '每一年，學生組一支隊伍，挑一個自己在意的問題做一整年。六年都拿到金牌，2024 年拿下高中組 Grand Prize，2023 年起連續四年進入 Top 10。',
+      lead: '每一年，學生組一支隊伍，把一個問題做滿一年。六年都拿到金牌，2024 年拿下高中組 Grand Prize，2023 年起連續四年進入 Top 10。',
       sum: {
         team: 'GEMS-Taiwan・高中組',
         gp: '2024・高中組總冠軍', gold: ['面金牌', '2021–2026，每一年'], top: '2023–2026，連續四年', noms: ['項提名', '2022–2026'],
@@ -319,7 +314,7 @@ export default {
       ],
       heroPhoto: { slug: 'igem26-group-prizes', alt: '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影' },
       h2: '2026 回到 2021，|一年一個題目',
-      p: '題目都是學生自己挑的。每一年寫四件事：想解決什麼問題、設計給誰用、學生做了什麼、拿到什麼成績。',
+      p: '每一年寫四件事：想解決什麼問題、設計給誰用、學生做了什麼、拿到什麼成績。',
       jump: '六年的題目',
       jumpH: '六個題目',
       // 這三句只寫站上已經有的事：題目出處在各年的「問題」，防逸散只列 2022、2023、2026
@@ -329,7 +324,7 @@ export default {
         h2: '六年裡|一再出現的三件事',
         items: [
           { p: '六年的題目都是從實驗室外面來的：田裡的作物、穿舊的衣服、病媒蚊、珊瑚礁。', to: 'research', text: '一個題目怎麼開始' },
-          { p: '有三年的隊伍為同一件事想了不同的辦法：改造過的菌不要跑到該在的地方以外。2022 年的菌一離開根圈就自毀，2023 年一離群就自毀，2026 年乾脆把菌整個留在封閉的反應器裡。', to: 'safety', text: '歷年的安全做法' },
+          { p: '有三年的隊伍為同一件事想了不同的辦法：改造過的菌不要跑到該在的地方以外。2022 年的菌一離開根圈就自毀，2023 年一離群就自毀，2026 年乾脆把菌整個留在封閉的反應器裡。', to: 'faq', text: '家長問的安全問題' },
           { p: '2022 年起，每一年都把學到的做成教材，帶進中小學的教室。', to: 'outreach', text: '走出實驗室的紀錄' },
         ],
       },
@@ -383,7 +378,7 @@ export default {
       h2: '一年的研究，|怎麼走',
       p: '每一年的路徑都一樣：先找到問題，再把它做成可以驗證的東西，最後講給別人聽。',
       steps: [
-        { n: '01', h3: '選題與讀文獻', p: '從學生自己在意的事情開始，查到能講清楚問題為止。', photo: 'whiteboard-system', alt: '兩位學生在白板上畫滿系統設計' },
+        { n: '01', h3: '選題與讀文獻', p: '讀文獻，查到能講清楚問題為止。', photo: 'whiteboard-system', alt: '兩位學生在白板上畫滿系統設計' },
         { n: '02', h3: '設計與實驗', p: '在自己的實驗室裡做，做不出來就改設計，再做一次。', photo: 'plantlets-hand', alt: '手上拿著培養皿裡的幼苗' },
         { n: '03', h3: '走出去問人', p: '拜訪農民、研究者與政府機構，把聽到的話帶回設計裡。', photo: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看' },
         { n: '04', h3: '上台報告', p: '把一整年寫成 wiki，再到 Grand Jamboree 向各國隊伍報告。', photo: 'jam-stage-talk', alt: '團隊站在 Grand Jamboree 的舞台上報告，身後的螢幕是他們的生物反應器' },

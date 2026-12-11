@@ -1,4 +1,7 @@
 // 合作紀錄（/collaborate/）。2026-12-11 大改：業主要這一頁從「求合作」變成「合作與請教過的單位」。
+// 2026-12-11 第三輪（業主親自要求）：首屏改成「走出教室，走進真實的世界」，「三件具體的事」的照片併進首屏右邊；
+//   拿掉段落導覽、「這六年」三個數字；「走過的單位」改成標誌集合（資料 collab-atlas.mjs）；新增交流次數、對象分類與世界地圖。
+//   下面第二輪的說明留作紀錄，其中 record、cases、wall.groups、also 已經不在這個檔裡。
 // 拿掉的：四條長條的能力表（level）、想請您做什麼（ask）、您的意見會怎麼被對待（how）。
 //   能力表的中英原文備份在 ops/research/collab/能力表-備份.md，內容出自業主的 2026 GEMS Lab Technique 簡報，別處查不到。
 // 2026-12-11 第二輪（manager 依 ops/scout/合作頁參考.md 的六點）：
@@ -34,155 +37,46 @@ export default {
       title: '合作紀錄｜GEMS Academy',
       description: '2021 到 2026 年，GEMS 的學生隊伍請教過、到訪過、一起做過事的單位：大學與研究機構、企業與產業現場、政府單位，以及各國的 iGEM 隊伍。每一個都附年份，出處是各年隊伍自己公開的 wiki。',
     },
-    kicker: '合作與請教・2021–2026',
-    h1: '這六年，|學生走進了|這些地方',
-    lead: '每一年的隊伍都帶著自己的題目出門：到大學的研究室，到工廠與田裡，到寫規則的機關。這裡列的，是隊伍請教過、或接待過隊伍的單位；哪一年、當天談了什麼，都寫在「走出實驗室」那一頁。',
-    jump: '本頁段落',
-    jumps: [['#cases', '三件具體的事'], ['#wall', '走過的單位'], ['#year', '一年的樣子'], ['#reach', '聯絡']],
-    hero: {
-      slug: 'vertical-farm',
-      alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影',
-      cap: '2026 年，到一座植物工廠參訪。',
-    },
-    record: {
-      h2: '這六年',
-      facts: [
-        { k: '六年', v: '2021 到 2026，每一年一支隊伍、一個題目。' },
-        { count: 'orgs', unit: '個單位', v: '接受過隊伍的請教，或接待過隊伍到場。' },
-        { count: 'unis', unit: '個是大學或研究機構', v: '其餘是企業與產業現場，以及政府單位。' },
-      ],
-      link: ['igem', '看 iGEM 的六年'],
-    },
-    cases: {
-      h2: '三件|具體的事',
-      p: '下面每一個名字，背後都是這樣的一件事。',
-      entries: [
-        {
-          k: '2026', h3: '一株菌',
-          p: '中興大學的實驗室給了隊伍一株枯草桿菌，那一年的反應器就是用它跑的。',
-          slug: 'out-nchu-museum',
-          alt: '中興大學的教授帶著學生看生命科學院的標本陳列，學生都是背影',
-          cap: '2026 年 8 月，中興大學。',
-        },
-        {
-          k: '2026', h3: '一張海報',
-          p: '同年九月，隊伍受該校教授邀請，在校內的國際研討會上發表海報。',
-          slug: 'out-nchu-poster',
-          alt: '研討會上，一位學生的背影指著海報，向兩位教授說明',
-          cap: '2026 年 9 月，中興大學的國際研討會。',
-        },
-        {
-          k: '2022', h3: '一天的園區',
-          p: '隊伍到台灣香蕉研究所待了一天，先線上請教，再到園區看。',
-          slug: 'igem22-tbri-visit',
-          alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影',
-          cap: '2022 年，台灣香蕉研究所。',
-        },
-      ],
-    },
+    kicker: '合作與交流・2021–2026',
+    h1: '走出教室，|走進真實的世界',
+    lead: '大學的研究室、企業與田間、制定規則的機關，都是這裡的課堂。外部的學術與實務經驗一起投入教學，學生在真實的問題裡找到熱情，也看見更遠的方向。',
+    // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
+    // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
+    shots: [
+      { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪一座室內垂直農場' },
+      { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學給了隊伍一株枯草桿菌，那一年的反應器就用它' },
+      { slug: 'out-nchu-poster', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明', y: '2026', cap: '受邀在中興大學的國際研討會發表海報' },
+      { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '在台灣香蕉研究所待了一天' },
+    ],
     wall: {
       h2: '走過的|單位',
-      p: '分組照的是實際發生的事：請教過的、接待過隊伍的、一起做過事的。',
-      // 整格是連結，但一格一個箭頭會太吵，所以用這一句說點了會到哪裡
-      hint: '每一格都是連結。點名字，到「走出實驗室」看那一類的紀錄。',
-      groups: [
-        {
-          id: 'uni',
-          to: 'academics',
-          h3: '請教過的大學與研究機構',
-          p: '隊伍帶著設計去問，問完把聽到的話寫進公開紀錄。',
-          items: [
-            { slug: 'ntu', name: '國立臺灣大學', yrs: '2021・2022・2023・2026' },
-            { slug: 'nchu', name: '國立中興大學', yrs: '2026' },
-            { slug: 'thu', name: '東海大學', yrs: '2026' },
-            { slug: 'ncku', name: '國立成功大學', yrs: '2022・2026' },
-            { slug: 'nycu', name: '國立陽明交通大學', yrs: '2026' },
-            { slug: 'sinica', name: '中央研究院', yrs: '2023・2026' },
-            { slug: 'worldveg', name: '亞蔬—世界蔬菜中心', yrs: '2026' },
-            { slug: 'tbri', name: '台灣香蕉研究所', yrs: '2022' },
-            { slug: 'ttri', name: '紡織產業綜合研究所', yrs: '2025' },
-            { slug: 'nmmst', name: '國立海洋科技博物館', yrs: '2023' },
-            { slug: 'stanford', name: '史丹佛大學', yrs: '2026' },
-          ],
-        },
-        {
-          id: 'biz',
-          to: 'industry',
-          h3: '企業與產業現場',
-          p: '到工廠、農場與展示區看真實的限制：成本、既有流程、現場實際怎麼做。Story Wear、繭裹子與信義房屋是 2025 年大稻埕永續市集一起辦市集、一起擺攤的單位。',
-          items: [
-            { slug: 'chbio', name: '正瀚生技', note: '農業生技公司', yrs: '2026' },
-            { slug: 'yeshealth', name: '源鮮智慧農場', note: '室內垂直水耕農場', yrs: '2026' },
-            { slug: 'agriweather', name: 'Agriweather', note: '微氣候資料', yrs: '2026' },
-            { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
-            { slug: 'kingwhale', name: 'Kingwhale', note: '從布到成衣的紡織公司', yrs: '2025' },
-            { slug: 'jiutai', name: 'Jiutai', note: '舊衣回收廠', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', note: '大稻埕的設計品牌', yrs: '2025' },
-            { slug: 'twine', name: '繭裹子', note: '永續時尚品牌', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', note: '把舊布料改製成新衣的品牌', yrs: '2025' },
-            { slug: 'sinyi', name: '信義房屋', note: '大稻埕永續市集的合辦單位', yrs: '2025' },
-          ],
-        },
-        {
-          id: 'gov',
-          to: 'academics',
-          h3: '公部門與代表處',
-          p: '問的是法規、推廣與產業標準。法國在台協會那一次，是對方在辦事處接待隊伍。',
-          items: [
-            { slug: 'moa-miaoli', name: '農業部苗栗區農業改良場', yrs: '2026' },
-            { slug: 'reca', name: '環境部資源循環署', yrs: '2025' },
-            { slug: 'oca', name: '海洋保育署', yrs: '2023' },
-            { slug: 'bft', name: '法國在台協會', yrs: '2026' },
-          ],
-        },
-        {
-          id: 'igem',
-          h3: '一起做過事的 iGEM 隊伍',
-          p: '互譯衛教手冊、共辦工作坊、互相看對方的設計。',
-          items: [
-            { slug: 'tas', name: 'TAS_Taipei', yrs: '2021' },
-            { slug: 'asij', name: 'ASIJ_Tokyo', yrs: '2021' },
-            { slug: 'koreahs', name: 'Korea_HS', yrs: '2021・2022' },
-            { slug: 'mingdao', name: 'MingDao', yrs: '2021' },
-            { slug: 'stonybrook', name: 'Stony_Brook', yrs: '2021・2022' },
-            { slug: 'thailandris', name: 'Thailand_RIS', yrs: '2022' },
-            { slug: 'uioslo', name: 'UiOslo_Norway', yrs: '2022' },
-            { slug: 'nycuformosa', name: 'NYCU_Formosa', yrs: '2022' },
-            { slug: 'ccu', name: 'CCU_Taiwan', yrs: '2022' },
-            { slug: 'nchutaichung', name: 'NCHU_Taichung', yrs: '2022' },
-            { slug: 'kcisxiugang', name: 'KCIS_Xiugang_Taipei', yrs: '2022' },
-          ],
-        },
+      p: '2021 到 2026 年，隊伍請教過、拜訪過、一起做過事的單位。',
+      // 標誌與清單由 collab-atlas.mjs 產生（出自業主整理的 GEMS_Stakeholder，見 ops/research/collab/atlas.mjs）；
+      // 下面 extra 是那份資料沒有、但原本這一頁已經查證過的單位（出處見 ops/research/collab/合作單位.md）。
+      groups: { uni: '大學與研究機構', biz: '企業與產業', gov: '公部門、醫院與國際組織', school: '中小學與教育單位', ngo: '協會、基金會與媒體', igem: '一起做過事的 iGEM 隊伍' },
+      extra: [
+        { g: 'uni', name: '東海大學', yrs: ['2026'], cc: 'TW' },
+        { g: 'uni', name: '加州大學柏克萊分校', yrs: ['2021'], cc: 'US', logo: 'crests/berkeley.webp' },
+        { g: 'uni', name: '波士頓大學', yrs: ['2021'], cc: 'US' },
+        { g: 'biz', name: 'Agriweather', yrs: ['2026'] },
+        { g: 'biz', name: 'Owl Lab', yrs: ['2026'] },
+        { g: 'gov', name: '法國在台協會', yrs: ['2026'], cc: 'TW' },
+        { g: 'igem', name: 'TAS_Taipei', yrs: ['2021'], cc: 'TW' },
+        { g: 'igem', name: 'ASIJ_Tokyo', yrs: ['2021'], cc: 'JP' },
       ],
-      // note：家長看名字看不出是什麼的那幾個，加一句說明。每一句只寫得出 wiki 原文的，形容詞不自己加。
-//   正瀚生技＝農業生技公司（2026 HP：“specializes in agricultural biotechnological products”）
-//   源鮮智慧農場＝室內垂直水耕農場（2026 HP：“grows leafy vegetables, herbs, and microgreens indoors
-//     using stacked vertical hydroponic systems”。2026-12-11 把「層架」改成「垂直」，兩個都在原文裡，
-//     取和原文逐字對得上的那一個）
-//   Agriweather＝微氣候資料（2026 milestones：“Lu An-Bang of Agriweather on microclimate data”。
-//     原本寫「田間微氣候資料」，「田間」原文沒有，拿掉）
-//   Kingwhale＝從布到成衣的紡織公司（2025 HP：“a Taiwan textile and garment company that manages the
-//     entire process from making fabrics to dyeing and producing finished clothing”）
-//   Jiutai＝舊衣回收廠（2025 HP 的 Jiutai 段：“Jiutai, a textile recycling company in Taiwan that
-//     recycles over hundred tons of used clothing every month”，同段還有 “old clothes”、
-//     “waste clothes factories”。2026-12-11 一度改成「布料回收廠」，是因為先只讀到摘要段的
-//     “Jiu Tai recycler… using fabrics”；找到本段原句後改回，與 /outreach/ 一致）
-//   inBlooom＝大稻埕的設計品牌（2025 HP：“Founded in 2008 by three women in Taipei's historic Dadaocheng
-//     district, inBlooom is a Taiwanese brand known for its modern designs rooted in local culture”。
-//     原本寫「布品品牌」，原文沒有布，改成設計）
-//   繭裹子＝永續時尚品牌（2025 HP：“sustainable fashion showcased by brands like Story Wear and Twine”）
-//   Story Wear＝把舊布料改製成新衣的品牌（2025 HP：“a Taiwan-based circular fashion brand that upcycles
-//     discarded textiles into new clothing”）
-//   信義房屋＝大稻埕永續市集的合辦單位（2025 education：“In collaboration with Story Wear, Twine, and
-//     Xinyi Realty…”）
-//   Owl Lab 在 wiki 上只有名字與日期，找不到說明就不加（規則三）。
-// 只在線上請教過一次的國外大學：牆上每一個名字後面都要撐得起一段紀錄，這幾所收成一行字。
-      also: {
-        h: '也線上請教過一次：',
-        names: ['加州大學柏克萊分校（2021）', '波士頓大學（2021）', '昆士蘭大學（2022）', '詹姆士庫克大學（2023）', '薩塞克斯大學（2024）'],
-      },
-      note: '這些單位接受過隊伍的請教，或接待過隊伍到場，沒有為 GEMS 背書。哪一年、談了什麼、因此改了什麼，寫在「走出實驗室」那一頁。',
+      count: (n, c) => `${n} 個單位，分布在 ${c} 個國家與地區`,
+      note: '標誌只用來標示單位。每一次談了什麼、因此改了什麼，寫在「走出實驗室」那一頁。',
       link: ['outreach', '看逐年的紀錄'],
+    },
+    exchange: {
+      h2: '交流的|次數與地方',
+      p: n => `2022 到 2026 年，各年隊伍在 wiki 上逐筆記下的 ${n} 次交流。`,
+      years: '每年交流數',
+      cats: '我們和誰交流',
+      map: '交流對象在哪裡',
+      labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
+      unit: '次', who: '個',
+      note: n26 => `同一個人或單位跨年只算一個交流對象，個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；2021 年的交流沒有逐筆整理，不在兩張長條圖裡。`,
     },
     year: {
       h2: '一年的|樣子',
@@ -216,131 +110,42 @@ export default {
       title: 'Collaborations | GEMS Academy',
       description: 'From 2021 to 2026, the organisations GEMS student teams have consulted, visited and worked with: universities and research institutes, companies and industrial sites, government bodies, and iGEM teams around the world. Each entry carries a year, and the source is each year’s own public wiki.',
     },
-    kicker: 'Consultations and collaborations, 2021–2026',
-    h1: 'Six years, and the doors that opened',
-    lead: 'Each year’s team takes its own problem out of the building: to university labs, to factories and fields, to the agencies that write the rules. Listed here are the organisations the teams consulted, or that hosted a visit; the year and what was said that day are on the “Outside the lab” page.',
-    jump: 'On this page',
-    jumps: [['#cases', 'Three concrete things'], ['#wall', 'Where the teams went'], ['#year', 'One year of it'], ['#reach', 'Contact']],
-    hero: {
-      slug: 'vertical-farm',
-      alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind',
-      cap: 'A visit to a vertical farm, 2026.',
-    },
-    record: {
-      h2: 'Six years',
-      facts: [
-        { k: 'Six years', v: 'One team and one problem in every year from 2021 to 2026.' },
-        { count: 'orgs', unit: 'organisations', v: 'gave the teams their time, or hosted a visit.' },
-        { count: 'unis', unit: 'of them', v: 'are universities or research institutes. The rest are companies, industrial sites and government bodies.' },
-      ],
-      link: ['igem', 'Six years of iGEM'],
-    },
-    cases: {
-      h2: 'Three concrete things',
-      p: 'Behind every name below is something of this kind.',
-      entries: [
-        {
-          k: '2026', h3: 'A strain',
-          p: 'A lab at National Chung Hsing University gave the team a Bacillus subtilis strain, and that year’s reactor ran on it.',
-          slug: 'out-nchu-museum',
-          alt: 'A professor at National Chung Hsing University showing students the life-science specimen cases, the students seen from behind',
-          cap: 'National Chung Hsing University, August 2026.',
-        },
-        {
-          k: '2026', h3: 'A poster',
-          p: 'That September the team presented a poster at an international symposium there, at a professor’s invitation.',
-          slug: 'out-nchu-poster',
-          alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors',
-          cap: 'An international symposium at National Chung Hsing University, September 2026.',
-        },
-        {
-          k: '2022', h3: 'A day on site',
-          p: 'The team spent a day at the Taiwan Banana Research Institute: first an online consultation, then a visit.',
-          slug: 'igem22-tbri-visit',
-          alt: 'On a visit to the banana research institute, the team photographed together on the lawn',
-          cap: 'Taiwan Banana Research Institute, 2022.',
-        },
-      ],
-    },
+    kicker: 'Collaboration and exchange, 2021–2026',
+    h1: 'Out of the classroom, into the real world',
+    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here. Academic and practical experience from outside goes into the teaching, and in real problems the students find what they care about and how far it can go.',
+    shots: [
+      { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'A visit to an indoor vertical farm' },
+      { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University gave the team the Bacillus subtilis strain its reactor ran on' },
+      { slug: 'out-nchu-poster', alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors', y: '2026', cap: 'A poster at an international symposium at NCHU, by invitation' },
+      { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'A day at the Taiwan Banana Research Institute' },
+    ],
     wall: {
       h2: 'Where the teams went',
-      p: 'The groups describe what actually happened: who was consulted, who hosted a visit, who worked alongside the team.',
-      hint: 'Every name is a link. It opens that part of the record on Outside the lab.',
-      groups: [
-        {
-          id: 'uni',
-          to: 'academics',
-          h3: 'Universities and research institutes consulted',
-          p: 'The students brought their design and their questions; what they heard went into the public record.',
-          items: [
-            { slug: 'ntu', name: 'National Taiwan University', yrs: '2021 · 2022 · 2023 · 2026' },
-            { slug: 'nchu', name: 'National Chung Hsing University', yrs: '2026' },
-            { slug: 'thu', name: 'Tunghai University', yrs: '2026' },
-            { slug: 'ncku', name: 'National Cheng Kung University', yrs: '2022 · 2026' },
-            { slug: 'nycu', name: 'National Yang Ming Chiao Tung University', yrs: '2026' },
-            { slug: 'sinica', name: 'Academia Sinica', yrs: '2023 · 2026' },
-            { slug: 'worldveg', name: 'World Vegetable Center', yrs: '2026' },
-            { slug: 'tbri', name: 'Taiwan Banana Research Institute', yrs: '2022' },
-            { slug: 'ttri', name: 'Taiwan Textile Research Institute', yrs: '2025' },
-            { slug: 'nmmst', name: 'National Museum of Marine Science and Technology', yrs: '2023' },
-            { slug: 'stanford', name: 'Stanford University', yrs: '2026' },
-          ],
-        },
-        {
-          id: 'biz',
-          to: 'industry',
-          h3: 'Companies and industrial sites',
-          p: 'Factories, farms and showrooms, for the limits that matter: cost, existing process, how it is really done. Story Wear, Twine and Xinyi Realty ran and shared a stall with the team at the 2025 Dadaocheng sustainability market.',
-          items: [
-            { slug: 'chbio', name: 'CH Biotech', note: 'agricultural biotechnology', yrs: '2026' },
-            { slug: 'yeshealth', name: 'YesHealth iFarm', note: 'indoor vertical hydroponic farm', yrs: '2026' },
-            { slug: 'agriweather', name: 'Agriweather', note: 'microclimate data', yrs: '2026' },
-            { slug: 'owllab', name: 'Owl Lab', yrs: '2026' },
-            { slug: 'kingwhale', name: 'Kingwhale', note: 'fabric to finished garments', yrs: '2025' },
-            { slug: 'jiutai', name: 'Jiutai', note: 'a used-clothing recycler', yrs: '2025' },
-            { slug: 'inblooom', name: 'inBlooom', note: 'a Dadaocheng design brand', yrs: '2025' },
-            { slug: 'twine', name: 'Twine', note: 'sustainable fashion brand', yrs: '2025' },
-            { slug: 'storywear', name: 'Story Wear', note: 'upcycles discarded textiles', yrs: '2025' },
-            { slug: 'sinyi', name: 'Xinyi Realty', note: 'co-host of the Dadaocheng market', yrs: '2025' },
-          ],
-        },
-        {
-          id: 'gov',
-          to: 'academics',
-          h3: 'Public bodies and offices',
-          p: 'Questions about regulation, extension work and industry standards. The Bureau Français de Taipei received the team at its office.',
-          items: [
-            { slug: 'moa-miaoli', name: 'Miaoli District Agricultural Research and Extension Station', yrs: '2026' },
-            { slug: 'reca', name: 'Resource Circulation Administration, Ministry of Environment', yrs: '2025' },
-            { slug: 'oca', name: 'Ocean Conservation Administration', yrs: '2023' },
-            { slug: 'bft', name: 'Bureau Français de Taipei', yrs: '2026' },
-          ],
-        },
-        {
-          id: 'igem',
-          h3: 'iGEM teams we worked with',
-          p: 'Translating each other’s leaflets, co-hosting workshops, reading each other’s designs.',
-          items: [
-            { slug: 'tas', name: 'TAS_Taipei', yrs: '2021' },
-            { slug: 'asij', name: 'ASIJ_Tokyo', yrs: '2021' },
-            { slug: 'koreahs', name: 'Korea_HS', yrs: '2021 · 2022' },
-            { slug: 'mingdao', name: 'MingDao', yrs: '2021' },
-            { slug: 'stonybrook', name: 'Stony_Brook', yrs: '2021 · 2022' },
-            { slug: 'thailandris', name: 'Thailand_RIS', yrs: '2022' },
-            { slug: 'uioslo', name: 'UiOslo_Norway', yrs: '2022' },
-            { slug: 'nycuformosa', name: 'NYCU_Formosa', yrs: '2022' },
-            { slug: 'ccu', name: 'CCU_Taiwan', yrs: '2022' },
-            { slug: 'nchutaichung', name: 'NCHU_Taichung', yrs: '2022' },
-            { slug: 'kcisxiugang', name: 'KCIS_Xiugang_Taipei', yrs: '2022' },
-          ],
-        },
+      p: 'The organisations the teams consulted, visited or worked with, 2021 to 2026.',
+      groups: { uni: 'Universities and research institutes', biz: 'Companies and industry', gov: 'Government, hospitals and international bodies', school: 'Schools', ngo: 'Associations, foundations and media', igem: 'iGEM teams we worked with' },
+      extra: [
+        { g: 'uni', name: 'Tunghai University', yrs: ['2026'], cc: 'TW' },
+        { g: 'uni', name: 'University of California, Berkeley', yrs: ['2021'], cc: 'US', logo: 'crests/berkeley.webp' },
+        { g: 'uni', name: 'Boston University', yrs: ['2021'], cc: 'US' },
+        { g: 'biz', name: 'Agriweather', yrs: ['2026'] },
+        { g: 'biz', name: 'Owl Lab', yrs: ['2026'] },
+        { g: 'gov', name: 'Bureau Français de Taipei', yrs: ['2026'], cc: 'TW' },
+        { g: 'igem', name: 'TAS_Taipei', yrs: ['2021'], cc: 'TW' },
+        { g: 'igem', name: 'ASIJ_Tokyo', yrs: ['2021'], cc: 'JP' },
       ],
-      also: {
-        h: 'Also consulted online, once each:',
-        names: ['University of California, Berkeley (2021)', 'Boston University (2021)', 'University of Queensland (2022)', 'James Cook University (2023)', 'University of Sussex (2024)'],
-      },
-      note: 'These organisations gave the teams their time, or hosted a visit; none of them endorses GEMS. The year, what was said, and what changed because of it are on the “Outside the lab” page.',
+      count: (n, c) => `${n} organisations in ${c} countries and regions`,
+      note: 'Logos identify the organisations only. What was said each time, and what changed because of it, is on the “Outside the lab” page.',
       link: ['outreach', 'The record, year by year'],
+    },
+    exchange: {
+      h2: 'How often, and where',
+      p: n => `The ${n} exchanges the teams recorded one by one on their wikis, 2022 to 2026.`,
+      years: 'Exchanges per year',
+      cats: 'Who we talked with',
+      map: 'Where they are',
+      labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
+      unit: '', who: '',
+      note: n26 => `A person or organisation met in several years counts once, and no individual is named. The bars count only exchanges that could be recorded one by one, so 2026 shows ${n26}, not the 31 people and organisations that year’s wiki prints. The map also includes the organisations met in 2021; that year’s exchanges were not recorded one by one, so it is not in the two bar charts.`,
     },
     year: {
       h2: 'One year of it',

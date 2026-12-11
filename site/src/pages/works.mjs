@@ -6,9 +6,11 @@
 // 類別連到那一節，年份（有 JavaScript 時）變成按鈕，只看那一年。
 // 八類不共用模板，各自的排法寫在 PLAN：wiki 六張並排、硬體與教材是照片拼貼、模型是四張圖板、
 // 元件是六個大數字、量測與問卷是「照片在左、清單在右」、影片是橫向一排。
-// 不論哪一種排法，每一件都是同一個小單位：年份、名稱、一句話，整個是一個連出去的連結。
-// 每一件只出現一次，所以頁面上的外連數等於項目數。沒有圖的、沒被挑進圖卡的都在清單裡，長清單收在 <details>。
-// 沒有 JavaScript 也全部讀得到、點得到；數字與點陣都由資料算出來。
+// 不論哪一種排法，每一件都是同一個小單位：年份、名稱、一句話。
+// 2026-12-11 業主要求全站少連 wiki：往 *.igem.wiki／*.igem.org 的項目只顯示、不連出去（網址仍留在資料裡，
+// 要恢復就把 live() 改回來）；不在 iGEM 網域上的成品（田間控制台）照舊是連結。
+// 每一件只出現一次。沒有圖的、沒被挑進圖卡的都在清單裡，長清單收在 <details>。
+// 沒有 JavaScript 也全部讀得到；數字與點陣都由資料算出來。
 //
 // 文案與來源：src/content/pages/works.mjs（圖的對應表 IM 也在那裡，和 items 同順序）。
 // 樣式用 .wk- 前綴，在 pages.css 的「研究成果 /works/」那一段。
@@ -46,12 +48,17 @@ const ext = '<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d=
 
 const tagOf = (t, i) => i.tag ? `<span class="wk-tag wk-tag--${i.tag}">${esc(i.tagText || t.tags[i.tag])}</span>` : '';
 // 每一件成品的固定錨點（/works/#hardware-2026-1）與「有沒有得獎或提名」的標記。
-// 錨點是類別＋年份＋那一年的第幾件，資料順序不動就不會變；igem/、news/、teachers/ 可以連到單一件。
+// 錨點是類別＋年份＋那一年的第幾件，資料順序不動就不會變；igem/、news/ 可以連到單一件。
 const anchorOf = (g, i) => `${g.id}-${i.y}-${g.items.filter(x => x.y === i.y).indexOf(i) + 1}`;
 const markOf = (g, i) => ` id="${anchorOf(g, i)}" data-y="${i.y}"${i.tag === 'win' || i.tag === 'nom' ? ' data-aw="1"' : ''}`;
-const kindOf = (t, i) => i.kind ? `<span class="wk-kind">${esc(t.ui[i.kind])}</span>` : '';
-const linkOpen = (i, cls) => `<a class="${cls}" href="${esc(i.url)}" target="_blank" rel="noopener">`;
-const newTab = t => `<span class="wk-sr">${esc(t.ui.newTab)}</span>`;
+// 只有不在 iGEM 網域上的成品才是連結；其餘整格是不能點的 <div>，沒有箭頭、沒有另開分頁的提示。
+const live = i => !!i.url && !/(^|\.)igem\.(wiki|org)\//.test(i.url.replace(/^https?:\/\//, ''));
+// 種類標記：「影片」說的是這件東西是什麼，照留；「PDF」「網站」說的是連過去會打開什麼，不能點的就不寫。
+const kindOf = (t, i) => i.kind && t.ui[i.kind] && (live(i) || i.kind === 'video') ? `<span class="wk-kind">${esc(t.ui[i.kind])}</span>` : '';
+const linkOpen = (i, cls) => live(i) ? `<a class="${cls}" href="${esc(i.url)}" target="_blank" rel="noopener">` : `<div class="${cls}">`;
+const linkClose = i => live(i) ? '</a>' : '</div>';
+const extOf = i => live(i) ? ext : '';
+const newTab = (t, i) => live(i) ? `<span class="wk-sr">${esc(t.ui.newTab)}</span>` : '';
 
 // 圖卡：圖、年份、名稱、一句話。圖名尾端的星號表示畫面或圖表，完整放在底色上不裁切。
 function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}) {
@@ -64,9 +71,9 @@ function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}
             <span class="wk-tile__pic">${img(ctx, s, { alt: '', sizes, lqip: !shot, eager, pos })}</span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
-              <h3 class="wk-tile__h">${ph(i.h3)}${ext}</h3>
+              <h3 class="wk-tile__h">${ph(i.h3)}${extOf(i)}</h3>
               ${i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
-            </span>${newTab(t)}</a></li>`;
+            </span>${newTab(t, i)}${linkClose(i)}</li>`;
 }
 
 // 清單裡的一行：同一個單位，沒有圖。
@@ -75,7 +82,7 @@ function row(ctx, g, i) {
   return `<li class="wk-row"${markOf(g, i)}>${linkOpen(i, 'wk-row__a')}
             <span class="wk-y">${esc(i.y)}</span>
             <span class="wk-row__b"><h3 class="wk-row__h">${ph(i.h3)}</h3>${tagOf(t, i)}${i.p ? `<span class="wk-row__p">${esc(i.p)}</span>` : ''}</span>
-            <span class="wk-row__go">${kindOf(t, i)}${ext}</span>${newTab(t)}</a></li>`;
+            <span class="wk-row__go">${kindOf(t, i)}${extOf(i)}</span>${newTab(t, i)}${linkClose(i)}</li>`;
 }
 
 function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
@@ -116,8 +123,8 @@ const BODY = {
             <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}</span>
             <h3 class="wk-sr">${esc(plain(i.h3))}</h3>
             ${i.p ? `<span class="wk-num__p">${esc(i.p)}</span>` : ''}
-            <span class="wk-num__go">${esc(t.ui[i.kind] || '')}${ext}</span>
-            ${newTab(t)}</a></li>`).join('\n        ')}
+            ${kindOf(t, i) || live(i) ? `<span class="wk-num__go">${live(i) ? esc(t.ui[i.kind] || '') : ''}${extOf(i)}</span>` : ''}
+            ${newTab(t, i)}${linkClose(i)}</li>`).join('\n        ')}
       </ul>`;
   },
 
@@ -136,7 +143,7 @@ const BODY = {
   strip: (ctx, g) => {
     const has = g.items.map((_, k) => k).filter(k => g.im[k]);
     return `<ul class="wk-strip" tabindex="0" aria-label="${esc(g.short)}">
-        ${has.map(k => tile(ctx, g, k, { sizes: SIZES.strip, cls: g.items[k].kind === 'video' ? 'wk-tile--play' : '' })).join('\n        ')}
+        ${has.map(k => tile(ctx, g, k, { sizes: SIZES.strip, cls: g.items[k].kind === 'video' && live(g.items[k]) ? 'wk-tile--play' : '' })).join('\n        ')}
       </ul>
       ${rows(ctx, g, has)}`;
   },
