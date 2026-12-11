@@ -34,7 +34,7 @@ function years(entries) {
 }
 
 // 2026-12-10：一段就是一個對象（農民與田野、學者與研究機構、產業、學校與大眾），側欄寫的是這一段跨了哪幾年，
-// 每一條自己標年份。各年 wiki 的連結集中在頁尾的「這一頁怎麼寫的」。
+// 每一條自己標年份。頁尾「這一頁怎麼寫的」列出各年 wiki 的年份（2026-12-11 業主：只留文字，不連過去）。
 function group(ctx, more, sep, g, n) {
   // keep：要展開的那幾條；其餘只列名稱，按年份收成一小塊（2026-12-11）
   const shown = g.keep ? g.entries.filter((_, i) => g.keep.includes(i)) : g.entries;
@@ -102,7 +102,7 @@ export function render(ctx) {
         <div class="section-head span-5"><h2 id="note-h">${ph(t.note.h2)}</h2></div>
         <div class="span-6 start-7 out-note__text">
           ${t.note.p.map(p => `<p>${esc(p)}</p>`).join('')}
-          <p class="out-wikis"><span>${esc(t.note.wikisLabel)}</span>${t.note.wikis.map(w => `<a href="${esc(w.url)}" rel="noopener">${esc(w.year)}</a>`).join('')}</p>
+          <p class="out-wikis"><span>${esc(t.note.wikisLabel)}</span>${t.note.wikis.map(w => `<span class="out-wikis__y">${esc(w.year)}</span>`).join('')}</p>
           <p><a class="link" href="${ctx.href('igem')}">${esc(t.note.link)}${arrow}</a></p>
         </div>
       </div>

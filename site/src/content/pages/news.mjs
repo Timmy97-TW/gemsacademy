@@ -30,7 +30,6 @@ export default {
         date: '2026', tag: '走出實驗室',
         title: '到五所學校上課：|三所國小、一所國中、一所高中',
         p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。',
-        href: 'teachers', link: '看這些課用的教材',
       },
       {
         date: '2026', tag: '論壇',
@@ -87,11 +86,7 @@ export default {
         p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up。',
       },
     ],
-    archive: {
-      h2: '更早的紀錄',
-      p: '2021 到 2025，每一年一支隊伍、一個題目，每一年都拿到金牌。每一年的研究都寫在隊伍自己的公開網站（wiki）上。',
-      link: '看 wiki', all: '看 iGEM 的六年',
-    },
+    archive: { all: '看 iGEM 的六年' },
     close: {
       h2: '下一則消息，|也許有|您的孩子',
       p: '先聊聊他|現在喜歡什麼。',
@@ -125,7 +120,6 @@ export default {
         date: '2026', tag: 'Outside the lab',
         title: 'Lessons in five schools: three primary, one junior high, one high school',
         p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.',
-        href: 'teachers', link: 'The materials used in these lessons',
       },
       {
         date: '2026', tag: 'Forum',
@@ -182,11 +176,7 @@ export default {
         p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022.',
       },
     ],
-    archive: {
-      h2: 'Earlier years',
-      p: 'From 2021 to 2025: one team and one project each year, and a gold medal each year.',
-      link: 'Read the wiki', all: 'See six years of iGEM',
-    },
+    archive: { all: 'See six years of iGEM' },
     close: {
       h2: 'The next entry may be your child’s',
       p: 'Start by telling us what they like now.',

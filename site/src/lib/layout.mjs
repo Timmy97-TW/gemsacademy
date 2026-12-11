@@ -51,6 +51,9 @@ export function nav(ctx) {
   // an item leads to a section of the home page, or (with href) to a page of its own
   const to = n => n.href ? ctx.href(n.href) : `${home}#${n.id}`;
   const here = n => (ctx.page.nav || ctx.page.id) === n.href || ctx.page.id === n.href;
+  // 2026-12-11：頂層那個字是一頁的連結（關於→/about/、研究→/research/），下拉不再重複列那一頁。
+  // 正好在那一頁是 aria-current="page"；在它底下的子頁（team、igem……）是 "true"，不把父頁讀成「目前頁面」。
+  const cur = n => !n.href ? '' : ` aria-current="${ctx.page.path === n.href ? 'page' : here(n) ? 'true' : 'false'}"`;
   const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // a menu of columns (2026-12-10): each column is one group of what is taught, its name a link (to a page, or to
   // the group's place on /programs/) and one line under it; an optional list of items follows (培訓課程 has none)
@@ -61,14 +64,14 @@ export function nav(ctx) {
             </div>`;
   const item = n => (n.menu || n.cols)
     ? `<div class="nav__item">
-        <a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${here(n) ? 'page' : 'false'}"` : ''}>${esc(n.label)} ${chev}</a>
+        <a class="nav__link" href="${to(n)}"${cur(n)}>${esc(n.label)} ${chev}</a>
         <div class="nav__menu${n.cols ? ' nav__menu--cols' : ''}">
           <div class="wrap grid">
             ${n.cols ? n.cols.map(c => col(c, n.cols.length)).join('\n            ') : n.menu.map(card).join('\n            ')}
           </div>
         </div>
       </div>`
-    : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${n.href ? ` aria-current="${here(n) ? 'page' : 'false'}"` : ''}>${esc(n.label)}</a></div>`;
+    : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${cur(n)}>${esc(n.label)}</a></div>`;
   return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
@@ -114,17 +117,16 @@ const navItem = (ctx, href) => ctx.t.nav.items.find(n => n.href === href);
 const sub = (ctx, href, id) => { const c = navItem(ctx, href)?.cols?.find(x => x.id === id); return c && [c.href, c.title, c.id]; };
 
 const whoLinks = ctx => links(ctx, [
-  sub(ctx, 'about', 'about'), sub(ctx, 'about', 'team'), sub(ctx, 'about', 'admissions'),
+  ['about', ctx.t.footer.about, 'about'], sub(ctx, 'about', 'team'), sub(ctx, 'about', 'admissions'),
   ['news', navItem(ctx, 'news')?.label || ctx.t.news?.navLabel, 'news'],
 ]);
 const whatLinks = ctx => links(ctx, [
-  sub(ctx, 'research', 'igem'), sub(ctx, 'research', 'research'), sub(ctx, 'research', 'works'), sub(ctx, 'research', 'outreach'),
-  sub(ctx, 'research', 'collaborate'), sub(ctx, 'research', 'teachers'), sub(ctx, 'research', 'safety'),
+  sub(ctx, 'research', 'igem'), ['research', ctx.t.footer.research, 'research'], sub(ctx, 'research', 'works'), sub(ctx, 'research', 'outreach'),
+  sub(ctx, 'research', 'collaborate'),
 ]);
 const startLinks = ctx => links(ctx, [
   ['programs', navItem(ctx, 'programs')?.label, 'programs'],
   ['faq', navItem(ctx, 'faq')?.label, 'questions'],
-  ctx.t.join?.navLabel && ['join', ctx.t.join.navLabel, 'join'],
   ['enquire', ctx.t.cta, 'enquire'],
 ]);
 
@@ -156,6 +158,8 @@ function footerLinks(ctx) {
 
 // cta: false 拿掉大按鈕（2026-12-10 首頁，使用者要求；其他頁照舊）
 // blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
+// blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 clamp(300px, 28vw, 420px)，
+// 以下是內容寬的 72%、最多 320px（375 寬約 235px，約 63vw）。2026-12-11 由 60vw／100vw 改成實際寬度。
 export function closing(ctx, { cta = true, blend = null } = {}) {
   const { t } = ctx;
   return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -166,7 +170,7 @@ export function closing(ctx, { cta = true, blend = null } = {}) {
         <p>${ph(t.close.p)}</p>
       </div>
       ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
-      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1024px) 60vw, 100vw' })}</figure>` : ''}
+      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1500px) 420px, (min-width:1072px) 28vw, (min-width:1024px) 300px, (min-width:480px) 320px, 63vw' })}</figure>` : ''}
       ${t.close.photo ? `<figure class="closing__photo">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 620px, (min-width:1024px) 45vw, 100vw' })}</figure>` : ''}
     </div>
     ${footerLinks(ctx)}

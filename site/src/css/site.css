@@ -74,10 +74,11 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
 :focus-visible { outline-color: var(--ink); }
 .ground-inverse :focus-visible { outline-color: var(--p-inv-ink); }
 
-/* the nav marks the section on screen (site.js sets aria-current="location"), drawn as the kit draws the current page */
-.nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+/* the nav marks the section on screen (site.js sets aria-current="location"), drawn as the kit draws the current page;
+   2026-12-11: a top word whose page is a parent of this one (關於 on team/) carries aria-current="true", drawn the same */
+.nav__link:is([aria-current="location"], [aria-current="true"])::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
 
-@media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
+@media (max-width: 1023px) { .nav.is-open .nav__link:is([aria-current="location"], [aria-current="true"])::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
 
 /* a photograph that fills its place (the peek beside the five rows, the doorway's bench) */
 .shot { position: relative; min-height: 0; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
@@ -819,7 +820,8 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 .plate::before { inset: 0; border-radius: 0; }
 @media (min-width: 1024px) {
   .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="page"]::after,
-  .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="location"]::after {
+  .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="location"]::after,
+  .nav.nav.nav .nav__links .nav__item .nav__link.nav__link[aria-current="true"]::after {
     left: 50%; right: auto; bottom: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 0; background: var(--p-action, currentColor); }
 }
 
@@ -1208,6 +1210,19 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 .paths__item:active { opacity: .7; }
 @media (hover: hover) and (pointer: fine) { .paths__item:hover .paths__name > svg { transform: translateX(4px); } }
 @media (max-width: 767px) { main > #paths.section { padding-block: var(--s-8); } .paths__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+/* 首頁 #paths（2026-12-11，業主）：每個入口的名稱上面一張照片，不裁切（三張同高，寬度照各自比例，最寬的一張是一欄寬）。
+   整段要在一個視窗內看完：768px 以上三欄、照片在上；767px 以下直排，照片縮成左邊 128px 寬的小圖。sizes 在 home.mjs 的 paths()。 */
+.paths__shot { margin: 0 0 var(--s-4); width: calc(100% * var(--ar) / var(--armax)); aspect-ratio: var(--ar); border-radius: var(--r-md); overflow: clip; background: var(--surface); }
+.paths__shot img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.paths__line { max-width: none; text-wrap: pretty; }  /* 一欄的寬度就是行寬；pretty 讓最後一行不會只剩一兩個字 */
+@media (hover: hover) and (pointer: fine) { .paths__shot img { transition: opacity var(--dur, 160ms) var(--ease, ease); } .paths__item:hover .paths__shot img { opacity: .92; } }
+@media (max-width: 767px) {
+  .paths__item { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+  .paths__shot { grid-row: 1 / span 2; margin: 0; width: calc(128px * var(--ar) / var(--armax)); }
+  .paths__name { font-size: 20px; line-height: 1.35; }
+  .paths__line { margin-top: var(--s-1); font-size: 15px; line-height: 1.6; }
+  .paths__list { gap: var(--s-5); }
+}
 
 /* ------------------------------------------------------------------ 首頁首屏右側的 GEMS Academy logo（2026-12-10，使用者要求：取代原本的
    說明文字與按鈕；之後再要求縮小並做成動態）。字標是原圖，寶石是照原圖描的一筆線：進場時畫出來，之後一道亮光定時沿線走一圈。
@@ -1268,27 +1283,26 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 main:not(.page) > #lab.section .section-head { display: block; text-align: right; width: 100%; max-width: none; padding: 0; }
 main:not(.page) > #lab.section .section-head > h2 { max-width: none; margin-left: auto; margin-right: 0; }
 
-/* 首頁頁尾（2026-12-10，使用者選定候選 A）：深色底右邊一張照片，左緣與上下淡進底色；文字在照片上面一層。
-   手機：照片排在文字下面，滿寬，上下淡出。 */
+/* 首頁頁尾（2026-12-10，使用者選定候選 A）：深色底右邊一張照片，文字在左。
+   2026-12-11（業主：「家長一窺小孩在做實驗」）：照片改小、邊緣清楚，不再淡進底色；像從暗處看一扇亮著的窗。
+   照片用自己的比例（img height:auto），不裁切；只有一圈很淡的暖光，沒有框線。字、標題、底色不動。
+   桌機：照片靠右、上下置中，寬 28vw（300–420px）。手機與平板：照片排在文字下面，靠左，寬 72%（最多 320px）。
+   兩版示意在 ops/home/寶石段-示意-A.png（這一版）與 -B.png。 */
 .closing__cta--blend { position: relative; isolation: isolate; }
 .closing__cta--blend > .section-head { position: relative; z-index: 1; }
-.closing__blend { margin: 0; overflow: hidden; }
-.closing__blend img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; opacity: .9; background: none !important; }
+.closing__blend { margin: 0; overflow: clip; border-radius: var(--r-md); box-shadow: 0 0 90px 6px rgba(255, 214, 150, .10), 0 28px 60px -24px rgba(0, 0, 0, .55); }
+.closing__blend img { display: block; width: 100%; height: auto; background: none !important; }
 @media (min-width: 1024px) {
   .closing__cta--blend { min-height: clamp(300px, 44vh, 460px); display: flex; align-items: center; }
-  .closing__blend { position: absolute; z-index: 0; top: calc(-1 * var(--s-7)); bottom: calc(-1 * var(--s-7)); right: calc((100% - 100vw) / 2); width: min(62vw, 980px);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 46%), linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent); mask-image: linear-gradient(to right, transparent, #000 46%), linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .closing__blend { position: absolute; z-index: 0; top: 50%; right: 0; width: clamp(300px, 28vw, 420px); transform: translateY(-50%); }
 }
 @media (max-width: 1023px) {
-  .closing__blend { margin: var(--s-6) calc(50% - 50vw) 0; height: clamp(200px, 56vw, 340px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
+  .closing__blend { margin: var(--s-6) 0 0; width: min(72%, 320px); }
 }
 @media (min-width: 1024px) {
   .closing .closing__cta--blend { justify-content: flex-start; justify-items: start; text-align: left; }
   .closing .closing__cta--blend > .section-head { margin-inline: 0; text-align: left; align-items: flex-start; justify-items: start; max-width: 46%; }
   .closing .closing__cta--blend > .section-head > * { margin-inline: 0; text-align: left; }
-  .closing__blend { width: min(58vw, 900px); }
 }
 @media (min-width: 1024px) { .closing .closing__cta--blend { flex-direction: column; justify-content: center; align-items: flex-start; } }
 
@@ -1318,7 +1332,9 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
 #lab .lab__mosaic figure { margin: 0; aspect-ratio: var(--ar); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
 #lab .lab__mosaic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 @media (max-width: 1023px) { #lab .lab__mosaic { --g: var(--s-3); } #lab .lab__mosaic figure { border-radius: var(--r-md); } }
-@media (max-width: 639px) { #lab .lab__mosaic { flex-direction: column; } #lab .lab__tall { width: 100%; } }
+/* 640px 以下三張直排、各佔整個寬度。直排時左欄（.lab__stack）的 flex: 1 1 0 管的是高度，寬度會變成照片的內在寬度，
+   2026-12-11 換成一橫兩直後在 375 撐到 551px、整頁橫向溢出；這裡把寬度固定成容器寬。 */
+@media (max-width: 639px) { #lab .lab__mosaic { flex-direction: column; } #lab .lab__stack { flex: none; width: 100%; } #lab .lab__tall { width: 100%; } }
 
 /* C. #programmes 四類課程：編號拿掉後，主打那一格不再留編號的欄位 */
 .prog__lead { grid-template-columns: minmax(0, 1fr); }
@@ -1333,21 +1349,6 @@ main:not(.page) > #lab.section > .wrap { height: auto; flex: none; }
    （Windows、macOS 設成「一律顯示捲軸」）會比頁面寬出半條捲軸，整頁可以橫向捲 7.5px。各自的區塊把橫向多出來的裁掉。 */
 .hero--intro { overflow-x: clip; }
 .closing:has(> .wrap > .closing__cta--blend) { overflow-x: clip; }
-
-/* 首頁（2026-12-11，首頁 session）：首屏正下方的一行成績 .hrec（home.mjs 的 record()）。一行字，連到 igem/，沒有框線和圖示。
-   桌機把首屏收矮 56px，讓這一行留在第一個畫面裡；平板和手機首屏不動，這一行接在首屏後面。要拿掉：刪 render() 裡的 record(ctx) 和這一段。 */
-.hrec { margin: 0; padding: var(--s-4) var(--gut, 24px); text-align: center; }
-.hrec > a { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 2px; min-height: 44px; color: var(--muted); text-decoration: none; font-size: var(--t-small); line-height: 1.5; letter-spacing: .02em; }
-.hrec > a > span { white-space: nowrap; }
-.hrec > a > span:first-child { color: var(--ink); }
-.hrec > a > i { width: 1px; height: .9em; margin: 0 var(--s-4); background: currentColor; opacity: .35; }
-.hrec > a > .m-arrow { margin-left: var(--s-3); }
-.hrec > a:hover, .hrec > a:focus-visible { color: var(--ink); }
-@media (min-width: 1024px) {
-  main:not(.page) > .hero--intro:has(+ .hrec) { height: calc(100vh - 56px); height: calc(100svh - 56px); min-height: 0; }
-  .hrec { height: 56px; padding-block: 0; display: grid; align-items: center; }
-}
-@media (max-width: 639px) { .hrec > a { font-size: 13px; flex-direction: column; row-gap: 0; } .hrec > a > i { display: none; } .hrec > a > .m-arrow { margin: var(--s-2) 0 0; } }
 
 /* 首頁（2026-12-11）：升學成果的校徽牆收成一排。標題在左、說明與連結在右，下面一排 14 個校徽；1023px 以下排成兩排各 7 個。 */
 #admit .hadm__text { display: grid; gap: var(--s-4); align-self: end; }
@@ -1393,12 +1394,6 @@ html body .link.link, html:not([data-motion="off"]) body .link.link, html:not([d
   html:lang(en) .growth.is-live .gr__name2 { display: block; margin: 0 0 var(--s-2); font-weight: 600; }
 }
 
-/* 首頁「走出實驗室」（2026-12-11）：照片下的那個詞連到當年隊伍的公開 wiki。字不變，後面多一個向外的小箭頭。 */
-#field .out__wiki { display: inline-flex; align-items: baseline; gap: 4px; padding-block: 6px; margin-block: -6px; color: inherit; text-decoration: none; }
-#field .out__wiki > b { font-weight: 500; }
-#field .out__wiki::after { content: "↗" / ""; font-size: .85em; color: var(--muted); transition: transform .2s var(--ease), color .2s var(--ease); }
-#field .out__wiki:hover > b, #field .out__wiki:focus-visible > b { text-decoration: underline; text-underline-offset: 3px; }
-#field .out__wiki:hover::after { color: currentColor; transform: translate(1px, -1px); }
 
 /* 2026-12-11（複查第五批第 7 項，首頁 session）：平板 640–1023px 首屏撐滿一屏，照片列原本上限 34svh，是首屏還有導言時訂的；
    導言換成標誌後，標誌和照片列之間在 768×1024 空了 238px。把上限放到 50svh，空白回到 48–74px。只動這一段寬度。 */
