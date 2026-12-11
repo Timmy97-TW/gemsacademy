@@ -71,7 +71,7 @@ export default {
   lab: {
     h2: '內湖，|自己的|生物實驗室',
     photos: [
-      { slug: 'cabinet-three-backs', alt: '三位學生背對鏡頭在生物安全櫃前，一人操作、一人拿培養盤、一人寫記錄，實驗衣背後手寫著實驗步驟', lead: true }, // 2026-12-11 晚業主：左邊加一張
+      { slug: 'bench-tubes', alt: '實驗桌上的小離心機、一排貼著手寫標籤的離心管與微量吸管', lead: true }, // 2026-12-11 晚業主：左邊加一張，從候選裡選 bench-tubes
       { slug: 'cabinet-pipette-back', alt: '從身後看一位學生用微量吸管加樣' },
       { slug: 'notebook-bluelight', alt: '學生低頭在藍光下標記樣本，前景是一本寫滿的實驗記錄本' },
       { slug: 'tubing-hands', alt: '戴手套的雙手在量筒上方接管線' },
