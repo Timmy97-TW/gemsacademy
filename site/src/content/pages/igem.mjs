@@ -93,13 +93,12 @@ export default {
     //   9/5 公開論壇、9/11 中興研討會、10/3 模擬評審、10/15–19 wiki 收尾）。11 月巴黎：Grand Jamboree 2026 是 11/13–16（manager 12-12）。
     cycle: {
       h2: 'iGEM 的一年',
-      p: '以 2026 年為例。每一年的題目不同，一年的節奏大致如此。',
       steps: [
         { m: 3, when: '12–2 月', name: '組隊與定題', d: '認識隊友、各自提案，選定題目，排出第一份路線圖。' },
         { m: 3, when: '3–5 月', name: '打基礎', d: '上實驗室安全課，拜訪大學與研究機構，種下第一批幼苗，到市集問農民。' },
         { m: 3, when: '6–8 月', name: '動手做', d: '組反應器與感測器，失敗了再重來；到國小、國中上課，下田跟著農民做。' },
         { m: 2, when: '9–10 月', name: '公開檢驗', d: '公開論壇、研討會、模擬評審，寫完整年的 wiki。' },
-        { m: 1, when: '11 月', name: '巴黎', d: 'Grand Jamboree。' },
+        { m: 1, when: '11 月', name: '巴黎', d: 'Grand Jamboree：攤位、評審、上台報告。' },
       ],
     },
     stage: {
@@ -187,13 +186,12 @@ export default {
     },
     cycle: {
       h2: 'The iGEM year',
-      p: '2026 as an example. The project changes every year; the rhythm stays roughly like this.',
       steps: [
         { m: 3, when: 'Dec–Feb', name: 'Team and question', d: 'Meeting the team, pitching ideas, choosing the project and drawing up a first roadmap.' },
         { m: 3, when: 'Mar–May', name: 'Groundwork', d: 'Lab safety, visits to university and institute labs, the first seedlings, and asking farmers at a market.' },
         { m: 3, when: 'Jun–Aug', name: 'Building', d: 'Putting the reactor and sensors together, failing and trying again; teaching at schools and working on a farm.' },
         { m: 2, when: 'Sep–Oct', name: 'Tested in public', d: 'A public forum, a symposium, mock judging, and the wiki finished.' },
-        { m: 1, when: 'Nov', name: 'Paris', d: 'The Grand Jamboree.' },
+        { m: 1, when: 'Nov', name: 'Paris', d: 'The Grand Jamboree: the booth, judging, the stage talk.' },
       ],
     },
     stage: {

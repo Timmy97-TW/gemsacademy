@@ -75,7 +75,7 @@ function cycle(ctx) {
   const c = ctx.t.igem.cycle;
   return `<section class="section section--flow ig-cycle" data-ig-dark id="cycle" aria-labelledby="cycle-h">
     <div class="wrap">
-      <header class="ig-cycle__head"><h2 id="cycle-h">${esc(c.h2)}</h2><p>${esc(c.p)}</p></header>
+      <header class="ig-cycle__head"><h2 id="cycle-h">${esc(c.h2)}</h2></header>
       <ol class="ig-yr">
         ${c.steps.map((x, i) => `<li style="--m:${x.m};--i:${i}"><span class="ig-yr__bar" aria-hidden="true"></span><p class="ig-yr__when">${esc(x.when)}</p><h3>${esc(x.name)}</h3><p class="ig-yr__d">${esc(x.d)}</p></li>`).join('\n        ')}
       </ol>
