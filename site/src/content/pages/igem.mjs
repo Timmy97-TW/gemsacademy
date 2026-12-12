@@ -3,7 +3,7 @@
 //
 // 事實與出處：
 //   成績：ops/manager/工作流程.md 第五節第 3 條（逐年核對過 competition.igem.org/results/<年>）。
-//   Top 10 那一句：competition.igem.org/results/2023–2026 與其官方 API（api.igem.org/v1/competitions/…/awards/results），
+//   （12-12 業主刪掉首屏的 Top 10 那一句；出處留著備查）Top 10 那一句：competition.igem.org/results/2023–2026 與其官方 API（api.igem.org/v1/competitions/…/awards/results），
 //     四年的高中組 Top 10 裡只有 GEMS-Taiwan 一支台灣隊伍（2026-12-11 查）。
 //   「iGEM 是什麼」：
 //     2003 MIT 一月課程、2004 暑期競賽 5 隊、2011 高中組、2013 獨立非營利 → community.igem.org/about-us/20th-year-of-igem
@@ -21,11 +21,17 @@ const AW9_ZH = [
 ];
 const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 
-// 每一年的照片（一列一組，同高、照比例分寬，不裁切）。2026 照時間排：選題 → 實驗 → 走出去 → 上台，各兩張。
-// whiteboard-system 的原檔名是 20260518_…，證明是 2026 年拍的；白板上讀得出的研究規劃已用 soften 模糊（gate 12-11）。
-// whiteboard-flow（整張反應器設計讀得出來）12-11 拿掉，選題與設計只留一張。
+// 每一年的照片（一列一組，同高、照比例分寬，不裁切）。
+// 2026：12-12 業主評等 🔴 重做，版型和其他年一樣，只改內容與照片：拿掉每列的小標題與 whiteboard-system（🔴）。
+// 業主同日要求 2026 照片多一些、小一些：四列各三張（和其他年一列三張同樣大小），實驗室 → 走出去 → 上台 → 頒獎。
+// 每一張都看得出是 2026：ReLEAF 隊服或攤位、2026-08-06 中興大學、2026 獎座與頒獎螢幕；照片池裡日期不確定的不放。
 const ROWS = {
-  2026: [['whiteboard-system'], ['seedling-transplant', 'reactor-incubator'], ['field-farmer-kneel', 'forum-hall'], ['jam-stage-talk', 'igem26-group-prizes']],
+  2026: [
+    ['seedling-transplant', 'reactor-incubator', 'reactor-booth'],
+    ['field-farmer-kneel', 'field-trellis-backs', 'out-nchu-croc'],
+    ['forum-hall', 'jam-stage-talk', 'igem26-hardware-stage'],
+    ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
+  ],
   2025: [['igem25-recycler-team', 'igem25-game', 'igem25-school-class']],
   2024: [['igem24-beetroot', 'igem24-grand-prize', 'igem24-stage-talk']],
   2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
@@ -61,17 +67,15 @@ export default {
       description: 'GEMS 的隊伍 2021 到 2026 年參加 iGEM 高中組：2024 年 Grand Prize Winner（高中組總冠軍），六年六面金牌，2023 到 2026 年連續四年 Top 10，另有九個單項獎。',
     },
     hero: {
-      kicker: 'GEMS Academy · 高中組 · 2021–2026',
       alt: 'Grand Jamboree 會場入口：發著綠光的 iGEM 立體標誌，穿各隊隊服的人從旁邊走過',
       gp: '2024 年，iGEM 高中組總冠軍',
       nums: [['6', '面金牌', '2021–2026，每一年'], ['4', '年 Top 10', '2023–2026，連續四年'], ['9', '個單項獎', '2022–2026']],
-      note: '2023 到 2026 這四年，高中組 Top 10 裡沒有第二支台灣隊伍。',
-      awardsH: '九個單項獎',
+      awardsH: '歷年累積特殊獎',
       awards: AW9_ZH,
     },
     what: {
-      photo: 'jam-audience-blue',
-      alt: 'Grand Jamboree 觀眾席的背影，藍色的舞台光',
+      photo: 'igem-entrance-welcome',
+      alt: 'Grand Jamboree 的入口，大看板寫著多國語言的歡迎、iGEM 標誌與「合成生物學的世界博覽會」，下面是排隊進場的人',
       h2: 'iGEM 是什麼',
       p: [
         'iGEM 2003 年從麻省理工學院（MIT）一門一月的寒假課程開始，2004 年變成暑期競賽，第一年有 5 支隊伍；2011 年開了高中組，2013 年起由獨立的非營利組織 iGEM 基金會主辦。',
@@ -81,10 +85,9 @@ export default {
       facts: [['2004', '第一屆競賽，5 支隊伍'], ['430+', '2026 年的隊伍，來自 74 個國家與地區'], ['350+', '2026 年的評審']],
     },
     stage: {
-      eye: 'Grand Jamboree · Paris',
       h2: '站上世界的舞台',
       p: '2026 年，五千人聚到巴黎的 Grand Jamboree。2024 年，GEMS 的隊伍在巴黎拿下高中組總冠軍。',
-      alt: '巴黎 Grand Jamboree 的主會場，舞台、大螢幕與一排排還沒有人的座位',
+      alt: '巴黎 Grand Jamboree 的主會場，坐滿觀眾的大廳，遠處是舞台與大螢幕',
       shots: [
         { slug: 'igem24-grand-prize', y: '2024', cap: '高中組總冠軍，全隊站上頒獎台', alt: '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影' },
         { slug: 'jam-stage-talk', y: '2026', cap: '在 Grand Jamboree 的舞台上報告', alt: '2026 年隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器' },
@@ -94,7 +97,7 @@ export default {
     nomsLabel: '提名',
     works: n => `這一年的成品（${n} 件）`,
     years: [
-      year('2026', 'zh', 'ReLEAF：作物的高溫與鹽害', '高溫與鹽分讓作物在看得出來之前就先受傷，小農最難即時察覺。隊伍讓綠光開關控制的細菌分泌保護蛋白，菌養在中空纖維反應器裡、只讓製劑流到植物身邊，再由田裡的感測器和一個數學模型決定每天給多少。', ['01 選題與設計', '02 進實驗室', '03 走出去', '04 上台']),
+      year('2026', 'zh', 'ReLEAF：作物的高溫與鹽害', '高溫與鹽分讓作物在看得出來之前就先受傷。隊伍讓細菌在反應器裡做出保護蛋白，只讓保護劑流到植物身邊，田裡的感測器和數學模型決定給多少。'),
       year('2025', 'zh', '混紡衣料的回收', '衣服多是棉與聚酯的混紡，回收處理不了混在一起的兩種纖維。隊伍改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶，兩種纖維分開處理。'),
       year('2024', 'zh', '登革熱的病媒蚊', '登革熱防治靠化學殺蟲劑，蚊子已經演化出抗藥性。隊伍從蚊子的生活史下手：重組的殺幼蟲蛋白、甜菜根皮做的誘引劑，和黏性的產卵誘捕器。'),
       year('2023', 'zh', '珊瑚礁的益生菌', '珊瑚白化與疾病擴散得比復育快，益生菌很難留在珊瑚身上。改造過的菌先長一層生物膜，把益生菌黏在珊瑚的黏液上；菌一離群就自毀，再用水下噴霧裝置把菌送到珊瑚上。'),
@@ -106,6 +109,12 @@ export default {
       'whiteboard-flow': '白板上的生物反應器流程圖',
       'seedling-transplant': '兩隻手用鑷子把幼苗移進水耕盒，桌上排著由小到大的幼苗',
       'reactor-incubator': '培養箱裡接好線路的生物反應器原型，上面是蠕動幫浦',
+      'reactor-booth': 'Grand Jamboree 攤位上發著綠光的 ReLEAF 生物反應器',
+      'field-trellis-backs': '穿 ReLEAF 隊服的學生跟著提籃子的農民走到竹棚前，背對鏡頭',
+      'out-nchu-croc': '中興大學生命科學院，教授在標本桌旁講解，穿隊服的隊員背對鏡頭圍著聽',
+      'igem26-hardware-stage': '頒獎台上，Best Hardware 的得獎螢幕下隊員舉起獎座',
+      'jam-winners-screen': '舞台大螢幕寫著 Best Integrated Human Practices，高中組是 GEMS-Taiwan，全隊站在台上',
+      'trophies-table': '桌上三座 2026 年的 iGEM 獎座',
       'field-farmer-kneel': '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
       'forum-hall': '論壇講廳裡聽眾的背影，台上是 ReLEAF 的投影',
       'jam-stage-talk': '隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器',
@@ -126,7 +135,6 @@ export default {
       'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
     },
     close: {
-      photo: { slug: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
       h2: '下一個題目，|還沒有人做',
       p: '想知道孩子適不適合，|先聊聊他現在喜歡什麼。',
     },
@@ -139,17 +147,15 @@ export default {
       description: 'GEMS teams in the iGEM High School division, 2021 to 2026: Grand Prize Winner in 2024, a gold medal every year, the Top 10 four years running from 2023, and nine special awards.',
     },
     hero: {
-      kicker: 'GEMS Academy · High School · 2021–2026',
       alt: 'The Grand Jamboree entrance: the green iGEM sign lit up, people in team shirts walking past',
       gp: 'iGEM 2024, High School Grand Prize',
       nums: [['6', 'gold medals', '2021–2026, every year'], ['4', 'years in the Top 10', '2023–2026, running'], ['9', 'special awards', '2022–2026']],
-      note: 'In those four years, no other high school team from Taiwan made the Top 10.',
-      awardsH: 'Nine special awards',
+      awardsH: 'Special awards, all years',
       awards: AW9_EN,
     },
     what: {
-      photo: 'jam-audience-blue',
-      alt: 'The Grand Jamboree audience seen from behind under blue stage light',
+      photo: 'igem-entrance-welcome',
+      alt: 'The Grand Jamboree entrance: a board with welcome in several languages, the iGEM logo and “The World Expo of Synthetic Biology”, people queuing to go in',
       h2: 'What iGEM is',
       p: [
         'iGEM began in 2003 as a January course at MIT and became a summer competition in 2004, with five teams. A High School division opened in 2011, and since 2013 the competition has been run by the independent, non-profit iGEM Foundation.',
@@ -159,10 +165,9 @@ export default {
       facts: [['2004', 'The first competition, five teams'], ['430+', 'Teams in 2026, from 74 countries and regions'], ['350+', 'Judges in 2026']],
     },
     stage: {
-      eye: 'Grand Jamboree · Paris',
       h2: 'On the world stage',
       p: 'In 2026, five thousand people came to the Grand Jamboree in Paris. In 2024, a GEMS team won the High School Grand Prize there.',
-      alt: 'The main hall of the Grand Jamboree in Paris: the stage, the giant screens and rows of still-empty seats',
+      alt: 'The main hall of the Grand Jamboree in Paris, full of people, the stage and giant screens far ahead',
       shots: [
         { slug: 'igem24-grand-prize', y: '2024', cap: 'High School Grand Prize, the whole team on stage', alt: 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage' },
         { slug: 'jam-stage-talk', y: '2026', cap: 'Presenting on a Grand Jamboree stage', alt: 'The 2026 team presenting on a Grand Jamboree stage, the bioreactor on the screen behind them' },
@@ -172,7 +177,7 @@ export default {
     nomsLabel: 'Nominated',
     works: n => `The work from that year (${n})`,
     years: [
-      year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows, and a small farm is the least able to catch it in time. Bacteria under a green-light switch secrete protective proteins; they stay inside a hollow-fibre reactor and only the protectant flows to the plants, while sensors in the field and a model decide the dose for the day.', ['01 Choosing the problem', '02 In the lab', '03 Out in the field', '04 On stage']),
+      year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows. The team had bacteria make protective proteins inside a reactor, let only the protectant flow to the plants, and let sensors in the field and a model decide the dose.'),
       year('2025', 'en', 'Recycling blended textiles', 'Most clothes blend cotton and polyester, and recyclers cannot separate the two. The team engineered enzymes that cut the polyester, three of six faster than the original, and left the cotton to cellulases.'),
       year('2024', 'en', 'The dengue mosquito', 'Dengue control leans on insecticides the mosquitoes have evolved resistance to. The team aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant and a sticky egg trap.'),
       year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics will not stay on coral. A biofilm holds the probiotics in the coral’s mucus and switches itself off after a set time, and an underwater sprayer delivers them.'),
@@ -184,6 +189,12 @@ export default {
       'whiteboard-flow': 'A whiteboard flow diagram of the bioreactor',
       'seedling-transplant': 'Two hands moving seedlings into a hydroponic box with tweezers',
       'reactor-incubator': 'The wired bioreactor prototype inside an incubator, a peristaltic pump on top',
+      'reactor-booth': 'The ReLEAF bioreactor glowing green at the Grand Jamboree booth',
+      'field-trellis-backs': 'Students in ReLEAF shirts following a farmer with a basket to a bamboo trellis, seen from behind',
+      'out-nchu-croc': 'At National Chung Hsing University a professor explains at a specimen table, team members in team shirts listening, seen from behind',
+      'igem26-hardware-stage': 'Team members raising their trophy on stage under the Best Hardware winners screen',
+      'jam-winners-screen': 'The giant screen reads Best Integrated Human Practices, GEMS-Taiwan for the high school division, the whole team on stage',
+      'trophies-table': 'Three 2026 iGEM trophies on a table',
       'field-farmer-kneel': 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her',
       'forum-hall': 'The audience at the forum seen from behind, ReLEAF on the screen',
       'jam-stage-talk': 'The team presenting on a Grand Jamboree stage, the bioreactor on the screen behind',
@@ -204,7 +215,6 @@ export default {
       'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
     },
     close: {
-      photo: { slug: 'class-lesson', alt: 'A class in session, students at wooden desks seen from behind' },
       h2: 'The next problem is not taken yet',
       p: 'To find out whether it suits your child, start with what they like now.',
     },

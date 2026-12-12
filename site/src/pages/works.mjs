@@ -21,15 +21,17 @@ const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
 
 // 每一類的排法。tiles 是挑出來做成圖卡的項目（items 的索引，第一個是最大的那張）；
 // 其餘項目進清單，fold 表示清單預設收合。lead 換掉第一張圖卡用的圖（同一件成品的另一張照片）。
+// show 只換那一節圖卡上的圖（項目索引 → 圖名），首屏拼 107 的圖照舊取 IM（12-12 業主評等：首屏 🟢 不動，
+// #wiki 的 wk-wiki25、#ask 的 igem25-booth 評 🔴，只在段落裡換掉）。
 const PLAN = {
-  wiki: { kind: 'sites' },
+  wiki: { kind: 'sites', show: { 1: 'wk-v25talk*' } },
   hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], lead: 'wk-biz26' },
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
   parts: { kind: 'numbers' },
   bench: { kind: 'side', tiles: [0, 1] },
   teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 18], fold: true, flip: true, band: 'sage' },
   film: { kind: 'strip' },
-  ask: { kind: 'side', tiles: [1] },
+  ask: { kind: 'side', tiles: [1], show: { 1: 'wk-interview25' } },
 };
 
 // 768–1023（直拿的平板）拼貼會變成兩欄，圖比桌機還寬，所以每一條 sizes 在那裡多一個斷點，
@@ -106,8 +108,8 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
 
 const BODY = {
   // 六個網站並排，一年一張首頁
-  sites: (ctx, g) => `<ul class="wk-sites">
-        ${g.items.map((_, k) => tile(ctx, g, k, { sizes: SIZES.third })).join('\n        ')}
+  sites: (ctx, g, p) => `<ul class="wk-sites">
+        ${g.items.map((_, k) => tile(ctx, g, k, { sizes: SIZES.third, slug: p.show?.[k] })).join('\n        ')}
       </ul>`,
 
   // 照片拼貼（2026-12-11 巡檢第 1 條改版）：兩列，每一列的照片同高、寬度照各自的比例分配，所以每一張都完整。
@@ -154,7 +156,7 @@ const BODY = {
   side: (ctx, g, p) => `<div class="wk-side wk-side--${p.tiles.length}">
         <ul class="wk-side__tiles">
           ${p.tiles.map(k => {
-            if (p.tiles.length === 1) return tile(ctx, g, k, { sizes: SIZES.side1, pos: p.pos });
+            if (p.tiles.length === 1) return tile(ctx, g, k, { sizes: SIZES.side1, pos: p.pos, slug: p.show?.[k] });
             // 兩張的那一節（bench）同高並排、寬度照比例分；手機上一張一張疊著
             const ars = p.tiles.map(j => arOf(ctx, g.im[j]) || 4 / 3), share = (arOf(ctx, g.im[k]) || 4 / 3) / ars.reduce((a, b) => a + b, 0);
             return tile(ctx, g, k, { sizes: `(min-width: 1024px) ${Math.round(46 * share)}vw, (min-width: 640px) ${Math.round(92 * share)}vw, 92vw`, pos: p.pos });
@@ -267,13 +269,6 @@ export function render(ctx) {
   </section>
 
   ${t.groups.map(g => section(ctx, g)).join('\n\n  ')}
-
-  <section class="wk-note" aria-labelledby="works-note-h">
-    <div class="wrap">
-      <h2 id="works-note-h">${esc(t.note.h2)}</h2>
-      <p>${esc(t.note.p)}</p>
-    </div>
-  </section>
 
   <p class="wk-filter" role="status" hidden data-only="${esc(t.ui.only)}" data-only-aw="${esc(t.ui.onlyAw)}" data-only-both="${esc(t.ui.onlyBoth)}"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">${esc(t.ui.all)}</button><a class="wk-filter__y link" hidden href="${ctx.href('igem')}" data-base="${ctx.href('igem')}" data-tpl="${esc(t.ui.yr)}"><span class="wk-filter__yt"></span>${arrow}</a></p>
 <script>

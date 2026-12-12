@@ -3,12 +3,10 @@
 //
 // 段落：
 //   1 首屏（深藍夜色）：右邊是 Grand Jamboree 入口的 iGEM 標誌照片（igem-venue），左邊大字 Grand Prize Winner、
-//     三個數字（金牌、Top 10、單項獎）、Top 10 那一句；底部一條漸層線，九個單項獎坐在線上。
+//     三個數字（金牌、Top 10、單項獎）；12-12 業主刪掉最上面的小字（iGEM Competition 標誌與 GEMS Academy · 高中組）和 Top 10 那一句；底部一條漸層線，九個單項獎坐在線上。
 //     設計語言學業主隊伍自己的 releaf-jamboree 首屏（夜色漸層、粗黑大字、薄荷藍漸層字、呼吸的綠點、底部時間軸）。
-//   2 iGEM 是什麼：段頂捲過視窗 60% 時整段轉成黑底淺字（背景 0.45 秒漸變），
-//     捲回去轉回白底深字。轉的 0.45 秒內文字先藏起來。任何時候看得到的字都是白底深字或黑底淺字，對比 ≥ 4.5（gate 12-11：原本跟著捲動連續變灰，
-//     中間會停在灰底灰字）。只有這一頁有這個例外（業主核准）。
-//   3 站上世界的舞台：全黑、整版的主會場照片（jam-hall，空景，大螢幕上沒有人臉），下面兩張 GEMS 站在舞台上的照片；
+//   2 iGEM 是什麼：12-12 業主改成靜態的深灰底（取照片 igem-entrance-welcome 的顏色），上下緣各一段靜態漸層，不隨捲動切換。
+//   3 站上世界的舞台：全黑、整版的主會場（igem-final-stage，業主 12-12 指定；原本 jam-hall 評 🔴），下面兩張 GEMS 站在舞台上的照片；
 //     最後一段由黑轉回白。學 releaf-jamboree 的「The Final Stage」。
 //   4 2026 到 2021：六年同一套版型。左欄年份與成績（桌機捲動時黏著），右欄題目、一段描述、照片（一列同高、照比例分寬，
 //     不裁切）、這一年的成品。不寫隊名、不寫總結句、不連 wiki。
@@ -42,12 +40,10 @@ function hero(ctx) {
     <div class="ig-hero__photo">${img(ctx, 'igem-venue', { alt: h.alt, sizes: '(min-width:768px) 70vw, 100vw', eager: true, cls: 'ig-hero__img', lqip: false })}</div>
     <div class="wrap ig-hero__wrap">
       <div class="ig-hero__in">
-        <p class="ig-kick"><span class="ig-dot" aria-hidden="true"></span><img src="${ctx.rel}brand/igem/igem-competition.svg" alt="iGEM Competition" width="204" height="44"><span>${esc(h.kicker)}</span></p>
         <h1 id="ig-h" class="ig-h1"><span class="ig-h1__a" lang="en">Grand Prize</span><span class="ig-h1__b ig-gt" lang="en">Winner</span><span class="ig-h1__zh">${esc(h.gp)}</span></h1>
         <ul class="ig-nums">
           ${h.nums.map(([n, u, s], i) => `<li style="--i:${i}"><b class="ig-gt" data-to="${n}">${n}</b><span class="ig-nums__u">${esc(u)}<small>${esc(s)}</small></span></li>`).join('\n          ')}
         </ul>
-        <p class="ig-note">${esc(h.note)}</p>
       </div>
       <div class="ig-band">
         <h2 class="ig-band__h">${esc(h.awardsH)}</h2>
@@ -61,7 +57,7 @@ function hero(ctx) {
 
 function what(ctx) {
   const w = ctx.t.igem.what;
-  return `<section class="section section--flow ig-what is-dark" id="about-igem" aria-labelledby="what-h">
+  return `<section class="section section--flow ig-what" id="about-igem" aria-labelledby="what-h">
     <div class="wrap"><div class="ig-what__grid">
       <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1024px) 44vw, calc(100vw - 48px)' })}</figure>
       <div class="ig-what__text">
@@ -78,8 +74,8 @@ function stage(ctx) {
   const ars = s.shots.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((a, b) => a + b, 0);
   return `<section class="section section--flow ig-stage" id="stage" aria-labelledby="stage-h">
     <figure class="ig-stage__frame">
-      ${img(ctx, 'jam-hall', { alt: s.alt, sizes: '100vw', cls: 'ig-stage__img' })}
-      <figcaption class="ig-stage__copy"><span class="ig-eye" lang="en">${esc(s.eye)}</span><h2 id="stage-h">${esc(s.h2)}</h2><p>${esc(s.p)}</p></figcaption>
+      ${img(ctx, 'igem-final-stage', { alt: s.alt, sizes: '100vw', cls: 'ig-stage__img' })}
+      <figcaption class="ig-stage__copy"><h2 id="stage-h">${esc(s.h2)}</h2><p>${esc(s.p)}</p></figcaption>
     </figure>
     <div class="wrap">
       <div class="ig-stage__row">
@@ -136,26 +132,6 @@ const SCRIPT = `<script>
       })(t0);
     }, 700);
   }
-  /* 「iGEM 是什麼」：段頂捲過視窗 60% 就轉黑底淺字，捲回 62% 以下的位置就轉回白底深字（中間留一點，避免在門檻上閃）。
-     轉的時候：文字先藏起來 → 換底色（0.45 秒漸變）與字色 → 文字出現。沒有 JavaScript 或減少動態時一直是黑底淺字。 */
-  var what = document.querySelector('.ig-what');
-  if (!what || calm) return;
-  var dark = null, ticking = false, t1, t2;
-  function set(d, instant) {
-    if (d === dark) return;
-    dark = d; cancelAnimationFrame(t1); clearTimeout(t2);
-    if (instant) { what.classList.add('no-tr'); what.classList.toggle('is-dark', d); what.classList.remove('is-hiding'); what.offsetHeight; what.classList.remove('no-tr'); return; }
-    what.classList.add('is-hiding');
-    t1 = requestAnimationFrame(function () { what.classList.toggle('is-dark', d); t2 = setTimeout(function () { what.classList.remove('is-hiding'); }, 460); });
-  }
-  function upd(instant) {
-    ticking = false;
-    var top = what.getBoundingClientRect().top, vh = innerHeight;
-    if (top < vh * 0.6) set(true, instant); else if (top > vh * 0.62 || dark === null) set(false, instant);
-  }
-  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { upd(false); }); } }, { passive: true });
-  addEventListener('resize', function () { upd(true); });
-  upd(true);
 })();
 </script>`;
 

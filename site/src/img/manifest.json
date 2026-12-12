@@ -3805,5 +3805,32 @@
   "desc": "白板上學生畫的 GEMS-Taiwan、獨角鯨 Nixie、章魚與水母（業主 2026-12-11 提供；獨角鯨是 2023 珊瑚故事的角色，放 2023；三處可能是人名的小字已模糊）",
   "color": "rgb(200,200,200)",
   "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA8APwFsrU6rJiQiMAgBYCAJZwAAT4qGp7Rn6IAA/o67Kb4kvwjgXybXQQZeIuEE3KOFAAA="
+ },
+ "igem-entrance-welcome": {
+  "w": 1800,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "Grand Jamboree 入口：WELCOME 多國語言與 iGEM 標誌的大看板，下面是排隊進場的人潮（橫幅 3:2，業主 2026-12-12 指定，iGEM 是什麼）",
+  "color": "rgb(8,8,8)"
+ },
+ "igem-final-stage": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "Grand Jamboree 主會場：坐滿觀眾的大廳，遠處舞台與大螢幕（橫幅 3:2，業主 2026-12-12 指定，站上世界的舞台）",
+  "color": "rgb(8,8,8)"
  }
 }

@@ -1357,5 +1357,13 @@
     0.578
    ]
   ]
+ },
+ "igem-entrance-welcome": {
+  "src": "/Users/timmylin/Downloads/igem是什麼.webp",
+  "desc": "Grand Jamboree 入口：WELCOME 多國語言與 iGEM 標誌的大看板，下面是排隊進場的人潮（橫幅 3:2，業主 2026-12-12 指定，iGEM 是什麼）"
+ },
+ "igem-final-stage": {
+  "src": "/Users/timmylin/Downloads/final stage.webp",
+  "desc": "Grand Jamboree 主會場：坐滿觀眾的大廳，遠處舞台與大螢幕（橫幅 3:2，業主 2026-12-12 指定，站上世界的舞台）"
  }
 }

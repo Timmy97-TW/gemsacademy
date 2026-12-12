@@ -8,7 +8,7 @@ const groups = {
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: 'GEMS 的重心。學生從一個問題出發，學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
-      link: '看研究怎麼做', photo: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒',
+      link: '看研究怎麼做', photo: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: 'G5–G12（小五到高三）',
@@ -29,7 +29,7 @@ const groups = {
         { k: '上場', v: '練到最後，到場上比一次，比完的收穫留在他的成長檔案裡。' },
       ],
       p2: '適合哪一個比賽，要看孩子的學科、年級和現在的程度，見面時一起看。學生在生物、物理、化學與經濟的國際學科競賽拿過的獎，列在升學與競賽成果頁。',
-      link: '看學科競賽的獎項', photo: 'notebook-page', alt: '一隻手拿筆，在寫滿的方格記錄本上繼續寫',
+      link: '看學科競賽的獎項', photo: 'study-alone', alt: '一位學生的背影，獨自在教室裡面對白板與螢幕',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: 'G6–G12（小六到高三）',
@@ -42,7 +42,7 @@ const groups = {
         { k: '放在一起', v: '研究、課內與考試在同一個地方，這學期哪一科在吃力，不必等成績單出來才發現。' },
       ],
       p2: '要上哪幾科、一週幾次，見面時依孩子的情況一起排。',
-      link: '看常見問題', photo: 'classroom-lecture', alt: '大教室上課中，學生坐在木桌前',
+      link: '看常見問題', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影',
     },
   ],
   en: [
@@ -51,7 +51,7 @@ const groups = {
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
       p: 'The centre of GEMS. Students start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
-      link: 'See how research is done', photo: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers',
+      link: 'See how research is done', photo: 'plantlets-hand', alt: 'A hand holding a culture dish with newly sprouted seedlings',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: 'Grades 5–12',
@@ -71,7 +71,7 @@ const groups = {
         { k: 'The stage', v: 'After the practice, one competition. What they bring back goes into their portfolio.' },
       ],
       p2: 'Which competition suits a student depends on the subject, the student’s year and where they are now, and we work that out when we meet. The awards students have won in international biology, physics, chemistry and economics competitions are listed on the admissions and competitions page.',
-      link: 'Awards in subject competitions', photo: 'notebook-page', alt: 'A hand writing in a full grid-paper notebook',
+      link: 'Awards in subject competitions', photo: 'study-alone', alt: 'A student seen from behind, alone in a classroom facing the whiteboard and screen',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: 'Grades 6–12',
@@ -84,7 +84,7 @@ const groups = {
         { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a subject that is slipping shows up before the report card does.' },
       ],
       p2: 'When we meet, we’ll arrange which subjects and how many sessions a week.',
-      link: 'Read the FAQ', photo: 'classroom-lecture', alt: 'A class in session in the large classroom, students at wooden desks',
+      link: 'Read the FAQ', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind',
     },
   ],
 };

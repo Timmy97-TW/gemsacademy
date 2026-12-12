@@ -8,12 +8,6 @@ html:lang(zh) .page-head h1 { line-height: 1.25; }
 main > .section.section--flow.plate { min-height: 0; padding-top: var(--s-9); }
 main > .section.section--flow:not(:last-child) { min-height: 0; }
 
-/* ------------------------------------------------------------------ research: the doorway to the record */
-.record__text { display: flex; flex-direction: column; gap: var(--s-6); }
-main > .section .record__text .section-head { margin-bottom: 0; }
-.record__shot { margin: 0; position: relative; border-radius: var(--r-md); overflow: hidden; }
-.record__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 1023px) { #record .record__grid { flex: 0 0 auto; } .record__shot { grid-column: 1 / -1; margin-top: var(--s-5); } }
 
 /* ------------------------------------------------------------------ news: a dated record, newest first */
 .news__list { list-style: none; margin: 0; padding: 0; }
@@ -139,7 +133,6 @@ main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
 
 /* 研究頁：第二步的「完整數字看 wiki」、結尾的三個出口（iGEM 六年、加入隊伍、安全），換行時各自成行 */
 .rs-step__more { margin: var(--s-4) 0 0; }
-.record__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-5); }
 
 
 /* 牆的提示：整格是連結，這一句說點了會到哪裡 */
@@ -148,11 +141,6 @@ main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
 
 
 
-/* 2026-12-11 巡檢 3-2：#record 原本是深色塊、而且撐滿一個畫面，和結尾的深色帶連成一大片。
-   改成淺色底（.plate--mist），高度一律照內容走。 */
-main > section#record { height: auto; min-height: 0; padding-block: var(--s-9); }
-main > section#record > .wrap { flex: none; height: auto; min-height: 0; }
-@media (max-width: 1023px) { main > section#record { padding-block: var(--s-8); } }
 
 /* GEMS 消息（/news/）2026-12-10：條目按年份分組。年份是 h2，條目標題降為 h3（樣式同原本的 .news__body h2）；沒有照片的條目只有文字欄 */
 .news__year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; margin-top: var(--s-9); padding-bottom: var(--s-5); }
@@ -225,13 +213,15 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 }
 
 main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom: var(--s-7); }
-.rs-intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
-.rs-intro__grid > .section-head { grid-column: 1 / span 6; }
-.rs-intro__grid > .facts { grid-column: 8 / -1; }
+/* 2026-12-12 重做：左邊一句問題、右邊一張大照片（照片自己的比例，不裁切），沒有框和線 */
+.rs-intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: center; }
+.rs-intro__grid > .section-head { grid-column: 1 / span 5; }
+.rs-intro__shot { grid-column: 7 / -1; margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px); aspect-ratio: var(--ar, 4 / 3); }
+.rs-intro__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 main > .section .rs-intro__grid > .section-head { margin-bottom: 0; }
 .rs-intro__grid .section-head h2 { font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .rs-intro__grid .section-head h2 { line-height: 1.3; }
-.rs-src { margin: var(--s-7) 0 0; padding-top: var(--s-4); font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+.rs-src { margin: var(--s-5) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 .rs-src .link { color: var(--ink); }
 
 main > .section.section--flow.rs-step { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
@@ -256,7 +246,7 @@ html:lang(en) .rs-step__text > p { line-height: 1.65; }
 .rs-photos > .rs-fig { flex: var(--ar, 1) 1 0; min-width: 0; aspect-ratio: var(--ar, 4 / 3); }
 
 @media (max-width: 1023px) {
-  .rs-intro__grid > .section-head, .rs-intro__grid > .facts { grid-column: 1 / -1; }
+  .rs-intro__grid > .section-head, .rs-intro__shot { grid-column: 1 / -1; }
   .rs-step__head { align-items: start; row-gap: var(--s-2); margin-bottom: var(--s-5); }
   .rs-step__n, .rs-step__title, .rs-step__text, .rs-step__got { grid-column: 1 / -1; }
   main > .section.section--flow.rs-step { padding-block: var(--s-8); }
@@ -437,7 +427,7 @@ main > section.section.prog { display: block; }
    整個是一個連出去的連結。沒有分隔線，分段靠留白和兩段底色（.wk-sec--band）。 */
 .page--works { --wk-mono: var(--font-mono, ui-monospace, Menlo, monospace); --wk-dot: color-mix(in srgb, var(--ink) 34%, transparent); --wk-win: var(--action, #12808a); overflow-x: clip; }
 /* 系統給 main > section 的高度與上下留白權重很高，這一頁每一節自己定，所以選擇器寫到 main.page--works > section.wk-* */
-main.page--works > :is(section.wk-hero, section.wk-sec, section.wk-note) { display: block; height: auto; min-height: 0; }
+main.page--works > :is(section.wk-hero, section.wk-sec) { display: block; height: auto; min-height: 0; }
 /* 2026-12-11 巡檢：site.css 在 640–1279 讓每一段至少一個螢幕高，這一頁的 #wiki、#parts、#film
    與最後的說明段內容都不滿一個螢幕，下面各空了好幾百像素。這一頁的段落高度一律照內容走，
    所以上面那條選擇器寫到 section.wk-*，比 site.css 的 `main > :is(section, .section):not(...)` 更明確。 */
@@ -604,11 +594,6 @@ html:lang(zh) .wk-row__h { line-height: 1.5; }
 .is-filtered .wk-fold > summary { display: none; }
 @media (hover: hover) and (pointer: fine) { .wk-fold > summary:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); } }
 
-/* 這一頁怎麼寫的：放輕 */
-main.page--works > section.wk-note { padding-block: clamp(24px, 3vw, 40px) clamp(64px, 7vw, 104px); }
-.wk-note h2 { margin: 0 0 var(--s-2); font: 400 12px/1.6 var(--wk-mono); letter-spacing: .06em; color: var(--muted); }
-.wk-note p { margin: 0; max-width: 56em; font-size: 14px; line-height: 1.75; color: var(--muted); }
-
 /* 篩選中的提示，浮在畫面下緣 */
 .wk-filter { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%); display: flex; align-items: center; gap: var(--s-3); margin: 0; padding: 6px 6px 6px 18px; border-radius: 999px; background: var(--ink); color: var(--bg, #fff); font-size: 14px; line-height: 1.5; white-space: nowrap; box-shadow: 0 14px 34px -14px rgba(9, 16, 15, .55); }
 .wk-filter__x { padding: 6px 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); color: inherit; font: inherit; cursor: pointer; }
@@ -765,13 +750,6 @@ html:lang(en) .co-hbars li { grid-template-columns: 13.5em minmax(0, 1fr) 2.2em;
 .co-places b { margin-left: 5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .co-ex__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 52em; }
 
-/* 一年的樣子 */
-.co-pipe__note { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); max-width: 34em; }
-.co-pipe__list { list-style: none; margin: 0; padding: 0; }
-.co-pipe__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-5); align-items: baseline; padding-block: var(--s-3); }
-.co-pipe__k { font-size: var(--t-small); line-height: 1.5; }
-.co-pipe__n { font: var(--display-weight) 19px/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
 /* contact */
 .co-reach__note { display: block; margin-top: 4px; font-size: var(--t-small); line-height: 1.55; color: var(--muted); }
 .co-reach dd a { color: inherit; text-underline-offset: 3px; }
@@ -780,8 +758,8 @@ html:lang(en) .co-hbars li { grid-template-columns: 13.5em minmax(0, 1fr) 2.2em;
   .co-atlas { --logo: 36px; }
 }
 @media (max-width: 1023px) {
-  :is(.co-year, .co-reach-sec) > .wrap > .grid > * { grid-column: 1 / -1; }
-  .co-reach-sec .facts, .co-year .span-7 { margin-top: var(--s-6); }
+  .co-reach-sec > .wrap > .grid > * { grid-column: 1 / -1; }
+  .co-reach-sec .facts { margin-top: var(--s-6); }
   main.page--co > .section.section--flow:not(.co-hero) { padding-block: var(--s-8); }
   .co-hero__grid, :is(.co-wall__head, .co-ex__head), .co-ex__grid { grid-template-columns: minmax(0, 1fr); }
   .co-hero__grid { gap: var(--s-6); }
@@ -914,7 +892,11 @@ main.page--igem > section.section.section--flow:not(.ig-hero) > .wrap { height: 
 main.page--igem > .section.section--flow.ig-hero { position: relative; overflow: hidden; min-height: 100svh; display: grid; padding: calc(var(--nav) + clamp(24px, 6vh, 72px)) 0 clamp(28px, 5vh, 56px); background: var(--night); color: #fff; }
 /* 照片佔右邊七成、左緣淡進夜色：igem-venue 的 iGEM 標誌在照片中間，整版鋪會剛好落在大字後面 */
 .ig-hero__photo { position: absolute; inset: 0 0 0 30%; z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
-.ig-hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; opacity: .95; filter: saturate(1.1) contrast(1.02); transform: scale(1.02); animation: ig-photo 2600ms cubic-bezier(.2, .7, .2, 1) both; }
+/* 12-12 業主：照片右邊多裁一些，iGEM 標誌落在文字右邊空處的中間（約照片框寬的 64%）。
+   框是 size 容器：照片高度撐滿時寬 = 1.5 × 框高，標誌在照片寬的一半，所以位移 = 64cqw − 75cqh，
+   再夾在「左緣貼齊」與「右緣貼齊」之間，不會露出空隙。 */
+.ig-hero__photo { container-type: size; }
+.ig-hero__img { width: 100%; height: 100%; object-fit: cover; object-position: clamp(min(0px, 100cqw - 150cqh), 64cqw - 75cqh, 0px) 50%; opacity: .95; filter: saturate(1.1) contrast(1.02); transform: scale(1.02); animation: ig-photo 2600ms cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes ig-photo { from { transform: scale(1.08); opacity: .35; } to { transform: scale(1.02); opacity: .95; } }
 /* 兩層漸層，和參考頁同一套：左邊與上下壓深，字讀得清楚，右邊的 iGEM 標誌留亮 */
 .ig-hero::before, .ig-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -956,17 +938,12 @@ main.page--igem > .ig-hero > .ig-hero__wrap { position: relative; z-index: 3; di
 .ig-aw__en { min-height: 2.6em; font: 600 13px/1.3 var(--ig-font); color: #fff; }
 .ig-aw__zh { margin-top: -4px; font-size: 12px; line-height: 1.35; color: rgba(255, 255, 255, .66); }
 
-/* ── iGEM 是什麼：兩個狀態，白底深字（.ig-what）與黑底淺字（.is-dark），由頁面的 script 依捲動位置切換。
-   背景 0.45 秒漸變；轉的時候 .is-hiding 先把文字藏起來，換好顏色才出現，所以看得到的字永遠是兩種配色之一（對比 ≥ 4.5）。
-   HTML 預設就是 .is-dark：沒有 JavaScript 或減少動態時一直是黑底淺字。 ── */
-main.page--igem > .section.section--flow.ig-what { background: #fff; color: var(--ink); padding-block: clamp(88px, 11vw, 168px); transition: background-color 450ms ease; }
-main.page--igem > .section.section--flow.ig-what.is-dark { background: #000; color: #f3f5f6; }
+/* ── iGEM 是什麼（12-12 業主）：不再隨捲動切換底色。底色取照片（igem-entrance-welcome）四周的深灰 #15191e，
+   上緣由首屏的夜藍漸到這個顏色，下緣漸到舞台段的黑，都是靜態的。 ── */
+main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-edge: clamp(72px, 9vw, 140px); color: #f3f5f6; padding-block: clamp(88px, 11vw, 168px);
+  background: linear-gradient(180deg, var(--night) 0, var(--what-bg) var(--what-edge), var(--what-bg) calc(100% - var(--what-edge)), #000 100%); }
 .ig-what .ig-what__text h2, .ig-what .ig-what__facts dt { color: inherit; }
-.ig-what.is-dark .ig-what__facts dd { color: rgba(255, 255, 255, .66); }
-/* 轉場的 0.45 秒內文字直接隱藏（不做半透明的淡入淡出，任何一刻看得到的字都是兩種配色之一） */
-.ig-what.is-hiding .ig-what__text { visibility: hidden; }
-.ig-what.is-dark .ig-what__photo img { box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
-.ig-what.no-tr, .ig-what.no-tr * { transition: none !important; }
+.ig-what .ig-what__facts dd { color: rgba(255, 255, 255, .66); }
 
 /* ── 世界舞台：全黑、整版的主會場照片，大字疊在照片下緣；最後由黑轉回白 ── */
 main.page--igem > .section.section--flow.ig-stage { padding: 0; background: #000; color: #fff; }
@@ -976,7 +953,9 @@ main.page--igem > .section.section--flow.ig-stage { padding: 0; background: #000
 .ig-eye { display: inline-block; font: 600 15px/1.4 var(--font-text); letter-spacing: .22em; text-transform: uppercase; background: linear-gradient(100deg, var(--sky), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ig-stage__copy h2 { margin: 10px 0 0; font: 700 clamp(44px, 8.6vw, 128px)/1 var(--ig-font); letter-spacing: -.04em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
 html:lang(zh) .ig-stage__copy h2 { font-family: var(--font-text); font-weight: 700; letter-spacing: .02em; }
-.ig-stage__copy p { margin: 18px auto 0; max-width: 36em; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.7; color: rgba(255, 255, 255, .78); }
+.ig-stage__copy p { margin: 18px auto 0; max-width: none; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.7; color: rgba(255, 255, 255, .78); }
+/* 12-12 業主：中文這一句不換行（1024 以上放得下；以下照常折行） */
+@media (min-width: 1024px) { html:lang(zh) .ig-stage__copy p { white-space: nowrap; } }
 .ig-stage__row { display: flex; gap: 16px; align-items: flex-start; padding-top: clamp(40px, 5vw, 72px); }
 .ig-stage__row figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
 .ig-stage__row img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
@@ -988,6 +967,8 @@ html:lang(zh) .ig-stage__copy h2 { font-family: var(--font-text); font-weight: 7
 /* 平板與直立的螢幕：首屏照內容決定高度（撐滿一屏的話，數字和底部的獎項之間會空出兩百多 px） */
 @media (max-width: 1023px), (max-aspect-ratio: 1 / 1) {
   main.page--igem > .section.section--flow.ig-hero { min-height: 0; }
+  /* 文字在這裡橫跨整個寬度，標誌再往右推到框寬的 88%，避開數字那一排（767 以下另有規則） */
+  .ig-hero__img { object-position: clamp(min(0px, 100cqw - 150cqh), 88cqw - 75cqh, 0px) 50%; }
   main.page--igem > .ig-hero > .ig-hero__wrap { grid-template-rows: auto auto; }
 }
 
