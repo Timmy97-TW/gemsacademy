@@ -29,7 +29,8 @@ const PLAN = {
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
   parts: { kind: 'numbers' },
   bench: { kind: 'side', tiles: [0, 1] },
-  teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 18], fold: true, flip: true, band: 'sage' },
+  // 2026-12-12 業主：2023 暑期營（wk-camp23，臉太清楚）拿掉，換 2023 繪本；暑期營留在清單裡、不放圖
+  teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 17], fold: true, flip: true, band: 'sage' },
   film: { kind: 'strip' },
   ask: { kind: 'side', tiles: [1], show: { 1: 'wk-interview25' } },
 };

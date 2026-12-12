@@ -735,7 +735,9 @@ html[data-radius] { --r-btn: 999px; }
 @media (min-width: 640px) {
   footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
   /* 2026-12-11（複查第四批 #2）：高於 900px 的螢幕不再撐成整屏（1920×1080 版權列下多出約 210px）；900 以下不變 */
-  footer.closing { min-height: min(100vh, 900px); min-height: min(100svh, 900px); }
+  /* 2026-12-12（第十八批 gate #1）：頁尾少了「走出實驗室」一列連結（約 38px），900px 高的視窗裡內頁頁尾下方空白變成 226px。
+     上限跟著降 39px（那一列 38.x px，取整會多 1px），空白回到原本；861 以下的視窗照舊撐滿一屏 */
+  footer.closing { min-height: min(100vh, 861px); min-height: min(100svh, 861px); }
   footer.closing > .wrap { grid-template-rows: auto auto; align-content: space-between; }
   .closing__cta > .btn--xl { flex: none; }
 }

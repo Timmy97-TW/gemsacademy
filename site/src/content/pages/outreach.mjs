@@ -1,3 +1,4 @@
+// 12-12 業主決定先不放，轉址到 collaborate
 // 走出實驗室（/outreach/）。2026-12-10 改成按「見的是誰」分四段：農民與田野、學者與研究機構、產業、學校與大眾。
 //   原本是逐年四段，和 /igem/ 的逐年結構重複；改版只重排現有條目，每一條保留原文並標上年份，沒有新增任何事實。
 // 來源：2026、2025 兩年取自當年隊伍的公開 wiki（human-practices、education、milestones、inclusivity、social-research 頁，

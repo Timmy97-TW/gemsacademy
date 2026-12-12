@@ -23,7 +23,6 @@ export default {
       { href: 'research', label: 'Research', cols: [
         { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six problems and six gold medals, 2021 to 2026.' },
         { id: 'works', href: 'works', title: 'Research output', line: 'What six years of teams left behind, all of it public.' },
-        { id: 'outreach', href: 'outreach', title: 'Outside the lab', line: 'Who the students went to see, and what changed because of it.' },
         { id: 'collaborate', href: 'collaborate', title: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.' },
       ] },
       { href: 'programs', label: 'Programmes' },
@@ -161,7 +160,8 @@ export default {
     p: 'Not sure yet is fine. Start with what your child likes now.',
   },
   redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes',
-    teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Outside the lab.', link: 'Go to Outside the lab' },
+    teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
+    outreach: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
     join: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Book a consultation.', link: 'Go to Book a consultation' },
     safety: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to the home page.', link: 'Go to the home page' },
   },

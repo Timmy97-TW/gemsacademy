@@ -64,8 +64,7 @@ export default {
         { g: 'igem', name: 'ASIJ_Tokyo', yrs: ['2021'], cc: 'JP' },
       ],
       count: (n, c) => `${n} 個單位，分布在 ${c} 個國家與地區`,
-      note: '標誌只用來標示單位。每一次談了什麼、因此改了什麼，寫在「走出實驗室」那一頁。',
-      link: ['outreach', '看逐年的紀錄'],
+      note: '標誌只用來標示單位。',
     },
     exchange: {
       h2: '交流的|次數與地方',
@@ -121,8 +120,7 @@ export default {
         { g: 'igem', name: 'ASIJ_Tokyo', yrs: ['2021'], cc: 'JP' },
       ],
       count: (n, c) => `${n} organisations in ${c} countries and regions`,
-      note: 'Logos identify the organisations only. What was said each time, and what changed because of it, is on the “Outside the lab” page.',
-      link: ['outreach', 'The record, year by year'],
+      note: 'Logos identify the organisations only.',
     },
     exchange: {
       h2: 'How often, and where',
