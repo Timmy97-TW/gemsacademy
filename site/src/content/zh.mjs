@@ -63,8 +63,8 @@ export default {
     link: '看全部課程與適合年級',
     rows: [
       { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到把結果寫出來、講出來。', photo: 'lab-bench-backs', alt: '實驗室裡，穿實驗衣的學生沿著實驗台操作' },
-      { key: 'lab', name: '實驗課程', line: '進實驗室，先把手上的功夫練穩。', photo: 'gel-bluelight', alt: '藍光箱上的電泳膠，戴手套的手在旁邊' },
-      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：在一個學科裡走深。', photo: 'write-whiteboard', alt: '一隻手拿著白板筆，在白板上寫字' },
+      { key: 'lab', name: '實驗課程', line: '進實驗室，先把手上的功夫練穩。', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
+      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：在一個學科裡走深。', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
       { key: 'tests', name: '升學考試與學科', line: '申請要過的考試，和學校的課內。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
     ],
   },
@@ -126,7 +126,7 @@ export default {
   },
   // 首頁通往「研究」的一列三個入口（2026-12-10，使用者選定 B）。2026-12-11 每個入口加一張照片；備選見 ops/home/研究入口-照片候選.jpg
   paths: {
-    h2: '學生做出來的|研究',
+    h2: '學生的|研究',
     items: [
       { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'igem24-grand-prize', alt: '2024 年 Grand Jamboree 舞台上，大螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合影' },
       { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'wk-spectro25', alt: '2025 年隊伍自製的光譜儀，放在實驗桌上' },
@@ -136,7 +136,7 @@ export default {
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
   admit: {
-    h2: '學生|錄取的大學',
+    h2: 'GEMS 學生|錄取的大學',
     p: '歷年錄取的大學有 {n} 所列在升學頁，另有其他學校。',
     link: '看全部 {n} 所與競賽獎項',
     wall: 'GEMS 學生歷年錄取的大學校徽，這裡是其中 {k} 所，全部 {n} 所在升學頁',

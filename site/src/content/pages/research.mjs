@@ -8,7 +8,7 @@
 export default {
   zh: {
     meta: {
-      title: '高中生怎麼做研究：一個題目，從二月到十一月｜GEMS Academy',
+      title: '高中生怎麼做研究：一個題目，從二月到十月｜GEMS Academy',
       description: '孩子在 GEMS 做研究會經歷什麼：用 2026 年的 ReLEAF 走一輪，從一個問題開始，動手做、走出去問農民、回來改設計，最後講給校外的人聽。',
     },
     hero: {
@@ -31,7 +31,7 @@ export default {
           n: '01',
           h3: '從一個問題開始',
           span: '二月到四月',
-          did: '學生先找上在迦納協助花生農的社會企業 Ubuntu Social Enterprise Ghana，向他們求證那個問題，再去問三位研究植物逆境的學者。',
+          did: '學生先找上在迦納協助花生農的社會企業 Ubuntu Social Enterprise Ghana，向他們求證那個問題，再去請教研究植物逆境的學者。',
           turn: '原本的構想是讓改造過的枯草桿菌直接住在土裡，一次對付高溫、鹽分、乾旱與滲透壓四種逆境。問過之後，題目被削窄了。',
           got: '目標植物換成阿拉伯芥，滲透壓從目標裡拿掉，方向從補給保護物質改成順著植物自己的反應走。台灣大學的鄭教授給了他們種子。',
           photos: [
@@ -108,7 +108,7 @@ export default {
   },
   en: {
     meta: {
-      title: 'How high-school students do research: one problem, February to November | GEMS Academy',
+      title: 'How high-school students do research: one problem, February to October | GEMS Academy',
       description: 'What a student actually goes through here: one project, ReLEAF in 2026, from the first question to building it, asking farmers, changing the design, and presenting it to people outside the lab.',
     },
     hero: {
@@ -129,7 +129,7 @@ export default {
           n: '01',
           h3: 'It starts with a question',
           span: 'February to April',
-          did: 'The students put that question to Ubuntu Social Enterprise Ghana, a social enterprise that works with peanut farmers there, and then to three researchers who study plant stress.',
+          did: 'The students put that question to Ubuntu Social Enterprise Ghana, a social enterprise that works with peanut farmers there, and then to researchers who study plant stress.',
           turn: 'The original idea was to let engineered Bacillus subtilis live in the soil and handle heat, salt, drought and osmotic stress all at once. After those conversations the project got narrower.',
           got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng at National Taiwan University gave them the seeds.',
           photos: [

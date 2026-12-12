@@ -24,15 +24,17 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // 每一年的照片（一列一組，同高、照比例分寬，不裁切）。
 // 2026：12-12 業主評等 🔴 重做，版型和其他年一樣，只改內容與照片：拿掉每列的小標題與 whiteboard-system（🔴）。
 // 業主同日要求 2026 照片多一些、小一些：四列各三張（和其他年一列三張同樣大小），實驗室 → 走出去 → 上台 → 頒獎。
-// 每一張都看得出是 2026：ReLEAF 隊服或攤位、2026-08-06 中興大學、2026 獎座與頒獎螢幕；照片池裡日期不確定的不放。
+// 每一張都看得出是 2026：ReLEAF 隊服或攤位、2026-08-06 中興大學、2026 獎座與頒獎螢幕、2026-05-31 攝影箱量測照；照片池裡日期不確定的不放。
+// 業主同日再改：seedling-transplant（用太多次）→ lab-team-gel；igem26-hardware-stage → igem26-booth-crowd（攤位交流）。
+// lab-team-gel 業主再退：學生正臉、看得出實驗室配置 → plate-photo-box（2026-05-31 在攝影箱拍阿拉伯芥洋菜盤，只有手）。
 const ROWS = {
   2026: [
-    ['seedling-transplant', 'reactor-incubator', 'reactor-booth'],
+    ['plate-photo-box', 'reactor-incubator', 'reactor-booth'],
     ['field-farmer-kneel', 'field-trellis-backs', 'out-nchu-croc'],
-    ['forum-hall', 'jam-stage-talk', 'igem26-hardware-stage'],
+    ['forum-hall', 'jam-stage-talk', 'igem26-booth-crowd'],
     ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
   ],
-  2025: [['igem25-recycler-team', 'igem25-game', 'igem25-school-class']],
+  2025: [['igem25-clothes', 'igem25-game', 'igem25-school-class']], // 12-12 業主：第一張換成沒有正臉的 igem25-clothes
   2024: [['igem24-beetroot', 'igem24-grand-prize', 'igem24-stage-talk']],
   2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
   2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
@@ -84,6 +86,22 @@ export default {
       ],
       facts: [['2004', '第一屆競賽，5 支隊伍'], ['430+', '2026 年的隊伍，來自 74 個國家與地區'], ['350+', '2026 年的評審']],
     },
+    // 12-12 業主：iGEM 是什麼之後，講一年的規劃給家長和學生看。業主不要強調「實驗室七個月對官方三個月」，
+    // 要以 2026 實際做的事為例、稍微模糊（不是每年都一樣），用簡單的圖、一屏放得下。
+    // 出處：2026 wiki milestones 頁（12/13 第一次開會、12/27 提案、2/5 第一份路線圖；3/7 實驗室安全課、3–4 月拜訪台大、中研院、
+    //   5/9 第一批幼苗、5/16 農民市集；6–8 月反應器、感測器、光度計與失敗重來，6/24 起到國小、國中上課，7/21 農場；
+    //   9/5 公開論壇、9/11 中興研討會、10/3 模擬評審、10/15–19 wiki 收尾）。11 月巴黎：Grand Jamboree 2026 是 11/13–16（manager 12-12）。
+    cycle: {
+      h2: 'iGEM 的一年',
+      p: '以 2026 年為例。每一年的題目不同，一年的節奏大致如此。',
+      steps: [
+        { m: 3, when: '12–2 月', name: '組隊與定題', d: '認識隊友、各自提案，選定題目，排出第一份路線圖。' },
+        { m: 3, when: '3–5 月', name: '打基礎', d: '上實驗室安全課，拜訪大學與研究機構，種下第一批幼苗，到市集問農民。' },
+        { m: 3, when: '6–8 月', name: '動手做', d: '組反應器與感測器，失敗了再重來；到國小、國中上課，下田跟著農民做。' },
+        { m: 2, when: '9–10 月', name: '公開檢驗', d: '公開論壇、研討會、模擬評審，寫完整年的 wiki。' },
+        { m: 1, when: '11 月', name: '巴黎', d: 'Grand Jamboree。' },
+      ],
+    },
     stage: {
       h2: '站上世界的舞台',
       p: '2026 年，五千人聚到巴黎的 Grand Jamboree。2024 年，GEMS 的隊伍在巴黎拿下高中組總冠軍。',
@@ -113,6 +131,8 @@ export default {
       'field-trellis-backs': '穿 ReLEAF 隊服的學生跟著提籃子的農民走到竹棚前，背對鏡頭',
       'out-nchu-croc': '中興大學生命科學院，教授在標本桌旁講解，穿隊服的隊員背對鏡頭圍著聽',
       'igem26-hardware-stage': '頒獎台上，Best Hardware 的得獎螢幕下隊員舉起獎座',
+      'plate-photo-box': '一隻手拿著手機，在攝影箱上方拍阿拉伯芥的培養盤',
+      'igem26-booth-crowd': 'Grand Jamboree 的攤位前，戴斗笠的隊員對著 GEMS-Taiwan 的螢幕向圍過來的人解說',
       'jam-winners-screen': '舞台大螢幕寫著 Best Integrated Human Practices，高中組是 GEMS-Taiwan，全隊站在台上',
       'trophies-table': '桌上三座 2026 年的 iGEM 獎座',
       'field-farmer-kneel': '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
@@ -120,6 +140,7 @@ export default {
       'jam-stage-talk': '隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器',
       'igem26-group-prizes': '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影',
       'igem25-recycler-team': '隊員在舊衣回收廠堆成小山的舊衣前合照',
+      'igem25-clothes': '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
       'igem25-game': '隊伍做的桌遊 Genetic Match: Textile Fighters，盒子立在木盤上',
       'igem25-school-class': '國小教室的廣角：隊員站在螢幕旁上課，學童坐在座位上背對鏡頭',
       'igem24-beetroot': '窗邊木櫃上堆滿一桌甜菜根',
@@ -164,6 +185,17 @@ export default {
       ],
       facts: [['2004', 'The first competition, five teams'], ['430+', 'Teams in 2026, from 74 countries and regions'], ['350+', 'Judges in 2026']],
     },
+    cycle: {
+      h2: 'The iGEM year',
+      p: '2026 as an example. The project changes every year; the rhythm stays roughly like this.',
+      steps: [
+        { m: 3, when: 'Dec–Feb', name: 'Team and question', d: 'Meeting the team, pitching ideas, choosing the project and drawing up a first roadmap.' },
+        { m: 3, when: 'Mar–May', name: 'Groundwork', d: 'Lab safety, visits to university and institute labs, the first seedlings, and asking farmers at a market.' },
+        { m: 3, when: 'Jun–Aug', name: 'Building', d: 'Putting the reactor and sensors together, failing and trying again; teaching at schools and working on a farm.' },
+        { m: 2, when: 'Sep–Oct', name: 'Tested in public', d: 'A public forum, a symposium, mock judging, and the wiki finished.' },
+        { m: 1, when: 'Nov', name: 'Paris', d: 'The Grand Jamboree.' },
+      ],
+    },
     stage: {
       h2: 'On the world stage',
       p: 'In 2026, five thousand people came to the Grand Jamboree in Paris. In 2024, a GEMS team won the High School Grand Prize there.',
@@ -193,6 +225,8 @@ export default {
       'field-trellis-backs': 'Students in ReLEAF shirts following a farmer with a basket to a bamboo trellis, seen from behind',
       'out-nchu-croc': 'At National Chung Hsing University a professor explains at a specimen table, team members in team shirts listening, seen from behind',
       'igem26-hardware-stage': 'Team members raising their trophy on stage under the Best Hardware winners screen',
+      'plate-photo-box': 'A hand holding a phone over a light box, photographing an Arabidopsis plate',
+      'igem26-booth-crowd': 'At the Grand Jamboree booth, a team member in a straw hat explains the GEMS-Taiwan screen to the people gathered round',
       'jam-winners-screen': 'The giant screen reads Best Integrated Human Practices, GEMS-Taiwan for the high school division, the whole team on stage',
       'trophies-table': 'Three 2026 iGEM trophies on a table',
       'field-farmer-kneel': 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her',
@@ -200,6 +234,7 @@ export default {
       'jam-stage-talk': 'The team presenting on a Grand Jamboree stage, the bioreactor on the screen behind',
       'igem26-group-prizes': 'The whole team holding their trophies after the 2026 award ceremony in Paris',
       'igem25-recycler-team': 'The team in front of a mountain of used clothes at a recycling plant',
+      'igem25-clothes': 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
       'igem25-game': 'The team’s board game, Genetic Match: Textile Fighters, standing on a wooden tray',
       'igem25-school-class': 'A primary classroom: a team member teaching by the screen, pupils seated with their backs to the camera',
       'igem24-beetroot': 'A table by the window piled with beetroot',

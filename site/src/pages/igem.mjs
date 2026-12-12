@@ -36,7 +36,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
 
 function hero(ctx) {
   const h = ctx.t.igem.hero;
-  return `<section class="section section--flow ig-hero" aria-labelledby="ig-h">
+  return `<section class="section section--flow ig-hero" data-ig-dark aria-labelledby="ig-h">
     <div class="ig-hero__photo">${img(ctx, 'igem-venue', { alt: h.alt, sizes: '(min-width:768px) 70vw, 100vw', eager: true, cls: 'ig-hero__img', lqip: false })}</div>
     <div class="wrap ig-hero__wrap">
       <div class="ig-hero__in">
@@ -57,7 +57,7 @@ function hero(ctx) {
 
 function what(ctx) {
   const w = ctx.t.igem.what;
-  return `<section class="section section--flow ig-what" id="about-igem" aria-labelledby="what-h">
+  return `<section class="section section--flow ig-what" data-ig-dark id="about-igem" aria-labelledby="what-h">
     <div class="wrap"><div class="ig-what__grid">
       <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1024px) 44vw, calc(100vw - 48px)' })}</figure>
       <div class="ig-what__text">
@@ -69,10 +69,24 @@ function what(ctx) {
   </section>`;
 }
 
+// iGEM 的一年（12-12 業主）：一條橫向的時間軸，十二月到十一月，分五段，每段的寬度照月數。
+// 一段一個顏色，由首屏「Winner」的薄荷綠漸到天藍；最後一段（巴黎）最亮。手機上改成直的一列。
+function cycle(ctx) {
+  const c = ctx.t.igem.cycle;
+  return `<section class="section section--flow ig-cycle" data-ig-dark id="cycle" aria-labelledby="cycle-h">
+    <div class="wrap">
+      <header class="ig-cycle__head"><h2 id="cycle-h">${esc(c.h2)}</h2><p>${esc(c.p)}</p></header>
+      <ol class="ig-yr">
+        ${c.steps.map((x, i) => `<li style="--m:${x.m};--i:${i}"><span class="ig-yr__bar" aria-hidden="true"></span><p class="ig-yr__when">${esc(x.when)}</p><h3>${esc(x.name)}</h3><p class="ig-yr__d">${esc(x.d)}</p></li>`).join('\n        ')}
+      </ol>
+    </div>
+  </section>`;
+}
+
 function stage(ctx) {
   const s = ctx.t.igem.stage;
   const ars = s.shots.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((a, b) => a + b, 0);
-  return `<section class="section section--flow ig-stage" id="stage" aria-labelledby="stage-h">
+  return `<section class="section section--flow ig-stage" data-ig-dark id="stage" aria-labelledby="stage-h">
     <figure class="ig-stage__frame">
       ${img(ctx, 'igem-final-stage', { alt: s.alt, sizes: '100vw', cls: 'ig-stage__img' })}
       <figcaption class="ig-stage__copy"><h2 id="stage-h">${esc(s.h2)}</h2><p>${esc(s.p)}</p></figcaption>
@@ -132,6 +146,30 @@ const SCRIPT = `<script>
       })(t0);
     }, 700);
   }
+  /* 選單融入底色（12-12 業主）：選單中線底下若是深色段（首屏、iGEM 是什麼、舞台段，以及深色頁尾），<html> 加 .ig-nav-dark，
+     logo 換成白色版；白底的段落拿掉。樣式在 pages.css「選單在深色段上」。 */
+  /* 這段 script 在頁尾之前：一跑到就先判斷一次（首屏是深色，不會先閃一下白色玻璃）；深色段每次判斷時重新找，頁尾讀到了就算進去 */
+  navTone();
+  function navTone() {
+  var root = document.documentElement, bar = document.querySelector('.nav__bar'), logo = document.querySelector('.nav__logo img');
+  if (!bar) return;
+  root.classList.add('page-igem-nav');
+  var lsrc = logo && logo.getAttribute('src'), lset = logo && logo.getAttribute('srcset');
+  var inv = function (v) { return v.replace(/logo(-[0-9]+)?[.]png/g, function (m, n) { return 'logo-inverse' + (n || '') + '.png'; }); };
+  var on = null, queued = false;
+  function tone() {
+    queued = false;
+    var r = bar.getBoundingClientRect(), y = r.top + r.height / 2;
+    var d = [].slice.call(document.querySelectorAll('[data-ig-dark], .footer--dark')).some(function (el) { var b = el.getBoundingClientRect(); return b.top <= y && b.bottom >= y; });
+    if (d === on) return;
+    on = d; root.classList.toggle('ig-nav-dark', d);
+    if (logo) { logo.setAttribute('src', d ? inv(lsrc) : lsrc); if (lset) logo.setAttribute('srcset', d ? inv(lset) : lset); }
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tone); } }, { passive: true });
+  addEventListener('resize', tone);
+  tone();
+  document.addEventListener('DOMContentLoaded', tone);
+  }
 })();
 </script>`;
 
@@ -141,6 +179,8 @@ export function render(ctx) {
   ${hero(ctx)}
 
   ${what(ctx)}
+
+  ${cycle(ctx)}
 
   ${stage(ctx)}
 

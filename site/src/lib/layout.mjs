@@ -130,7 +130,7 @@ const startLinks = ctx => links(ctx, [
   ['enquire', ctx.t.cta, 'enquire'],
 ]);
 
-function footerLinks(ctx) {
+function footerLinks(ctx, { motto = false } = {}) {
   const { t, rel, lang, config } = ctx;
   const home = ctx.page.id === 'home' ? '' : ctx.href('');
   const other = config.langs.find(l => l.code !== lang.code);
@@ -150,7 +150,7 @@ function footerLinks(ctx) {
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 ${esc(config.legal.entity || 'GEMS Academy')}${config.legal.registration ? ' · ' + esc(config.legal.registration) : ''}</span>
-        <span>${esc(t.footer.motto)}</span>
+        ${motto ? '' : `<span>${esc(t.footer.motto)}</span>`}
         <span class="footer__legal-links"><a href="${ctx.alt(other)}" lang="${other.htmlLang}" hreflang="${other.htmlLang}" data-lang-switch>${esc(other.code === 'en' ? 'English' : '繁體中文')}</a><a href="${ctx.href('privacy')}">${esc(t.footer.privacy)}</a><a hidden data-share href="https://line.me/R/share" target="_blank" rel="noopener">${esc(t.footer.share)}</a></span>
       </div>
     </div>`;
@@ -160,7 +160,15 @@ function footerLinks(ctx) {
 // blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
 // blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 min(68vw, 1120px)，以下滿版。
 // 2026-12-11 晚業主要「做回 blend、大一些」，從 28vw 的小框改回淡入版。
-export function closing(ctx, { cta = true, blend = null } = {}) {
+// motto: true 在頁尾連結上方放一行大的 Passion · Vision · Mission（2026-12-12 首頁，業主要求），最下面那行的小字就拿掉，不重複。
+const GEM = '<svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path d="M6 1.5h12l4.5 5.5L12 18.5 1.5 7z" fill="currentColor" fill-opacity=".14"/><path d="M6 1.5h12l4.5 5.5L12 18.5 1.5 7zM1.5 7h21M9 1.5 7.5 7 12 18.5 16.5 7 15 1.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>';
+function mottoLine(ctx) {
+  const words = ctx.t.footer.motto.split(/\s*·\s*/);
+  return `<p class="vpm" lang="en" aria-label="${esc(words.join(', '))}">${words.map((w, i) =>
+    `${i ? `<span class="vpm__gem">${GEM}</span>` : ''}<span class="vpm__w" aria-hidden="true">${esc(w)}</span>`).join('')}</p>`;
+}
+
+export function closing(ctx, { cta = true, blend = null, motto = false } = {}) {
   const { t } = ctx;
   return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
@@ -174,7 +182,8 @@ export function closing(ctx, { cta = true, blend = null } = {}) {
       ${''/* 2026-12-11（polish 巡檢第 6 條）：框照照片自己的比例（class-lesson 是 4:3，原本 3:2 的框裁掉 11%）；寬度不變，sizes 照實際寬度：
              1440 以上 628px，1024–1439 約 41–43vw，640–1023 是內容寬（100vw − 96），手機 100vw − 48 */}${t.close.photo ? `<figure class="closing__photo" style="aspect-ratio:${shape(ctx, t.close.photo.slug).ar}">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 43vw, (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>` : ''}
     </div>
-    ${footerLinks(ctx)}
+    ${motto ? mottoLine(ctx) : ''}
+    ${footerLinks(ctx, { motto })}
   </div>
 </footer>`;
 }
