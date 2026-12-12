@@ -161,7 +161,7 @@ export function render(ctx) {
         <p>${esc(t.wall.p)}<span class="co-wall__count">${esc(t.wall.count(list.length, pl.length))}</span></p>
       </div>
       ${wall(ctx, list)}
-      <p class="co-wall__note">${esc(t.wall.note)}<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a></p>
+      <p class="co-wall__note">${esc(t.wall.note)}${t.wall.link ? `<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a>` : ''}</p>
     </div>
   </section>
 

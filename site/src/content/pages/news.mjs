@@ -27,7 +27,7 @@ export default {
         href: 'research', link: '看研究怎麼做',
       },
       {
-        date: '2026', tag: '走出實驗室',
+        date: '2026', tag: '校外交流',
         title: '到五所學校上課：|三所國小、一所國中、一所高中',
         p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。',
       },
@@ -39,10 +39,9 @@ export default {
         href: 'igem', link: '看 2026 的題目',
       },
       {
-        date: '2026.05', tag: '走出實驗室',
+        date: '2026.05', tag: '校外交流',
         title: '花博農民市集：|向三十多位有機小農請教',
         p: '隊伍到花博農民市集訪問三十多位有機小農。農民最常提到的是病蟲害，隊伍因此把病蟲害也放進考量。',
-        href: 'outreach', link: '看學生見了誰',
       },
       // 2026-12-11（polish iGEM 用法第 5 條）：學科競賽。事實只取自 admissions 頁（2026 生物、物理、化學；經濟 2024、2025），
       // 只寫年份與學科，不寫獎名（中譯名還沒和業主對過）
@@ -126,7 +125,7 @@ export default {
         href: 'research', link: 'See how research is done',
       },
       {
-        date: '2026', tag: 'Outside the lab',
+        date: '2026', tag: 'Outreach',
         title: 'Lessons in five schools: three primary, one junior high, one high school',
         p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.',
       },
@@ -138,10 +137,9 @@ export default {
         href: 'igem', link: 'See the 2026 project',
       },
       {
-        date: '2026.05', tag: 'Outside the lab',
+        date: '2026.05', tag: 'Outreach',
         title: 'Taipei Expo Farmers Market: asking more than thirty organic smallholders',
         p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team added them to what it considers.',
-        href: 'outreach', link: 'Who the students went to see',
       },
       {
         date: '2026', tag: 'Subject competitions',

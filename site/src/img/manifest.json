@@ -3462,9 +3462,9 @@
    1200
   ],
   "fallback": 1200,
-  "desc": "國小教室裡學生看著投影幕",
+  "desc": "國小教室裡學生看著投影幕（名牌、椅背、白板與名單上的字已模糊，2026-12-12）",
   "color": "rgb(8,8,8)",
-  "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJYwCdABsxzr8jO3+06IAA/lmUqcnlXc03P6ohT7PReInUUADj9iP04zdADOYFYjlU8XuWGHnMMf0J1KgAAA=="
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJYwCdAB589f8mBS+sIMAA/lmIL8MBEa3f7+AuDLU2eGWat2vH/EvjqeM+wVWsZzcsIjCZNSD0sYW1KgA="
  },
  "wk-slides21": {
   "w": 510,
@@ -3831,6 +3831,17 @@
   ],
   "fallback": 1200,
   "desc": "Grand Jamboree 主會場：坐滿觀眾的大廳，遠處舞台與大螢幕（橫幅 3:2，業主 2026-12-12 指定，站上世界的舞台）",
+  "color": "rgb(8,8,8)"
+ },
+ "lpa-first-light": {
+  "w": 1182,
+  "h": 886,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "desc": "2026-07-11 自製光照板第一次全部點亮：麵包板上的紅綠 LED、紅黑導線與橘色標籤，沒有人臉（橫幅，業主 2026-12-12 選定，igem 2026 第一張）",
   "color": "rgb(8,8,8)"
  }
 }

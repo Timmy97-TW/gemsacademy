@@ -1238,7 +1238,69 @@
  },
  "wk-eduvid22": {
   "src": "../ops/new-pages/wiki-img/raw/c22-eduvid.jpg",
-  "desc": "國小教室裡學生看著投影幕"
+  "desc": "國小教室裡學生看著投影幕（名牌、椅背、白板與名單上的字已模糊，2026-12-12）",
+  "soften": [
+   [
+    0.872,
+    0.825,
+    0.998,
+    0.905
+   ],
+   [
+    0.545,
+    0.695,
+    0.652,
+    0.762
+   ],
+   [
+    0.935,
+    0.785,
+    1.0,
+    0.865
+   ],
+   [
+    0.935,
+    0.628,
+    1.0,
+    0.725
+   ],
+   [
+    0.25,
+    0.572,
+    0.315,
+    0.628
+   ],
+   [
+    0.295,
+    0.255,
+    0.365,
+    0.345
+   ],
+   [
+    0.403,
+    0.195,
+    0.52,
+    0.42
+   ],
+   [
+    0.925,
+    0.25,
+    1.0,
+    0.415
+   ],
+   [
+    0.548,
+    0.45,
+    0.672,
+    0.595
+   ],
+   [
+    0.093,
+    0.325,
+    0.155,
+    0.385
+   ]
+  ]
  },
  "wk-slides21": {
   "src": "../ops/new-pages/wiki-img/raw/c21-edu3.png",
@@ -1365,5 +1427,9 @@
  "igem-final-stage": {
   "src": "/Users/timmylin/Downloads/final stage.webp",
   "desc": "Grand Jamboree 主會場：坐滿觀眾的大廳，遠處舞台與大螢幕（橫幅 3:2，業主 2026-12-12 指定，站上世界的舞台）"
+ },
+ "lpa-first-light": {
+  "src": "/Users/timmylin/Documents/01 iGEM & GEMS/GEMS/GEMS Academy 網站照片池_1207/05_2026賽季_實驗與工作/Selected Photos/02 Main Events/15 2026-07-11 Hardware first light/02_First-assembled-LPA-every-bulb-lit.jpg",
+  "desc": "2026-07-11 自製光照板第一次全部點亮：麵包板上的紅綠 LED、紅黑導線與橘色標籤，沒有人臉（橫幅，業主 2026-12-12 選定，igem 2026 第一張）"
  }
 }

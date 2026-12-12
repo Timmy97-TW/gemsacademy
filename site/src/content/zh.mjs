@@ -23,7 +23,6 @@ export default {
       { href: 'research', label: '研究', cols: [
         { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
         { id: 'works', href: 'works', title: '研究成果', line: '六年留下來的東西，每一項都打得開。' },
-        { id: 'outreach', href: 'outreach', title: '走出實驗室', line: '學生見了誰、教了誰，因此改了什麼。' },
         { id: 'collaborate', href: 'collaborate', title: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。' },
       ] },
       { href: 'programs', label: '課程' },
@@ -165,7 +164,8 @@ export default {
     p: '還不確定也可以。|先聊聊孩子現在喜歡什麼。',
   },
   redirect: { title: '這一頁搬家了｜GEMS Academy', line: '這一頁的內容已經併進「課程」那一頁。', link: '前往課程',
-    teachers: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「走出實驗室」。', link: '前往走出實驗室' },
+    teachers: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「合作紀錄」。', link: '前往合作紀錄' },
+    outreach: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「合作紀錄」。', link: '前往合作紀錄' },
     join: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到預約諮詢。', link: '前往預約諮詢' },
     safety: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您回到首頁。', link: '前往首頁' },
   },

@@ -27,9 +27,10 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // 每一張都看得出是 2026：ReLEAF 隊服或攤位、2026-08-06 中興大學、2026 獎座與頒獎螢幕、2026-05-31 攝影箱量測照；照片池裡日期不確定的不放。
 // 業主同日再改：seedling-transplant（用太多次）→ lab-team-gel；igem26-hardware-stage → igem26-booth-crowd（攤位交流）。
 // lab-team-gel 業主再退：學生正臉、看得出實驗室配置 → plate-photo-box（2026-05-31 在攝影箱拍阿拉伯芥洋菜盤，只有手）。
+// plate-photo-box 業主也退，兩輪候選後選 lpa-first-light（2026-07-11 光照板第一次全部點亮）。
 const ROWS = {
   2026: [
-    ['plate-photo-box', 'reactor-incubator', 'reactor-booth'],
+    ['lpa-first-light', 'reactor-incubator', 'reactor-booth'],
     ['field-farmer-kneel', 'field-trellis-backs', 'out-nchu-croc'],
     ['forum-hall', 'jam-stage-talk', 'igem26-booth-crowd'],
     ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
@@ -131,6 +132,7 @@ export default {
       'out-nchu-croc': '中興大學生命科學院，教授在標本桌旁講解，穿隊服的隊員背對鏡頭圍著聽',
       'igem26-hardware-stage': '頒獎台上，Best Hardware 的得獎螢幕下隊員舉起獎座',
       'plate-photo-box': '一隻手拿著手機，在攝影箱上方拍阿拉伯芥的培養盤',
+      'lpa-first-light': '自製的光照板第一次全部點亮，麵包板上接滿紅黑導線與橘色標籤',
       'igem26-booth-crowd': 'Grand Jamboree 的攤位前，戴斗笠的隊員對著 GEMS-Taiwan 的螢幕向圍過來的人解說',
       'jam-winners-screen': '舞台大螢幕寫著 Best Integrated Human Practices，高中組是 GEMS-Taiwan，全隊站在台上',
       'trophies-table': '桌上三座 2026 年的 iGEM 獎座',
@@ -224,6 +226,7 @@ export default {
       'out-nchu-croc': 'At National Chung Hsing University a professor explains at a specimen table, team members in team shirts listening, seen from behind',
       'igem26-hardware-stage': 'Team members raising their trophy on stage under the Best Hardware winners screen',
       'plate-photo-box': 'A hand holding a phone over a light box, photographing an Arabidopsis plate',
+      'lpa-first-light': 'The home-built light plate lit up for the first time, a breadboard full of red and black wires and orange labels',
       'igem26-booth-crowd': 'At the Grand Jamboree booth, a team member in a straw hat explains the GEMS-Taiwan screen to the people gathered round',
       'jam-winners-screen': 'The giant screen reads Best Integrated Human Practices, GEMS-Taiwan for the high school division, the whole team on stage',
       'trophies-table': 'Three 2026 iGEM trophies on a table',

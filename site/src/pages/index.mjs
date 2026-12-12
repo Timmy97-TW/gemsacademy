@@ -7,7 +7,7 @@ import { render as privacy } from './privacy.mjs';
 import { render as research } from './research.mjs';
 import { render as news } from './news.mjs';
 import { render as questions } from './questions.mjs';
-import { render as outreach } from './outreach.mjs';
+// import { render as outreach } from './outreach.mjs'; // 2026-12-12 先不放，見下面 outreach 那一列
 import { render as works } from './works.mjs';
 import { render as collaborate } from './collaborate.mjs';
 import { render as admissions } from './admissions.mjs';
@@ -17,7 +17,7 @@ import { redirect } from './redirect.mjs';
 // `nav` is the menu item a page belongs to, where that is not its own id: it is matched against the menu
 // item's `href`, so a page under 研究 carries nav: 'research' and the FAQ carries nav: 'faq'.
 // 2026-12-10 架構調整（管理 session 轉達的全站架構）：網站收成三根柱子。
-//   我們是誰＝關於／研究團隊；我們做的研究＝iGEM、研究歷程、研究成果、走出實驗室；怎麼開始＝課程、常見問題、預約諮詢。
+//   我們是誰＝關於／研究團隊；我們做的研究＝iGEM、研究歷程、研究成果、合作紀錄（走出實驗室 12-12 先拿掉）；怎麼開始＝課程、常見問題、預約諮詢。
 //   /clubs/ 與 /courses/ 併進 /programs/ 的對應段落，舊網址留成轉址頁（redirect.mjs），不留 404。
 //   /blog/ 整頁刪除（從未有內容，也沒有連結進去）。
 export const pages = [
@@ -29,7 +29,8 @@ export const pages = [
   { id: 'igem', nav: 'research', path: 'igem', render: igem },
   { id: 'research', path: 'research', render: research },
   { id: 'works', nav: 'research', path: 'works', render: works },
-  { id: 'outreach', nav: 'research', path: 'outreach', render: outreach },
+  // 2026-12-12 業主決定先不放「走出實驗室」：原始檔留著（pages/outreach.mjs、content/pages/outreach.mjs），舊網址轉到合作紀錄
+  { id: 'outreach', nav: 'research', path: 'outreach', render: redirect('collaborate', null, 'outreach') },
   { id: 'collaborate', nav: 'research', path: 'collaborate', render: collaborate },
   { id: 'programs', path: 'programs', render: programs },
   { id: 'questions', nav: 'faq', path: 'faq', render: questions },
@@ -41,7 +42,7 @@ export const pages = [
   { id: 'courses', nav: 'programs', path: 'courses', render: redirect('programs', 'tests') },
   // 2026-12-11（業主）：給學校老師、加入研究隊伍、實驗安全與研究倫理三頁刪除。舊網址各自轉到最接近的一頁，
   // 轉址頁上的一句話在 zh.mjs／en.mjs 的 redirect.teachers／join／safety。safety 帶到首頁（faq 12-11 起沒有安全那一題）。
-  { id: 'teachers', path: 'teachers', render: redirect('outreach', null, 'teachers') },
+  { id: 'teachers', path: 'teachers', render: redirect('collaborate', null, 'teachers') },
   { id: 'join', path: 'join', render: redirect('enquire', null, 'join') },
   { id: 'safety', path: 'safety', render: redirect('', null, 'safety') },
 ];
