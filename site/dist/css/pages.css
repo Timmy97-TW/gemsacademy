@@ -945,9 +945,8 @@ main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-ed
 /* iGEM 的一年（12-12 業主）：接在 iGEM 是什麼後面，同一個深灰底，下緣漸到舞台段的黑。 */
 main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #f3f5f6; padding-block: clamp(24px, 3vw, 48px) clamp(96px, 11vw, 168px);
   background: linear-gradient(180deg, var(--what-bg) 0, var(--what-bg) calc(100% - clamp(72px, 9vw, 140px)), #000 100%); }
-.ig-cycle__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.ig-cycle__head { margin-bottom: clamp(40px, 5vw, 72px); }
 .ig-cycle__head h2 { margin: 0; color: inherit; }
-.ig-cycle__head p { margin: 0; max-width: 32em; line-height: 1.8; color: rgba(255, 255, 255, .82); }
 /* 一年五段：寬度照月數（--m），每段一條色帶，色帶下面是月份、名稱、一句話 */
 .ig-yr { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
 .ig-yr > li { flex: var(--m) 1 0; min-width: 0; }
@@ -963,7 +962,6 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
 .ig-yr > li:nth-child(5) h3 { background: linear-gradient(100deg, var(--g1, #B8FBE3), var(--g2, #6FE3F2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ig-yr__d { margin: 0; padding-right: 12px; font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, .78); }
 @media (max-width: 1023px) {
-  .ig-cycle__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ig-yr { flex-wrap: wrap; row-gap: 32px; }
   .ig-yr > li { flex: 1 1 calc(33% - 10px); }
 }

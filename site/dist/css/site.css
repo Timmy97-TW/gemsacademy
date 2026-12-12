@@ -1471,42 +1471,35 @@ main:not(.page) > #field.plate::before {
 }
 
 /* ------------------------------------------------------------------ 2026-12-12（業主）：首頁頁尾的 Passion · Vision · Mission
-   三個字用標題的襯線字，放大排滿一行，中間是寶石的切面。顏色是近白，捲到時有一道很淡的青色光帶掃過；
-   字依序浮上來。沒有捲動時間軸或要求減少動態時，直接是靜止的完整樣子。 */
+   業主第二次意見：要 subtle，不用白色。改成小一號的襯線字、字距拉開、置中，顏色是香檳金（在深藍底上約 8:1），
+   寶石切面用同一色的細線。動態很輕：進到畫面時淡入；之後每 9 秒有一道很淡的光沿著字走過一次。
+   要求減少動態時，字是靜止的香檳金。 */
 .closing .vpm {
-  display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 32px);
-  margin: clamp(40px, 5vw, 80px) 0 clamp(40px, 4.5vw, 72px);
+  --champagne: #cdb88f; --champagne-lit: #f1e3c4;
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.6vw, 26px);
+  margin: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 56px);
   font-family: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif; font-weight: 400;
-  font-size: clamp(34px, 7.4vw, 124px); line-height: 1.05; letter-spacing: -0.025em;
-  font-optical-sizing: auto; white-space: nowrap;
+  font-size: clamp(17px, 1.25vw + 8px, 26px); line-height: 1.3; letter-spacing: .14em;
+  color: var(--champagne); white-space: nowrap;
 }
-.closing .vpm__w {
-  background: linear-gradient(105deg, var(--p-inv-ink) 0 40%, #a7e3e6 50%, var(--p-inv-ink) 60% 100%) 100% 0 / 260% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  padding-block: .06em; /* 下伸部不被裁到 */
-}
-.closing .vpm__gem { flex: none; display: block; width: .3em; color: var(--p-accent); }
+.closing .vpm__w { padding-inline-start: .14em; /* 字距加在字後，補在前面才會對稱置中 */ }
+.closing .vpm__gem { flex: none; display: block; width: .62em; color: var(--champagne); opacity: .75; }
 .closing .vpm__gem svg { display: block; width: 100%; height: auto; overflow: visible; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .closing .vpm { view-timeline: --vpm block; }
-    .closing .vpm__w, .closing .vpm__gem { animation-timeline: --vpm; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-    .closing .vpm__w { animation-name: vpm-rise, vpm-sheen; animation-duration: auto, auto; }
-    /* 這一行在頁面最底下，捲到底時它只走到 contain 的六成多，所以每一段都在 contain 45% 以前做完 */
-    .closing .vpm__w:nth-child(1) { animation-range: entry 0% contain 10%, contain 0% contain 30%; }
-    .closing .vpm__w:nth-child(3) { animation-range: entry 30% contain 18%, contain 8% contain 37%; }
-    .closing .vpm__w:nth-child(5) { animation-range: entry 60% contain 26%, contain 16% contain 44%; }
-    .closing .vpm__gem { animation-name: vpm-gem; animation-range: entry 40% contain 20%; }
+@media (prefers-reduced-motion: no-preference) {
+  .closing .vpm__w {
+    background: linear-gradient(100deg, var(--champagne) 0 42%, var(--champagne-lit) 50%, var(--champagne) 58% 100%) 100% 0 / 250% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: vpm-glint 9s cubic-bezier(.45, 0, .25, 1) infinite;
+  }
+  .closing .vpm__w:nth-child(3) { animation-delay: .35s; }
+  .closing .vpm__w:nth-child(5) { animation-delay: .7s; }
+  .closing .vpm__gem { animation: vpm-twinkle 9s ease-in-out infinite; }
+  .closing .vpm__gem:nth-child(4) { animation-delay: .5s; }
+  @supports (animation-timeline: view()) {
+    .closing .vpm { animation: vpm-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
-@keyframes vpm-rise { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
-@keyframes vpm-sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-@keyframes vpm-gem { from { opacity: 0; transform: scale(.4) rotate(-30deg); } to { opacity: 1; transform: none; } }
-/* 手機：一行排不下，三個字各佔一行，左、中、右錯開往下走，寶石的切面收起來 */
-@media (max-width: 639px) {
-  .closing .vpm { flex-direction: column; align-items: stretch; gap: 0; font-size: clamp(44px, 14.5vw, 64px); line-height: 1.12; }
-  .closing .vpm__gem { display: none; }
-  .closing .vpm__w:nth-child(1) { align-self: flex-start; }
-  .closing .vpm__w:nth-child(3) { align-self: center; }
-  .closing .vpm__w:nth-child(5) { align-self: flex-end; }
-}
+@keyframes vpm-glint { 0%, 62% { background-position: 100% 0; } 88%, 100% { background-position: 0% 0; } }
+@keyframes vpm-twinkle { 0%, 66%, 100% { opacity: .75; transform: none; } 76% { opacity: 1; transform: scale(1.12); } }
+@keyframes vpm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) { .closing .vpm { font-size: 16px; letter-spacing: .1em; gap: 10px; } .closing .vpm__w { padding-inline-start: .1em; } }
