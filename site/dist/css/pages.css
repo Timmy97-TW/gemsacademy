@@ -940,7 +940,7 @@ main.page--igem > .ig-hero > .ig-hero__wrap { position: relative; z-index: 3; di
 
 /* ── iGEM 是什麼（12-12 業主）：不再隨捲動切換底色。底色取照片（igem-entrance-welcome）四周的深灰 #15191e，
    上緣由首屏的夜藍漸到這個顏色，下緣漸到舞台段的黑，都是靜態的。 ── */
-main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-edge: clamp(72px, 9vw, 140px); color: #f3f5f6; padding-block: clamp(88px, 11vw, 168px);
+main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-edge: clamp(72px, 9vw, 140px); color: #f3f5f6; padding-block: clamp(72px, 7vw, 112px);
   background: linear-gradient(180deg, var(--night) 0, var(--what-bg) var(--what-edge)); }
 /* iGEM 的一年（12-12 業主）：接在 iGEM 是什麼後面，同一個深灰底，下緣漸到舞台段的黑。 */
 main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #f3f5f6; padding-block: clamp(24px, 3vw, 48px) clamp(96px, 11vw, 168px);
@@ -976,7 +976,9 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
   .ig-yr__d { font-size: 14px; line-height: 1.65; padding-right: 0; }
 }
 }
-.ig-what .ig-what__text h2, .ig-what .ig-what__facts dt { color: inherit; }
+.ig-what .ig-what__text h2 { color: inherit; }
+/* 數字的 dt 直接指定淺色：外層 div 會被套件規則染成深色，inherit 會拿到深色（第二十批發現，2004／430+／350+ 原本在深底上幾乎看不見） */
+.ig-what .ig-what__facts dt { color: #f3f5f6; }
 .ig-what .ig-what__facts dd { color: rgba(255, 255, 255, .66); }
 
 /* ── 世界舞台：全黑、整版的主會場照片，大字疊在照片下緣；最後由黑轉回白 ── */
@@ -1065,11 +1067,21 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
 
 /* ── iGEM 是什麼 ── */
 .ig-what__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.ig-what__side { display: grid; gap: 28px; align-content: start; }
 .ig-what__photo { margin: 0; }
 .ig-what__photo img { display: block; width: 100%; height: auto; border-radius: var(--r-lg, 20px); }
 .ig-what__text h2 { margin: 0 0 20px; }
 .ig-what__text p { margin: 0 0 14px; line-height: 1.85; max-width: 36em; }
-.ig-what__facts { margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ig-what__text p:last-child { margin-bottom: 0; }
+/* 1279 以下一欄：照片、文字、數字（第二十批） */
+@media (max-width: 1279px) {
+  .ig-what__grid { grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); }
+  .ig-what__side { display: contents; }
+  .ig-what__photo { order: 1; }
+  .ig-what__text { order: 2; }
+  .ig-what__facts { order: 3; }
+}
+.ig-what__facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .ig-what__facts div { display: grid; gap: 4px; align-content: start; }
 .ig-what__facts dt { font: 600 clamp(28px, 2.4vw, 38px)/1 var(--ig-font); letter-spacing: -.01em; color: var(--ink); }
 .ig-what__facts dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
@@ -1277,4 +1289,14 @@ main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(-
     height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
   }
   main.page--about > .hero--split .hero__media > img { object-fit: contain; }
+}
+
+/* 2026-12-12（第二十批）：關於首屏在 1024 以上的橫向螢幕也照內容決定高度，和 research 首屏同一套。
+   撐滿一屏時內容只有約 440px 高，1440×900 上下各空 220～245px、1920×1080 空 310～335px（垂直置中，空白只是分成上下兩份）。
+   改成高度跟著內容走：上面是首屏原本的上內距，照片下面接段落自己的下內距。文案、照片、兩欄結構都不動，
+   照片大小不變，所以 about.mjs 的 sizes 不用改。直立平板那一條（上面 max-aspect-ratio 1/1）照舊。 */
+@media (min-width: 1024px) {
+  main.page--about > .ab-hero { height: auto; min-height: 0; }
+  main.page--about > .ab-hero > .wrap,
+  main.page--about > .ab-hero .hero__grid { height: auto; min-height: 0; }
 }

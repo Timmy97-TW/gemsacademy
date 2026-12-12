@@ -59,11 +59,15 @@ function what(ctx) {
   const w = ctx.t.igem.what;
   return `<section class="section section--flow ig-what" data-ig-dark id="about-igem" aria-labelledby="what-h">
     <div class="wrap"><div class="ig-what__grid">
-      <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1024px) 44vw, calc(100vw - 48px)' })}</figure>
+      ${/* 第二十批（manager 12-12）：三個數字搬到照片下面，左欄「照片＋數字」對右欄文字，兩欄高度接近，不再上下各空一大塊。
+           1279 以下改成一欄，順序是照片、文字、數字（.ig-what__side 在那裡是 display: contents）。sizes 跟著：1280 以上半欄，以下整寬。 */''}
+      <div class="ig-what__side">
+        <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1280px) 44vw, calc(100vw - 48px)' })}</figure>
+        <dl class="ig-what__facts">${w.facts.map(([k, v]) => `<div><dt lang="en">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      </div>
       <div class="ig-what__text">
         <h2 id="what-h">${ph(w.h2)}</h2>
         ${w.p.map(p => `<p>${esc(p)}</p>`).join('\n        ')}
-        <dl class="ig-what__facts">${w.facts.map(([k, v]) => `<div><dt lang="en">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
     </div></div>
   </section>`;
