@@ -3,7 +3,7 @@
 //
 // 2026-12-11 第三輪（業主）：首屏改成「走出教室」的標題，右邊四張現場照片（原本的「三件具體的事」併進來）；
 // 拿掉段落導覽與「這六年」三個數字；「走過的單位」改成一屏看得完的標誌集合；新增每年交流數、交流對象分類與世界地圖。
-// 段落：首屏 → 走過的單位 → 交流的次數與地方 → 一年的樣子 → 聯絡。
+// 段落：首屏 → 走過的單位 → 交流的次數與地方 → 聯絡。（「一年的樣子」12-12 業主評 🔴，刪掉）
 //
 // 標誌：src/static/partners/<org_id>.webp。大小看面積不看高度（size()），方的校徽和橫長的字標看起來一樣重。
 // 沒有標誌的單位用小字排在同一組的最後。標誌不是連結；名字放在替代文字，滑鼠移上去也看得到。
@@ -176,23 +176,6 @@ export function render(ctx) {
         <div class="co-ex__charts">
           ${ch.years}
           ${ch.cats}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--flow co-year" id="year" aria-labelledby="year-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-4">
-          <h2 id="year-h">${ph(t.year.h2)}</h2>
-          <p>${esc(t.year.p)}</p>
-        </div>
-        <div class="span-7 start-6">
-          <ol class="co-pipe__list">
-            ${t.year.rows.map(([k, c]) => `<li><span class="co-pipe__k">${esc(k)}</span><span class="co-pipe__n">${esc(c)}</span></li>`).join('\n            ')}
-          </ol>
-          <p class="co-pipe__note">${esc(t.year.note)}</p>
         </div>
       </div>
     </div>

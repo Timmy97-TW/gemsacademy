@@ -1,7 +1,7 @@
 // 研究（/research/）。這一頁回答一個問題：孩子在這裡做研究，實際上會經歷什麼？用 2026 年的 ReLEAF 當例子
 // 走完一輪：從一個問題開始、在實驗桌上動手、走出去問農民、回來改設計、講給校外的人聽。
 // 每一步的事實都查得到，來源是 2026 年隊伍自己寫的 wiki（human-practices、results、jamboree 三頁）。
-// 六年的成績不在這一頁，結尾連到 /igem/。首頁原本的實驗室、田野、成長檔案三段已從這一頁移除。
+// 六年的成績不在這一頁；結尾連到 /igem/ 的那一段 12-12 刪掉（業主評 🔴）。首頁原本的實驗室、田野、成長檔案三段已從這一頁移除。
 // 2026-12-10 稱呼統一（和 /collaborate/ 宣告的原則一致）：預設只寫到機構與身分；農友是私人，一律不寫姓名；
 //   教授若該年 wiki 已公開具名，最多寫到「姓＋教授」（鄭教授＝台灣大學、陳教授＝2026 wiki 的 Prof. Chen, Wen-Liang）。
 //   法國單位的正式中文名稱是「法國在台協會」（Bureau français de Taipei），全站統一用這個。
@@ -20,13 +20,11 @@ export default {
     },
     story: {
       kicker: '2026 年的一個題目',
-      h2: '一個題目，|從二月做到十一月',
-      p: '這一年的第一個問題來自迦納的農民：氣候的逆境，真的在傷害作物嗎？題目叫 ReLEAF。高溫與鹽分讓作物在看得出來之前就先受傷，而小農最難即時察覺。下面五步是這一年真正發生的事，寫在隊伍自己的 wiki 上。',
-      facts: [
-        { k: '九個月', v: '二月定題，十一月在巴黎報告。' },
-        { k: '三十一位學生', v: '題目從一位學生的提案開始，最後有三十一位學生投入。' },
-        { k: '三十一組受訪者', v: '農民、學者、企業與公部門，九個月裡一組一組談過來。' },
-      ],
+      // 2026-12-12 重做。出處：2026 wiki human-practices 頁 "ReLEAF started with one question from the farmers in Ghana"、
+      //   "are abiotic stresses really affecting our crops?"、"from February to October"。
+      h2: '第一個問題，|來自迦納的農民',
+      p: '氣候的逆境，真的在傷害作物嗎？2026 年的題目 ReLEAF 從這裡開始。下面五步是這一年真正發生的事。',
+      photo: { slug: 'seedling-rack', alt: '藍色育苗架上一排排阿拉伯芥幼苗，從上往下拍' },
       labels: { did: '他們做的', turn: '遇到什麼', got: '結果' },
       steps: [
         {
@@ -62,7 +60,7 @@ export default {
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
             { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看，背對鏡頭' },
-            { slug: 'forum-hall', alt: '論壇講廳裡聽眾的背影，台上投影著 ReLEAF 的簡報' },
+            { slug: 'about-okra-basket', alt: '淡水的農場裡，一隻手提著一籃剛採的秋葵' },
           ],
         },
         {
@@ -74,7 +72,7 @@ export default {
           got: '他們做了一個數學模型，把田裡的狀況換算成逆境指數，只在需要的時候放適量的保護劑；容器改成放室內，感測器留在戶外；另外做了一個種子交換平台，讓種子的來源可以追。',
           photos: [
             { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒，桌上排著四株由小到大的幼苗' },
-            { slug: 'plant-stakes', alt: '兩隻手為盆栽裡開花的阿拉伯芥綁上竹籤支架' },
+            { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件，一人看筆電上的程式' },
           ],
         },
         {
@@ -86,11 +84,11 @@ export default {
           got: '他們回去補上數據的解讀，把整個敘述改成從農民的問題講起。在巴黎，這一年的工作拿到金牌、進入 Top 10，並拿下三個單項獎。',
           photos: [
             { slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
-            { slug: 'jam-cheer-backs', alt: 'Grand Jamboree 的觀眾席裡，穿隊服的學生站起來高舉雙手，背對鏡頭' },
+            { slug: 'out-nchu-poster', alt: '中興大學的研討會上，學生背對鏡頭指著海報，向兩位教授說明' },
           ],
         },
       ],
-      src: '這五步的事實，都寫在 2026 年隊伍自己的 wiki 上。',
+      src: '出處：2026 年隊伍的 wiki（human-practices、results、jamboree 三頁）。',
       // 2026-12-11 業主要求少連 wiki：原本接「看 ReLEAF 的 wiki」連到 human-practices 頁，拿掉；來源這句照留。
     },
     // 2026-12-10：出自 0618 簡報「Shaping Change-Makers for a Lifetime」（第 30、33 頁），使用者說明這一段是 Pak 的分享。
@@ -102,12 +100,6 @@ export default {
         { text: '題目是為了|對在地與全球的社群有用|而設計的，|不只是為了得獎。', orig: 'Projects designed to benefit local and global communities, not just win awards.' },
       ],
       by: 'Pak，GEMS 指導教授。出自 2026 年 6 月的分享「Shaping Change-Makers for a Lifetime」。',
-    },
-    record: {
-      h2: '其他年份的題目，|在 iGEM 那一頁',
-      p: '2021 到 2026，六年六個題目。',
-      link: '看 iGEM 的六年',
-      alt: '桌上三座 iGEM 2026 獎座',
     },
     close: {
       h2: '孩子的|第一個問題，|會是什麼？',
@@ -128,13 +120,9 @@ export default {
     },
     story: {
       kicker: 'One project, 2026',
-      h2: 'One project, from February to November',
-      p: 'The first question of that year came from farmers in Ghana: are climate stresses really hurting our crops? The project was called ReLEAF. Heat and salt hurt a crop before anyone can see it, and a smallholder is the least likely to catch it in time. The five steps below are what actually happened that year, as the students wrote it on their own wiki.',
-      facts: [
-        { k: 'Nine months', v: 'The question was set in February; the talk was given in Paris in November.' },
-        { k: 'Thirty-one students', v: 'It started as one student’s pitch and ended as the work of thirty-one.' },
-        { k: 'Thirty-one people and organisations', v: 'Farmers, researchers, companies and public bodies, interviewed one by one over those nine months.' },
-      ],
+      h2: 'The first question came from farmers in Ghana',
+      p: 'Are climate stresses really hurting our crops? That is where ReLEAF, the 2026 project, began. The five steps below are what actually happened that year.',
+      photo: { slug: 'seedling-rack', alt: 'Rows of Arabidopsis seedlings in a blue rack, seen from above' },
       labels: { did: 'What they did', turn: 'What they ran into', got: 'Result' },
       steps: [
         {
@@ -170,7 +158,7 @@ export default {
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
             { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings in the soil, two students crouching beside him, seen from behind' },
-            { slug: 'forum-hall', alt: 'The back of an audience in a lecture hall, the ReLEAF slides on the screen' },
+            { slug: 'about-okra-basket', alt: 'A hand holding a basket of freshly picked okra on the farm in Tamsui' },
           ],
         },
         {
@@ -182,7 +170,7 @@ export default {
           got: 'They built a mathematical model that turns field conditions into a stress index and releases only as much protectant as the moment needs; the reactor moved indoors with the sensor left outside; and they built a seed exchange platform that keeps track of whose seeds are whose.',
           photos: [
             { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers, four seedlings laid out by size' },
-            { slug: 'plant-stakes', alt: 'Two hands tying a bamboo stake to a flowering Arabidopsis plant' },
+            { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a component, the other reading code on a laptop' },
           ],
         },
         {
@@ -194,11 +182,11 @@ export default {
           got: 'They went back and added an explanation of how to read the data, and retold the whole project starting from the farmers’ problem. In Paris the year’s work took a Gold Medal, a Top 10 place and three awards.',
           photos: [
             { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
-            { slug: 'jam-cheer-backs', alt: 'Students in team shirts standing up with their arms raised in the Grand Jamboree audience, seen from behind' },
+            { slug: 'out-nchu-poster', alt: 'At the symposium at National Chung Hsing University, a student seen from behind points to the poster for two professors' },
           ],
         },
       ],
-      src: 'Every fact in these five steps is on the wiki the 2026 team wrote themselves.',
+      src: 'Source: the 2026 team’s wiki (the human-practices, results and jamboree pages).',
     },
     voice: {
       kicker: 'From our advising professor',
@@ -207,12 +195,6 @@ export default {
         { text: 'Projects designed to benefit local and global communities, not just win awards.' },
       ],
       by: 'Pak, advising professor at GEMS. From the talk “Shaping Change-Makers for a Lifetime”, June 2026.',
-    },
-    record: {
-      h2: 'The other years are on the iGEM page',
-      p: 'Six years, six projects, 2021 to 2026.',
-      link: 'See six years of iGEM',
-      alt: 'Three iGEM 2026 trophies on a table',
     },
     close: {
       h2: 'What will their first question be?',

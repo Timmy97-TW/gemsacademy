@@ -31,7 +31,7 @@ export default {
       kicker: '關於 GEMS',
       h1: 'GEMS Academy，|把研究|放在中心',
       lead: '一間自己的生物實驗室。|不同學校的孩子|在這裡提問、動手，|再把做出來的東西|講給外面的人聽。',
-      alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手到櫃子裡拿發著綠光的試管',
+      alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
     },
     founder: {
       kicker: '創辦人',
@@ -175,7 +175,7 @@ export default {
       kicker: 'About GEMS',
       h1: 'GEMS Academy puts research at the centre',
       lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside the lab.',
-      alt: 'Two students in lab coats, seen from behind, reaching together into a cabinet for tubes that glow green',
+      alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
     },
     founder: {
       kicker: 'Founder',

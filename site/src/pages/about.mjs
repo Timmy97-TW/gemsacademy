@@ -66,7 +66,7 @@ function notdo(ctx) {
 }
 
 function hero(ctx) {
-  const t = ctx.t.about.hero, s = 'incubator-two-backs';
+  const t = ctx.t.about.hero, s = 'cabinet-pipette-back';
   return `<section class="hero hero--split ab-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">

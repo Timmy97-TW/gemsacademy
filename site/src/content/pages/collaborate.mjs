@@ -23,7 +23,6 @@
 //   cases      中興大學的菌株與研討會海報 → 2026 wiki human-practices、milestones；香蕉研究所 → 2022 wiki human-practices
 //   wall       每一個單位的年份與性質 → ops/research/collab/合作單位.md（原始出處是各年隊伍的公開 wiki，
 //              逐條附網址；2021 年讀的是 2021.igem.org/Team:KCIS_NewTaipei 的 Attributions 與 Collaborations）
-//   year       五條線的談話次數與起訖日 → 2026 wiki human-practices 自己印出的 pipeline 計數
 //   contact    site/src/site.config.mjs
 //
 // 規則：這些單位絕大多數是接受隊伍請教或接待隊伍參訪，不是合作夥伴，也沒有為 GEMS 背書，所以分組標題照事實寫，
@@ -77,18 +76,6 @@ export default {
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
       unit: '次', who: '個',
       note: n26 => `同一個人或單位跨年只算一個交流對象，個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；那一年的交流沒有逐筆整理，不在兩張長條圖裡。`,
-    },
-    year: {
-      h2: '一年的|樣子',
-      p: '2026 年的隊伍把請教過的人按題目方向整理成五條線。這是那一年的樣子。',
-      rows: [
-        ['植物與逆境生物學', '9 次談話'],
-        ['保護蛋白的設計', '6 次談話'],
-        ['基因線路與選殖', '3 次談話'],
-        ['反應器與硬體', '10 次談話'],
-        ['實際應用與推廣', '12 次談話'],
-      ],
-      note: '次數照那一年 wiki 自己印出的數字；同一場談話可能同時算進兩條線。那一年二月到十月之間，總共請教過 31 組受訪者：農民、業界、學者與公部門。',
     },
     contact: {
       h2: '聯絡',
@@ -146,18 +133,6 @@ export default {
       labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
       unit: '', who: '',
       note: n26 => `A person or organisation met in several years counts once, and no individual is named. The bars count only exchanges that could be recorded one by one, so 2026 shows ${n26}, not the 31 people and organisations that year’s wiki prints. The map also includes the organisations met in 2021; that year’s exchanges were not recorded one by one, so it is not in the two bar charts.`,
-    },
-    year: {
-      h2: 'One year of it',
-      p: 'The 2026 team sorted everyone it had consulted into five lines of enquiry. This is what one year looks like.',
-      rows: [
-        ['Plant and stress biology', '9 conversations'],
-        ['Designing the protective protein', '6 conversations'],
-        ['Circuits and cloning', '3 conversations'],
-        ['Reactor and hardware', '10 conversations'],
-        ['Getting it into the field', '12 conversations'],
-      ],
-      note: 'The counts are the ones that year’s wiki prints itself; one conversation can be counted on two lines. Between February and October that year the team consulted 31 people and organisations in all: farmers, industry, academics and the public sector.',
     },
     contact: {
       h2: 'Contact',

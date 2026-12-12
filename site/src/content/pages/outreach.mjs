@@ -43,7 +43,7 @@ export default {
       ['706', '人填了問卷（2025）'],
       ['200+', '人到大稻埕的活動（2025）'],
     ],
-    hero: { slug: 'field-trellis-backs', alt: '五位穿隊服的學生與提著籃子的農民站在竹棚前，背對鏡頭', cap: '2026 年，隊員和農民在田裡。' },
+    hero: { slug: 'field-line-walk', alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭', cap: '隊員走進田裡。' },
     why: {
       h2: '為什麼|要出門',
       p: '實驗室裡做得出來，不代表田裡用得上。學生要自己去問，問回來的話會改掉原本的設計。',
@@ -158,7 +158,7 @@ export default {
       ['706', 'survey responses (2025)'],
       ['200+', 'visitors at Dadaocheng (2025)'],
     ],
-    hero: { slug: 'field-trellis-backs', alt: 'Five students in team shirts and a farmer carrying a basket stand at a bamboo trellis, seen from behind', cap: '2026: team members with a farmer in the field.' },
+    hero: { slug: 'field-line-walk', alt: 'Students in team shirts walking in a line along a field path, seen from behind', cap: 'Team members walking into the field.' },
     why: {
       h2: 'Why go out',
       p: 'Something that works in the lab may not work in a field. The students go and ask for themselves, and what they hear changes the design.',

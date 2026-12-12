@@ -53,10 +53,6 @@ export default {
       only: '只看 {y} 年，{n} 件', all: '看全部', yr: '看 {y} 年的題目',
       onlyAw: '只看得獎與提名的，{n} 件', onlyBoth: '只看 {y} 年得獎與提名的，{n} 件',
     },
-    note: {
-      h2: '這一頁怎麼寫的',
-      p: '每一件都出自學生自己寫的頁面、公開的 PDF，或 iGEM 官方的影片與紀錄。生物元件以每年的元件頁計一件。',
-    },
     tags: { win: '得獎', nom: '提名', share: '給其他隊伍' },
     groups: [
       {
@@ -236,10 +232,6 @@ export default {
       aw: 'Awards and nominations only',
       only: '{y} only: {n} pieces', all: 'Show all', yr: 'What {y} was about',
       onlyAw: 'Awards and nominations only: {n} pieces', onlyBoth: '{y}, awards and nominations only: {n} pieces',
-    },
-    note: {
-      h2: 'How this page was put together',
-      p: 'Every piece comes from a page the students wrote, a public PDF, or a film or record on iGEM’s own platform. Genetic parts count as one piece per year’s parts page.',
     },
     tags: { win: 'Award', nom: 'Nominated', share: 'For other teams' },
     groups: [

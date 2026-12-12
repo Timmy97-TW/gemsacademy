@@ -2,8 +2,8 @@
 // child actually go through doing research here — by walking one real project, ReLEAF (2026), from the first
 // question to the talk in Paris: five steps, each with what the students did, what they ran into, and what came
 // out of it. Every fact is on that year's own wiki (human-practices, results, jamboree); the copy and the
-// sources are in src/content/pages/research.mjs. The six-year record is not retold here: the dark band near
-// the end is the doorway to /igem/.
+// sources are in src/content/pages/research.mjs. The six-year record is not retold here.
+// 2026-12-12：結尾那一段「其他年份的題目，在 iGEM 那一頁」（#record）業主評 🔴，刪掉：業主不要一直把人導去別頁。
 // 2026-12-10: the home page's lab, field and portfolio sections were rendered here word for word; they are
 // gone from this page, so nothing on it repeats the home page. The portfolio (#portfolio) stays on the home
 // page only — a separate session is redesigning it.
@@ -40,7 +40,7 @@ function hero(ctx) {
   </section>`;
 }
 
-// what the year was, in three figures, and where the facts come from
+// 2026-12-12 業主評 🔴，重做：拿掉三個數字的清單（「三十一位學生」查不到出處），只留一句問題、一行出處和一張大照片。
 function intro(ctx) {
   const t = ctx.t.research.story;
   return `<section class="section section--flow rs-intro" id="one-project" aria-labelledby="intro-h">
@@ -50,12 +50,12 @@ function intro(ctx) {
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h2 id="intro-h">${ph(t.h2)}</h2>
           <p>${esc(t.p)}</p>
+          <p class="rs-src">${esc(t.src)}</p>
         </div>
-        <dl class="facts">
-          ${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('\n          ')}
-        </dl>
+        <figure class="rs-intro__shot" style="--ar:${shape(ctx, t.photo.slug).ar}">
+          ${img(ctx, t.photo.slug, { alt: t.photo.alt, sizes: '(min-width:1440px) 700px, (min-width:1024px) 50vw, calc(100vw - 48px)' })}
+        </figure>
       </div>
-      <p class="rs-src">${esc(t.src)}${t.srcUrl ? ` <a class="link" href="${esc(t.srcUrl)}" target="_blank" rel="noopener">${esc(t.srcLink)}${arrow}</a>` : ''}</p>
     </div>
   </section>`;
 }
@@ -107,24 +107,6 @@ function voice(ctx) {
   </section>`;
 }
 
-// the doorway to the six-year record: one photograph from Paris, one sentence, one link
-function record(ctx) {
-  const t = ctx.t.research.record;
-  return `<section class="section plate plate--mist" id="record" aria-labelledby="record-h">
-    <div class="wrap">
-      <div class="grid grid--top record__grid">
-        <div class="span-5 record__text">
-          <div class="section-head"><h2 id="record-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          <p class="record__links"><a class="link" href="${ctx.href('igem')}">${esc(t.link)}${arrow}</a>${(t.more || []).map(m => `<a class="link" href="${ctx.href(m.to)}">${esc(m.text)}${arrow}</a>`).join('')}</p>
-        </div>
-        <figure class="span-7 start-6 record__shot" style="aspect-ratio:${shape(ctx, 'trophies-table').ar}">
-          ${img(ctx, 'trophies-table', { alt: t.alt, sizes: '(min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw' })}
-        </figure>
-      </div>
-    </div>
-  </section>`;
-}
-
 export function render(ctx) {
   const t = ctx.t.research;
   const main = `<main id="top" class="page page--research">
@@ -135,8 +117,6 @@ export function render(ctx) {
   ${t.story.steps.map((s, i) => step(ctx, s, i)).join('\n\n  ')}
 
   ${voice(ctx)}
-
-  ${record(ctx)}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, enter: true, styles: ['pages.css'] });

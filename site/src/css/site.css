@@ -211,14 +211,6 @@ main > .section .proof__head .section-head { margin-bottom: 0; }
 
 /* (the portfolio, 點・線・面, is styled at the end of this file) */
 
-/* ------------------------------------------------------------------ the doorway to the record (#record)
-   One photograph at its own shape beside two short lines: on a desktop neither column can fill the screen,
-   so the pair sits on the screen's middle instead of its top and the slack splits above and below. Without
-   this the lower half of the dark section is simply empty (36% full at 1024x768, 46% at 1440x900). */
-@media (min-width: 1024px) {
-  #record .record__grid { align-content: center; }
-  #record :is(.record__text, .record__shot) { align-self: center; }
-}
 
 /* ------------------------------------------------------------------ questions: the heading left, four rows right, as tall as the screen allows */
 main > .section .faq__grid > .section-head { margin-bottom: 0; }
