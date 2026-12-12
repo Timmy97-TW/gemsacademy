@@ -32,7 +32,8 @@ const PLAN = {
   // 2026-12-12 業主：2023 暑期營（wk-camp23，臉太清楚）拿掉，換 2023 繪本；暑期營留在清單裡、不放圖
   teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 17], fold: true, flip: true, band: 'sage' },
   film: { kind: 'strip' },
-  ask: { kind: 'side', tiles: [1], show: { 1: 'wk-interview25' } },
+  // 2026-12-12 業主選 A：原本是 2025 社會研究報告配 wk-interview25（路人正臉清楚），改成 2025 創業計畫的商業模式圖（wk-biz25）
+  ask: { kind: 'side', tiles: [2] },
 };
 
 // 768–1023（直拿的平板）拼貼會變成兩欄，圖比桌機還寬，所以每一條 sizes 在那裡多一個斷點，
