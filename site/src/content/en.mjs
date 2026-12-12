@@ -62,8 +62,8 @@ export default {
     link: 'See every programme and the grades it suits',
     rows: [
       { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to writing up the results and presenting them.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
-      { key: 'lab', name: 'Lab courses', line: 'Into the lab, starting with steady hands and sound basics.', photo: 'gel-bluelight', alt: 'A gel on a blue-light box, a gloved hand beside it' },
-      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: going deep in one subject.', photo: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
+      { key: 'lab', name: 'Lab courses', line: 'Into the lab, starting with steady hands and sound basics.', photo: 'pipette-hands', alt: 'A gloved hand holding a micropipette, spotting a sample onto a test strip' },
+      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: going deep in one subject.', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind' },
       { key: 'tests', name: 'Tests & school subjects', line: 'The tests university applications require, and school subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
     ],
   },
@@ -124,7 +124,7 @@ export default {
   },
   // the home page's three plain entries into the research pages (2026-12-10)
   paths: {
-    h2: 'The research students have done',
+    h2: 'Students’ research',
     items: [
       { to: 'igem', name: 'Six years of iGEM', line: 'One problem each year, worked on for a year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
       { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
@@ -132,7 +132,7 @@ export default {
     ],
   },
   admit: {
-    h2: 'Where students were admitted',
+    h2: 'Where GEMS students were admitted',
     p: 'The admissions page lists {n} of the universities that have admitted GEMS students.',
     link: 'See all {n}, and competition awards',
     wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',

@@ -1445,3 +1445,68 @@ html body .link.link, html:not([data-motion="off"]) body .link.link, html:not([d
   main:not(.page) > :is(#field, #programmes).section { height: auto; min-height: 0; }
   main:not(.page) > :is(#field, #programmes).section > .wrap { height: auto; flex: none; min-height: 0; }
 }
+
+/* ------------------------------------------------------------------ 2026-12-12（業主）：首頁「內湖，自己的生物實驗室」轉到「走出實驗室」
+   綠底不再是一刀切的色塊：上緣先淡一些，往下才是 sage；捲進來時它從兩側內縮、圓角的一片，展開成滿版。
+   只動 ::before 的畫法，段的高度與內容位置不變。不支援捲動時間軸或要求減少動態時，就是滿版的漸層底。 */
+main:not(.page) > #field.plate { view-timeline: --field-in block; }
+main:not(.page) > #field.plate::before {
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in oklab, var(--g-sage) 35%, #fff) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--g-sage) 55%, #fff) 0, var(--g-sage) min(48vh, 440px));
+}
+@supports (animation-timeline: --x) {
+  @media (prefers-reduced-motion: no-preference) {
+    main:not(.page) > #field.plate::before {
+      animation: field-open linear both;
+      animation-timeline: --field-in;
+      animation-range: entry 0% entry 62%;
+      will-change: clip-path;
+    }
+  }
+}
+@keyframes field-open {
+  from { clip-path: inset(0 clamp(16px, 5vw, 88px) 0 round clamp(20px, 2.8vw, 44px)); }
+  to   { clip-path: inset(0 0 0 0 round 0); }
+}
+
+/* ------------------------------------------------------------------ 2026-12-12（業主）：首頁頁尾的 Passion · Vision · Mission
+   三個字用標題的襯線字，放大排滿一行，中間是寶石的切面。顏色是近白，捲到時有一道很淡的青色光帶掃過；
+   字依序浮上來。沒有捲動時間軸或要求減少動態時，直接是靜止的完整樣子。 */
+.closing .vpm {
+  display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 32px);
+  margin: clamp(40px, 5vw, 80px) 0 clamp(40px, 4.5vw, 72px);
+  font-family: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif; font-weight: 400;
+  font-size: clamp(34px, 7.4vw, 124px); line-height: 1.05; letter-spacing: -0.025em;
+  font-optical-sizing: auto; white-space: nowrap;
+}
+.closing .vpm__w {
+  background: linear-gradient(105deg, var(--p-inv-ink) 0 40%, #a7e3e6 50%, var(--p-inv-ink) 60% 100%) 100% 0 / 260% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-block: .06em; /* 下伸部不被裁到 */
+}
+.closing .vpm__gem { flex: none; display: block; width: .3em; color: var(--p-accent); }
+.closing .vpm__gem svg { display: block; width: 100%; height: auto; overflow: visible; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .closing .vpm { view-timeline: --vpm block; }
+    .closing .vpm__w, .closing .vpm__gem { animation-timeline: --vpm; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+    .closing .vpm__w { animation-name: vpm-rise, vpm-sheen; animation-duration: auto, auto; }
+    /* 這一行在頁面最底下，捲到底時它只走到 contain 的六成多，所以每一段都在 contain 45% 以前做完 */
+    .closing .vpm__w:nth-child(1) { animation-range: entry 0% contain 10%, contain 0% contain 30%; }
+    .closing .vpm__w:nth-child(3) { animation-range: entry 30% contain 18%, contain 8% contain 37%; }
+    .closing .vpm__w:nth-child(5) { animation-range: entry 60% contain 26%, contain 16% contain 44%; }
+    .closing .vpm__gem { animation-name: vpm-gem; animation-range: entry 40% contain 20%; }
+  }
+}
+@keyframes vpm-rise { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
+@keyframes vpm-sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes vpm-gem { from { opacity: 0; transform: scale(.4) rotate(-30deg); } to { opacity: 1; transform: none; } }
+/* 手機：一行排不下，三個字各佔一行，左、中、右錯開往下走，寶石的切面收起來 */
+@media (max-width: 639px) {
+  .closing .vpm { flex-direction: column; align-items: stretch; gap: 0; font-size: clamp(44px, 14.5vw, 64px); line-height: 1.12; }
+  .closing .vpm__gem { display: none; }
+  .closing .vpm__w:nth-child(1) { align-self: flex-start; }
+  .closing .vpm__w:nth-child(3) { align-self: center; }
+  .closing .vpm__w:nth-child(5) { align-self: flex-end; }
+}

@@ -941,7 +941,43 @@ main.page--igem > .ig-hero > .ig-hero__wrap { position: relative; z-index: 3; di
 /* ── iGEM 是什麼（12-12 業主）：不再隨捲動切換底色。底色取照片（igem-entrance-welcome）四周的深灰 #15191e，
    上緣由首屏的夜藍漸到這個顏色，下緣漸到舞台段的黑，都是靜態的。 ── */
 main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-edge: clamp(72px, 9vw, 140px); color: #f3f5f6; padding-block: clamp(88px, 11vw, 168px);
-  background: linear-gradient(180deg, var(--night) 0, var(--what-bg) var(--what-edge), var(--what-bg) calc(100% - var(--what-edge)), #000 100%); }
+  background: linear-gradient(180deg, var(--night) 0, var(--what-bg) var(--what-edge)); }
+/* iGEM 的一年（12-12 業主）：接在 iGEM 是什麼後面，同一個深灰底，下緣漸到舞台段的黑。 */
+main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #f3f5f6; padding-block: clamp(24px, 3vw, 48px) clamp(96px, 11vw, 168px);
+  background: linear-gradient(180deg, var(--what-bg) 0, var(--what-bg) calc(100% - clamp(72px, 9vw, 140px)), #000 100%); }
+.ig-cycle__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.ig-cycle__head h2 { margin: 0; color: inherit; }
+.ig-cycle__head p { margin: 0; max-width: 32em; line-height: 1.8; color: rgba(255, 255, 255, .82); }
+/* 一年五段：寬度照月數（--m），每段一條色帶，色帶下面是月份、名稱、一句話 */
+.ig-yr { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.ig-yr > li { flex: var(--m) 1 0; min-width: 0; }
+.ig-yr__bar { display: block; height: 14px; border-radius: 7px; background: var(--c); margin-bottom: 22px; }
+.ig-yr > li:nth-child(1) { --c: #B8FBE3; }
+.ig-yr > li:nth-child(2) { --c: #93F1E9; }
+.ig-yr > li:nth-child(3) { --c: #6FE3F2; }
+.ig-yr > li:nth-child(4) { --c: #8FC4FB; }
+.ig-yr > li:nth-child(5) { --c: linear-gradient(90deg, #6FE3F2, #00D492); }
+.ig-yr > li:nth-child(5) .ig-yr__bar { box-shadow: 0 0 24px rgba(0, 212, 146, .55); }
+.ig-yr__when { margin: 0 0 6px; font: 600 13px/1.4 var(--ig-font, var(--font-text)); letter-spacing: .06em; color: rgba(255, 255, 255, .6); }
+.ig-yr h3 { margin: 0 0 10px; font: 700 clamp(20px, 1.7vw, 26px)/1.25 var(--font-text); color: #fff; }
+.ig-yr > li:nth-child(5) h3 { background: linear-gradient(100deg, var(--g1, #B8FBE3), var(--g2, #6FE3F2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ig-yr__d { margin: 0; padding-right: 12px; font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, .78); }
+@media (max-width: 1023px) {
+  .ig-cycle__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ig-yr { flex-wrap: wrap; row-gap: 32px; }
+  .ig-yr > li { flex: 1 1 calc(33% - 10px); }
+}
+@media (max-width: 639px) {
+  /* 手機：直的一列，色帶變成左邊的一條 */
+  .ig-yr { flex-direction: column; gap: 0; }
+  .ig-yr > li { flex: none; position: relative; padding: 0 0 20px 26px; }
+  .ig-yr__bar { position: absolute; left: 0; top: 4px; bottom: 6px; width: 8px; height: auto; margin: 0; border-radius: 4px; }
+  .ig-yr > li:nth-child(5) { --c: linear-gradient(180deg, #6FE3F2, #00D492); padding-bottom: 0; }
+  .ig-yr__when { margin-bottom: 2px; }
+  .ig-yr h3 { margin-bottom: 4px; font-size: 18px; }
+  .ig-yr__d { font-size: 14px; line-height: 1.65; padding-right: 0; }
+}
+}
 .ig-what .ig-what__text h2, .ig-what .ig-what__facts dt { color: inherit; }
 .ig-what .ig-what__facts dd { color: rgba(255, 255, 255, .66); }
 
@@ -962,13 +998,29 @@ html:lang(zh) .ig-stage__copy h2 { font-family: var(--font-text); font-weight: 7
 .ig-stage__row figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
 .ig-stage__row figcaption span { margin-right: 8px; font: 600 12px/1.5 var(--ig-font); color: #fff; }
 /* 由黑轉回白的漸層，最多 200px（刻意的轉場，不算空白；接著是 2026 區塊自己的上內距） */
-.ig-stage__fade { height: clamp(140px, 22vh, 200px); background: linear-gradient(180deg, #000 0%, #0b0d10 18%, #6b6f73 58%, #fff 100%); }
+/* 12-12 業主：黑到白不要灰色漸層。改成白色的頁面像一張紙從黑色舞台底下升上來：黑底留一段，白色那一層頂端是大圓角。 */
+.ig-stage__fade { position: relative; height: clamp(96px, 11vw, 168px); background: #000; }
+.ig-stage__fade::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(40px, 5vw, 80px); background: #fff; border-radius: clamp(40px, 5vw, 80px) clamp(40px, 5vw, 80px) 0 0; }
+
+/* ── 選單在深色段上（12-12 業主）：iGEM 頁首屏、iGEM 是什麼、舞台段與頁尾都是深色，選單的白色玻璃在上面是灰色一塊。
+   頁面的 script 依選單底下是哪一段，在 <html> 加上 .ig-nav-dark：玻璃換成深色霧面、字與 logo 換成白色；
+   到了白底的段落就拿掉，回到原本的白色玻璃。只有這一頁會加這個 class。兩種狀態之間 0.35 秒淡換。 */
+.page-igem-nav .nav .nav__bar::before, .page-igem-nav .nav .nav__bar > canvas { transition: opacity 350ms ease, background-color 350ms ease, box-shadow 350ms ease; }
+.page-igem-nav .nav :is(.nav__link, .nav__toggle, .lang__opt) { transition: color 350ms ease; }
+html.ig-nav-dark .nav:not(.is-open) .nav__bar > canvas { opacity: 0; }
+html.ig-nav-dark .nav:not(.is-open) .nav__bar::before, html.ig-nav-dark .nav:not(.is-open) .nav__bar[data-glass-ready]::before {
+  background: rgb(10 16 30 / .42); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 10px 30px rgb(0 0 0 / .28); }
+html.ig-nav-dark .nav:not(.is-open) :is(.nav__link, .nav__toggle) { color: rgb(255 255 255 / .9); }
+html.ig-nav-dark .nav:not(.is-open) .lang__track { background: rgb(255 255 255 / .14); }
+html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 255 / .72); }
+@media (max-width: 639px) { html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 255 / .9); } }
 
 /* 平板與直立的螢幕：首屏照內容決定高度（撐滿一屏的話，數字和底部的獎項之間會空出兩百多 px） */
 @media (max-width: 1023px), (max-aspect-ratio: 1 / 1) {
   main.page--igem > .section.section--flow.ig-hero { min-height: 0; }
-  /* 文字在這裡橫跨整個寬度，標誌再往右推到框寬的 88%，避開數字那一排（767 以下另有規則） */
-  .ig-hero__img { object-position: clamp(min(0px, 100cqw - 150cqh), 88cqw - 75cqh, 0px) 50%; }
+  /* 文字在這裡橫跨整個寬度，標誌推到框寬的 78%：再往右會被切成「iGE」（gate 12-12），再往左會壓到數字（767 以下另有規則） */
+  .ig-hero__img { object-position: clamp(min(0px, 100cqw - 150cqh), 78cqw - 75cqh, 0px) 50%; }
   main.page--igem > .ig-hero > .ig-hero__wrap { grid-template-rows: auto auto; }
 }
 
@@ -1010,7 +1062,7 @@ html:lang(zh) .ig-stage__copy h2 { font-family: var(--font-text); font-weight: 7
   .ig-stage__copy h2 { font-size: 40px; }
   .ig-stage__row { flex-direction: column; gap: 18px; padding-top: 24px; }
   .ig-stage__row figure { flex: none; }
-  .ig-stage__fade { height: 140px; }
+  .ig-stage__fade { height: 88px; }
 }
 
 /* ── iGEM 是什麼 ── */

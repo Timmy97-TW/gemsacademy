@@ -399,7 +399,7 @@ export function render(ctx) {
     ...(config.origin ? { url: config.origin + '/' } : {}),
   };
   return layout(ctx, {
-    title: t.meta.title, description: t.meta.description, main, foot: closing(ctx, { cta: false, blend: { slug: 'incubator-two-backs', alt: ctx.t.hero.strip.find(p => p.slug === 'incubator-two-backs').alt } }),
+    title: t.meta.title, description: t.meta.description, main, foot: closing(ctx, { cta: false, motto: true, blend: { slug: 'incubator-two-backs', alt: ctx.t.hero.strip.find(p => p.slug === 'incubator-two-backs').alt } }),
     moments: ['word-highlight'], scripts: ['js/growth.js'], enter: true, jsonld,
   });
 }
