@@ -290,6 +290,9 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 #list .qa__list > .qa__item:first-child { padding-top: 0; }
 @media (max-width: 1023px) { #list .qa__side { display: none; } }
 .qa__item p { margin: 0; max-width: 36em; line-height: 1.75; }
+/* 2026-12-13（pages-c）：答案最後一行不剩一個字；桌機上左欄照片跟著問題一起捲，不在第一題旁邊就留下長長一片空白 */
+.qa__item :is(h2, p), .qa-hero .t-lead { text-wrap: pretty; }
+@media (min-width: 1024px) { #list .qa__side { position: sticky; top: calc(var(--nav, 72px) + var(--s-6)); align-self: start; } }
 .qa__more { margin-top: var(--s-1); }
 @media (max-width: 1023px) {
   .qa-hero__grid > *, .qa > .wrap > .grid > * { grid-column: 1 / -1; }
@@ -796,6 +799,15 @@ html:lang(en) .co-hbars li { grid-template-columns: 13.5em minmax(0, 1fr) 2.2em;
    走出實驗室改成按對象分段（數字移到頁首、各年 wiki 連結集中在頁尾）。 */
 .prog__facts { margin: 0; }
 .prog__note { margin: 0; max-width: 34em; color: var(--muted); }
+/* 2026-12-13（pages-c）：三格說明的行距收緊（原本每格上下各 --s-4 再加 grid gap，三格之間空一大塊）；
+   段落與三格的最後一行不剩一個字 */
+/* site.css 留給舊 /courses/ 的 main > #tests（一屏高）也套到這裡的 #tests：字變少後 1440×900 最後一行下面空 281px */
+main.page--programs > .section.section--flow.prog, main.page--programs > #tests { min-height: 0; }
+.prog__facts { gap: 0; }
+.prog__facts > div { padding-block: var(--s-3); }
+.prog__facts > div:first-child { padding-top: 0; }
+.prog__side p, .prog-stages__list p, .prog-hero .t-lead { text-wrap: pretty; }
+.prog__facts :is(dt, dd) { text-wrap: balance; }  /* 欄窄（1024 英文約 196px），兩行的說明用 pretty 仍會剩一個字 */
 .out-counts--hero { margin-top: var(--s-5); gap: var(--s-4) var(--s-6); }
 .out-counts--hero dt { font-size: var(--t-h3, var(--t-card)); }
 .out-wikis { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
