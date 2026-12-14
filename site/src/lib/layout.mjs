@@ -23,15 +23,36 @@ const TYPE = {
   --font-text: "Libre Franklin", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
   --display-tracking: 0em; --display-tracking-xl: 0em;`,
 };
-// The two Latin families are declared here, Latin subset only, instead of linking Google's stylesheet
-// (css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600). That sheet also
-// declares latin-ext, Cyrillic, Greek and Vietnamese faces, and Chrome sometimes fetched both latin-ext files
-// (124 KB) although no page has a character in their range; css2 ignores &subset=. The cost: a name or loanword
-// with a letter outside Latin-1 (ā, ğ, ś, ệ) in the English copy falls back to the system font until its
-// subset is added here. The file URLs are the ones that sheet gave on 2026-12-08.
-const RANGE_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
-const LATIN_FACES = `@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2) format('woff2');unicode-range:${RANGE_LATIN}}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8te1Xb7G.woff2) format('woff2');unicode-range:${RANGE_LATIN}}`;
+// The two Latin families (第二十八批, 2026-12-14): asked of Google by the characters each page writes, like the Chinese serif
+// below. Before, both variable files were linked whole (Latin subset, 2026-12-08): Libre Franklin 29 KB and Source
+// Serif 4 119 KB on every page. With text= Google returns one file per family holding only those characters, with
+// every axis kept (Source Serif 4 keeps its optical size from 8 to 60 and weight 400 to 700; Libre Franklin weight
+// 400 to 600), so each letter is drawn exactly as before. The serif takes the characters of the page's text (headings
+// and figures are fixed copy; attribute values and data are left out, their % [ ] " alone weigh 27 KB in it); the sans
+// takes the attribute values and the form's messages too, and every printable ASCII character as well, because it is also the face of
+// the form fields, where a parent may type any of them. Any character outside these lists falls back as before.
+const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©', rarr: '→', larr: '←', middot: '·', ndash: '–', mdash: '—', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', times: '×' };
+// characters the style sheets draw themselves (content: "\2192" on .link and .btn--arrow, the "·" separators)
+const CSS_DRAWN = '→·';
+// what the page draws as text: with attrs, also the attribute values and the form's JSON messages a script puts on
+// screen (data-error and the like); without, the elements' text only
+const latinOf = (attrsToo, ...parts) => {
+  let html = parts.join('').replace(/<style\b[\s\S]*?<\/style>/g, '');
+  // code is not drawn; the form's own messages (<script type="application/json">) are, so they stay when attrsToo
+  html = html.replace(attrsToo ? /<script\b(?![^>]*type="application\/json")[\s\S]*?<\/script>/g : /<script\b[\s\S]*?<\/script>/g, '');
+  const attrs = attrsToo ? [...html.matchAll(/\s(?:data-[\w-]+|alt|aria-label|placeholder|title|value)="([^"]*)"/g)].map(m => m[1]).join(' ') : '';
+  const text = (html.replace(/<[^>]*>/g, ' ') + ' ' + attrs + CSS_DRAWN)
+    .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e] ?? m));
+  return [...new Set(text)].filter(ch => { const c = ch.codePointAt(0); return c >= 32 && c < 0x3000 && !(c >= 127 && c < 160); }).sort().join('');
+};
+const latinLinks = (serif, sansChars) => {
+  const sans = [...new Set(ASCII + sansChars)].sort().join('');
+  const chars = [...new Set('0123456789' + serif)].sort().join('');   // figures a script may count up to
+  const q = s => encodeURIComponent(s);
+  return `<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=${q(sans)}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=${q(chars)}&display=swap" rel="stylesheet">`;
+};
 // The Chinese serif is asked for by its characters: one file holding only the characters the page writes
 // instead of slices of the whole font. The list is read from the page at every build, so a new sentence brings its
 // characters with it (第二十七批：原本是全站字典，超過 Google text= 的上限而失效). Only weight 400 is set in it.
@@ -212,6 +233,7 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
   // text= 超過約 820 字就不理會，改回整套字型的 108 片 unicode-range（每頁 9–19 片、450–1,040 KB）。改成從這一頁的
   // 標題、頁首、內容、頁尾取字（首頁約 290 字）。一頁超過 700 字時拆成幾個 text= 請求（同一個字型名稱，瀏覽器逐一查字）。
   const cjk = lang.code === 'zh' ? [...cjkOf(title, top, main, foot)] : [];
+  const latinSerif = latinOf(false, title, top, main, foot), latinSans = latinOf(true, title, top, main, foot);
   const cjkLinks = [];
   for (let i = 0; i < cjk.length; i += 700) cjkLinks.push(`<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=${encodeURIComponent(cjk.slice(i, i + 700).join(''))}&display=swap" rel="stylesheet">`);
   return `<!doctype html>
@@ -245,8 +267,8 @@ ${/* 第二十六批 #1（2026-12-14，巡檢載入）：設計套件 system.js 
    （含照片帶橫向捲動）或按鍵後，改成離畫面 300px 以內就放回去。
    第二十七批（gate 附記①）：收起來時 src 換成一張和照片同寬高的透明 SVG，載入前也照照片比例排版，不再以 alt 文字排版。
    沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
-${lang.code === 'zh' ? '<link rel="preconnect" href="https://fonts.googleapis.com">' : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>${LATIN_FACES}</style>${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${latinLinks(latinSerif, latinSans)}${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
 <link rel="stylesheet" href="${rel}assets/system.css">
 <link rel="stylesheet" href="${rel}assets/ui/cards.css">
 <link rel="stylesheet" href="${rel}assets/motion/motion.css">

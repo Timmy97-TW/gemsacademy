@@ -8,6 +8,15 @@ import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const iso = d => d.replace(/\./g, '-');
+// 第二十八批：第一則的照片在桌機是 LCP（1440×900），要優先載入；手機（≤639）照片排在文字後面、落在第一屏外，
+// 不該不捲動就下載。所以放兩份：桌機那份照舊 eager＋fetchpriority=high，手機給 1×1 透明 gif；
+// 手機那份 lazy，只在 ≤639 顯示，≥640 給透明 gif。同一張、同比例、不裁切（pages.css 的 .news__shot--wide／--phone）。
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const lead = (ctx, e) => {
+  const ar = shape(ctx, e.photo).ar;
+  return `<figure class="news__shot news__shot--wide" style="aspect-ratio:${ar}"><picture><source media="(max-width: 639px)" srcset="${BLANK}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 36vw, 40vw', eager: true })}</picture></figure>`
+    + `<figure class="news__shot news__shot--phone" style="aspect-ratio:${ar}"><picture><source media="(min-width: 640px)" srcset="${BLANK}">${img(ctx, e.photo, { alt: e.alt, sizes: 'calc(100vw - 48px)' })}</picture></figure>`;
+};
 // 2026-12-11（polish 巡檢第 10 條「字和日期不要多」）：左欄已有大字年份，每一則只寫月份；只有年份的那幾則不寫日期，只留類別。
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const month = (ctx, d) => { const m = Number(d.split('.')[1]); return m ? (ctx.lang.code === 'zh' ? `${m} 月` : MONTHS[m - 1]) : ''; };
@@ -33,7 +42,7 @@ function entry(ctx, e, i) {
             ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
             ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}${e.hash ? '#' + e.hash : ''}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          ${e.photo ? `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: i === 0 ? '(min-width:1440px) 520px, (min-width:1024px) 36vw, (min-width:640px) 40vw, calc(100vw - 48px)' : '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)', eager: i === 0 })}</figure>` : ''}
+          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)' })}</figure>`) : ''}
         </li>`;
 }
 

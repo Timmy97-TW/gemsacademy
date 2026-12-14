@@ -373,6 +373,10 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 }
 /* 第二十四批（manager 裁示）：≤639px 每一則先標題和文字、後照片（原本 order: -1 把照片放最前，第一則標題被擠到第一屏底下）；640 以上不變 */
 @media (max-width: 639px) { .news__item .news__shot { order: 0; } }
+/* 第二十八批：第一則照片兩份（pages/news.mjs 的 lead）：≥640 顯示桌機那份，≤639 顯示 lazy 的手機那份 */
+.news__shot > picture, .news__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news__shot--phone { display: none; }
+@media (max-width: 639px) { .news__shot--wide { display: none; } .news__shot--phone { display: block; } }
 
 /* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
