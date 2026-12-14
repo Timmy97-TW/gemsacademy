@@ -88,10 +88,13 @@ export function nav(ctx) {
               ${c.line ? `<p class="menu-col__line">${esc(c.line)}</p>` : ''}
               ${c.items ? `<ul class="menu-col__list">${c.items.map(i => `<li><span>${esc(i.label)}</span>${i.grades ? `<span class="menu-col__g">${esc(i.grades)}</span>` : ''}</li>`).join('')}</ul>` : ''}
             </div>`;
+  // 第三十一批（巡檢-1215 第 3 條）：桌機上「關於」「研究」這個字帶 aria-expanded／aria-controls，指向它的子選單
+  // （site.js 跟著滑鼠與焦點更新，1023 以下拿掉，手機由展開鈕報狀態）
+  const menuId = n => 'menu-' + String(n.href || n.id).replace(/[^\w-]/g, '-');
   const item = n => (n.menu || n.cols)
     ? `<div class="nav__item">
-        <a class="nav__link" href="${to(n)}"${cur(n)}>${esc(n.label)} ${chev}</a>
-        <div class="nav__menu${n.cols ? ' nav__menu--cols' : ''}">
+        <a class="nav__link" href="${to(n)}"${cur(n)} aria-expanded="false" aria-controls="${menuId(n)}">${esc(n.label)} ${chev}</a>
+        <div class="nav__menu${n.cols ? ' nav__menu--cols' : ''}" id="${menuId(n)}">
           <div class="wrap grid">
             ${n.cols ? n.cols.map(c => col(c, n.cols.length)).join('\n            ') : n.menu.map(card).join('\n            ')}
           </div>

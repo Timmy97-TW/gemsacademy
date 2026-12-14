@@ -35,6 +35,11 @@ const ico = (ctx, a, cls, size, lazy = false) => ICON[a]
   : `<span class="${cls} ${cls}--text" aria-hidden="true">${a === 'Top 10' ? '10' : a === 'Finalist' ? 'F' : ''}</span>`;
 const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
+// 2026-12-15（巡檢-1215 第 6 條）：Entrepreneurship 一個字 122px，320–340 寬兩欄時放不下、撐寬整頁。
+// 字裡放軟連字號：放得下時看不到，放不下時才在那裡斷、加「-」。只動這一個字，其他獎名照舊。
+// 原因不是首屏照片：照片 scale(1.02) 多出的寬度被 .ig-hero 的 overflow: hidden 收掉了。也不用 CSS 的 hyphens: auto 或
+// overflow-wrap: break-word：試過，前者把 Best Measurement、Best New Basic Part 也斷開，後者把 Measurement 斷成沒有連字號的兩截。
+const soft = s => s.replace('Entrepreneurship', 'Entre\u00ADpre\u00ADneur\u00ADship');
 function hero(ctx) {
   const h = ctx.t.igem.hero;
   return `<section class="section section--flow ig-hero" data-ig-dark aria-labelledby="ig-h">
@@ -120,7 +125,7 @@ function year(ctx, y) {
       <header class="ig-year__side">
         <p class="ig-year__no" lang="en">${y.year}</p>
         <ul class="ig-res">
-          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28, true)}<span class="ig-res__en" lang="en">${esc(en)}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
+          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28, true)}<span class="ig-res__en" lang="en">${soft(esc(en))}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
         </ul>
         ${y.noms.length ? `<p class="ig-noms"><span>${esc(t.nomsLabel)}</span>${y.noms.map(x => `<span lang="en">${esc(x)}</span>`).join('')}</p>` : ''}
       </header>
@@ -130,7 +135,7 @@ function year(ctx, y) {
         <div class="ig-photos">
           ${rows}
         </div>
-        ${n ? `<p class="ig-year__more"><a class="link" href="${ctx.href('works')}?y=${y.year}">${esc(t.works(n))}${arrow}</a></p>` : ''}
+        ${n ? `<p class="ig-year__more"><a class="link" href="${ctx.href('works')}?y=${y.year}" aria-label="${esc(t.worksLabel(n, y.year))}">${esc(t.works(n))}${arrow}</a></p>` : ''}
       </div>
     </div></div>
   </section>`;

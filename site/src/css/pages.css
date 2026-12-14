@@ -182,6 +182,17 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 @media (min-width: 640px) and (max-width: 1023px) {
   main.page--research > .hero--split .hero__media { margin-top: auto; }
 }
+/* 2026-12-15（巡檢-1215 第 1 條）：直立的平板（640–1023 寬、長比寬高）首屏不撐滿一屏，照內容決定高度，
+   和下面 1024 以上直立那一條同一個做法。撐滿一屏時照片貼底，按鈕到照片之間空：768×1024 中 147／英 228，
+   820×1180 377／382，834×1194 391／395。改成照片接在按鈕下面（site.css 在 1023 以下原本的 --s-6），
+   照片大小不變（510×340，寬度只看 34svh 封頂 340px，和首屏高度無關），所以 sizes 不用改。
+   橫放（寬比長大，例如 900×700）照舊走上面那一條。 */
+@media (min-width: 640px) and (max-width: 1023px) and (max-aspect-ratio: 1 / 1) {
+  main.page--research > .hero--split { height: auto; min-height: 0; }
+  main.page--research > .hero--split > .wrap,
+  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
+  main.page--research > .hero--split .hero__media { margin-top: var(--s-6); }
+}
 /* 2026-12-11（複查第六批 2，第二次）：直立的平板（1024 寬以上、長比寬高）首屏改成單欄，
    而且不撐滿一屏——照內容決定高度。
    1024 以上本來是左文字右照片兩欄、兩欄各自垂直置中，照片受欄寬限制長不大，空白全留在照片下面。
@@ -487,6 +498,9 @@ html:lang(zh) .page--works .wk-hero h1 { line-height: 1.3; }
 /* 總表的列名連到那一節：不用底線，名字後面一個小箭頭（和元件數字那六格同一個做法） */
 .wk-map tbody th a { display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; text-decoration: none; transition: color 160ms var(--ease, ease); }
 .wk-map tbody th a:hover, .wk-map tbody th a:focus-visible { color: var(--action); }
+/* 2026-12-15（巡檢-1215 第 4 條）：手機上左欄的類別連結（「公開的 wiki」等）高 23px。上下內距各加 6px、
+   外距各收 6px，可點範圍變 35px、排版高度不變；一列的間距約 35px，相鄰兩列的範圍剛好接上、不重疊。 */
+@media (max-width: 639px) { .wk-map tbody th a { padding-block: 9px; margin-block: -6px; } }
 .wk-map__sum { text-align: right !important; font: 400 12px/1.6 var(--wk-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .wk-dots { display: grid; grid-template-columns: repeat(5, 10px); gap: 4px; }
 .wk-dots i, .wk-map__key i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--wk-dot); }
@@ -782,6 +796,12 @@ html:lang(zh) .co-hbars li { grid-template-columns: 11em minmax(0, 1fr) 3.4em; }
 /* contact */
 .co-reach__note { display: block; margin-top: 4px; font-size: var(--t-small); line-height: 1.55; color: var(--muted); }
 .co-reach dd a { color: inherit; text-underline-offset: 3px; }
+/* 2026-12-15（巡檢-1215 第 4 條）：電話與 LINE ID 是一行字的連結，點擊高度只有 19px。行內元素的上下內距不推動版面，
+   只把可點的範圍上下各加 12px（43px 高），字、底線、行距和段高都不變。兩個連結之間隔著說明文字與列距，範圍不重疊。
+   要用整數：12.5px 會讓行內框捨入，字上下移 1 個裝置像素（gate 退回）；12px 在中英 × 390／1440 和 5833d87 逐像素相同，
+   13px 加上 position 之後 1440 中文差 2266 px，所以用 12。position + z-index 讓連結疊在下面那行說明文字之上，
+   電話連結最下面約 6px 不再被說明文字蓋住（連結沒有底色，畫面不變）。 */
+.co-reach dd a { position: relative; z-index: 1; padding-block: 12px; }
 
 @media (max-width: 1279px) {
   .co-atlas { --logo: 36px; }

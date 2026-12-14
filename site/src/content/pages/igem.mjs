@@ -114,6 +114,8 @@ export default {
     yearsH: '2026 到 2021',
     nomsLabel: '提名',
     works: n => `這一年的成品（${n} 件）`,
+    // 2026-12-15（巡檢-1215 第 5 條）：兩年的連結字相同，螢幕閱讀器的連結清單分不出來。無障礙名稱在看得到的字後面接年份（看得到的字原樣放最前面，語音控制照著念也點得到）
+    worksLabel: (n, y) => `這一年的成品（${n} 件），${y} 年`,
     years: [
       year('2026', 'zh', 'ReLEAF：作物的高溫與鹽害', '高溫與鹽分讓作物在看得出來之前就先受傷。隊伍讓細菌在反應器裡做出保護蛋白，只讓保護劑流到植物身邊，田裡的感測器和數學模型決定給多少。'),
       year('2025', 'zh', '混紡衣料的回收', '衣服多是棉與聚酯的混紡，回收處理不了混在一起的兩種纖維。隊伍改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶，兩種纖維分開處理。'),
@@ -208,6 +210,7 @@ export default {
     yearsH: '2026 back to 2021',
     nomsLabel: 'Nominated',
     works: n => `The work from that year (${n})`,
+    worksLabel: (n, y) => `The work from that year (${n}), ${y}`,
     years: [
       year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows. The team had bacteria make protective proteins inside a reactor, let only the protectant flow to the plants, and let sensors in the field and a model decide the dose.'),
       year('2025', 'en', 'Recycling blended textiles', 'Most clothes blend cotton and polyester, and recyclers cannot separate the two. The team engineered enzymes that cut the polyester, three of six faster than the original, and left the cotton to cellulases.'),

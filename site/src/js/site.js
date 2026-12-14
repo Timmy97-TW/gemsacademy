@@ -163,3 +163,27 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
     }).observe(nav, { attributes: true, attributeFilter: ['class'] });
   }
 }
+
+// 第三十一批（2026-12-15，巡檢-1215 第 3 條）：桌機的「關於」「研究」帶 aria-expanded，跟著子選單開合
+// （滑鼠移上去、或焦點在這一項裡）。收起的子選單在 site.css 裡只是被裁掉、仍在無障礙樹上，閱讀模式找得到；
+// 它的連結在焦點不在這一項時設 tabindex="-1"，所以 Tab 和 Shift+Tab 走的順序和原本一樣
+// （Tab 從字進子選單，Shift+Tab 從下一個字回到上一個字，不鑽進收起的子選單）。1023 以下拿掉這些，手機由展開鈕報狀態。
+{
+  const desk = matchMedia('(min-width: 1024px)'), hover = matchMedia('(hover: hover)');
+  document.querySelectorAll('.nav__links > .nav__item').forEach(item => {
+    const word = item.querySelector(':scope > .nav__link'), menu = item.querySelector(':scope > .nav__menu');
+    if (!word || !menu) return;
+    const subs = [...menu.querySelectorAll('a')], id = menu.id;
+    const sync = () => {
+      const inside = item.contains(document.activeElement);
+      if (desk.matches) {
+        word.setAttribute('aria-controls', id);
+        word.setAttribute('aria-expanded', String(inside || (hover.matches && item.matches(':hover'))));
+      } else { word.removeAttribute('aria-expanded'); word.removeAttribute('aria-controls'); }
+      subs.forEach(a => { if (desk.matches && !inside) a.setAttribute('tabindex', '-1'); else a.removeAttribute('tabindex'); });
+    };
+    ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(e => item.addEventListener(e, () => setTimeout(sync)));
+    desk.addEventListener('change', sync);
+    sync();
+  });
+}

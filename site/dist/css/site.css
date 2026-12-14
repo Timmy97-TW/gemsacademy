@@ -495,7 +495,22 @@ a, button { touch-action: manipulation; }
 /* 第二十七批 #6（2026-12-14，巡檢載入第 6 條）：用鍵盤 Tab 進「關於」「研究」時，子選單要立刻看得到，不等套件
    150ms 的 visibility 延遲，否則 Tab 按快一點就跳過子項。只對鍵盤焦點（:focus-visible）不走轉場；滑鼠 hover 的轉場照舊。 */
 @media (min-width: 1024px) {
-  :root .nav .nav__item:has(:focus-visible) > .nav__menu { opacity: 1; visibility: visible; transform: none; transition: none; } /* :root 壓過 motion.css 的 html:not([data-motion="off"]) 那條 */
+  :root .nav .nav__item:has(:focus-visible) > .nav__menu { opacity: 1; visibility: visible; clip-path: inset(-100px); transform: none; transition: none; } /* :root 壓過 motion.css 的 html:not([data-motion="off"]) 那條 */
+}
+/* 第三十一批（2026-12-15，巡檢-1215 第 3 條）：桌機收起的子選單原本是 visibility: hidden，連帶從無障礙樹上消失，
+   閱讀模式（VoiceOver 轉子、NVDA 瀏覽模式）找不到「研究團隊、iGEM 六年」這些子頁。改成用 clip-path 把它整塊裁掉：
+   看不到、點不到（clip-path 外不接滑鼠），但留在無障礙樹上。開合的時間照套件：打開等 150ms、收起淡出 120ms 後才裁掉。
+   打開時裁切框往外放 100px，留給卡片的陰影。收起時子選單的連結由 site.js 設 tabindex="-1"，Tab 的順序和原本一樣。 */
+@media (min-width: 1024px) {
+  /* 只換 visibility 成 clip-path：時間照套件（收 120ms、開等 150ms 再 200ms），曲線不寫，沿用套件與 motion.css 的；
+     motion.js 的 .m-menu-open（換到下一個字立即切換）那兩條比這裡具體，照樣把時間歸零 */
+  :root .nav .nav__menu { visibility: visible; clip-path: inset(0 0 100% 0); transition-property: opacity, transform, clip-path; transition-duration: 120ms, 120ms, 0s; transition-delay: 0s, 0s, 120ms; }
+  :root .nav .nav__item:is(:hover, :focus-within) > .nav__menu { clip-path: inset(-100px); transition-property: opacity, transform, clip-path; transition-duration: 200ms, 200ms, 0s; transition-delay: 150ms, 150ms, 150ms; }
+  :root .nav .nav__item:has(:focus-visible) > .nav__menu { clip-path: inset(-100px); transition: none; }
+}
+/* 橫拿的觸控平板：子選單只給鍵盤（上面那條），點一下的 :hover 不打開；同樣用裁切收起，不用 visibility */
+@media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) {
+  :root .nav .nav__item:not(:has(:focus-visible)) > .nav__menu { opacity: 0; clip-path: inset(0 0 100% 0); }
 }
 
 /* ---------- English: fallback faces cut to the web fonts' width, so nothing moves when they arrive ---------- */
@@ -653,6 +668,13 @@ main > .section :is(.belief__text, .motto__text, .who__text) .section-head { mar
    184px（1440×900、手機）到 232px（1024×1366）。#founder 那邊不動，#motto 上內距在各寬度都收成 48px，合計 112–144px。
    沒有連結會跳到 #motto，所以不用補 scroll-margin。 */
 main.page--about > #motto.section--flow { padding-top: var(--s-7); }
+/* 2026-12-15（front，巡檢-1215 第 2 條）：直向平板（640–1023）的 about 首屏仍撐滿一屏，照片下面空 133–357px
+   （834×1194 中文 302、英文 357）。和手機、1024 以上同一套：首屏照內容高，照片下面接段落自己的下內距。
+   照片的大小由 min(34svh, 340px) 決定，不跟首屏的高度走，所以不變；research 首屏不受影響。 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main.page--about > .ab-hero { height: auto; min-height: 0; }
+  main.page--about > .ab-hero > .wrap, main.page--about > .ab-hero .hero__grid { height: auto; min-height: 0; }
+}
 
 /* short laptop windows (1440x700, 1024x661 and the like): the three sections grow with their words
    instead of being held to one screen, and their one photograph still takes the height the screen
@@ -908,6 +930,10 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
 .reach dt { font-size: var(--t-small); color: var(--muted); }
 .reach dd { margin: 0; font-variant-numeric: tabular-nums; }
 .reach a { color: inherit; text-underline-offset: 3px; }
+/* 第三十一批（2026-12-15，巡檢-1215 第 4 條）：LINE ID 和電話原本只有字高 19px 可點。點擊範圍往上下各撐開，
+   用同樣大小的負 margin 抵銷，字的位置、行高、段高都不變。兩列相距 40px（中文）／36.8px（英文），
+   點擊範圍撐到 36px 為止，上下兩個不重疊（撐到 44px 會互相蓋住 4–7px，點在中間會點到另一個）。 */
+.reach a { display: inline-block; padding-block: calc((36px - 1lh) / 2); margin-block: calc((1lh - 36px) / 2); }
 
 /* ---------- home: the link under the four groups ---------- */
 .programmes__go { margin: var(--s-6) 0 0; }
