@@ -1636,6 +1636,12 @@ main:not(.page) > #field.plate::before {
 @media print {
   html, body { background: #fff !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* 第三十三批：淡入或捲到才出現的字，列印時一律直接顯示（照片不在此列：沒載入的照片本來就不印）。
+     首頁 logo 旁那行「台北內湖・2019 年創立」開頁約 2.5 秒才淡入；成長檔案三步的說明在列印時已改用靜態版（site.js） */
+  html .hero .hero__kicker--logo, [data-moment] .mo-i, [data-moment] .mo-wr__w:first-child, [data-moment] .mo-ph__words,
+  [data-moment].is-live :is(.section-head > *, .mo-lr__follow), html .closing .vpm, .gr__more { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  /* 那行前面的小圓點是背景色，沒勾「背景圖形」也照樣印 */
+  .hero__kicker .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* 頁首、選單、跳到主要內容、玻璃 canvas、分享連結 */
   .nav, .skip-link, canvas, [data-share] { display: none !important; }
   /* 一屏高的段落：印出來一屏就是一整頁，改成照內容高；頁首不印了，上方留白也收掉 */

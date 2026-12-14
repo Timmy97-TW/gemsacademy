@@ -155,6 +155,12 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 /* 2026-12-10 — Programs: four groups only (ops/qa-1210/設備與課程稽核.md T1). Each group is its words and grades
    beside one photograph; the list of offerings and the Data Science feature are gone. */
 .prog__grades { margin: 0; }
+/* 2026-12-15（第三十三批，放大 200%）：195 寬時中文版「適合年級 G7–G11（國一到高二）」不換行（185px），
+   英文版標題的「programme,」在 38px 時 196px，都比 163 寬的欄寬，整頁寬到 201／213。300 以下：年級可以換行、英文 h1 改 28px。 */
+@media (max-width: 300px) {
+  .prog__grades .offer__g { display: inline-block; max-width: 100%; white-space: normal; border-radius: 14px; }
+  html:lang(en) main.page--programs .page-head h1 { font-size: 28px; }
+}
 .prog__media { margin: 0; align-self: start; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 520px; }
 .prog__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {
@@ -388,6 +394,13 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 .news__shot > picture, .news__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .news__shot--phone { display: none; }
 @media (max-width: 639px) { .news__shot--wide { display: none; } .news__shot--phone { display: block; } }
+/* 2026-12-15（第三十三批，放大 200%）：195／240 寬時整頁寬到 246。獎名的膠囊不換行（「Best Integrated Human Practice」
+   「Best Supporting Entrepreneurship」約 204–214px），英文標題「Competitions,」在 38px 時一個字就 219px，都比 163 寬的欄寬。
+   300 以下：膠囊裡的字可以換行；英文 h1 改 28px（一個字放得下）。320 以上不受影響。 */
+@media (max-width: 300px) {
+  .news__awards > li { white-space: normal; }
+  html:lang(en) main.page--news .page-head h1 { font-size: 28px; }
+}
 
 /* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
@@ -1226,6 +1239,9 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
   .ig-row__pics { gap: 8px; }
   .ig-photos { gap: 8px; }
 }
+/* 2026-12-15（第三十三批，放大 200%）：195 寬時每一年的成績表（.ig-res）仍是兩欄，一欄 72px、字只剩 32px，
+   英文獎名撐出去，整頁寬到 224（240 寬時 246）。300 以下改成一欄。320 以上不受影響。 */
+@media (max-width: 300px) { .ig-res { grid-template-columns: minmax(0, 1fr); } }
 
 /* 2026-12-11 (polish audit): the results line is as tall as its words and sits closer to the three words above;
    on a phone the about links lose the kit's underline and keep the arrow; the team page's way back is three lines. */

@@ -144,48 +144,52 @@ function init(sec) {
     const step = p < 0.31 ? 0 : p < 0.73 ? 1 : 2;
     const n = stops.length, N = others.length;
 
-    const pts = [];
-    for (const t of tiles) {
-      const s = t.el.style;
-      if (!t.D) { s.opacity = 0; continue; } // no place on this screen's grid
-      let R, o = 1;
-      if (t === dot) R = mix(mix(t.D, t.L, t1), t.P, t2);
-      else if (t.stop >= 0) {
-        // the four other dates of the study, one after another, once the dot has taken its place on the line
-        const a = clamp((r1 - 0.5 - (t.stop - 1) * 0.11) / 0.17);
-        R = mix(mix(t.D, t.L, ease(a)), t.P, t2); o = a;
-      } else {
-        // the year's other photographs, in date order, once the study's five have taken their cells
-        const j = others.indexOf(t);
-        const a = clamp((r2 - 0.48 - j / N * 0.34) / 0.18);
-        R = mix(t.D, t.P, ease(a)); o = a;
+    // 第三十三批：舞台高 0 時（195 寬的手機放大 200%，標題與三步的字就占滿一屏）layout() 不排照片，這裡也不畫，
+    // 只更新下面的進度與三步。原本照樣畫，pts 是空的，讀 d[i].x 時出錯（growth.js:178，每次捲動都報一次）。
+    if (W && H) {
+      const pts = [];
+      for (const t of tiles) {
+        const s = t.el.style;
+        if (!t.D) { s.opacity = 0; continue; } // no place on this screen's grid
+        let R, o = 1;
+        if (t === dot) R = mix(mix(t.D, t.L, t1), t.P, t2);
+        else if (t.stop >= 0) {
+          // the four other dates of the study, one after another, once the dot has taken its place on the line
+          const a = clamp((r1 - 0.5 - (t.stop - 1) * 0.11) / 0.17);
+          R = mix(mix(t.D, t.L, ease(a)), t.P, t2); o = a;
+        } else {
+          // the year's other photographs, in date order, once the study's five have taken their cells
+          const j = others.indexOf(t);
+          const a = clamp((r2 - 0.48 - j / N * 0.34) / 0.18);
+          R = mix(t.D, t.P, ease(a)); o = a;
+        }
+        s.width = R.w.toFixed(2) + 'px'; s.height = R.h.toFixed(2) + 'px';
+        s.transform = `translate3d(${R.x.toFixed(2)}px,${R.y.toFixed(2)}px,0)`;
+        s.opacity = o.toFixed(3);
+        // a lead photograph's words, once the wall is laid
+        if (t.cap) s.setProperty('--chip', clamp((r2 - 0.86) / 0.14).toFixed(3));
+        if (t.stop >= 0) {
+          // its point: on the line (the dot's starts under the dot), then in the corner of its photograph on the wall
+          const A = t === dot ? { x: lerp(dotPt.x, t.L.A.x, t1), y: lerp(dotPt.y, t.L.A.y, t1) } : t.L.A;
+          pts[t.stop] = { x: lerp(A.x, R.x + pin, t2), y: lerp(A.y, R.y + pin, t2), o, R };
+        }
       }
-      s.width = R.w.toFixed(2) + 'px'; s.height = R.h.toFixed(2) + 'px';
-      s.transform = `translate3d(${R.x.toFixed(2)}px,${R.y.toFixed(2)}px,0)`;
-      s.opacity = o.toFixed(3);
-      // a lead photograph's words, once the wall is laid
-      if (t.cap) s.setProperty('--chip', clamp((r2 - 0.86) / 0.14).toFixed(3));
-      if (t.stop >= 0) {
-        // its point: on the line (the dot's starts under the dot), then in the corner of its photograph on the wall
-        const A = t === dot ? { x: lerp(dotPt.x, t.L.A.x, t1), y: lerp(dotPt.y, t.L.A.y, t1) } : t.L.A;
-        pts[t.stop] = { x: lerp(A.x, R.x + pin, t2), y: lerp(A.y, R.y + pin, t2), o, R };
-      }
+      // the thread: from the dot, out through each point as it arrives; it lets go as the wall is laid
+      const d = pts.map((q, i) => i === 0 ? q : { x: lerp(pts[0].x, q.x, i ? clamp(q.o * 1.4) : 1), y: lerp(pts[0].y, q.y, clamp(q.o * 1.4)), o: q.o });
+      line.setAttribute('points', d.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '));
+      line.style.opacity = (1 - clamp(t2 * 2.5)).toFixed(3);
+      marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = ((i ? clamp(d[i].o * 2) : 1) * (1 - clamp(t2 * 2.5))).toFixed(3); });
+      // the dates on the line: each once its photograph has arrived, all gone as soon as the line starts to move
+      labels.forEach((l, i) => {
+        // across: a photograph above the line has its date just above its point, one below just under it;
+        // down: the date under its photograph, on the side nearer the line
+        const R = pts[i].R;
+        l.style.transform = vertical
+          ? `translate3d(${(i % 2 ? R.x : R.x + R.w).toFixed(1)}px,${(R.y + R.h + 4).toFixed(1)}px,0) translateX(${i % 2 ? 0 : '-100%'})`
+          : `translate3d(${d[i].x.toFixed(1)}px,${d[i].y.toFixed(1)}px,0) translate(-50%,${i % 2 ? '9px' : 'calc(-100% - 9px)'})`;
+        l.style.opacity = ((i ? clamp(d[i].o * 4 - 3) : 1) * (1 - clamp(t2 * 5))).toFixed(3);
+      });
     }
-    // the thread: from the dot, out through each point as it arrives; it lets go as the wall is laid
-    const d = pts.map((q, i) => i === 0 ? q : { x: lerp(pts[0].x, q.x, i ? clamp(q.o * 1.4) : 1), y: lerp(pts[0].y, q.y, clamp(q.o * 1.4)), o: q.o });
-    line.setAttribute('points', d.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '));
-    line.style.opacity = (1 - clamp(t2 * 2.5)).toFixed(3);
-    marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = ((i ? clamp(d[i].o * 2) : 1) * (1 - clamp(t2 * 2.5))).toFixed(3); });
-    // the dates on the line: each once its photograph has arrived, all gone as soon as the line starts to move
-    labels.forEach((l, i) => {
-      // across: a photograph above the line has its date just above its point, one below just under it;
-      // down: the date under its photograph, on the side nearer the line
-      const R = pts[i].R;
-      l.style.transform = vertical
-        ? `translate3d(${(i % 2 ? R.x : R.x + R.w).toFixed(1)}px,${(R.y + R.h + 4).toFixed(1)}px,0) translateX(${i % 2 ? 0 : '-100%'})`
-        : `translate3d(${d[i].x.toFixed(1)}px,${d[i].y.toFixed(1)}px,0) translate(-50%,${i % 2 ? '9px' : 'calc(-100% - 9px)'})`;
-      l.style.opacity = ((i ? clamp(d[i].o * 4 - 3) : 1) * (1 - clamp(t2 * 5))).toFixed(3);
-    });
     sec.style.setProperty('--gp', p.toFixed(4));
     if (sec.dataset.step !== String(step)) {
       sec.dataset.step = step;
