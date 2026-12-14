@@ -32,6 +32,9 @@ const TYPE = {
 // takes the attribute values and the form's messages too, and every printable ASCII character as well, because it is also the face of
 // the form fields, where a parent may type any of them. Any character outside these lists falls back as before.
 const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+// what a parent may type into a form besides ASCII (only on pages with a field to type in): Latin-1 (U+00A0 to U+00FF: accented letters, ß, ×, ÷) and the
+// curly quotes, dashes and ellipsis that keyboards put in on their own; without them those letters fall to the system face
+const TYPED = Array.from({ length: 96 }, (_, i) => String.fromCharCode(0xa0 + i)).join('') + '\u2018\u2019\u201c\u201d\u2013\u2014\u2026';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©', rarr: '→', larr: '←', middot: '·', ndash: '–', mdash: '—', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', times: '×' };
 // characters the style sheets draw themselves (content: "\2192" on .link and .btn--arrow, the "·" separators)
 const CSS_DRAWN = '→·';
@@ -46,8 +49,10 @@ const latinOf = (attrsToo, ...parts) => {
     .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e] ?? m));
   return [...new Set(text)].filter(ch => { const c = ch.codePointAt(0); return c >= 32 && c < 0x3000 && !(c >= 127 && c < 160); }).sort().join('');
 };
-const latinLinks = (serif, sansChars) => {
-  const sans = [...new Set(ASCII + sansChars)].sort().join('');
+// a page with a field a parent can type into (a textarea, or an input that is not a box to tick or a button)
+const typeable = html => /<textarea\b|<input\b(?![^>]*type="(?:checkbox|radio|hidden|submit|button|reset|image|file|range|color)")/.test(html);
+const latinLinks = (serif, sansChars, typed) => {
+  const sans = [...new Set(ASCII + (typed ? TYPED : '') + sansChars)].sort().join('');
   const chars = [...new Set('0123456789' + serif)].sort().join('');   // figures a script may count up to
   const q = s => encodeURIComponent(s);
   return `<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=${q(sans)}&display=swap" rel="stylesheet">
@@ -268,7 +273,7 @@ ${/* 第二十六批 #1（2026-12-14，巡檢載入）：設計套件 system.js 
    第二十七批（gate 附記①）：收起來時 src 換成一張和照片同寬高的透明 SVG，載入前也照照片比例排版，不再以 alt 文字排版。
    沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${latinLinks(latinSerif, latinSans)}${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
+${latinLinks(latinSerif, latinSans, typeable(main))}${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
 <link rel="stylesheet" href="${rel}assets/system.css">
 <link rel="stylesheet" href="${rel}assets/ui/cards.css">
 <link rel="stylesheet" href="${rel}assets/motion/motion.css">
