@@ -315,6 +315,9 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 @media (max-width: 639px) {
   .qa-hero__shot { display: none; }
   .qa-end__shot { display: block; margin-top: var(--s-6); }
+  /* 第二十五批：首屏照片移走後，導言到第一題空 128（首段下 64＋列表上 64），收成 32＋32 */
+  main > .section.section--flow.qa-hero { padding-bottom: var(--s-6); }
+  main > .section.section--flow.qa, main > .section.section--flow.qa.plate { padding-top: var(--s-6); }
 }
 
 /* ------------------------------------------------------------------ GEMS 消息（/news/）2026-12-10（美編）：一年一組的版面

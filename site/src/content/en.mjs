@@ -117,7 +117,7 @@ export default {
     p: 'We record each student’s growth: first a point, then a line, then the whole picture.',
     steps: [
       { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
-      { mark: 'Line', h3: 'One research study', p: 'Results link up into one study, on one poster.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
+      { mark: 'Line', h3: 'One research study', p: 'Several results join up into one study, on a poster that explains it clearly.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
       { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.' },
     ],
   },
@@ -125,15 +125,15 @@ export default {
   paths: {
     h2: 'Students’ research',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'One problem each year, worked on for a year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
-      { to: 'works', name: 'What they made', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
+      { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
       { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.', photo: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind' },
     ],
   },
   admit: {
     h2: 'Where GEMS students were admitted',
     p: 'The admissions page lists {n} of the universities that have admitted GEMS students.',
-    link: 'See all {n}, and competition awards',
+    link: 'All {n} universities, and competition awards',
     wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',
   },
   faq: {
@@ -148,8 +148,8 @@ export default {
   },
   door: {
     h2: 'How a consultation works',
-    p: 'Tell us a little about your child, and our first conversation can start right where it matters.',
-    steps: ['Fill in a short form.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk, then you decide.'],
+    p: 'Tell us a little about your child first, so that when we get in touch, we can get straight to it.',
+    steps: ['Fill in a short form.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk about your child, then you decide whether to start.'],
     formTitle: 'Start with two questions',
     next: 'Continue',
     photo: 'hallway-gems-board',
@@ -157,7 +157,7 @@ export default {
   },
   close: {
     h2: 'Every child is a gem, polished layer by layer',
-    p: 'Not sure yet is fine. Start with what your child likes now.',
+    p: 'It is fine not to be sure yet. Start by telling us what your child likes now.',
   },
   redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes',
     teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
@@ -207,7 +207,7 @@ export default {
     phone: { label: 'Mobile', error: 'Please enter a 10-digit number starting 09, or add a country code.' },
     message: { label: 'Anything you would like us to know first' },
     consent: { pre: 'I have read the ', post: ' and agree to be contacted about this enquiry.', error: 'Please tick the consent box.' },
-    fix: '{n} fields need another look.',
+    fix: 'Please check the fields marked below ({n}).',
     sending: 'Sending…',
     failed: 'The connection dropped, so it was not sent. Your answers are still here; please try again.',
     notConnected: 'The form cannot send just now. Your answers are kept for you.',
@@ -236,10 +236,10 @@ export default {
     sections: [
       { h: 'Who collects it', p: ['{entity} (“we”), {district}.'] },
       { h: 'Why', p: ['To answer your enquiry, arrange a conversation and follow up on this enquiry.'] },
-      { h: 'What we collect', p: ['The name you would like us to call you and your mobile number; the student’s school and grade; the directions you chose and your message (optional); how you heard of us (optional); and the technical record needed to handle the enquiry: the time sent, the page language, the page you came from and the seconds spent filling in the form (used to stop bots).', 'The form does not ask for ID numbers, transcripts or health information; please do not add them to your message.'] },
+      { h: 'What we collect', p: ['The name you would like us to call you and your mobile number; the student’s school and grade; the areas of interest you chose and your message (optional); how you heard of us (optional); and the technical record needed to handle the enquiry: the time sent, the page language, the page you came from and the seconds spent filling in the form (used to stop bots).', 'The form does not ask for ID numbers, transcripts or health information; please do not add them to your message.'] },
       { h: 'How long, where, by whom and how', p: ['Period: from the day you send it until the purpose of this enquiry is complete; you may ask us to delete it sooner at any time. For enrolled students, the enrolment documents apply.', 'Place and people: the data is used in Taiwan. It is kept in the Google cloud services we use (their servers may be outside Taiwan), and each enquiry is also emailed to the work mailbox of the staff who handle it; only the staff who handle enquiries and teaching can see it. We do not sell it or pass it to third parties for marketing.', 'How: we contact you the way you chose in the form.'] },
       { h: 'Your rights', p: ['Under Article 3 of the Act you may ask us to let you see your data, give you a copy, add to or correct it, stop collecting, processing or using it, and delete it. {contact}'] },
-      { h: 'If you leave a field empty', p: ['Without the fields marked “Required” we cannot contact you or arrange a consultation.'] },
+      { h: 'If you leave a field empty', p: ['If a field not marked “Optional” is left empty, we cannot contact you or arrange a consultation.'] },
       { h: 'Students under 18', p: ['A student who fills in the form should fill in the contact details together with a parent. We contact the parent first, say where the details came from, and arrange anything further only with the parent’s agreement.'] },
       { h: 'Photographs on this site', p: ['Every photograph on this site is a real record of GEMS students and teachers in courses and activities. If you or your child appear in one and would like it taken down, please contact us.'] },
       { h: 'Cookies and third-party services', p: ['This site uses no advertising or tracking cookies. A half-finished form is kept only on your own device (the browser’s local storage) and is removed when you send it or press “Clear and start again”.', 'Web fonts are served by Google Fonts; loading them connects your browser to Google’s servers.'] },

@@ -100,7 +100,7 @@ export default {
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
-    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here. Academic and practical experience from outside goes into the teaching, and in real problems the students find what they care about and how far it can go.',
+    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here. Academic and practical experience from outside goes into the teaching, and in real problems the students find what they care about, and see further ahead.',
     shots: [
       { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'A visit to an indoor vertical farm' },
       { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University gave the team the Bacillus subtilis strain its reactor ran on' },

@@ -174,7 +174,7 @@ export default {
         id: 'farmers', span: '2026', h2: 'Farmers and the field',
         p: 'Whether the research would be used is something a farmer knows best. The team went to the markets and into the fields to ask, and what came back changed the design.',
         entries: [
-          { k: '2026 · 16 May', h3: 'Taipei Expo Farmers Market', p: 'They interviewed more than thirty organic smallholders. Pests and disease came up most often, so the team added them to what it considers.' },
+          { k: '2026 · 16 May', h3: 'Taipei Expo Farmers Market', p: 'They interviewed more than thirty organic smallholders. Pests and disease came up most often, so the team took them into account as well.' },
           { k: '2026 · 21 July', h3: 'A natural-farming farm in Tamsui', p: 'Invited by the farmer, they helped in her field. She holds that crops should not be given constant extra support; the team’s model now releases only when the stress readings call for it.' },
           { k: '2026 · 5 September', h3: 'Forum and stalls at the Water Garden Organic Farmers’ Market', p: 'More than fifty people joined the morning forum and over 160 farmers and visitors came to the afternoon stalls. Farmers asked how many units a field needs and whether it affects organic certification.' },
         ],

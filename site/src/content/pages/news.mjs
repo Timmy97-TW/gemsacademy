@@ -142,7 +142,7 @@ export default {
       {
         date: '2026.05', tag: 'Outreach',
         title: 'Taipei Expo Farmers Market: asking more than thirty organic smallholders',
-        p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team added them to what it considers.',
+        p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team took them into account as well.',
       },
       {
         date: '2026', tag: 'Subject competitions',
@@ -189,7 +189,7 @@ export default {
       {
         date: '2022.03', tag: 'Sustainability',
         title: 'The Earth Prize 2022: team Big GEMS among the runners-up',
-        p: 'Team Big GEMS was named a runner-up in The Earth Prize 2022 in March 2022.',
+        p: 'In March 2022, team Big GEMS was named a runner-up in The Earth Prize.',
       },
     ],
     archive: { links: [{ href: 'igem', label: 'See six years of iGEM' }, { href: 'admissions', label: 'Admissions and competition results' }] },

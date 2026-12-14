@@ -232,11 +232,11 @@ export default {
     results: {
       kicker: 'Six years of iGEM',
       h2: 'Students who want to do research find their own stage here',
-      p: 'Students with research potential or real enthusiasm are not held back here by school grades or the usual framework. Since 2021 they have entered iGEM as a team every year.',
+      p: 'Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works. Since 2021 they have entered iGEM as a team every year.',
       rows: [
         { k: 'They go out and ask', v: '31 interviewees: farmers, industry, academics and the public sector. What they heard came back to the lab.' },
         { k: 'Every experiment is written down', v: 'Over seven months the lab notebook reached 684 entries, the failures included.' },
-        { k: 'Everyone checks in, and each person’s work is on record', v: 'Everyone checks in when they come to the lab, and what each person did is recorded in concrete terms.' },
+        { k: 'They check in, and what they do is written down', v: 'Everyone checks in at the lab, and what each person did is written down in detail.' },
         { k: 'We work hard alongside them, but never do it for them', v: 'Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.' },
       ],
       note: 'The first two are from the 2026 team, as written in their public wiki.',

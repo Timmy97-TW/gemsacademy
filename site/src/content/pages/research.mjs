@@ -153,11 +153,11 @@ export default {
           n: '03',
           h3: 'Going out to ask farmers',
           span: 'May to September',
-          did: 'In May they interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market; in July they spent a day working alongside a natural-farming grower in Tamsui; in September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, with more than fifty people, and their booth at the Water Garden organic market drew more than 160 visitors the same day.',
+          did: 'In May they interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market; in July they spent a day working alongside a natural-farming grower in Tamsui; in September they co-hosted a public forum with Green Media, “Field Dialogue: Agricultural Solutions to Climate Change”, attended by more than fifty people; the same day, their booth at the Water Garden Organic Farmers’ Market drew more than 160 visitors.',
           turn: 'Farmers brought up pests and disease more often than heat. The natural-farming growers said that giving a crop too much takes away its own ability to cope. One asked on the spot whether this would break organic certification.',
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
-            { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings in the soil, two students crouching beside him, seen from behind' },
+            { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings in the soil, two students crouching beside the farmer, seen from behind' },
             { slug: 'about-okra-basket', alt: 'A hand holding a basket of freshly picked okra on the farm in Tamsui' },
           ],
         },
