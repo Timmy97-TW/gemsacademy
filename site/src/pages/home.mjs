@@ -136,7 +136,17 @@ export function lab(ctx) {
 // 2026-12-11（業主）：圖說的詞不再連到 wiki，只留文字；標題旁的說明（field.p）刪掉。
 export function field(ctx) {
   const t = ctx.t.field;
-  const fig = f => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, (min-width:640px) 45vw, 90vw' })}</div><figcaption><b>${esc(f.where)}</b></figcaption></figure>`;
+  // 2026-12-14（front，巡檢-1214 第 14 條）：1023 以下照片照比例換行（flex-wrap），每張的寬依螢幕寬跳動，原本一律寫 45vw／90vw，
+  // 手機上多半是實際寬的兩倍。量過現在這五張的換行點（中英相同）：348 以上第二列兩張並排；352–383 第一張自己一列、後兩張並排；
+  // 384–525 前兩張並排、第三張自己一列；526 以上第一列三張並排。sizes 照這些換行點逐張寫（各取該區間最寬的比例再留一點）。
+  // 換照片或改 .out2__row 的 flex 規則時，要重量換行點再改這裡。
+  const PHONE = [
+    '(min-width:526px) 32vw, (min-width:384px) 45vw, calc(100vw - 48px)',
+    '(min-width:526px) 32vw, (min-width:384px) 45vw, (min-width:352px) 48vw, calc(100vw - 48px)',
+    '(min-width:526px) 25vw, (min-width:384px) calc(100vw - 48px), (min-width:352px) 38vw, calc(100vw - 48px)',
+    '(min-width:348px) 46vw, calc(100vw - 48px)',
+  ];
+  const fig = (f, i) => `<figure class="out__item" style="--ar:${shape(ctx, f.photo).ar}"><div class="out__shot">${img(ctx, f.photo, { alt: f.alt, sizes: '(min-width:1440px) 440px, (min-width:1024px) 32vw, ' + PHONE[Math.min(i, 3)] })}</div><figcaption><b>${esc(f.where)}</b></figcaption></figure>`;
   const [a, b] = t.rows;
   const sum = a.reduce((n, f) => n + shape(ctx, f.photo).ar, 0).toFixed(4);
   return `<section class="section section--flow plate plate--sage" id="field" aria-labelledby="field-h">
@@ -147,11 +157,11 @@ export function field(ctx) {
       </div>
       <div class="out2" style="--sum:${sum}">
         <div class="out2__row">
-          ${a.map(fig).join('\n          ')}
+          ${a.map((f, i) => fig(f, i)).join('\n          ')}
         </div>
         <div class="out2__row">
           <p class="field__more out2__more" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.95}'>${ph(t.p2)}</p>
-          ${b.map(fig).join('\n          ')}
+          ${b.map((f, i) => fig(f, 3 + i)).join('\n          ')}
         </div>
       </div>
     </div>

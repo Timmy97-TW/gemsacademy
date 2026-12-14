@@ -58,7 +58,13 @@ html:lang(en) .hero h1 { font-size: min(var(--ly-h1), 12.4cqi); }
    it on the page's white — nothing of it is cut and the hero still ends above the fold */
 @media (min-width: 1024px) { .hero--split .hero__media { width: 100%; max-height: 100%; } .hero--split .hero__media > img { object-fit: contain; } }
 @media (max-width: 1023px) { .hero--split .hero__media { flex: none; align-self: stretch; margin-top: var(--s-6); } }
-@media (max-width: 639px) { .hero--split .hero__media { margin-top: auto; } }
+/* 2026-12-14（front，巡檢-1214 第 1 條）：手機上首屏原本至少一屏高、照片 margin-top:auto 貼到一屏底，
+   按鈕和照片之間空 130–200px（about、research 兩頁都是 .hero--split）。改成首屏照內容高，照片接在按鈕下面 32px。 */
+@media (max-width: 639px) {
+  main > .hero--split { height: auto; min-height: 0; }
+  main > .hero--split > .wrap, main > .hero--split .hero__grid { height: auto; min-height: 0; }
+  .hero--split .hero__media { margin-top: var(--s-6); }
+}
 /* a tablet: the photograph keeps its own shape, so its height is capped and the width follows it —
    the words and the whole picture still end above the fold (768x1024 and 820x1180) */
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -638,6 +644,10 @@ main > .section :is(.what__text, .subjects__text, .why__text, .quiet__text) .sec
 main > .section :is(.belief__text, .motto__text, .who__text) .section-head { margin-bottom: 0; }
 
 #motto .section-head > h2 { font-variant-numeric: tabular-nums; }
+/* 2026-12-14（front，巡檢-1214 第 4 條）：about 創辦人段到 Passion·Vision·Mission 之間，#founder 下內距加 #motto 上內距是
+   184px（1440×900、手機）到 232px（1024×1366）。#founder 那邊不動，#motto 上內距在各寬度都收成 48px，合計 112–144px。
+   沒有連結會跳到 #motto，所以不用補 scroll-margin。 */
+main.page--about > #motto.section--flow { padding-top: var(--s-7); }
 
 /* short laptop windows (1440x700, 1024x661 and the like): the three sections grow with their words
    instead of being held to one screen, and their one photograph still takes the height the screen
@@ -793,6 +803,14 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 .hero--intro .strip { flex: 1 1 0; max-height: 46vh; max-height: 46svh; min-height: 140px; margin-top: auto; }
 @media (max-width: 1023px) { .strip__track { gap: var(--s-3); } .strip__track > li { border-radius: var(--r-md); } }
 @media (min-width: 640px) and (max-width: 1023px) { .hero--intro .strip { max-height: 34vh; max-height: 34svh; } }
+/* 2026-12-14（front，巡檢-1214 第 2 條）：直立的大平板（1024 以上、高不大於寬）上，首屏撐滿一屏、照片帶（46svh）被 margin-top:auto
+   推到一屏底，標題到照片帶空 374px（1024×1366）。這裡首屏改成照內容高：照片帶高度照舊 46svh（sizes 不用改），直接接在標題下面，
+   多出來的高度讓下一段（#lab）進到第一屏。橫向螢幕、640–1023、手機都不受影響。 */
+@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
+  main > .hero--intro { height: auto; min-height: 0; }
+  main > .hero--intro > .wrap, main > .hero--intro .hero-text { height: auto; min-height: 0; }
+  .hero--intro .strip { flex: none; height: 46vh; height: 46svh; margin-top: 0; }
+}
 /* a phone: the strip takes what the first screen leaves under the award (844 high: 284; a short phone: 150) */
 @media (max-width: 639px) { .hero--intro .strip { flex: none; height: clamp(150px, 100vh - 560px, 300px); height: clamp(150px, 100svh - 560px, 300px); max-height: none; } }
 /* live: two copies of the row pass, the second out of the accessibility tree; the row no longer scrolls by hand */
@@ -1086,6 +1104,9 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 .prog__item > .prog__thumb { grid-row: 1 / -1; align-self: center; aspect-ratio: 4 / 3; border-radius: var(--r-md); }
 .prog__item > .prog__name { font-size: var(--t-card); }
 .prog__item > .prog__line { font-size: var(--t-small); margin-top: 2px; }
+/* 2026-12-14（front，巡檢-1214 第 10 條）：手機上說明的最後一行只剩一兩個字（「走／深。」「練／穩。」「課／內。」）。
+   不改字，讓瀏覽器重新分配兩行（balance：兩行差不多長）。主打那一行原本是 pretty，留一兩個字的情形一樣，一起改。 */
+.prog .prog__line, .prog__lead > .prog__line { text-wrap: balance; }
 .prog a:focus-visible { outline-offset: 4px; border-radius: var(--r-md); }
 @media (hover: hover) and (pointer: fine) {
   .prog a:hover figure img { transform: scale(1.03); }
@@ -1313,6 +1334,19 @@ main:not(.page) > #lab.section .section-head > h2 { max-width: none; margin-left
   .closing__blend { position: relative; margin: var(--s-6) calc(50% - 50vw) 0; height: clamp(240px, 64vw, 420px);
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent); }
 }
+/* 2026-12-14（front，業主規則「照片不裁切」）：淡入照片的框改成照片自己的比例（incubator-two-backs 是 16:9），
+   原本框高跟著文字區，1024×1366 裁掉 43%、1440×900 裁 10%、390 寬裁 12%。寬度不變（sizes 不用改），高度由照片比例決定；
+   桌機上照片的下緣留在原本框的下緣（文字區下面 24px），照片底到 Passion·Vision·Mission 的距離和原本一樣；照片比原框矮時，
+   多出的高度在照片上方，那裡本來就是淡入的區域。直立的大平板（1024 以上、高不大於寬）照片用滿整個視窗寬（1024 寬時 1024×576），
+   sizes 在 lib/layout.mjs 跟著加了同一個條件。遮罩、暖光、透明度都不變。 */
+.closing__blend img { height: auto; }
+@media (min-width: 1024px) {
+  .closing__blend { top: auto; height: auto; }
+}
+@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
+  .closing__blend { width: 100vw; }
+}
+@media (max-width: 1023px) { .closing__blend { height: auto; } }
 @media (min-width: 1024px) {
   .closing .closing__cta--blend { justify-content: flex-start; justify-items: start; text-align: left; }
   .closing .closing__cta--blend > .section-head { margin-inline: 0; text-align: left; align-items: flex-start; justify-items: start; max-width: 46%; }

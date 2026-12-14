@@ -89,7 +89,7 @@ function charts(ctx) {
   const cats = `<div class="co-chart">
             <h3>${esc(t.cats)}</h3>
             <ul class="co-hbars">
-              ${atlas.cats.map(([c, n]) => `<li><span class="co-hbars__k">${esc(t.labels[c])}</span><span class="co-hbars__t"><i class="co-c--${c}" style="width:${(n / cmax * 100).toFixed(1)}%"></i></span><span class="co-hbars__n">${n}</span></li>`).join('')}
+              ${atlas.cats.map(([c, n]) => `<li><span class="co-hbars__k">${esc(t.labels[c])}</span><span class="co-hbars__t"><i class="co-c--${c}" style="width:${(n / cmax * 100).toFixed(1)}%"></i></span><span class="co-hbars__n">${n}${t.unit ? ` ${esc(t.unit)}` : ''}</span></li>`).join('')}
             </ul>
           </div>`;
   return { years, cats };

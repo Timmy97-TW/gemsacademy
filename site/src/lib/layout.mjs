@@ -158,7 +158,8 @@ function footerLinks(ctx, { motto = false } = {}) {
 
 // cta: false 拿掉大按鈕（2026-12-10 首頁，使用者要求；其他頁照舊）
 // blend: { slug, alt } 在深色底的右邊放一張淡進底色的照片（2026-12-10 首頁，使用者選定 A）
-// blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 min(68vw, 1120px)，以下滿版。
+// blend（首頁頁尾的寶石段照片）的 sizes 照 site.css 的 .closing__blend：1024 以上 min(68vw, 1120px)，以下滿版；
+// 2026-12-14（front）：1024 以上的直立螢幕（高不大於寬）也滿版。
 // 2026-12-11 晚業主要「做回 blend、大一些」，從 28vw 的小框改回淡入版。
 // motto: true 在頁尾連結上方放一行大的 Passion · Vision · Mission（2026-12-12 首頁，業主要求），最下面那行的小字就拿掉，不重複。
 const GEM = '<svg viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path d="M6 1.5h12l4.5 5.5L12 18.5 1.5 7z" fill="currentColor" fill-opacity=".14"/><path d="M6 1.5h12l4.5 5.5L12 18.5 1.5 7zM1.5 7h21M9 1.5 7.5 7 12 18.5 16.5 7 15 1.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>';
@@ -178,7 +179,7 @@ export function closing(ctx, { cta = true, blend = null, motto = false } = {}) {
         <p>${ph(t.close.p)}</p>
       </div>
       ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
-      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1648px) 1120px, (min-width:1024px) 68vw, 100vw' })}</figure>` : ''}
+      ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) 100vw, (min-width:1648px) 1120px, (min-width:1024px) 68vw, 100vw' })}</figure>` : ''}
       ${''/* 2026-12-11（polish 巡檢第 6 條）：框照照片自己的比例（class-lesson 是 4:3，原本 3:2 的框裁掉 11%）；寬度不變，sizes 照實際寬度：
              1440 以上 628px，1024–1439 約 41–43vw，640–1023 是內容寬（100vw − 96），手機 100vw − 48 */}${t.close.photo ? `<figure class="closing__photo" style="aspect-ratio:${shape(ctx, t.close.photo.slug).ar}">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 43vw, (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>` : ''}
     </div>

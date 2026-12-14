@@ -26,17 +26,20 @@ export default {
         photo: 'poster-professor-2', alt: '研討會上，一位教授從身後看學生的研究海報',
         href: 'research', link: '看研究怎麼做',
       },
+      // 2026-12-14 第二十三批：出處 2026 wiki human-practices 頁 Public engagement 段 "On September 5, 2026, our team organized an event at
+      //   Taipei Water Garden Organic Farmers' Market."、"we co-hosted a public forum "Field Dialogue: Agricultural Solutions to Climate Change"
+      //   with Green Media"、"engaged more than 50 participants"。原標題「在 GEMS 的教室」是跟著舊照片 forum-audience 寫的，wiki 沒有。
+      {
+        date: '2026.09', tag: '論壇',
+        title: '和綠媒體合辦，|一場公開論壇',
+        p: '9 月 5 日，隊伍和綠媒體在台北水花園有機農夫市集合辦公開論壇「田野對話：氣候變遷的農業解方」，五十多人參加。',
+        photo: 'forum-hall', alt: '講廳裡聽眾的背影，台上的學生正在報告',
+        href: 'igem', link: '看 2026 的題目',
+      },
       {
         date: '2026', tag: '校外交流',
         title: '到五所學校上課：|三所國小、一所國中、一所高中',
         p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。',
-      },
-      {
-        date: '2026', tag: '論壇',
-        title: '在 GEMS 的教室，|一場公開論壇',
-        p: '2026 年的隊伍辦了一場公開論壇。他們的設計，是在拜訪農民、辦過論壇之後改出來的。',
-        photo: 'forum-hall', alt: '講廳裡聽眾的背影，台上的學生正在報告',
-        href: 'igem', link: '看 2026 的題目',
       },
       {
         date: '2026.05', tag: '校外交流',
@@ -125,16 +128,16 @@ export default {
         href: 'research', link: 'See how research is done',
       },
       {
+        date: '2026.09', tag: 'Forum',
+        title: 'Co-hosted with Green Media: a public forum',
+        p: 'On 5 September the team and Green Media co-hosted a public forum, “Field Dialogue: Agricultural Solutions to Climate Change”, at the Taipei Water Garden Organic Farmers’ Market. More than fifty people took part.',
+        photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front',
+        href: 'igem', link: 'See the 2026 project',
+      },
+      {
         date: '2026', tag: 'Outreach',
         title: 'Lessons in five schools: three primary, one junior high, one high school',
         p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.',
-      },
-      {
-        date: '2026', tag: 'Forum',
-        title: 'A public forum in the GEMS classroom',
-        p: 'The 2026 team held a public forum. They revised their design after visiting farmers and holding the forum.',
-        photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front',
-        href: 'igem', link: 'See the 2026 project',
       },
       {
         date: '2026.05', tag: 'Outreach',

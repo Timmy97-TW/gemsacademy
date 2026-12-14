@@ -37,7 +37,7 @@ export default {
       description: '2021 到 2026 年，GEMS 的學生隊伍請教過、到訪過、一起做過事的單位：大學與研究機構、企業與產業現場、政府單位，以及各國的 iGEM 隊伍。每一個都附年份，出處是各年隊伍自己公開的 wiki。',
     },
     kicker: '合作與交流・2021–2026',
-    h1: '走出教室，|走進真實的世界',
+    h1: '走出教室，|走進真實|的世界',
     lead: '大學的研究室、企業與田間、制定規則的機關，都是這裡的課堂。外部的學術與實務經驗一起投入教學，學生在真實的問題裡找到熱情，也看見更遠的方向。',
     // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
     // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
@@ -74,7 +74,9 @@ export default {
       map: '交流對象在哪裡',
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
       unit: '次', who: '個',
-      note: n26 => `同一個人或單位跨年只算一個交流對象，個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；那一年的交流沒有逐筆整理，不在兩張長條圖裡。`,
+      // 2026-12-14 第二十三批：原本寫「同一個人或單位跨年只算一個交流對象」，但 collab-atlas 的長條圖與地圖都是筆數（例：台灣大學四個年份各算一次，大學 37＝各年加總）；
+      //   一個單位只算一次的是上面的標誌牆（95 個單位）。
+      note: n26 => `兩張長條圖和地圖算的都是交流的次數：同一個單位在不同年份各交流一次，就算兩次；上面的標誌牆才是一個單位算一個。個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；那一年的交流沒有逐筆整理，不在兩張長條圖裡。`,
     },
     contact: {
       h2: '聯絡',
@@ -130,7 +132,7 @@ export default {
       map: 'Where they are',
       labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
       unit: '', who: '',
-      note: n26 => `A person or organisation met in several years counts once, and no individual is named. The bars count only exchanges that could be recorded one by one, so 2026 shows ${n26}, not the 31 people and organisations that year’s wiki prints. The map also includes the organisations met in 2021; that year’s exchanges were not recorded one by one, so it is not in the two bar charts.`,
+      note: n26 => `The two bar charts and the map count exchanges: an organisation met in two different years counts twice; only the logo wall above counts each organisation once. No individual is named. The bars count only exchanges that could be recorded one by one, so 2026 shows ${n26}, not the 31 people and organisations that year’s wiki prints. The map also includes the organisations met in 2021; that year’s exchanges were not recorded one by one, so it is not in the two bar charts.`,
     },
     contact: {
       h2: 'Contact',
