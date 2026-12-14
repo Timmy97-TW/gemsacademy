@@ -29,10 +29,12 @@ const HALF_TALL = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 
 // 首屏的照片輪播（2026-12-11 從 lib/layout.mjs 的 strip() 搬一份到這裡，只有首頁在用）：標記和原本一樣，只有 sizes 不同。
 // 這一列是照高度排的，每張的寬度是「列高 × 自己的比例」。列高在 site.css（.hero--intro .strip）：1024 以上是 46svh，
-// 640–1023 是 34svh，手機是 clamp(200px, 100svh − 380px, 440px)。原本宣告 40vh／26vh，比實際小，手機上小了一半，
+// 640–1023 是 34svh，手機是 clamp(200px, 100svh − 380px, 440px)。
+// 第二十六批（2026-12-14，巡檢載入 #2）：手機那一段的寬度乘 2/3，等於以 DPR 2 為上限挑檔（DPR 3 的手機不再抓 2000w）；
+// 照片顯示的大小不變。前兩張 eager＋fetchpriority=high，其餘 lazy（原本前四張）。原本宣告 40vh／26vh，比實際小，手機上小了一半，
 // 瀏覽器抓到小一號的檔再放大，照片發糊。改這一列的高度時，這裡的三個數字要一起改。
 function strip(ctx, photos, { eager = 0, label = '', speed = 0 } = {}) {
-  const sizes = ar => `(min-width:1024px) ${(46 * ar).toFixed(1)}vh, (min-width:640px) ${(34 * ar).toFixed(1)}vh, calc((100vh - 380px) * ${ar.toFixed(3)})`;
+  const sizes = ar => `(min-width:1024px) ${(46 * ar).toFixed(1)}vh, (min-width:640px) ${(34 * ar).toFixed(1)}vh, calc((100vh - 380px) * ${(ar * 2 / 3).toFixed(3)})`;
   return `<div class="strip hero__fill" data-strip${speed ? ` data-strip-speed="${speed}"` : ''} data-enter-media role="group"${label ? ` aria-label="${esc(label)}"` : ''} data-pause="${esc(ctx.t.a11y?.pause || 'Pause')}" data-play="${esc(ctx.t.a11y?.play || 'Play')}">
         <ul class="strip__track">
           ${photos.map((p, i) => { const m = ctx.manifest[p.slug], ar = m.w / m.h; return `<li style="--ar:${ar.toFixed(4)}">${img(ctx, p.slug, { alt: p.alt, sizes: sizes(ar), eager: i < eager })}</li>`; }).join('\n          ')}
@@ -59,7 +61,7 @@ function hero(ctx) {
           <p class="hero__kicker hero__kicker--logo"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         </div>
       </div>
-      ${strip(ctx, t.strip, { eager: 4, label: t.stripLabel, speed: 64 })}
+      ${strip(ctx, t.strip, { eager: 2, label: t.stripLabel, speed: 64 })}
     </div></div>
   </section>`;
 }

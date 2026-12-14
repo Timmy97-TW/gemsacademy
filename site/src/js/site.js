@@ -142,3 +142,23 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
   const show = () => { if (done) return; done = true; setTimeout(() => k.classList.add('is-in'), 350); };
   if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return show();
   line.addEventListener('animationend', show, { once: true }); setTimeout(show, 4000); })();
+
+// 第二十六批 #4（2026-12-14）：手機選單用鍵盤打開時，焦點移到第一個選單項目，main 和 footer 加 inert，Tab 只在頁首裡走；
+// 關閉時（Esc、關閉鍵）焦點回到「選單」按鈕。開關本身由套件 system.js 處理（.nav.is-open），這裡只跟著它。
+{
+  const nav = document.querySelector('header.nav'), toggle = nav?.querySelector('.nav__toggle');
+  if (nav && toggle) {
+    const rest = [document.querySelector('body > main'), document.querySelector('body > footer')].filter(Boolean);
+    let was = nav.classList.contains('is-open'), viaLink = false;
+    // 點選單裡的連結而關閉時，焦點跟著連結走（同頁 #錨點），不拉回按鈕
+    nav.addEventListener('click', e => { viaLink = !!e.target.closest?.('a[href]'); }, true);
+    new MutationObserver(() => {
+      const open = nav.classList.contains('is-open');
+      if (open === was) return; was = open;
+      rest.forEach(el => { el.inert = open; });
+      if (open) nav.querySelector('.nav__links .nav__link')?.focus();
+      else if (viaLink) viaLink = false;
+      else if (!document.activeElement || document.activeElement === document.body || nav.contains(document.activeElement)) toggle.focus();
+    }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  }
+}

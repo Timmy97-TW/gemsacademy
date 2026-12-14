@@ -980,7 +980,7 @@ main > #portfolio.growth.is-live { height: 460vh; height: 460svh; }
 .growth.is-live .gr__step h3 { color: var(--muted); transition: color .4s var(--ease); }
 .growth.is-live .gr__step .gr__mark { transition: color .4s var(--ease); }
 .growth.is-live .gr__step.is-on h3 { color: var(--ink); }
-.growth.is-live .gr__step.is-on .gr__mark { color: var(--accent); }
+.growth.is-live .gr__step.is-on .gr__mark { color: #12808a; } /* 第二十六批 #7：#2CA0A8 對 #F8F8F8 只有 2.95:1，改用業主核可的深 teal */
 .growth.is-live .gr__more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--ease), opacity .4s var(--ease); }
 .growth.is-live .gr__more > div { overflow: hidden; min-height: 0; }
 .growth.is-live .gr__step.is-on .gr__more { grid-template-rows: 1fr; opacity: 1; }

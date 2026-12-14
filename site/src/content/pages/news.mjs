@@ -39,7 +39,13 @@ export default {
       {
         date: '2026', tag: '校外交流',
         title: '到五所學校上課：|三所國小、一所國中、一所高中',
-        p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。',
+        // 第二十六批（manager 裁示，方案 A）：量到的結果與因此的判斷，出處是 2026 education 頁 https://2026.igem.wiki/gems-taiwan/education （2026-12-14 實測 200）：
+        //   "we separated the five lessons we held into four different trials: Preliminary trial (June 24th, 2026), Trial 1 (June 25th - 26th, 2026), Trial 2 (June 29th, 2026), and Trial 3 (July 14th, 2026)."
+        //   "Knowledge scores generally improved after lessons, and scores were highest in Trial 3, which is consistent with our changes helping, though the classes also differed."
+        //   （國中 Junior High Analysis）"DNA base-pairing remained the toughest concept to land: despite a meaningful jump from a 0% pre-test baseline to 30% post-test accuracy, … signaling that this topic needs a more hands-on teaching method rather than passive explanation alone."
+        //   「最後一輪」＝Trial 3（時間上是第四場，所以不寫「第三輪」）。
+        //   同類的 2025 原文（這次沒用，方案 B 不做）：https://2025.igem.wiki/gems-taiwan/education （200）"The outreach session at Xisong High School had a moderate overall impact. … Attitude changes were minimal, as students already held positive views, …"
+        p: '6 月到 9 月，隊伍到五所學校上課，共 140 位學生。每上完一場，就依學生的提問、問卷和老師的回饋，改下一場的內容。國小的課分四輪上，最後一輪課後測驗的分數最高；隊伍在公開紀錄上寫明，這和每輪的修改方向一致，但各班學生本來就不同。國中那一場，鹼基配對答對的從 0 到三成，仍是最難的一題，他們的結論是這一課要多動手，不能只靠講解。',
       },
       {
         date: '2026.05', tag: '校外交流',
@@ -137,7 +143,8 @@ export default {
       {
         date: '2026', tag: 'Outreach',
         title: 'Lessons in five schools: three primary, one junior high, one high school',
-        p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.',
+        // Batch 26 (plan A): sources are the 2026 education page quoted on the Chinese item above.
+        p: 'From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback. The primary lessons ran in four rounds, and post-test scores were highest in the last; the team’s wiki notes that this fits the changes made between rounds, though the classes also differed. At the junior high, base pairing went from 0% to 30% correct and stayed the hardest question, and the team concluded it needs more hands-on teaching, not explanation alone.',
       },
       {
         date: '2026.05', tag: 'Outreach',
