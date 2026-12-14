@@ -637,6 +637,8 @@ html:lang(zh) .wk-row__h { line-height: 1.5; }
 @media (max-width: 767px) {
   main.page--works > section.wk-hero { padding-top: calc(var(--nav) + var(--s-6)); }
   .wk-hero__grid { gap: var(--s-6); }
+  /* 第二十二批（record #2）：手機第一屏原本全是拼貼，h1 在 390×700 只露 33px；標題與導言移到拼貼前面（桌機、平板不變） */
+  .wk-hero__text { order: -1; }
   .wk-map thead td:first-child { width: 30%; }
   .wk-map thead td:last-child { width: 1.9em; }
   .wk-map tbody th { padding-right: var(--s-2); font-size: 12.5px; line-height: 1.35; }
@@ -973,9 +975,13 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
 .ig-yr h3 { margin: 0 0 10px; font: 700 clamp(20px, 1.7vw, 26px)/1.25 var(--font-text); color: #fff; }
 .ig-yr > li:nth-child(5) h3 { background: linear-gradient(100deg, var(--g1, #B8FBE3), var(--g2, #6FE3F2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ig-yr__d { margin: 0; padding-right: 12px; font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, .78); }
-@media (max-width: 1023px) {
+/* 第二十二批（record #1）：最後兩段（9–10 月、11 月）按月數分寬太窄，1024 寬 11 月那格只有 69px、說明折成六行；英文在 1200–1366 也折到四行。
+   1440 以上維持一列，最後兩格給最小寬度（色帶比例會稍微偏離月數）；1439 以下改用三格加兩格，說明不留右內距。每格說明最多三行。 */
+@media (min-width: 1440px) { .ig-yr > li:nth-child(n+4) { min-width: 10.5em; } }
+@media (max-width: 1439px) {
   .ig-yr { flex-wrap: wrap; row-gap: 32px; }
   .ig-yr > li { flex: 1 1 calc(33% - 10px); }
+  .ig-yr__d { padding-right: 0; }
 }
 @media (max-width: 639px) {
   /* 手機：直的一列，色帶變成左邊的一條 */
@@ -1232,7 +1238,7 @@ main > .section.section--flow.adm, main > .section.section--flow.rs-voice { min-
 .adm-crest__l { fill: none; stroke: var(--p-accent); stroke-width: 1; opacity: .7; }
 .adm-crest text { fill: #fff; font-family: var(--font-display); font-weight: 400; letter-spacing: .02em; }
 .adm-school__n { font-size: 15px; line-height: 1.4; font-weight: 500; overflow-wrap: anywhere; }
-.adm-school__s { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.adm-school__s { font-size: 13px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
 /* 字表的寬度和校徽牆一樣是整個內容區，年份欄靠右緣，不懸在中間（他山之石第四輪第 2 點） */
 .adm-aws { max-width: none; }
 .adm-aw { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--gutter); align-items: start; }

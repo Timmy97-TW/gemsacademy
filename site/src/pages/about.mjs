@@ -199,8 +199,10 @@ function days(ctx) {
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <div class="section-head"><h2 id="days-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
       </div>
+      ${/* 2026-12-14（front）：直幅那張（about-hallway-alone）實際只有橫幅的三分之二寬：1440×900 是 307px、1024 寬 207px、390 寬 132px，
+           sizes 照 40vw 會下載 1200w；直幅另給自己的 sizes。橫幅四張不變。 */ ''}
       <div class="ab-scatter ab-scatter--${t.items.length}">
-        ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: '(min-width:1024px) 40vw, (min-width:640px) 34vw, 55vw' })}</div></figure>`).join('\n        ')}
+        ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: ratio(ctx, it.slug).ar < 1 ? '(min-width:1024px) 22vw, (min-width:640px) 20vw, 34vw' : '(min-width:1024px) 40vw, (min-width:640px) 34vw, 55vw' })}</div></figure>`).join('\n        ')}
       </div>
     </div>
   </section>`;

@@ -118,7 +118,7 @@ export function lab(ctx) {
   return `<section class="section" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="section-head"><h2 id="lab-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
-      <div class="lab__fit"><div class="lab__mosaic${lead ? ' lab__mosaic--lead' : ''}" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)};--L:${L.toFixed(4)};--K:${K.toFixed(4)}">
+      <div class="lab__fit${lead ? ' lab__fit--lead' : ''}" style="--S:${S.toFixed(4)};--D:${D.toFixed(4)};--L:${L.toFixed(4)};--K:${K.toFixed(4)}"><div class="lab__mosaic${lead ? ' lab__mosaic--lead' : ''}">
         ${lead ? fig(lead, 1 - rest, 'lab__lead', 1) : ''}
         <div class="lab__rest">
           <div class="lab__stack">

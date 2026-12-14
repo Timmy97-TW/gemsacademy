@@ -87,7 +87,7 @@ export default {
         { photo: 'out-chbio-showroom', where: '產業界', alt: '兩位穿隊服的學生背影，看著企業展示區的產品' },
       ],
       [
-        { photo: 'out-forum-dadaocheng-wide', where: '實務界', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
+        { photo: 'out-forum-dadaocheng-wide', where: '公開論壇', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
         { photo: 'out-school-luzhou', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
       ],
     ],
@@ -136,7 +136,7 @@ export default {
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
   admit: {
     h2: 'GEMS 學生|錄取的大學',
-    p: '歷年錄取的大學有 {n} 所列在升學頁，另有其他學校。',
+    p: '升學頁列出學生錄取過的其中 {n} 所大學。',
     link: '看全部 {n} 所與競賽獎項',
     wall: 'GEMS 學生歷年錄取的大學校徽，這裡是其中 {k} 所，全部 {n} 所在升學頁',
   },

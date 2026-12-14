@@ -14,7 +14,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10 |與三個獎項',
-        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器。過程中的受訪者有 31 組，包括農民、業界、學者與公部門。另有三項提名：Best Presentation、Best Wiki、Best Village。',
+        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器。過程中的受訪者有 31 組，包括農民、業界、學者與公部門。另有三項提名：Best Presentation、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
         href: 'igem', link: '看 iGEM 的六年',
@@ -54,7 +54,7 @@ export default {
       {
         date: '2025.11', tag: 'iGEM',
         title: 'iGEM 2025：|金牌、Top 10 |與五項提名',
-        p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village。',
+        p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
         photo: 'igem25-clothes', alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
         href: 'igem', link: '看 iGEM 的六年',
@@ -112,7 +112,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards',
-        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field. Along the way they interviewed 31 people and organisations: farmers, industry, academics and government. It was also nominated for Best Presentation, Best Wiki and Best Village.',
+        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field. Along the way they interviewed 31 people and organisations: farmers, industry, academics and government. It was also nominated for Best Presentation, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
         photo: 'trophies-close', alt: 'A close view of three iGEM 2026 trophies',
         href: 'igem', link: 'See six years of iGEM',
@@ -150,7 +150,7 @@ export default {
       {
         date: '2025.11', tag: 'iGEM',
         title: 'iGEM 2025: Gold Medal, Top 10 and five nominations',
-        p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village.',
+        p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10']],
         photo: 'igem25-clothes', alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
         href: 'igem', link: 'See six years of iGEM',
