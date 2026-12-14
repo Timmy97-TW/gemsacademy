@@ -78,6 +78,10 @@ export async function build() {
     const both = (await load(`content/pages/${f}`)).default;
     for (const l of config.langs) langs[l.code][f.slice(0, -4)] = both[l.code];
   }
+  // 第三十四批：本機切換預約諮詢頁的兩種樣子。GEMS_FORM_ENDPOINT 蓋過 site.config.mjs 的 form.endpoint；
+  // GEMS_FORM_PREVIEW=1 在沒有網址時照樣放表單（送出只在本機假裝成功）。兩者都沒設時照 site.config.mjs。
+  if (process.env.GEMS_FORM_ENDPOINT != null) config.form.endpoint = process.env.GEMS_FORM_ENDPOINT;
+  if (process.env.GEMS_FORM_PREVIEW === '1') config.form.preview = true;
   const manifest = JSON.parse(await fs.readFile(path.join(SRC, 'img/manifest.json'), 'utf8'));
 
   await fs.mkdir(DIST, { recursive: true });

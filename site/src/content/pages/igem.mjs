@@ -41,11 +41,13 @@ const ROWS = {
   2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
   2021: [['igem21-meet', 'igem21-gel']],
 };
+// 2026-12-15（第三十四批，提案-1215-record 第 2 項）：中文頁的 Top 10 原本沒有中文小字，補「高中組前十名」；出處見檔頭第 6–7 行
+// （competition.igem.org/results 2023–2026 的高中組 Top 10）。英文頁照下面第 60 行只取英文，不受影響。
 const AWARDS = {
-  2026: [['Gold Medal', '金牌'], ['Top 10', ''], ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測']],
-  2025: [['Gold Medal', '金牌'], ['Top 10', '']],
-  2024: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10', ''], ['Gold Medal', '金牌'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件']],
-  2023: [['Gold Medal', '金牌'], ['Top 10', ''], ['iGEMers Prize', '參賽者票選']],
+  2026: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名'], ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測']],
+  2025: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名']],
+  2024: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10', '高中組前十名'], ['Gold Medal', '金牌'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件']],
+  2023: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名'], ['iGEMers Prize', '參賽者票選']],
   2022: [['Gold Medal', '金牌'], ['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型']],
   2021: [['Gold Medal', '金牌']],
 };

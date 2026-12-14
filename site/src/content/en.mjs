@@ -186,6 +186,7 @@ export default {
     h1: 'Book a consultation',
     intro: 'Tell us about your child, then how to reach you. No school reports needed, and it is fine not to know yet what your child likes.',
     reach: { title: 'Reach us directly', line: 'LINE ID', phone: 'Phone' },
+    notReady: 'The online form is not ready yet. Please reach us on LINE or by phone for now.', // 第三十四批: shown instead of the form until it has an address
     privacyLink: 'privacy notice',
     progress: 'Step {n} of 2',
     optional: 'Optional', multi: 'Choose any',

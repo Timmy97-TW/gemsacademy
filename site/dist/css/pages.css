@@ -1242,6 +1242,9 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 /* 2026-12-15（第三十三批，放大 200%）：195 寬時每一年的成績表（.ig-res）仍是兩欄，一欄 72px、字只剩 32px，
    英文獎名撐出去，整頁寬到 224（240 寬時 246）。300 以下改成一欄。320 以上不受影響。 */
 @media (max-width: 300px) { .ig-res { grid-template-columns: minmax(0, 1fr); } }
+/* 2026-12-15（第三十四批）：成績表「Best Measurement」的軟連字號（src/pages/igem.mjs 的 softRes）只在 341 以下有效；
+   342 以上 hyphens: none，畫面和沒放一樣（Chrome 有了斷點會把「Best Measure-」擠在同一行，所以不能全寬度有效）。 */
+@media (min-width: 342px) { .ig-res__hy { -webkit-hyphens: none; hyphens: none; } }
 
 /* 2026-12-11 (polish audit): the results line is as tall as its words and sits closer to the three words above;
    on a phone the about links lose the kit's underline and keep the arrow; the team page's way back is three lines. */

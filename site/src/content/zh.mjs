@@ -192,6 +192,7 @@ export default {
     h1: '預約諮詢',
     intro: '先認識孩子，再留聯絡方式；不用準備成績單，還不確定孩子喜歡什麼也沒關係。',
     reach: { title: '直接聯絡', line: '官方 LINE ID', phone: '電話諮詢' },
+    notReady: '線上表單還在準備，請先用 LINE 或電話和我們聯絡。', // 第三十四批：還沒有表單網址時，這句取代表單（manager 定稿）
     privacyLink: '個資告知',
     progress: '步驟 {n} / 2',
     optional: '選填', multi: '可複選',

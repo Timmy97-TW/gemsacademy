@@ -46,6 +46,31 @@ export function render(ctx) {
   const done = f.done;
   // "or contact us directly" is only said when there is a way to: whatever the academy has confirmed
   const reach = [c.phone, c.email, c.lineId && `LINE ${c.lineId}`].filter(Boolean).join(' · ');
+  // 第三十四批：還沒有表單網址（form.endpoint）時，這一頁不放表單：一句說明，接著 LINE 與電話。
+  // 在建置時判斷（不在網頁載入後才換，畫面不會跳）；網址一填、重新建置，就是原本的表單頁。
+  // 本機要看表單時：GEMS_FORM_PREVIEW=1 node build.mjs（表單照舊，送出只在本機假裝成功），
+  // 或 GEMS_FORM_ENDPOINT=<網址> node build.mjs（build.mjs 讀這兩個環境變數）。
+  const ready = Boolean(String(config.form.endpoint || '').trim()) || Boolean(config.form.preview);
+  const reachBlock = (c.phone || c.lineId) ? `<div class="enq__reach" id="reach">
+            <h2 class="t-label muted">${esc(f.reach.title)}</h2>
+            <dl class="reach">
+              ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
+              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+            </dl>
+          </div>` : '';
+  if (!ready) return layout(ctx, { title: f.title, description: f.description, bodyClass: 'is-inner', foot: footer(ctx), main: `<main id="top" class="page page--enquire page--enquire-off">
+  <section class="section section--flow" aria-labelledby="enq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 enq__side">
+          <h1 id="enq-h">${esc(f.h1)}</h1>
+          <p class="t-lead">${esc(f.notReady)}</p>
+          ${reachBlock}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>` });
   const main =`<main id="top" class="page page--enquire">
   <section class="section section--flow" aria-labelledby="enq-h">
     <div class="wrap">
@@ -53,13 +78,7 @@ export function render(ctx) {
         <div class="span-5 enq__side">
           <h1 id="enq-h">${esc(f.h1)}</h1>
           <p class="t-lead">${ph(f.intro)}</p>
-          ${(c.phone || c.lineId) ? `<div class="enq__reach">
-            <h2 class="t-label muted">${esc(f.reach.title)}</h2>
-            <dl class="reach">
-              ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
-              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
-            </dl>
-          </div>` : ''}
+          ${reachBlock}
         </div>
 
         <div class="span-6 start-7 enq__main">

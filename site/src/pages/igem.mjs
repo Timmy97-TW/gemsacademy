@@ -42,6 +42,11 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
 // 原因不是首屏照片：照片 scale(1.02) 多出的寬度被 .ig-hero 的 overflow: hidden 收掉了。也不用 CSS 的 hyphens: auto 或
 // overflow-wrap: break-word：試過，前者把 Best Measurement、Best New Basic Part 也斷開，後者把 Measurement 斷成沒有連字號的兩截。
 const soft = s => s.replace('Entrepreneurship', 'Entre\u00ADpre\u00ADneur\u00ADship');
+// 2026-12-15（第三十四批，提案-1215-record 第 4 項）：成績表的「Best Measurement」在 301–341 寬伸出自己那一格（320 寬 11px）。
+// 只在成績表、只在 Measurement 放軟連字號，外面包一層 .ig-res__hy，pages.css 在 342 以上設 hyphens: none。
+// 不能讓它在所有寬度都有效：試過，有了斷點以後 Chrome 會把「Best Measure-」排在同一行，342–約 415 寬也多一行。
+// 外層包住整個獎名（不是只包 Measurement）：只包一個字時，字和前面「Best 」之間多一個元素邊界，430、768 寬同一行時位置差一點點。
+const softRes = s => s.includes('Measurement') ? `<span class="ig-res__hy">${s.replace('Measurement', 'Measure\u00ADment')}</span>` : soft(s);
 function hero(ctx) {
   const h = ctx.t.igem.hero;
   return `<section class="section section--flow ig-hero" data-ig-dark aria-labelledby="ig-h">
@@ -127,7 +132,7 @@ function year(ctx, y) {
       <header class="ig-year__side">
         <p class="ig-year__no" lang="en">${y.year}</p>
         <ul class="ig-res">
-          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28, true)}<span class="ig-res__en" lang="en">${soft(esc(en))}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
+          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28, true)}<span class="ig-res__en" lang="en">${softRes(esc(en))}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
         </ul>
         ${y.noms.length ? `<p class="ig-noms"><span>${esc(t.nomsLabel)}</span>${y.noms.map(x => `<span lang="en">${esc(x)}</span>`).join('')}</p>` : ''}
       </header>
