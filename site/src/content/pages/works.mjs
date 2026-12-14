@@ -59,7 +59,8 @@ export default {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: '個', short: '公開的 wiki',
         h2: '六個|公開的 wiki', p: 'iGEM 要求每支隊伍把一年的工作寫成一個網站。六年的都還在線上，由當年的隊員自己寫。',
         items: [
-          { y: '2026', h3: 'ReLEAF：|作物的高溫與鹽害', p: '31 位學生，一年的工作寫成一個網站。', url: W(2026), tag: 'nom', tagText: '提名最佳 wiki' },
+          // 第二十四批：原本寫「31 位學生」，找不到出處（wiki team 頁的 Team Members 合計 30），等待業主清單第 12、32 條回答前先拿掉
+          { y: '2026', h3: 'ReLEAF：|作物的高溫與鹽害', p: '一年的工作寫成一個網站。', url: W(2026), tag: 'nom', tagText: '提名最佳 wiki' },
           { y: '2025', h3: 'Textile Fighters：|混紡衣料的回收', url: W(2025), tag: 'nom', tagText: '提名最佳 wiki' },
           { y: '2024', h3: 'Dengue Beeters：|登革熱的病媒蚊', p: '隊員自己從零學寫程式，把 wiki 做成一個單頁網站。', url: W24, tag: 'win', tagText: '最佳 wiki' },
           { y: '2023', h3: 'Cure-All Reef：|珊瑚礁的益生菌', url: W(2023) },
@@ -239,7 +240,8 @@ export default {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: 'wikis', short: 'Public wikis',
         h2: 'Six public wikis', p: 'iGEM asks every team to write its year up as a website. All six are still online, written by that year’s team members.',
         items: [
-          { y: '2026', h3: 'ReLEAF: heat and salt stress in crops', p: 'Thirty-one students, one year of work, one website.', url: W(2026), tag: 'nom', tagText: 'Nominated for Best Wiki' },
+          // Batch 24: the old "Thirty-one students" had no source (the wiki team page lists 30 Team Members); removed until owner-list items 12 and 32 are answered
+          { y: '2026', h3: 'ReLEAF: heat and salt stress in crops', p: 'One year of work, written up as one website.', url: W(2026), tag: 'nom', tagText: 'Nominated for Best Wiki' },
           { y: '2025', h3: 'Textile Fighters: recycling blended textiles', url: W(2025), tag: 'nom', tagText: 'Nominated for Best Wiki' },
           { y: '2024', h3: 'Dengue Beeters: the mosquitoes that carry dengue', p: 'The team taught themselves to code and built the wiki as a single-page site.', url: W24, tag: 'win', tagText: 'Best Wiki' },
           { y: '2023', h3: 'Cure-All Reef: probiotics for coral reefs', url: W(2023) },

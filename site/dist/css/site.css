@@ -894,6 +894,9 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 .chips--groups .chips__group + .chips__group { margin-top: var(--s-4); }
 .chips__sub { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
 .enq__reach { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-5); }
+/* 2026-12-14（front，第二十四批 B）：手機從 LINE 進來可見高度約 700。導言到「直接聯絡」原本空 77px、聯絡方式到表單 44px，
+   表單第一題「孩子現在的年級」的選項落在第一屏下面（390×700 在 723px）。639 以下把這兩段間距收小，字與順序都不動。 */
+@media (max-width: 639px) { .enq__reach { margin-top: 0; padding-top: var(--s-2); } main.page--enquire .enq__main { margin-top: var(--s-5); } }
 .reach { margin: 0; display: grid; gap: var(--s-3); }
 .reach > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
 html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }

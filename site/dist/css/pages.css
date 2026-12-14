@@ -307,6 +307,15 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
   main > .section.section--flow.qa.plate { padding-top: var(--s-8); }
 }
 @media (max-width: 639px) { .qa__item { padding-block: var(--s-5); } .qa__item :is(h2, h3) { font-size: 20px; } }
+/* 第二十四批（manager 裁示）：≤639px 首屏照片移到問答後面，同一張、同寬、不裁切；640 以上只顯示首屏那張，版面不變 */
+.qa-hero__shot > picture { display: block; width: 100%; height: 100%; }
+.qa-hero__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qa-end__shot { display: none; margin: 0; border-radius: var(--r-md); overflow: hidden; }
+.qa-end__shot > picture, .qa-end__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 639px) {
+  .qa-hero__shot { display: none; }
+  .qa-end__shot { display: block; margin-top: var(--s-6); }
+}
 
 /* ------------------------------------------------------------------ GEMS 消息（/news/）2026-12-10（美編）：一年一組的版面
    年份站在左欄（字級同 iGEM 頁的 .year__no），該年的條目排在右邊；條目是「日期・類別／標題／說明／獎項／連結」
@@ -359,6 +368,8 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
   .news__item.has-shot .news__body { grid-column: 1; }
   .news__item.has-shot .news__shot { grid-column: 2; order: 0; }
 }
+/* 第二十四批（manager 裁示）：≤639px 每一則先標題和文字、後照片（原本 order: -1 把照片放最前，第一則標題被擠到第一屏底下）；640 以上不變 */
+@media (max-width: 639px) { .news__item .news__shot { order: 0; } }
 
 /* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
@@ -1269,6 +1280,10 @@ main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(-
 }
 @media (max-width: 639px) {
   .adm-head { margin-bottom: var(--s-7); }
+  /* 第二十四批（record 手機首屏）：首段按鈕到「錄取學校」原本空 136px（首段下 48＋下一段上 88），390×700 第一屏看不到任何校徽。收成 16＋48，標題到美國校徽也收一點 */
+  main > .section.section--flow.adm-hero { padding-bottom: 16px; }
+  main > .section.section--flow.adm:not(.adm--awards) { padding-top: 48px; }
+  .adm:not(.adm--awards) .adm-head { margin-bottom: var(--s-5); }
   .adm-aw { grid-template-columns: minmax(0, 1fr); }
   .adm-aw__sub { margin-bottom: var(--s-2); }
   .adm-aw + .adm-aw { margin-top: var(--s-5); }
