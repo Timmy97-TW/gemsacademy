@@ -182,7 +182,7 @@ function results(ctx) {
             ${t.rows.map(r => `<li><p class="ab-nots__k">${esc(r.k)}</p><p class="ab-nots__v">${esc(r.v)}</p></li>`).join('\n            ')}
           </ul>
           ${t.note ? `<p class="ab-res__note">${esc(t.note)}</p>` : ''}
-          <p class="ab-res__record">${esc(t.record)}</p>
+          <p class="ab-res__record">${ph(t.record)}</p>
           <div class="btn-row">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
         </div>
       </div>

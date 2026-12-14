@@ -132,9 +132,14 @@ export function render(ctx) {
   const ch = charts(ctx);
   // 首屏照片兩列，每列等高、寬度照比例分（flex-grow 吃 --ar），照片完整不裁切
   const rows = [t.shots.slice(0, 2), t.shots.slice(2, 4)];
+  // 2026-12-15（第三十五批，巡檢-1215-三 1-a）：四張照片仍然 eager（第一屏不留白），但拿掉 fetchpriority="high"。
+  // 這頁的 LCP 是文字，四張照片（約 206 KB）和 CSS 同時以高優先下載、搶頻寬，文字要等 CSS 才畫得出來。
+  // 慢速 4G（150 ms、1.6 Mbps）量：390 寬 FCP 中 1764→1492、英 1708→1440 ms；照片下載完晚約 0.1 秒（3.0→3.1 秒），
+  // 1440 寬最後一張晚約 0.4 秒（2.1→2.5 秒），第一張不變。一張都不留：留第一張時 FCP 只快 0.15 秒，照片也沒有比較早。
+  const shot = (p, sizes) => img(ctx, p.slug, { alt: p.alt, sizes, eager: true }).replace(' fetchpriority="high"', '');
   const shots = rows.map(r => `<div class="co-shots__row">
             ${r.map((p, k) => `<figure class="co-shot" style="--ar:${shape(ctx, p.slug).ar}">
-              ${img(ctx, p.slug, { alt: p.alt, sizes: `(min-width:1024px) ${Math.round(46 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw, calc(${Math.round(100 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw - 30px)`, eager: true })}
+              ${shot(p, `(min-width:1024px) ${Math.round(46 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw, calc(${Math.round(100 * shape(ctx, p.slug).ar / r.reduce((s, q) => s + shape(ctx, q.slug).ar, 0))}vw - 30px)`)}
               <figcaption><span class="co-shot__y">${esc(p.y)}</span>${esc(p.cap)}</figcaption>
             </figure>`).join('\n            ')}
           </div>`).join('\n          ');

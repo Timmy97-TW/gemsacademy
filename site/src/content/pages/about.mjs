@@ -105,7 +105,7 @@ export default {
         { k: '一起拼，但不代做', v: '老師陪到做完；動手和做決定的，是學生自己。' },
       ],
       note: '前兩條以 2026 年的隊伍為例，出自他們的公開 wiki。',
-      record: '六屆都拿到金牌，2024 年是 Grand Prize Winner。',
+      record: '六屆都拿到金牌，|2024 年是 Grand Prize Winner|（高中組總冠軍）。', // 第三十五批：譯名照 content/pages/igem.mjs 的 ['Grand Prize Winner', '高中組總冠軍']；| 是斷行處，「高中組總冠軍」不從中間斷
       // 照片：可以不放；要放就填 slug（已上線、背影或手為主、原比例），alt 一起填，並記進 ops/about/照片變更紀錄.md
       shot: '', alt: '',
       links: [{ href: 'igem', label: '看 iGEM 的六年' }],
