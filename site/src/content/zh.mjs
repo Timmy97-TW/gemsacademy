@@ -235,6 +235,14 @@ export default {
     summary: { grade: 'G{g}', sep: '・', join: '、', interests: '想了解：' },
   },
 
+  // 第三十二批：dist/404.html（GitHub Pages 找不到網址時顯示）。一頁中英並列，en 的文字在 en.mjs 的 notFound。
+  notFound: {
+    title: '找不到這一頁｜GEMS Academy',
+    description: '這個網址沒有頁面。',
+    h1: '找不到這一頁',
+    line: '網址可能打錯了，或這一頁已經搬到別的地方。',
+    home: '回到首頁',
+  },
   privacy: {
     title: '隱私權政策與個資告知｜GEMS Academy',
     description: 'GEMS Academy 如何蒐集、使用與保護您在諮詢表單中提供的個人資料。',

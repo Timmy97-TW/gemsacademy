@@ -187,3 +187,16 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
     sync();
   });
 }
+
+// 第三十二批（巡檢-1215-二 發現 D）：列印時，首頁成長檔案改用沒有動畫的靜態版（三步的照片照自己的比例排好），
+// 不印釘住的舞台（460svh 高，印出來是好幾頁空白）。印完放回 .is-live，growth.js 照常接著動。
+{
+  const g = document.querySelector('#portfolio.growth');
+  if (g) {
+    let held = false;
+    const before = () => { if (g.classList.contains('is-live')) { held = true; g.classList.remove('is-live'); } };
+    const after = () => { if (held) { held = false; g.classList.add('is-live'); dispatchEvent(new Event('resize')); } };
+    addEventListener('beforeprint', before); addEventListener('afterprint', after);
+    matchMedia('print').addEventListener('change', e => (e.matches ? before() : after()));
+  }
+}

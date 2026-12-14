@@ -227,6 +227,14 @@ export default {
     summary: { grade: 'G{g}', sep: ' · ', join: ', ', interests: 'Interested in: ' },
   },
 
+  // 第三十二批：dist/404.html, beside the Chinese text (zh.mjs notFound)
+  notFound: {
+    title: 'Page not found | GEMS Academy',
+    description: 'There is no page at this address.',
+    h1: 'Page not found',
+    line: 'The address may be mistyped, or the page may have moved.',
+    home: 'Back to the home page',
+  },
   privacy: {
     title: 'Privacy policy and data notice | GEMS Academy',
     description: 'How GEMS Academy collects, uses and protects the personal data you give in the consultation form.',

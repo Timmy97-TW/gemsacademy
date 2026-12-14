@@ -109,6 +109,19 @@ export async function build() {
       count++;
     }
   }
+  // 第三十二批：404.html at the root, for GitHub Pages. It is shown under any missing address, so its links and
+  // files start from the site's root path (config.base) instead of ../ (src/pages/notfound.mjs).
+  {
+    const { render } = await load('pages/notfound.mjs');
+    const lang = config.langs[0], rel = config.base || '/', page = { id: 'notfound', path: '' };
+    const ctx = { config, lang, t: langs[lang.code], rel, page, manifest, langs, pages: staticPages,
+      href: (p = '') => rel + [lang.prefix, p].filter(Boolean).map(s => s + '/').join(''),
+      alt: (other) => rel + [other.prefix].filter(Boolean).map(s => s + '/').join(''),
+    };
+    const html = render(ctx);
+    await fs.writeFile(path.join(DIST, '404.html'), html);
+    for (const m of html.matchAll(/img\/([a-z0-9-]+\.(?:webp|jpe?g|png))/g)) used.add(m[1]);
+  }
   // only the photographs a page uses are published: src/img holds every prepared photograph, dist/img the used ones
   const imgOut = path.join(DIST, 'img');
   await fs.mkdir(imgOut, { recursive: true });

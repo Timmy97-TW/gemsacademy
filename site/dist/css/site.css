@@ -309,6 +309,8 @@ main > .section.section--flow > .wrap { height: auto; }
 .is-inner main h1 { font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .is-inner main h1 { line-height: 1.3; }
 .enq__side { display: grid; gap: var(--s-5); align-content: start; }
+/* 第三十二批：404.html 的兩個連結疊在一起（pages/notfound.mjs） */
+.nf__links { display: grid; justify-items: start; gap: var(--s-3); }
 /* 2026-12-11（業主定案）：「填表之前」併進頁首那一句，「送出之後」拿掉，兩塊的樣式一起刪 */
 .enq__side a:not(.link), .wizard a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 @media (min-width: 1024px) { .enq__side { position: sticky; top: calc(var(--nav) + var(--s-8)); } }
@@ -1582,3 +1584,93 @@ main:not(.page) > #field.plate::before {
 @keyframes vpm-twinkle { 0%, 66%, 100% { opacity: .75; transform: none; } 76% { opacity: 1; transform: scale(1.12); } }
 @keyframes vpm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 639px) { .closing .vpm { font-size: 16px; letter-spacing: .1em; gap: 10px; } .closing .vpm__w { padding-inline-start: .1em; } }
+
+/* ------------------------------------------------------------------ 第三十二批（巡檢-1215-二 發現 E）：手機放大 200%
+   390 寬的手機放大兩倍，畫面只剩約 195 CSS px。頁首最少要 300px，選單鈕和中／EN 被推到畫面外、打不開選單；首頁結尾段、
+   成長檔案的三個小標、頁尾兩欄也放不下。下面只在 300px 以下生效，320 以上（WCAG 1.4.10 的標準寬度）一點都不變。 */
+@media (max-width: 300px) {
+  :root { --gut: 16px; }
+  /* 頁面有一處比畫面寬時，手機的版面視窗跟著變寬，固定的頁首也跟著變寬，選單鈕被推出畫面。頁首與打開的選單改成畫面寬
+     （100vw 照畫面算，不照被撐寬的版面），不切掉任何內容 */
+  .nav, .nav.is-open .nav__links { right: auto; width: 100vw; }
+  /* 頁首：關著的時候只留 logo、語言切換、選單鈕；「聯絡我們」在打開的選單裡 */
+  .nav:not(.is-open) .nav__actions > .btn { display: none; }
+  .nav:not(.is-open) .nav__logo img { height: 20px; }
+  .nav .nav__bar { padding-inline: 10px; width: calc(100% - 2 * var(--gut) + 20px); }
+  .nav:not(.is-open) .nav__toggle { width: 32px; min-width: 32px; }
+  /* 首頁成長檔案：一列只放三個小標，當前那一步的名稱移到說明的第一行（英文 640 以下原本就這樣做） */
+  .growth.is-live .gr__steps { grid-template-columns: repeat(3, max-content) minmax(0, 1fr); column-gap: var(--s-3); }
+  .growth.is-live .gr__step.is-on > h3 .gr__name { display: none; }
+  .growth.is-live .gr__name2 { display: block; margin: 0 0 var(--s-2); font-weight: 600; }
+  html:lang(en) .growth.is-live .gr__mark { font-size: 16px; }
+  /* 頁尾：四欄改成一欄一欄往下排，不再兩欄互相壓住（首頁結尾段原本也是被這兩欄撐寬，標題才超出深色底） */
+  .closing__links > .grid > .footer__col, .footer .closing__links .footer__col { grid-column: 1 / -1; }
+  /* 首頁頁尾那行 Passion · Vision · Mission 不換行，17px 時寬 260，把整個結尾段撐寬，標題才超出深色底 */
+  .closing .vpm { font-size: 13px; gap: 8px; letter-spacing: .06em; flex-wrap: wrap; }
+  /* 英文成長檔案第三個小標 Whole picture 可以斷成兩行 */
+  html:lang(en) .growth.is-live .gr__mark { white-space: normal; }
+  /* 首頁「學生的研究」三條：照片在上，名稱與說明在下（原本照片 128px 加文字，195 寬放不下） */
+  .paths__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+  .paths__shot { grid-row: auto; }
+  /* 首頁升學段的校徽一列七個，跟著畫面縮小（原本最小 34px，七個要 238px） */
+  #admit .hadm__wall--row > .adm-crest { width: calc((100vw - 2 * var(--gut)) / 7 - 2px); }
+  /* about 的 Passion · Vision · Mission 標題、研究團隊的職稱、enquire 的 LINE ID 與電話：放不下時換行 */
+  .ab-vpm__head h2 { white-space: normal; }
+  .person { flex-wrap: wrap; }
+  .reach > div, html:lang(en) .reach > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  main .ab-vpm__head h2 { white-space: normal; }
+  /* 按鈕（結尾段的大按鈕、about 首屏的按鈕）：字可以換行，不再比畫面寬 */
+  :is(main, .closing__cta) .btn { max-width: 100%; white-space: normal; text-align: start; }
+  /* 首頁課程四項：縮圖在上、名稱與說明在下 */
+  .prog__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+  .prog__item > .prog__thumb { grid-row: auto; width: 96px; }
+  /* 首頁成長檔案：照片疊在舞台上輪流出現，195 寬時有幾張的位置超出右緣，收在這一段裡 */
+  .growth.is-live { overflow-x: clip; }
+}
+
+/* ------------------------------------------------------------------ 第三十二批（巡檢-1215-二 發現 D）：列印，以 A4 為準
+   只在 @media print 裡，螢幕上一點都不變。頁首膠囊、選單、玻璃、動態不印；各段不再撐滿一屏（印出來一屏就是一頁，
+   原本每段都獨占一頁）；深色結尾段和頁尾不印，只留一行聯絡方式；照片不裁切，也不跨頁切開；連結不印網址。
+   首頁成長檔案在列印時改用沒有動畫的靜態版的文字（site.js 在列印前拿掉 .is-live，印完放回）。 */
+@page { size: A4; margin: 14mm 14mm 16mm; }
+@media print {
+  html, body { background: #fff !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* 頁首、選單、跳到主要內容、玻璃 canvas、分享連結 */
+  .nav, .skip-link, canvas, [data-share] { display: none !important; }
+  /* 一屏高的段落：印出來一屏就是一整頁，改成照內容高；頁首不印了，上方留白也收掉 */
+  main > *, main > .section, main > section, footer.closing { min-height: 0 !important; height: auto !important; }
+  main > .section.section--flow { padding-top: 0; padding-bottom: var(--s-7); }
+  main > :first-child { padding-top: 0 !important; margin-top: 0 !important; }
+  /* 段與段之間的留白在紙上減半（螢幕上是 96–120px） */
+  main > :is(section, .section):not(:first-child) { padding-top: var(--s-7) !important; padding-bottom: var(--s-7) !important; }
+  /* 標題不留在頁底；照片、卡片不從中間切開 */
+  h1, h2, h3, h4, .section-head { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  img, svg, figure, picture, .card, .menu-card, .person, .news__item, .prog__item, .paths__item, .qa__item, details { break-inside: avoid; }
+  /* 首頁首屏的照片帶（第三十二批退回項）：不再是一列橫向捲動、在紙的右緣切掉一張，改成換行排列，每張照自己的比例、
+     同一個高度；輪播複製出來的那一份、暫停鈕不印；還沒載入的照片（列印前沒捲到）整張不印，不留空框 */
+  .hero--intro .strip { flex: none; height: auto !important; max-height: none !important; min-height: 0; margin: var(--s-5) 0 0 !important; overflow: visible !important; }
+  .hero--intro .strip__track { flex-wrap: wrap; width: auto; height: auto; padding: 0 !important; gap: 3mm; transform: none !important; }
+  .hero--intro .strip__track > li { height: 38mm; break-inside: avoid; }
+  .strip__clone, .loop-pause, .strip__track > li:has(img[data-lz-src], img[data-lz-srcset]) { display: none !important; }
+  /* 首頁「先從兩個問題開始」是要點的按鈕，紙上用不到；成長檔案的照片（列印前才出現，來不及載入）也不印，只印三步的文字 */
+  .door, .door__logo, .gr__still { display: none !important; }
+  /* 照片不裁切：照自己的比例，最高不超過一頁的大約三分之二 */
+  main img { max-height: 170mm; }
+  /* 連結不印網址（有些瀏覽器的列印預設會加） */
+  a[href]::after { content: none !important; }
+  /* 深色結尾段：標題、按鈕、照片、Passion · Vision · Mission、頁尾各欄都不印，只留一行聯絡方式與版權 */
+  .closing__cta, .closing .vpm, .closing__links > .grid > :not(.footer__col--contact), .footer__col--contact > h3,
+  .footer__legal > :not(:first-child) { display: none !important; }
+  footer.footer, footer.closing { background: #fff !important; color: var(--ink) !important; padding: 6mm 0 0 !important; border-top: 1px solid #d9dfe2 !important; break-inside: avoid; }
+  footer.footer > .wrap, footer.closing > .wrap { display: block; padding: 0; gap: 0; }
+  footer.footer *, footer.closing * { color: #201c20 !important; }
+  .closing__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin: 0; padding: 0; border: 0; font-size: 10pt; }
+  .closing__links > .grid { display: contents; }
+  .footer__col--contact, .footer__col--contact ul { display: contents; }
+  .footer__col--contact li, .footer__legal { margin: 0; padding: 0; border: 0; }
+  .footer__col--contact a { text-decoration: none; padding: 0; margin: 0; min-height: 0; }
+  .footer__col--contact :is(li, a), .footer__legal span { font-size: inherit; }
+  .footer__legal { order: -1; display: block; }
+}

@@ -5,6 +5,9 @@ export default {
   name: 'GEMS Academy',
   // Set once the domain is known (no trailing slash), e.g. 'https://www.example.com'. Adds canonical + hreflang links.
   origin: null,
+  // the path the site is served under (第三十二批): GitHub Pages project site → '/gemsacademy/'. Only 404.html uses it,
+  // because that page is shown at any depth of address; every other page links relatively. Change it with the domain.
+  base: '/gemsacademy/',
 
   langs: [
     { code: 'zh', htmlLang: 'zh-Hant-TW', og: 'zh_TW', prefix: '', label: '中文', short: '中', name: '中文' },

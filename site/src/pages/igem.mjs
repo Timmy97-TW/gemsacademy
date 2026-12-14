@@ -37,6 +37,8 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
 
 // 2026-12-15（巡檢-1215 第 6 條）：Entrepreneurship 一個字 122px，320–340 寬兩欄時放不下、撐寬整頁。
 // 字裡放軟連字號：放得下時看不到，放不下時才在那裡斷、加「-」。只動這一個字，其他獎名照舊。
+// 2026-12-15（巡檢-1215-二 E）：首屏的特別獎（.ig-aw__en）也用同一個 soft()，但 pages.css 在 301 以上把它設成 hyphens: none
+// （軟連字號失效，畫面和沒放一樣），只在 300 以下（放大 200%）才會在這裡斷。
 // 原因不是首屏照片：照片 scale(1.02) 多出的寬度被 .ig-hero 的 overflow: hidden 收掉了。也不用 CSS 的 hyphens: auto 或
 // overflow-wrap: break-word：試過，前者把 Best Measurement、Best New Basic Part 也斷開，後者把 Measurement 斷成沒有連字號的兩截。
 const soft = s => s.replace('Entrepreneurship', 'Entre\u00ADpre\u00ADneur\u00ADship');
@@ -54,7 +56,7 @@ function hero(ctx) {
       <div class="ig-band">
         <h2 class="ig-band__h">${esc(h.awardsH)}</h2>
         <ol class="ig-aw">
-          ${h.awards.map(([en, zh], i) => `<li style="--i:${i}">${ico(ctx, en, 'ig-aw__ico', 40)}<span class="ig-aw__en" lang="en">${esc(en)}</span>${zh ? `<span class="ig-aw__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
+          ${h.awards.map(([en, zh], i) => `<li style="--i:${i}">${ico(ctx, en, 'ig-aw__ico', 40)}<span class="ig-aw__en" lang="en">${soft(esc(en))}</span>${zh ? `<span class="ig-aw__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
         </ol>
       </div>
     </div>

@@ -261,6 +261,7 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
 <link rel="apple-touch-icon" href="${rel}brand/gem.png">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">${/* 第三十二批（巡檢-1215-二 第 5 節）：Android Chrome「網頁內容自動深色」、三星瀏覽器的強制深色不反轉這個站，全站維持白底 */''}
 <meta name="format-detection" content="telephone=no">
 ${config.origin ? `<link rel="canonical" href="${url(lang)}">
 <link rel="alternate" hreflang="${lang.htmlLang}" href="${url(lang)}">
