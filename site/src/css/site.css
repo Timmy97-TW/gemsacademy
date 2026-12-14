@@ -492,6 +492,11 @@ a, button { touch-action: manipulation; }
 @media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) {
   .nav .nav__item:not(:has(:focus-visible)) > .nav__menu { opacity: 0; visibility: hidden; }
 }
+/* 第二十七批 #6（2026-12-14，巡檢載入第 6 條）：用鍵盤 Tab 進「關於」「研究」時，子選單要立刻看得到，不等套件
+   150ms 的 visibility 延遲，否則 Tab 按快一點就跳過子項。只對鍵盤焦點（:focus-visible）不走轉場；滑鼠 hover 的轉場照舊。 */
+@media (min-width: 1024px) {
+  :root .nav .nav__item:has(:focus-visible) > .nav__menu { opacity: 1; visibility: visible; transform: none; transition: none; } /* :root 壓過 motion.css 的 html:not([data-motion="off"]) 那條 */
+}
 
 /* ---------- English: fallback faces cut to the web fonts' width, so nothing moves when they arrive ---------- */
 @font-face { font-family: "Source Serif 4 Fallback"; src: local("Georgia"); size-adjust: 91.3%; ascent-override: 114%; descent-override: 37%; line-gap-override: 0%; }

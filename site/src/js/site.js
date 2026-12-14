@@ -148,7 +148,8 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
 {
   const nav = document.querySelector('header.nav'), toggle = nav?.querySelector('.nav__toggle');
   if (nav && toggle) {
-    const rest = [document.querySelector('body > main'), document.querySelector('body > footer')].filter(Boolean);
+    // 第二十七批（gate 附記②）：「跳到主要內容」指向 main，選單開著時 main 是 inert，它也一起 inert
+    const rest = [document.querySelector('body > main'), document.querySelector('body > footer'), nav.querySelector('.skip-link')].filter(Boolean);
     let was = nav.classList.contains('is-open'), viaLink = false;
     // 點選單裡的連結而關閉時，焦點跟著連結走（同頁 #錨點），不拉回按鈕
     nav.addEventListener('click', e => { viaLink = !!e.target.closest?.('a[href]'); }, true);

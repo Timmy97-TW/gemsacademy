@@ -32,9 +32,9 @@ const TYPE = {
 const RANGE_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const LATIN_FACES = `@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2) format('woff2');unicode-range:${RANGE_LATIN}}
 @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8te1Xb7G.woff2) format('woff2');unicode-range:${RANGE_LATIN}}`;
-// The Chinese serif is asked for by its characters: one file holding only the characters this site writes
-// (about 570 of them, 125 KB) instead of fifteen slices of the whole font (1.2 MB). The list is read from the
-// copy at every build, so a new sentence brings its characters with it. Only weight 400 is set in it.
+// The Chinese serif is asked for by its characters: one file holding only the characters the page writes
+// instead of slices of the whole font. The list is read from the page at every build, so a new sentence brings its
+// characters with it (第二十七批：原本是全站字典，超過 Google text= 的上限而失效). Only weight 400 is set in it.
 const CJK = /[\u3000-\u9fff\uff00-\uffef]/;
 const cjkOf = (...parts) => [...new Set(parts.map(p => JSON.stringify(p)).join(''))].filter(ch => CJK.test(ch)).sort().join('');
 
@@ -72,10 +72,16 @@ export function nav(ctx) {
         </div>
       </div>`
     : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${cur(n)}>${esc(n.label)}</a></div>`;
+  // 第二十七批 a（2026-12-14）：igem 首屏是深色，頁面自己的 script（pages/igem.mjs navTone）在解析時就把頁首 logo 換成白色版。
+  // 原本預載掃描器先抓了黑色版（logo-320.png 13 KB）才被換掉。這一頁的頁首 logo 改成瀏覽器原生 lazy（第一屏內，排版後才抓，
+  // 那時 src 已經換好），只抓顯示的那一版；head 那段收照片的 script 不收它（data-lz-skip）。黑色版在讀者開始捲動時先抓進快取
+  // （data-lz-warm），捲到白色段換回來時不會閃。其他頁不變。
+  const darkTop = ctx.page.id === 'igem';
+  const logoSet = `${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w`;
   return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
-    <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w" sizes="104px" alt="GEMS Academy" width="547" height="160"></a>
+    <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${logoSet}" sizes="104px" alt="GEMS Academy" width="547" height="160"${darkTop ? ` loading="lazy" data-lz-skip data-lz-warm="${logoSet}"` : ''}></a>
     <nav class="nav__links" aria-label="${esc(t.nav.aria)}"${t.nav.expand ? ` data-expand="${esc(t.nav.expand)}"` : ''}>
       ${t.nav.items.map(item).join('\n      ')}
     </nav>
@@ -201,6 +207,13 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
   const { rel, lang, config, page } = ctx;
   const other = config.langs.find(l => l.code !== lang.code);
   const url = l => config.origin ? config.origin + '/' + [l.prefix, page.path].filter(Boolean).map(s => s + '/').join('') : null;
+  const top = nav(ctx);
+  // 第二十七批 #3（2026-12-14）：中文襯線字只要這一頁寫到的字。原本用全站字典（ctx.t），字數長到 1,143 個，Google 的
+  // text= 超過約 820 字就不理會，改回整套字型的 108 片 unicode-range（每頁 9–19 片、450–1,040 KB）。改成從這一頁的
+  // 標題、頁首、內容、頁尾取字（首頁約 290 字）。一頁超過 700 字時拆成幾個 text= 請求（同一個字型名稱，瀏覽器逐一查字）。
+  const cjk = lang.code === 'zh' ? [...cjkOf(title, top, main, foot)] : [];
+  const cjkLinks = [];
+  for (let i = 0; i < cjk.length; i += 700) cjkLinks.push(`<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=${encodeURIComponent(cjk.slice(i, i + 700).join(''))}&display=swap" rel="stylesheet">`);
   return `<!doctype html>
 <html lang="${lang.htmlLang}" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
@@ -215,7 +228,7 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${config.origin ? config.origin + '/' : rel}${lang.code === 'en' ? 'share-en.jpg' : 'share.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${rel}brand/gem.png" type="image/png">
+<link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
 <link rel="apple-touch-icon" href="${rel}brand/gem.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
@@ -229,10 +242,11 @@ ${config.origin ? `<link rel="canonical" href="${url(lang)}">
 ${/* 第二十六批 #1（2026-12-14，巡檢載入）：設計套件 system.js 在 load 之後把所有 loading="lazy" 改成 eager（assets/ 不能改），
    瀏覽器自己的 lazy 也會先抓第一屏下方 1250px 內的照片，手機不捲動就下載幾十張。這一小段在 HTML 解析時把 lazy 照片的
    srcset／src 先收進 data-lz-*：DOMContentLoaded 起，照片一進畫面就放回去（第一屏、照片帶自己漂進來的）；讀者開始捲動
-   （含照片帶橫向捲動）或按鍵後，改成離畫面 300px 以內就放回去。沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy')return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))held.push(i);}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
+   （含照片帶橫向捲動）或按鍵後，改成離畫面 300px 以內就放回去。
+   第二十七批（gate 附記①）：收起來時 src 換成一張和照片同寬高的透明 SVG，載入前也照照片比例排版，不再以 alt 文字排版。
+   沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 ${lang.code === 'zh' ? '<link rel="preconnect" href="https://fonts.googleapis.com">' : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>${LATIN_FACES}</style>${lang.code === 'zh' ? `
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=${encodeURIComponent(cjkOf(ctx.t, config))}&display=swap" rel="stylesheet">` : ''}
+<style>${LATIN_FACES}</style>${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
 <link rel="stylesheet" href="${rel}assets/system.css">
 <link rel="stylesheet" href="${rel}assets/ui/cards.css">
 <link rel="stylesheet" href="${rel}assets/motion/motion.css">
@@ -257,7 +271,7 @@ ${moments.map(id => `<link rel="modulepreload" href="${rel}assets/moments/${id}/
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
-${nav(ctx)}
+${top}
 
 ${main}
 

@@ -29,8 +29,9 @@ const ICON = {
   'Best New Basic Part': 'new-basic-part.svg', 'Best Measurement': 'measurement.svg', 'Best Hardware': 'hardware.svg',
   'Best Integrated Human Practices': 'integrated-human-practices.svg',
 };
-const ico = (ctx, a, cls, size) => ICON[a]
-  ? `<img class="${cls}" src="${ctx.rel}brand/igem/${ICON[a]}" alt="" width="${size}" height="${size}" decoding="async">`
+// 第二十七批：成績表（ig-res）在第一屏外，圖示加 loading="lazy"；首屏的獎項列（ig-aw）照常載入
+const ico = (ctx, a, cls, size, lazy = false) => ICON[a]
+  ? `<img class="${cls}" src="${ctx.rel}brand/igem/${ICON[a]}" alt="" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
   : `<span class="${cls} ${cls}--text" aria-hidden="true">${a === 'Top 10' ? '10' : a === 'Finalist' ? 'F' : ''}</span>`;
 const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
@@ -119,7 +120,7 @@ function year(ctx, y) {
       <header class="ig-year__side">
         <p class="ig-year__no" lang="en">${y.year}</p>
         <ul class="ig-res">
-          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28)}<span class="ig-res__en" lang="en">${esc(en)}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
+          ${y.awards.map(([en, zh]) => `<li${en === 'Grand Prize Winner' ? ' class="is-gp"' : ''}>${ico(ctx, en, 'ig-res__ico', 28, true)}<span class="ig-res__en" lang="en">${esc(en)}</span>${zh ? `<span class="ig-res__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
         </ul>
         ${y.noms.length ? `<p class="ig-noms"><span>${esc(t.nomsLabel)}</span>${y.noms.map(x => `<span lang="en">${esc(x)}</span>`).join('')}</p>` : ''}
       </header>
