@@ -1318,9 +1318,11 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 .hero--intro .intro__side--logo { display: grid; justify-content: end; justify-items: start; align-self: center; gap: var(--s-4); padding-bottom: 0; }
 .hero--intro .intro__side--logo > .hero__kicker--logo { margin: 0; }
 /* 這句一開始完全隱藏，等寶石那一筆畫完（site.js 在 animationend 後加 .is-in）才慢慢浮出來。 */
-.hero .hero__kicker--logo { animation: none !important; opacity: 0 !important; transform: translateY(6px); transition: opacity 1600ms ease, transform 1600ms cubic-bezier(.2, .7, .2, 1); }
-.hero .hero__kicker--logo.is-in { opacity: 1 !important; transform: none; }
-@media (prefers-reduced-motion: reduce) { .hero .hero__kicker--logo { opacity: 1 !important; transform: none; transition: none; } }
+/* 第三十七批：只有開著 JavaScript 時（layout.mjs 在 <head> 給 html 加 .js）才先藏起來；沒有 JS 就沒有人加 .is-in，這行直接顯示。 */
+.hero .hero__kicker--logo { animation: none !important; }
+html.js .hero .hero__kicker--logo { opacity: 0 !important; transform: translateY(6px); transition: opacity 1600ms ease, transform 1600ms cubic-bezier(.2, .7, .2, 1); }
+html.js .hero .hero__kicker--logo.is-in { opacity: 1 !important; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js .hero .hero__kicker--logo { opacity: 1 !important; transform: none; transition: none; } }
 @media (max-width: 1023px) { .hero--intro .intro__side--logo { display: grid; justify-content: start; gap: var(--s-3); padding: var(--s-4) 0 var(--s-2); } }
 @media (min-width: 1024px) { .hero--intro .intro { padding-top: clamp(16px, 6vh, 72px); } }
 
@@ -1638,7 +1640,7 @@ main:not(.page) > #field.plate::before {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   /* 第三十三批：淡入或捲到才出現的字，列印時一律直接顯示（照片不在此列：沒載入的照片本來就不印）。
      首頁 logo 旁那行「台北內湖・2019 年創立」開頁約 2.5 秒才淡入；成長檔案三步的說明在列印時已改用靜態版（site.js） */
-  html .hero .hero__kicker--logo, [data-moment] .mo-i, [data-moment] .mo-wr__w:first-child, [data-moment] .mo-ph__words,
+  html.js .hero .hero__kicker--logo, [data-moment] .mo-i, [data-moment] .mo-wr__w:first-child, [data-moment] .mo-ph__words,
   [data-moment].is-live :is(.section-head > *, .mo-lr__follow), html .closing .vpm, .gr__more { opacity: 1 !important; transform: none !important; visibility: visible !important; }
   /* 那行前面的小圓點是背景色，沒勾「背景圖形」也照樣印 */
   .hero__kicker .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

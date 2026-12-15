@@ -127,6 +127,9 @@ function contact(ctx) {
 
 export function render(ctx) {
   const t = ctx.t.collaborate;
+  // 第三十七批：表單網址（form.endpoint）還沒接上時，enquire 只有 LINE 與電話，連結字改用頁首既有的「聯絡我們」／“Contact us”（t.nav.contact）；
+  // 接上後（或 GEMS_FORM_PREVIEW=1）恢復「用表單留下聯絡方式」。判斷和 enquire.mjs、about.mjs 相同。連結目標不變。
+  const formReady = Boolean(String(ctx.config.form.endpoint || '').trim()) || Boolean(ctx.config.form.preview);
   const list = orgs(ctx), pl = places(ctx, list);
   const nEx = atlas.years.reduce((n, y) => n + y.total, 0);
   const ch = charts(ctx);
@@ -192,7 +195,7 @@ export function render(ctx) {
         <div class="section-head span-5">
           <h2 id="reach-h">${esc(t.contact.h2)}</h2>
           <p>${esc(t.contact.p)}</p>
-          <p><a class="link" href="${ctx.href('enquire')}">${esc(t.contact.link)}${arrow}</a></p>
+          <p><a class="link" href="${ctx.href('enquire')}">${esc(formReady ? t.contact.link : ctx.t.nav.contact)}${arrow}</a></p>
         </div>
         <div class="span-6 start-7">
           ${contact(ctx)}

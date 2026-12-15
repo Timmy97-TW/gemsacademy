@@ -163,7 +163,8 @@ export default {
           { name: 'Elyeen', role: '行政人員' },
         ] },
       ],
-      close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或傳 LINE 都可以。' },
+      // 第三十七批：表單網址（form.endpoint）還沒接上時，結尾這句改用 pNoForm（只拿掉「填表單」），接上後自動用 p
+      close: { h2: '想和我們|聊聊？', p: '填表單、打電話|或傳 LINE 都可以。', pNoForm: '打電話|或傳 LINE 都可以。' },
     },
   },
   en: {
@@ -292,7 +293,8 @@ export default {
           { name: 'Elyeen', role: 'Administration' },
         ] },
       ],
-      close: { h2: 'Want to talk with us?', p: 'The form, a phone call or LINE all work.' },
+      // 第三十七批: pNoForm is used while the form has no address (form.endpoint); only "The form" is dropped, and "all" becomes "both" for two
+      close: { h2: 'Want to talk with us?', p: 'The form, a phone call or LINE all work.', pNoForm: 'A phone call or LINE both work.' },
     },
   },
 };

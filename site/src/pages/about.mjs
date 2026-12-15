@@ -282,6 +282,9 @@ export function renderTeam(ctx) {
     </div>
   </section>`).join('\n\n  ')}
 </main>`;
-  const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
+  // 第三十七批：表單還沒有網址時（和 enquire 同一個判斷，見 pages/enquire.mjs），結尾那句不提表單
+  const formReady = Boolean(String(ctx.config.form.endpoint || '').trim()) || Boolean(ctx.config.form.preview);
+  const close = formReady || !t.close.pNoForm ? t.close : { ...t.close, p: t.close.pNoForm };
+  const foot = closing({ ...ctx, t: { ...ctx.t, close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, styles: ['pages.css'], bodyClass: 'is-page' });
 }
