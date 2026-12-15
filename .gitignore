@@ -5,6 +5,8 @@ node_modules/
 
 # 照片原始檔（留在本機，不上傳）
 Photos/
+# 照片工具的來源對照表：路徑含原始資料夾名（學生姓名），只留在本機（業主 12-15 第 51 題）
+site/tools/photos.json
 site/src/img/*
 !site/src/img/manifest.json
 
