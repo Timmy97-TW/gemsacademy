@@ -107,14 +107,24 @@ main > .section .prog__side .section-head { display: grid; grid-template-columns
 .founder__text h2 { margin: 12px 0 0; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.05; }
 .founder__role { margin: 10px 0 0; opacity: .65; }
 .founder__p { margin: 24px 0 24px; font-size: 1.1rem; line-height: 1.85; max-width: 30em; }
-.team__list { list-style: none; margin: 0; padding: 0; }
-.person { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; }
-.person__name { font-size: 1.35rem; font-weight: 600; }
-.person__role { opacity: .65; }
+/* 第三十六批（團隊頁-1216-方案 2-1）：名字在上、職稱在下，靠左；不再把職稱推到欄的另一端。
+   桌機與平板一組排三欄（研究指導四人排兩欄，二加二），手機兩欄，300 以下（放大 200%）一欄。不加線、不加框。 */
+.team__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.team__list:has(> .person:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.person { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; padding: 0; min-width: 0; }
+.person__name { font-size: 1.35rem; font-weight: 600; overflow-wrap: anywhere; }
+.person__role { opacity: .65; overflow-wrap: anywhere; }
 @media (max-width: 1023px) {
   .founder__text { margin-top: 28px; }
   .team__list { margin-top: 24px; }
 }
+@media (max-width: 767px) { .team__list, .team__list:has(> .person:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); } }
+@media (max-width: 300px) { .team__list, .team__list:has(> .person:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); } }
+/* 第三十六批（方案 2-3）：直向平板上牆上實驗衣那張照片原本吃滿版面寬（768 寬是 672×753，一張照片占一屏），
+   限寬 420px、靠左，原比例不裁切。改這裡要一起改 src/pages/about.mjs renderTeam 的 sizes（同一格寫 420px）。 */
+@media (min-width: 768px) and (max-width: 1023px) { .ab-teamhead__shot { max-width: 420px; } }
+/* 列印：一組的標題和名單印在同一頁（每組最多五人，一頁放得下），不讓標題單獨留在頁底 */
+@media print { main.page--team .section.team > .wrap > .grid { break-inside: avoid; } }
 /* 平板上直幅的創辦人照片本來佔掉八成螢幕（768 寬是 672×839），限寬置左（複查第二批第三節） */
 @media (min-width: 640px) and (max-width: 1023px) { .founder__shot { max-width: 420px; } }
 

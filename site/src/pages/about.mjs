@@ -264,7 +264,7 @@ export function renderTeam(ctx) {
           ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}
         </header>
         <figure class="span-4 start-9 ab-teamhead__shot">
-          <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, 100vw', eager: true })}</div>
+          <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, (min-width:768px) 420px, 100vw', eager: true })}</div>
         </figure>
       </div>
     </div>
