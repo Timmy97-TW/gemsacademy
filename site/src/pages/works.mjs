@@ -24,7 +24,8 @@ const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
 // show 只換那一節圖卡上的圖（項目索引 → 圖名），首屏拼 107 的圖照舊取 IM（12-12 業主評等：首屏 🟢 不動，
 // #wiki 的 wk-wiki25、#ask 的 igem25-booth 評 🔴，只在段落裡換掉）。
 const PLAN = {
-  wiki: { kind: 'sites', show: { 1: 'wk-v25talk*' } },
+  // 2026-12-16 業主：2025 卡片改回 wiki 首頁截圖。wk-wiki25 已重截（等拼貼字母停好再截，第四十九批），不再用 wk-v25talk 代替
+  wiki: { kind: 'sites' },
   hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], lead: 'wk-biz26' },
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
   parts: { kind: 'numbers' },
