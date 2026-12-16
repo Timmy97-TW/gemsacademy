@@ -17,7 +17,8 @@ export const redirect = (to, hash, key) => ctx => {
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${esc(url)}">
 <link rel="canonical" href="${esc(url)}">
-<link rel="icon" href="${ctx.rel}brand/gem-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="${ctx.rel}brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${ctx.rel}brand/icon-32.png" type="image/png" sizes="32x32">
 <style>
   html { color-scheme: light }
   body { margin: 0; min-height: 100svh; display: grid; place-content: center; gap: 12px; padding: 24px;
