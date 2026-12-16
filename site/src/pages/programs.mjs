@@ -32,6 +32,20 @@ function hero(ctx) {
   </section>`;
 }
 
+// 第四十八批（w3，2026-12-16）：年級範圍。業主：「年級的那個範圍做得突出、有設計感一些。」原本是一顆細框小膠囊裡的等寬字。
+// 改成大的襯線字 G7–G12（網站標題用的字），旁邊小字寫國一到高三；底下一條 G5→G12 的細刻度尺，品牌青標出這一段，
+// 四類課程上下捲動時比得出年級差別。螢幕閱讀器只讀「適合年級 G7 到 G12，國一到高三」這一句，刻度尺 aria-hidden。
+const SCALE = [5, 6, 7, 8, 9, 10, 11, 12];
+function grades(t, gr) {
+  const lead = t.gradesLabel ? `${esc(t.gradesLabel)} ` : '';
+  // 中文讀「適合年級 G7 到 G12，國一到高三」；英文的 label 本身就是「Grades 7 to 12」，只讀這一句
+  const said = t.gradesTo ? `${lead}G${gr.from} ${esc(t.gradesTo)} G${gr.to}${esc(t.gradesSep || '，')}${esc(gr.label)}` : `${lead}${esc(gr.label)}`;
+  return `<div class="prog-gr">
+            <p class="prog-gr__txt"><span class="sr-only">${said}</span><span class="prog-gr__n" aria-hidden="true">G${gr.from}<span class="prog-gr__dash">–</span>G${gr.to}</span><span class="prog-gr__l" aria-hidden="true">${esc(gr.label)}</span></p>
+            <ol class="prog-gr__scale" aria-hidden="true" style="--from:${SCALE.indexOf(gr.from) + 1};--to:${SCALE.indexOf(gr.to) + 1};--n:${SCALE.length}">${SCALE.map(n => `<li${n >= gr.from && n <= gr.to ? ' class="is-on"' : ''}>${n}</li>`).join('')}</ol>
+          </div>`;
+}
+
 // one group: its name, one sentence at the level of the group, the grades it is for and a photograph.
 // The individual offerings are not listed (2026-12-10, the owner: nothing a peer could copy line by line).
 function group(ctx, g, i) {
@@ -45,7 +59,7 @@ function group(ctx, g, i) {
           <div class="section-head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
           ${g.facts ? `<dl class="facts prog__facts">${g.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>` : ''}
           ${g.p2 ? `<p class="prog__note">${esc(g.p2)}</p>` : ''}
-          <p class="prog__grades"><span class="offer__g">${t.gradesLabel ? `<span class="sr-only">${esc(t.gradesLabel)} </span>` : ''}${esc(g.grades)}</span></p>
+          ${grades(t, g.grades)}
           <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
           ${g.more ? `<p><a class="link" href="${ctx.href(g.more.href)}">${esc(g.more.label)}${arrow}</a></p>` : ''}
         </div>

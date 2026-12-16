@@ -164,13 +164,29 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 
 /* 2026-12-10 — Programs: four groups only (ops/qa-1210/設備與課程稽核.md T1). Each group is its words and grades
    beside one photograph; the list of offerings and the Data Science feature are gone. */
-.prog__grades { margin: 0; }
 /* 2026-12-15（第三十三批，放大 200%）：195 寬時中文版「適合年級 G7–G11（國一到高二）」不換行（185px），
    英文版標題的「programme,」在 38px 時 196px，都比 163 寬的欄寬，整頁寬到 201／213。300 以下：年級可以換行、英文 h1 改 28px。 */
 @media (max-width: 300px) {
-  .prog__grades .offer__g { display: inline-block; max-width: 100%; white-space: normal; border-radius: 14px; }
   html:lang(en) main.page--programs .page-head h1 { font-size: 28px; }
 }
+/* 第四十八批（w3）：年級範圍（src/pages/programs.mjs 的 grades()）。業主要「突出、有設計感」，原本是細框膠囊裡的等寬小字。
+   上面一行：G7–G12 用標題的襯線字放大，旁邊小字寫國一到高三（英文 Grades 7 to 12），基線對齊，放不下就換到下一行。
+   下面一條刻度尺：G5 到 G12 八格，一條 1px 的淡線和小刻度，這一類涵蓋的那段用 2px 的品牌青蓋上去，數字變深；其餘數字淡。
+   沒有底色、沒有框，跟網站的細線一致。刻度尺最寬 320px，手機跟欄寬一樣寬。 */
+.prog-gr { display: grid; gap: 14px; }
+.prog-gr__txt { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.prog-gr__n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(32px, 1.4vw + 18px, 40px); line-height: 1.05; letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
+.prog-gr__dash { margin-inline: .08em; color: var(--p-accent); }
+.prog-gr__l { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.prog-gr__scale { --in: 6px; position: relative; list-style: none; margin: 0; padding: 0 var(--in); display: flex; justify-content: space-between; max-width: 320px; }
+/* 刻度從左邊第一格（G5）排到最右（G12），等距；兩端內縮 6px，數字置中在刻度下也不會超出欄。 */
+.prog-gr__scale::before, .prog-gr__scale::after { content: ""; position: absolute; top: 0; }
+.prog-gr__scale::before { left: var(--in); right: var(--in); height: 1px; background: var(--line-strong); }
+.prog-gr__scale::after { left: calc(var(--in) + (var(--from) - 1) * (100% - 2 * var(--in)) / (var(--n) - 1)); right: calc(var(--in) + (var(--n) - var(--to)) * (100% - 2 * var(--in)) / (var(--n) - 1)); top: -.5px; height: 2px; border-radius: 1px; background: var(--p-accent); }
+.prog-gr__scale > li { position: relative; width: 0; display: flex; justify-content: center; padding-top: 11px; white-space: nowrap; font: 400 11px/1 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--muted) 55%, transparent); }
+.prog-gr__scale > li::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 5px; margin-left: -.5px; background: var(--line-strong); }
+.prog-gr__scale > li.is-on { color: var(--ink); }
+.prog-gr__scale > li.is-on::before { background: var(--p-accent); }
 .prog__media { margin: 0; align-self: start; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 520px; }
 .prog__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {

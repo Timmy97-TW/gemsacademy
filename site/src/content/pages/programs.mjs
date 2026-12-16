@@ -1,17 +1,19 @@
 // 培訓課程（/programs/）。只列四大類：類別名稱、一句類別層級的說明、整類的年級範圍與配圖；選單的四欄也讀這一份。
 // 2026-12-10 使用者裁示：不列個別課程名稱、各自年級與說明，避免同行照抄（ops/qa-1210/設備與課程稽核.md T1）。
 // 年級範圍取自業主傳單上該類各課程的最低到最高年級。不寫價格、時數與師資學歷。
+// 第四十八批（w3）：grades 拆成 from／to（數字，G5–G12 之間）與 label（中文寫國小國中高中的說法，英文寫 Grades x to y）。
+// 課程頁把 G{from}–G{to} 排成大的襯線字、label 放旁邊，底下一條 G5→G12 的刻度尺標出這一段（src/pages/programs.mjs）。
 const groups = {
   zh: [
     {
-      id: 'research', href: 'research', title: '研究與專題', grades: 'G7–G11（國一到高二）',
+      id: 'research', href: 'research', title: '研究與專題', grades: { from: 7, to: 11, label: '國一到高二' },
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: '從一個問題出發：學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
       link: '看研究怎麼做', photo: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗',
     },
     {
-      id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: 'G5–G12（小五到高三）',
+      id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: { from: 5, to: 12, label: '小五到高三' },
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
       p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
@@ -19,7 +21,7 @@ const groups = {
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
-      id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: 'G7–G12（國一到高三）',
+      id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: { from: 7, to: 12, label: '國一到高三' },
       line: 'GEMS Clubs（學科競賽社團）：在一個學科裡走深。',
       h2: '學科競賽',
       p: 'GEMS Clubs 給對一個學科特別著迷的學生。',
@@ -32,7 +34,7 @@ const groups = {
       link: '看學科競賽的獎項', photo: 'study-alone', alt: '一位學生的背影，獨自在教室裡面對白板與螢幕',
     },
     {
-      id: 'tests', href: 'faq', title: '升學考試與學科', grades: 'G6–G12（小六到高三）',
+      id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
       line: '申請要過的考試，和學校的課內。',
       h2: '升學考試與學科',
       p: '國際課程的學科內容，和申請要用的測驗，一對一或小班。',
@@ -47,21 +49,21 @@ const groups = {
   ],
   en: [
     {
-      id: 'research', href: 'research', title: 'Research & projects', grades: 'Grades 7–11',
+      id: 'research', href: 'research', title: 'Research & projects', grades: { from: 7, to: 11, label: 'Grades 7 to 11' },
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
       p: 'Start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
       link: 'See how research is done', photo: 'plantlets-hand', alt: 'A hand holding a culture dish with newly sprouted seedlings',
     },
     {
-      id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: 'Grades 5–12',
+      id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: { from: 5, to: 12, label: 'Grades 5 to 12' },
       line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
       p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
       link: 'Talk with us first', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
     },
     {
-      id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: 'Grades 7–12',
+      id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
       line: 'GEMS Clubs: going deep in one subject.',
       h2: 'Academic competitions',
       p: 'GEMS Clubs are for students captivated by one subject.',
@@ -74,7 +76,7 @@ const groups = {
       link: 'Awards in subject competitions', photo: 'study-alone', alt: 'A student seen from behind, alone in a classroom facing the whiteboard and screen',
     },
     {
-      id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: 'Grades 6–12',
+      id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
       line: 'The tests university applications require, and school subjects.',
       h2: 'Tests & school subjects',
       p: 'The subjects of the international curricula, and the tests university applications require, one-to-one or in small groups.',
@@ -114,6 +116,7 @@ export default {
       ],
     },
     gradesLabel: '適合年級',
+    gradesTo: '到', gradesSep: '，', // 第四十八批：螢幕閱讀器讀「適合年級 G7 到 G12，國一到高三」
     close: {
       h2: '不確定|從哪一類開始？',
       p: '先說說孩子|現在的年級和興趣。',
