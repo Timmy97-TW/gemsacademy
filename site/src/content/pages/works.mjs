@@ -41,7 +41,7 @@ export default {
       description: '2021 到 2026 年，六年研究隊伍做出來的東西：六個公開的 wiki、十一件自己設計的硬體、九十五個生物元件、模型與軟體、量測方法與實驗記錄、教材與遊戲、影片與創業計畫，依種類一項一項看過去。',
     },
     kicker: '研究成果 · 2021–2026',
-    h1: '件公開的|成品',
+    h1: '件|公開的成品', // 第四十一批（manager 定）：原為「件公開的|成品」，1440 會斷成「107 件公開的／成品」；數字由 src/pages/works.mjs 放在前面
     lead: '六年的研究隊伍留在網路上的東西，分成八類。',
     ui: {
       video: '影片', pdf: 'PDF', newTab: '（另開分頁）',
@@ -61,11 +61,11 @@ export default {
         items: [
           // 第二十四批：原本寫「31 位學生」，找不到出處（wiki team 頁的 Team Members 合計 30），等待業主清單第 12、32 條回答前先拿掉
           { y: '2026', h3: 'ReLEAF：|作物的高溫與鹽害', p: '一年的工作寫成一個網站。', url: W(2026), tag: 'nom', tagText: '提名最佳 wiki' },
-          { y: '2025', h3: 'Textile Fighters：|混紡衣料的回收', url: W(2025), tag: 'nom', tagText: '提名最佳 wiki' },
-          { y: '2024', h3: 'Dengue Beeters：|登革熱的病媒蚊', p: '隊員自己從零學寫程式，把 wiki 做成一個單頁網站。', url: W24, tag: 'win', tagText: '最佳 wiki' },
-          { y: '2023', h3: 'Cure-All Reef：|珊瑚礁的益生菌', url: W(2023) },
-          { y: '2022', h3: 'Fusarium Won’t：|香蕉的黃葉病', url: W(2022), tag: 'nom', tagText: '提名最佳 wiki' },
-          { y: '2021', h3: 'D-licious：|維生素 D 的吸收', p: '隊名 KCIS_NewTaipei。沒有用現成的框架，從頭自己寫。這個舊網域有時會擋連線。', url: O21() },
+          { y: '2025', h3: 'Textile\u00a0Fighters：|混紡衣料的回收', url: W(2025), tag: 'nom', tagText: '提名最佳 wiki' },
+          { y: '2024', h3: 'Dengue\u00a0Beeters：|登革熱的病媒蚊', p: '隊員自己從零學寫程式，把 wiki 做成一個單頁網站。', url: W24, tag: 'win', tagText: '最佳 wiki' },
+          { y: '2023', h3: 'Cure\u2011All\u00a0Reef：|珊瑚礁的益生菌', url: W(2023) },
+          { y: '2022', h3: 'Fusarium\u00a0Won’t：|香蕉的黃葉病', url: W(2022), tag: 'nom', tagText: '提名最佳 wiki' },
+          { y: '2021', h3: 'D\u2011licious：|維生素\u00a0D 的吸收', p: '隊名 KCIS_NewTaipei。沒有用現成的框架，從頭自己寫。這個舊網域有時會擋連線。', url: O21() },
         ],
       },
       {
@@ -242,11 +242,11 @@ export default {
         items: [
           // Batch 24: the old "Thirty-one students" had no source (the wiki team page lists 30 Team Members); removed until owner-list items 12 and 32 are answered
           { y: '2026', h3: 'ReLEAF: heat and salt stress in crops', p: 'One year of work, written up as one website.', url: W(2026), tag: 'nom', tagText: 'Nominated for Best Wiki' },
-          { y: '2025', h3: 'Textile Fighters: recycling blended textiles', url: W(2025), tag: 'nom', tagText: 'Nominated for Best Wiki' },
-          { y: '2024', h3: 'Dengue Beeters: the mosquitoes that carry dengue', p: 'The team taught themselves to code and built the wiki as a single-page site.', url: W24, tag: 'win', tagText: 'Best Wiki' },
-          { y: '2023', h3: 'Cure-All Reef: probiotics for coral reefs', url: W(2023) },
-          { y: '2022', h3: 'Fusarium Won’t: Fusarium wilt of banana', url: W(2022), tag: 'nom', tagText: 'Nominated for Best Wiki' },
-          { y: '2021', h3: 'D-licious: absorbing vitamin D', p: 'Team name KCIS_NewTaipei. Built from scratch with no framework. This older domain sometimes refuses connections.', url: O21() },
+          { y: '2025', h3: 'Textile\u00a0Fighters: recycling blended textiles', url: W(2025), tag: 'nom', tagText: 'Nominated for Best Wiki' },
+          { y: '2024', h3: 'Dengue\u00a0Beeters: the mosquitoes that carry dengue', p: 'The team taught themselves to code and built the wiki as a single-page site.', url: W24, tag: 'win', tagText: 'Best Wiki' },
+          { y: '2023', h3: 'Cure\u2011All\u00a0Reef: probiotics for coral reefs', url: W(2023) },
+          { y: '2022', h3: 'Fusarium\u00a0Won’t: Fusarium wilt of banana', url: W(2022), tag: 'nom', tagText: 'Nominated for Best Wiki' },
+          { y: '2021', h3: 'D\u2011licious: absorbing vitamin\u00a0D', p: 'Team name KCIS_NewTaipei. Built from scratch with no framework. This older domain sometimes refuses connections.', url: O21() },
         ],
       },
       {

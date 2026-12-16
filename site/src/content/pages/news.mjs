@@ -13,7 +13,7 @@ export default {
     items: [
       {
         date: '2026.11', tag: 'iGEM',
-        title: 'iGEM Grand Jamboree・巴黎：|金牌、Top 10 |與三個獎項',
+        title: 'iGEM Grand\u00a0Jamboree・巴黎：|金牌、Top\u00a010 |與三個獎項', // 第四十一批：隊名、獎名中間用不斷行空格（U+00A0）
         p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 是一台放在田間的生物反應器。過程中的受訪者有 31 組，包括農民、業界、學者與公部門。另有三項提名：Best Presentation、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
@@ -62,7 +62,7 @@ export default {
       },
       {
         date: '2025.11', tag: 'iGEM',
-        title: 'iGEM 2025：|金牌、Top 10 |與五項提名',
+        title: 'iGEM 2025：|金牌、Top\u00a010 |與五項提名',
         p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
         photo: 'igem25-clothes', alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
@@ -70,7 +70,7 @@ export default {
       },
       {
         date: '2024.11', tag: 'iGEM',
-        title: 'iGEM 2024：|高中組 Grand Prize',
+        title: 'iGEM 2024：|高中組 Grand\u00a0Prize',
         p: 'GEMS-Taiwan 在 10 月進入決賽前二，最後拿下 iGEM 2024 高中組的 Grand Prize。另有三項提名：Best Model、Best Education、Best Presentation。',
         awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal', '金牌'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
         photo: 'igem24-grand-prize', alt: '2024 Grand Jamboree 的舞台，螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上',
@@ -78,12 +78,12 @@ export default {
       },
       {
         date: '2024', tag: '永續競賽',
-        title: 'The Earth Prize 2024：|EcoFruitFlow 隊入選 Scholars',
+        title: 'The\u00a0Earth\u00a0Prize 2024：|EcoFruitFlow 隊入選 Scholars',
         p: 'GEMS 的 EcoFruitFlow 隊入選 The Earth Prize 2024 Scholars。',
       },
       {
         date: '2023.11', tag: 'iGEM',
-        title: 'iGEM 2023：|金牌、Top 10 |與 iGEMers Prize',
+        title: 'iGEM 2023：|金牌、Top\u00a010 |與 iGEMers\u00a0Prize',
         p: '11 月 5 日的 Grand Jamboree，GEMS-Taiwan 拿到金牌、全球高中組 Top 10 與 iGEMers Prize。這一年的隊員來自六所學校。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['iGEMers Prize']],
         href: 'igem', link: '看 iGEM 的六年',
@@ -98,7 +98,7 @@ export default {
       },
       {
         date: '2022.03', tag: '永續競賽',
-        title: 'The Earth Prize 2022：|Big GEMS 隊拿到 Runners-up',
+        title: 'The\u00a0Earth\u00a0Prize 2022：|Big\u00a0GEMS 隊拿到 Runners\u2011up',
         p: 'Big GEMS 隊在 2022 年 3 月的 The Earth Prize 2022 拿到 Runners-up。',
       },
     ],
@@ -120,7 +120,7 @@ export default {
     items: [
       {
         date: '2026.11', tag: 'iGEM',
-        title: 'iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards',
+        title: 'iGEM Grand\u00a0Jamboree, Paris: Gold\u00a0Medal, Top\u00a010 and three awards', // batch 41: no-break spaces (U+00A0) inside team and award names
         p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, is a bioreactor that sits in the field. Along the way they interviewed 31 people and organisations: farmers, industry, academics and government. It was also nominated for Best Presentation, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
         photo: 'trophies-close', alt: 'A close view of three iGEM 2026 trophies',
@@ -128,14 +128,14 @@ export default {
       },
       {
         date: '2026.09', tag: 'Symposium',
-        title: 'A symposium at National Chung Hsing University: research posters, presented to professors',
+        title: 'A symposium at National\u00a0Chung\u00a0Hsing\u00a0University: research posters, presented to professors',
         p: 'Students turned their research into a poster and presented it to professors at the Living Systems Design Research symposium at National Chung Hsing University.',
         photo: 'poster-professor-2', alt: 'At the symposium, a professor reading a student research poster, seen from behind',
         href: 'research', link: 'See how research is done',
       },
       {
         date: '2026.09', tag: 'Forum',
-        title: 'Co-hosted with Green Media: a public forum',
+        title: 'Co-hosted with Green\u00a0Media: a public forum',
         p: 'On 5 September the team and Green Media co-hosted a public forum, “Field Dialogue: Agricultural Solutions to Climate Change”, at the Taipei Water Garden Organic Farmers’ Market. More than fifty people took part.',
         photo: 'forum-hall', alt: 'A lecture hall from the back rows, students presenting at the front',
         href: 'igem', link: 'See the 2026 project',
@@ -148,7 +148,7 @@ export default {
       },
       {
         date: '2026.05', tag: 'Outreach',
-        title: 'Taipei Expo Farmers Market: asking more than thirty organic smallholders',
+        title: 'Taipei\u00a0Expo Farmers Market: asking more than thirty organic smallholders',
         p: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team took them into account as well.',
       },
       {
@@ -159,7 +159,7 @@ export default {
       },
       {
         date: '2025.11', tag: 'iGEM',
-        title: 'iGEM 2025: Gold Medal, Top 10 and five nominations',
+        title: 'iGEM 2025: Gold\u00a0Medal, Top\u00a010 and five nominations',
         p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10']],
         photo: 'igem25-clothes', alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
@@ -167,7 +167,7 @@ export default {
       },
       {
         date: '2024.11', tag: 'iGEM',
-        title: 'iGEM 2024: the High School Grand Prize',
+        title: 'iGEM 2024: the High\u00a0School Grand\u00a0Prize',
         p: 'GEMS-Taiwan reached the final two in October and went on to win the High School Grand Prize at iGEM 2024. The team was also nominated for Best Model, Best Education and Best Presentation.',
         awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
         photo: 'igem24-grand-prize', alt: 'The 2024 Grand Jamboree stage, the screen naming GEMS-Taiwan as High School Grand Prize winner, the team on stage',
@@ -175,19 +175,19 @@ export default {
       },
       {
         date: '2024', tag: 'Sustainability',
-        title: 'The Earth Prize 2024: team EcoFruitFlow named a Scholar team',
+        title: 'The\u00a0Earth\u00a0Prize 2024: team EcoFruitFlow named a Scholar team',
         p: 'Team EcoFruitFlow from GEMS was named a Scholar team in The Earth Prize 2024.',
       },
       {
         date: '2023.11', tag: 'iGEM',
-        title: 'iGEM 2023: Gold Medal, Top 10 and the iGEMers Prize',
+        title: 'iGEM 2023: Gold\u00a0Medal, Top\u00a010 and the iGEMers\u00a0Prize',
         p: 'At the Grand Jamboree on 5 November, GEMS-Taiwan won a gold medal, a place in the High School Top 10 and the iGEMers Prize. That year’s team came from six schools.',
         awards: [['Gold Medal'], ['Top 10'], ['iGEMers Prize']],
         href: 'igem', link: 'See six years of iGEM',
       },
       {
         date: '2022.11', tag: 'iGEM',
-        title: 'iGEM 2022: Gold Medal and two High School awards',
+        title: 'iGEM 2022: Gold\u00a0Medal and two High\u00a0School awards',
         p: 'At the Grand Jamboree in Paris in October 2022, GEMS-Taiwan won a gold medal and the High School awards for Best Supporting Entrepreneurship and Best Model.',
         awards: [['Gold Medal'], ['Best Supporting Entrepreneurship'], ['Best Model']],
         photo: 'fb-igem22-trophy', alt: 'The glass trophy from the 2022 Grand Jamboree, engraved Best Supporting Entrepreneurship, High School',
@@ -195,7 +195,7 @@ export default {
       },
       {
         date: '2022.03', tag: 'Sustainability',
-        title: 'The Earth Prize 2022: team Big GEMS among the runners-up',
+        title: 'The\u00a0Earth\u00a0Prize 2022: team Big\u00a0GEMS among the runners-up',
         p: 'In March 2022, team Big GEMS was named a runner-up in The Earth Prize.',
       },
     ],

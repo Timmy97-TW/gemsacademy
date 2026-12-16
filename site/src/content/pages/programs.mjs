@@ -142,7 +142,8 @@ export default {
     },
     gradesLabel: '',
     close: {
-      h2: 'Not sure which programme to start with?',
+      // 第四十一批：h2 最寬約 9.5em（1440 時 484px），「Not sure which programme」放不進一行，改成用不斷行空格讓「to start with?」不拆開、不會剩「with?」一個字
+      h2: 'Not sure which programme to\u00a0start\u00a0with?',
       p: 'Tell us what grade your child is in and what they enjoy.',
     },
     groups: groups.en,
