@@ -741,9 +741,10 @@ html[data-radius] { --r-btn: 999px; }
   /* the capsule takes 12px of each gutter here, so its padding is 12px too — otherwise the menu button
      and the filled button end 6px past the page's right line, which every section below holds to */
   .nav .nav__bar { width: calc(100% - 2 * var(--gut) + 24px); height: 48px; margin-top: 6px; border-radius: 24px; padding-inline: 12px; }
-  /* the filled button is 36px in the 48px bar, concentric with its end; its tap area stays 44px */
+  /* the filled button is 36px in the 48px bar, concentric with its end; its tap area is the bar's full 48px.
+     第四十批（w3 QA-05）：原本 inset:-4px 0 量到只有 42–43px（小數點捨去），改成固定 48px、置中，外觀不變 */
   .nav:not(.is-open) .nav__actions .btn { position: relative; height: 36px; }
-  .nav:not(.is-open) .nav__actions .btn::after { content: ""; position: absolute; inset: -4px 0; }
+  .nav:not(.is-open) .nav__actions .btn::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 48px; margin-top: -24px; }
 }
 
 /* --- 預約諮詢: tinted glass in the button's own teal. The kit grows and stretches the button itself when it is
