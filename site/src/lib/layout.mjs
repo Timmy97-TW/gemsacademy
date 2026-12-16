@@ -257,6 +257,9 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${config.origin ? config.origin + '/' : rel}${lang.code === 'en' ? 'share-en.jpg' : 'share.jpg'}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">${/* 第三十九批（w3 QA-11）：分享圖固定 1200×630（tools/share.mjs）。先寫尺寸，Facebook 第一次分享就能排大圖，不必等抓完圖。
+  origin 填了才有 og:url 和絕對網址的 og:image；origin 空著時 LINE、Facebook 抓不到相對路徑的圖，預覽沒有圖。 */''}${config.origin ? `\n<meta property="og:url" content="${url(lang)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
 <link rel="apple-touch-icon" href="${rel}brand/gem.png">
