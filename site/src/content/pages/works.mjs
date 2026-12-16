@@ -71,7 +71,20 @@ export default {
       {
         id: 'hardware', im: IM.hardware, unit: '件', short: '自己設計的硬體',
         // 第五十一批：第一排「設計 vs 實體」的兩個小標籤與兩張圖的替代文字（版面在 pages/works.mjs 的 vsBlock）
-        vs: { labels: ['設計', '實體'], alt: ['灌流式生物反應器的 3D 設計圖', '實際做出來的灌流式生物反應器，在 Grand Jamboree 攤位上亮著綠光'] },
+        // 第五十一批之二（業主：右邊多擺一些，亮點＋一段敘述）：lede 是一段敘述，pts 是亮點（n 大數字、u 單位、h 短標、d 一行說明）。
+        // 內容出自 2026 wiki 硬體頁的 Summary 與 Results。不寫 ELISA 數字、「保護劑」、感測器警報（從沒測過）。
+        vs: {
+          labels: ['設計', '實體'], alt: ['灌流式生物反應器的 3D 設計圖', '實際做出來的灌流式生物反應器，在 Grand Jamboree 攤位上亮著綠光'],
+          lede: '一台閉環的中空纖維灌流反應器，菌留在纖維裡面，產物從殼側流出來。目標是讓田間用的製劑能在農場旁邊連續生產，少掉運送、儲存和重複購買。隊伍跑了三次整合運轉，驗證連續培養、即時監測和菌體截留。',
+          pts: [
+            { n: '0.2', u: 'µm', h: '中空纖維膜', d: '11 根纖維、200\u00a0cm² 膜面積，裝在 0.5\u00a0L 的反應器裡。' },
+            { n: '116', u: '小時', h: '最長一次閉環運轉', d: 'OD600、流量、壓力全程線上記錄，量 OD 不用開管取樣。' },
+            { n: '0', u: '菌落', h: '菌留在裡面', d: '在測試的條件下，殼側培養液做了兩次平板，都沒有長菌。' },
+            { n: '263', u: 'mL/min', h: '操作流量', d: '0.30\u00a0bar 下 11 根纖維都暢通；壓降和流量的二次式擬合 R² 0.995。' },
+            { n: '0.286', u: 'h⁻¹', h: '反應器裡的生長', d: 'WB800 在 37 小時內 OD600 從 0.14 長到 2.71，落在模型預測的 0.2705–0.3300\u00a0h⁻¹ 內（第三次整合運轉）。' },
+            { n: '2', u: '份文件', h: '別人也能重做', d: '寫了組裝指南和使用手冊。' },
+          ],
+        },
         h2: '自己設計的|硬體', p: '',
         items: [
           { y: '2026', h3: '灌流式生物反應器', p: '菌留在裡面，製劑流出來。', url: W(2026, 'hardware-bioreactor'), tag: 'win', tagText: '最佳硬體' },
@@ -253,7 +266,18 @@ export default {
       },
       {
         id: 'hardware', im: IM.hardware, unit: 'pieces', short: 'Hardware of their own design',
-        vs: { labels: ['Design', 'Built'], alt: ['A 3D design render of the perfusion bioreactor', 'The perfusion bioreactor as built, glowing green at the Grand Jamboree booth'] },
+        vs: {
+          labels: ['Design', 'Built'], alt: ['A 3D design render of the perfusion bioreactor', 'The perfusion bioreactor as built, glowing green at the Grand Jamboree booth'],
+          lede: 'A closed-loop hollow-fibre perfusion bioreactor: the bacteria stay inside the fibres and the product flows out the shell side. The aim is to make a field preparation continuously beside the farm, with less shipping, storage and repeat buying. Three integrated runs tested continuous culture, live monitoring and cell retention.',
+          pts: [
+            { n: '0.2', u: 'µm', h: 'Hollow-fibre membrane', d: '11 fibres, 200\u00a0cm² of membrane, a 0.5\u00a0L reactor.' },
+            { n: '116', u: 'hours', h: 'Longest closed-loop run', d: 'OD600, flow and pressure logged online; no sampling to read OD.' },
+            { n: '0', u: 'colonies', h: 'The bacteria stay inside', d: 'Under the conditions tested, two platings of the shell-side medium grew nothing.' },
+            { n: '263', u: 'mL/min', h: 'Operating flow', d: 'At 0.30\u00a0bar, all 11 fibres open; pressure–flow quadratic fit R² 0.995.' },
+            { n: '0.286', u: 'h⁻¹', h: 'Growth in the reactor', d: 'WB800 went from OD600 0.14 to 2.71 in 37\u00a0h (third integrated run), inside the predicted 0.2705–0.3300\u00a0h⁻¹.' },
+            { n: '2', u: 'documents', h: 'Built to be rebuilt', d: 'An assembly guide and a user manual, so others can build one.' },
+          ],
+        },
         h2: 'Hardware of their own design', p: '',
         items: [
           { y: '2026', h3: 'A perfusion bioreactor', p: 'The bacteria stay inside and the product flows out.', url: W(2026, 'hardware-bioreactor'), tag: 'win', tagText: 'Best Hardware' },

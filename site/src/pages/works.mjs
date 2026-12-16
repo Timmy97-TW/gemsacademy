@@ -118,17 +118,18 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
 // 「設計 vs 實體」（第五十一批；之二改版）：兩個一樣大的 4:5 黑底框並排，各標一個小標籤；
 // 兩張圖都貼著機器裁（機器約佔圖高 97%），在框裡一樣高（框高的 86%）、水平置中、底部離框 7%，
 // 所以兩台機器一樣大、站在同一條線上。實體照四邊用 CSS 遮罩淡進黑底（設計圖本來就是黑底）。
-// 年份、得獎標籤、名稱與一句話只出現一次：1280 以上在右欄、垂直置中；1279 以下在圖下面。
+// 年份、得獎標籤、名稱、一段敘述與亮點（之二加的 lede、pts）只出現一次：1280 以上圖佔 7/12、文字 5/12 垂直置中；
+// 1279 以下文字在圖下面，亮點排成三欄（767 以下兩欄）。
 // 整塊帶同一組 id 與 data-y，年份篩選照舊。
 function vsBlock(ctx, g, k, [design, built]) {
   const t = ctx.t.works;
   const i = g.items[k];
   const ars = [design, built].map(s => arOf(ctx, s) || 4 / 3);
   const lab = g.vs || {};
-  // 圖的顯示寬 = 框高 × 0.86 × 圖的比例；框寬 1280 以上 380px（框高 475）、1024–1279 360px、以下約 46vw
+  // 圖的顯示寬 = 框高 × 0.86 × 圖的比例；框寬 1280 以上約 350px（框高約 440）、以下約 45vw
   const w = (fw, ar) => (fw * 1.25 * 0.86 * ar);
   const fig = (s, n) => `<span class="wk-vs__fig wk-vs__fig--${n ? 'built' : 'design'}" style="--iar:${ars[n]}">
-              <span class="wk-vs__pic">${img(ctx, s, { alt: (lab.alt || [])[n] || '', sizes: `(min-width: 1280px) ${Math.round(w(380, ars[n]))}px, ${Math.round(w(45, ars[n]))}vw` })}</span>
+              <span class="wk-vs__pic">${img(ctx, s, { alt: (lab.alt || [])[n] || '', sizes: `(min-width: 1280px) ${Math.round(w(350, ars[n]))}px, ${Math.round(w(45, ars[n]))}vw` })}</span>
               <span class="wk-vs__lab">${esc((lab.labels || [])[n] || '')}</span>
             </span>`;
   return `<div class="wk-vs"${markOf(g, i)}>${linkOpen(i, 'wk-vs__a')}
@@ -136,11 +137,14 @@ function vsBlock(ctx, g, k, [design, built]) {
             ${fig(design, 0)}
             ${fig(built, 1)}
           </span>
-          <span class="wk-tile__cap wk-vs__cap">
+          <div class="wk-tile__cap wk-vs__cap">
             <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
             <h3 class="wk-tile__h">${ph(i.h3)}${extOf(i)}</h3>
-            ${i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
-          </span>${newTab(t, i)}${linkClose(i)}</div>
+            ${lab.lede ? `<span class="wk-vs__lede">${esc(lab.lede)}</span>` : i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
+            ${(lab.pts || []).length ? `<ul class="wk-vs__pts">
+              ${lab.pts.map(x => `<li><span class="wk-vs__n">${esc(x.n)}<span class="wk-vs__u">${esc(x.u)}</span></span><b class="wk-vs__ph">${esc(x.h)}</b><span class="wk-vs__pd">${esc(x.d)}</span></li>`).join('\n              ')}
+            </ul>` : ''}
+          </div>${newTab(t, i)}${linkClose(i)}</div>
       `;
 }
 
