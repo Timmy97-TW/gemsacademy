@@ -1571,40 +1571,6 @@ main:not(.page) > #field.plate::before {
   to   { clip-path: inset(0 0 0 0 round 0); }
 }
 
-/* ------------------------------------------------------------------ 2026-12-12（業主）：首頁頁尾的 Passion · Vision · Mission
-   業主第二次意見：要 subtle，不用白色。改成小一號的襯線字、字距拉開、置中，顏色是香檳金（在深藍底上約 8:1），
-   寶石切面用同一色的細線。動態很輕：進到畫面時淡入；之後每 9 秒有一道很淡的光沿著字走過一次。
-   要求減少動態時，字是靜止的香檳金。 */
-.closing .vpm {
-  --champagne: #cdb88f; --champagne-lit: #f1e3c4;
-  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.6vw, 26px);
-  margin: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 56px);
-  font-family: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif; font-weight: 400;
-  font-size: clamp(17px, 1.25vw + 8px, 26px); line-height: 1.3; letter-spacing: .14em;
-  color: var(--champagne); white-space: nowrap;
-}
-.closing .vpm__w { padding-inline-start: .14em; /* 字距加在字後，補在前面才會對稱置中 */ }
-.closing .vpm__gem { flex: none; display: block; width: .62em; color: var(--champagne); opacity: .75; }
-.closing .vpm__gem svg { display: block; width: 100%; height: auto; overflow: visible; }
-@media (prefers-reduced-motion: no-preference) {
-  .closing .vpm__w {
-    background: linear-gradient(100deg, var(--champagne) 0 42%, var(--champagne-lit) 50%, var(--champagne) 58% 100%) 100% 0 / 250% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: vpm-glint 9s cubic-bezier(.45, 0, .25, 1) infinite;
-  }
-  .closing .vpm__w:nth-child(3) { animation-delay: .35s; }
-  .closing .vpm__w:nth-child(5) { animation-delay: .7s; }
-  .closing .vpm__gem { animation: vpm-twinkle 9s ease-in-out infinite; }
-  .closing .vpm__gem:nth-child(4) { animation-delay: .5s; }
-  @supports (animation-timeline: view()) {
-    .closing .vpm { animation: vpm-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
-}
-@keyframes vpm-glint { 0%, 62% { background-position: 100% 0; } 88%, 100% { background-position: 0% 0; } }
-@keyframes vpm-twinkle { 0%, 66%, 100% { opacity: .75; transform: none; } 76% { opacity: 1; transform: scale(1.12); } }
-@keyframes vpm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (max-width: 639px) { .closing .vpm { font-size: 16px; letter-spacing: .1em; gap: 10px; } .closing .vpm__w { padding-inline-start: .1em; } }
-
 /* ------------------------------------------------------------------ 第三十二批（巡檢-1215-二 發現 E）：手機放大 200%
    390 寬的手機放大兩倍，畫面只剩約 195 CSS px。頁首最少要 300px，選單鈕和中／EN 被推到畫面外、打不開選單；首頁結尾段、
    成長檔案的三個小標、頁尾兩欄也放不下。下面只在 300px 以下生效，320 以上（WCAG 1.4.10 的標準寬度）一點都不變。 */
@@ -1625,8 +1591,6 @@ main:not(.page) > #field.plate::before {
   html:lang(en) .growth.is-live .gr__mark { font-size: 16px; }
   /* 頁尾：四欄改成一欄一欄往下排，不再兩欄互相壓住（首頁結尾段原本也是被這兩欄撐寬，標題才超出深色底） */
   .closing__links > .grid > .footer__col, .footer .closing__links .footer__col { grid-column: 1 / -1; }
-  /* 首頁頁尾那行 Passion · Vision · Mission 不換行，17px 時寬 260，把整個結尾段撐寬，標題才超出深色底 */
-  .closing .vpm { font-size: 13px; gap: 8px; letter-spacing: .06em; flex-wrap: wrap; }
   /* 英文成長檔案第三個小標 Whole picture 可以斷成兩行 */
   html:lang(en) .growth.is-live .gr__mark { white-space: normal; }
   /* 首頁「學生的研究」三條：照片在上，名稱與說明在下（原本照片 128px 加文字，195 寬放不下） */
@@ -1659,7 +1623,7 @@ main:not(.page) > #field.plate::before {
   /* 第三十三批：淡入或捲到才出現的字，列印時一律直接顯示（照片不在此列：沒載入的照片本來就不印）。
      首頁 logo 旁那行「台北內湖・2019 年創立」開頁約 2.5 秒才淡入；成長檔案三步的說明在列印時已改用靜態版（site.js） */
   html.js .hero .hero__kicker--logo, [data-moment] .mo-i, [data-moment] .mo-wr__w:first-child, [data-moment] .mo-ph__words,
-  [data-moment].is-live :is(.section-head > *, .mo-lr__follow), html .closing .vpm, .gr__more { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  [data-moment].is-live :is(.section-head > *, .mo-lr__follow), .gr__more { opacity: 1 !important; transform: none !important; visibility: visible !important; }
   /* 那行前面的小圓點是背景色，沒勾「背景圖形」也照樣印 */
   .hero__kicker .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* 頁首、選單、跳到主要內容、玻璃 canvas、分享連結 */
@@ -1686,8 +1650,8 @@ main:not(.page) > #field.plate::before {
   main img { max-height: 170mm; }
   /* 連結不印網址（有些瀏覽器的列印預設會加） */
   a[href]::after { content: none !important; }
-  /* 深色結尾段：標題、按鈕、照片、Passion · Vision · Mission、頁尾各欄都不印，只留一行聯絡方式與版權 */
-  .closing__cta, .closing .vpm, .closing__links > .grid > :not(.footer__col--contact), .footer__col--contact > h3,
+  /* 深色結尾段：標題、按鈕、照片、頁尾各欄都不印，只留一行聯絡方式與版權 */
+  .closing__cta, .closing__links > .grid > :not(.footer__col--contact), .footer__col--contact > h3,
   .footer__legal > :not(:first-child) { display: none !important; }
   footer.footer, footer.closing { background: #fff !important; color: var(--ink) !important; padding: 6mm 0 0 !important; border-top: 1px solid #d9dfe2 !important; break-inside: avoid; }
   footer.footer > .wrap, footer.closing > .wrap { display: block; padding: 0; gap: 0; }
