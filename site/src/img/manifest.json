@@ -3872,5 +3872,20 @@
   "desc": "兩個人的背影站在白板前一起推敲，一人拿著白板筆（直幅 3:4，由橫幅原圖裁出；白板上的字已模糊到讀不出，2026-12-16 課程頁學科競賽段）",
   "color": "rgb(24,24,24)",
   "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABsAPwFwsE+rJqSiMAgBYCAJZwDOdCHzRUi/YzQtmcb+0vxiedm3fjQAAP7F3eHmYXqD7HoyNO50uyXEcdS5r07gQamu1mXYxTFIYt9F3y32unSyGFtLoVTkcrvT2gAAAA=="
+ },
+ "tubes-hand": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "戴手套的手舉起兩支離心管，後面是排好的微量吸管與整齊的實驗台，沒有人臉（直幅 3:4；faq 左欄，第五十批 w3）",
+  "color": "rgb(216,216,216)",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUABsAPwF6tFOrJ6SiqAgBYCAJZQDBzA6yTmB5Rdh1vYHCxv3fUdmSlIKiUAAA99QOqYQAmWwq0nDn/wiiMOmWKATi9bsqDGqzffEvVG2N6niKHePi77hX5XV9NOblDMV/AAAA"
  }
 }

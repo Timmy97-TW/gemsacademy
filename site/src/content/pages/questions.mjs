@@ -15,7 +15,8 @@ export default {
     h1: '家長和學生|最常問的事',
     lead: '諮詢前最常被問到的六件事。',
     alt: '兩位學生的背影站在窗邊，看著窗外的城市',
-    photo: 'microscope-hair', photoAlt: '一位學生彎腰看顯微鏡，長髮遮住了臉',
+    // 第五十批（w3）：業主「這張也換掉」。原本 microscope-hair（看顯微鏡、背景雜亂），改成戴手套的手舉起兩支離心管、背景是整齊的實驗台
+    photo: 'tubes-hand', photoAlt: '戴手套的手舉起兩支離心管，後面是排好的微量吸管和整齊的實驗台',
     list: '六個問題',
     items: [
       { q: 'GEMS 是補習班嗎？', a: ['和傳統補習班不同。學校學科與升學考試我們也教，另外有大學等級的科研實驗室，讓學生動手做實驗、做專題。'] }, // 2026-12-16（第四十批 w1-2）：原為「自己的生物實驗室」
@@ -39,7 +40,7 @@ export default {
     h1: 'What parents and students ask most',
     lead: 'The six things we are asked most before a consultation.',
     alt: 'Two students seen from behind at a window, looking out over the city',
-    photo: 'microscope-hair', photoAlt: 'A student bends over a microscope, long hair hiding the face',
+    photo: 'tubes-hand', photoAlt: 'A gloved hand holds up two centrifuge tubes in front of a row of pipettes on a tidy lab bench',
     list: 'Six questions',
     items: [
       { q: 'Is GEMS a cram school?', a: ['It is different from a traditional cram school. We teach school subjects and admissions tests too, and we have a university-level research lab where students run experiments and projects.'] }, // 2026-12-16 (batch 40 w1-2): was 'our own biology lab'
