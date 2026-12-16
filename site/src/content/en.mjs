@@ -5,8 +5,8 @@ export default {
   talk: 'Talk with us first',
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
-    title: 'GEMS Academy: a student science research incubator in Neihu, Taipei',
-    description: 'GEMS Academy in Neihu, Taipei, has its own biology lab; students in Grades 5 to 12 come from different schools. Four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects. A gold medal at iGEM in each of six years, 2021 to 2026; the universities students were admitted to and their awards in international subject competitions are on the site too.',
+    title: 'GEMS Academy: research, lab courses, competitions and school subjects for Grades 5 to 12 in Neihu, Taipei',
+    description: 'GEMS Academy is in Neihu, Taipei; students in Grades 5 to 12 come from different schools. Four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, taught in a university-level research lab. A gold medal at iGEM in each of six years, 2021 to 2026; the universities students were admitted to and their awards in international subject competitions are on the site too.',
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu', expand: 'Show %s links',
@@ -32,10 +32,11 @@ export default {
   },
   a11y: { pause: 'Pause the photographs', play: 'Play the photographs' },
   hero: {
-    kicker: 'Neihu, Taipei · Established 2019',
+    kicker: 'Neihu, Taipei', // 2026-12-16 (Lika, WEB-005 item 2): no founding year
     record: { date: '2026.11', label: 'iGEM Grand Jamboree, Paris: three High School awards' },
-    h1: 'A Science\nResearch Incubator', // word joiners: the grade range never breaks at its dash,
-    lead: 'Students from different schools do real research together in our own biology lab, and present it outside GEMS.',
+    // 2026-12-16 (Lika, WEB-005 item 1): all four kinds of programme, not research alone; was 'A Science Research Incubator'
+    h1: 'Research, Labs,\nCompetitions &\u00a0Subjects', // the no-break space keeps “&” on the line with “Subjects”
+    lead: 'Students from different schools do research, take lab courses, prepare for subject competitions, and keep up with tests and school subjects.',
     alt: 'Three students in lab coats working together with beakers at the lab bench',
     altWide: 'Ten students around the bench running a gel, the steps on the screen',
     float: { label: 'iGEM 2021–2026', title: 'Six years, six gold medals' },
@@ -57,7 +58,7 @@ export default {
   },
   programmes: {
     h2: 'Four kinds of programmes',
-    p: 'Research is the centre; we look after lab skills, competitions and tests too.',
+    p: 'From research to school tests: start with what suits your child’s grade and interests.', // 2026-12-16 (Lika, WEB-005 item 6): the four weigh the same
     link: 'See every programme and the grades it suits',
     rows: [
       { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to writing up the results and presenting them.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
@@ -67,7 +68,7 @@ export default {
     ],
   },
   lab: {
-    h2: 'Our own biology lab in Neihu',
+    h2: 'A university\u2011level research lab', // 2026-12-16 (Lika, WEB-005 item 4): was 'Our own biology lab in Neihu'; a no-break hyphen, so phones never split “university-level”
     photos: [
       { slug: 'bench-tubes', alt: 'A small centrifuge on the bench, a row of tubes with handwritten labels, and a micropipette', lead: true },
       { slug: 'cabinet-pipette-back', alt: 'A student seen from behind, adding a sample with a micropipette' },
@@ -140,7 +141,7 @@ export default {
     h2: 'Questions parents ask',
     p: 'Anything not listed here, ask us at the consultation.',
     items: [
-      { q: 'Is GEMS a cram school?', a: 'Not a traditional one. We teach subjects and tests, but lab research is the centre.' },
+      { q: 'Is GEMS a cram school?', a: 'Not a traditional one. We teach school subjects and admissions tests too, and we have a university-level research lab where students run experiments and projects.' },
       { q: 'New to lab work. Is that fine?', a: 'Yes. Choose “Not sure, please advise” and we find a starting point together.' },
       { q: 'Do schools and grades mix in one research project?', a: 'Yes. Students in grades 5 to 12, from different schools, work on the same research.' },
       { q: 'Where are the programme details and fees?', a: 'Fees and times depend on programme and grade; we go through all of it at the consultation.' },
@@ -166,7 +167,7 @@ export default {
     safety: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to the home page.', link: 'Go to the home page' },
   },
   footer: {
-    lede: 'A student science research incubator in Neihu, Taipei',
+    lede: 'Research and school subjects for Grades 5 to 12 in Neihu, Taipei',
     who: 'Who we are', what: 'The research', start: 'Getting started', contact: 'Contact', privacy: 'Privacy',
     about: 'GEMS', research: 'How research runs',
     share: 'Share on LINE', motto: 'Passion · Vision · Mission',
