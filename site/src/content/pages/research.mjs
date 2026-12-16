@@ -15,7 +15,7 @@ export default {
       kicker: '研究・G5–G12',
       h1: '從一個問題，|做到|一場報告',
       lead: '不同學校的學生|在同一個研究裡：|提問、動手、|走出去問人，|再講給校外的人聽。',
-      foot: '台北內湖・自己的生物實驗室',
+      foot: '大學等級的科研實驗室', // 2026-12-16（第四十批）：原為「台北內湖・自己的生物實驗室」
       alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭',
     },
     story: {
@@ -115,7 +115,7 @@ export default {
       kicker: 'Research · Grades 5–12',
       h1: 'From one question to one talk',
       lead: 'Students from different schools work on the same study: they ask, build, go out and listen, then present it to people outside the lab.',
-      foot: 'Neihu, Taipei · our own biology lab',
+      foot: 'A university-level research lab', // 2026-12-16 (batch 40): was 'Neihu, Taipei · our own biology lab'
       alt: 'Students in team shirts walking in a line along a field path, seen from behind',
     },
     story: {

@@ -14,7 +14,7 @@ const groups = {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: 'G5–G12（小五到高三）',
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
-      p: '在內湖自己的生物實驗室上課，先把基本功練穩。',
+      p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
       link: '先和我們談一次', linkTo: 'enquire', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上',
     },
     {
@@ -57,7 +57,7 @@ const groups = {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: 'Grades 5–12',
       line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
-      p: 'Taught in our own biology lab in Neihu, where the basics come first.',
+      p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
       link: 'Talk with us first', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
     },
     {
@@ -97,8 +97,9 @@ export default {
     },
     hero: {
       kicker: '培訓課程・G5–G12',
-      h1: '四類課程，|研究放在中間',
-      lead: '研究與專題是重心。|實驗課把手練穩，|學科競賽讓一科走深，|考試與課內我們也一起顧。',
+      // 2026-12-16（第四十批，對齊 Lika WEB-005 第 6 點）：四類份量平均；原為「四類課程，|研究放在中間」「研究與專題是重心。…」
+      h1: '四類課程，|依孩子的年級|和方向選',
+      lead: '研究與專題從問題做到報告，|實驗課把手練穩，|學科競賽讓一科走深，|升學考試與學科顧好申請考試和課內。',
       foot: '從哪裡開始，諮詢時依孩子的情況一起看。',
     },
     // 2026-12-11（升學機構的好做法 G2）：三格只由上面四類的年級範圍推出（研究與專題 G7–G11、實驗課程 G5–G12、
@@ -126,8 +127,9 @@ export default {
     },
     hero: {
       kicker: 'Programmes · Grades 5–12',
-      h1: 'Four kinds of programme, with research at the centre',
-      lead: 'Research and projects are the centre. Lab courses steady the hands, competitions take one subject deep, and we look after tests and schoolwork too.',
+      // 2026-12-16 (batch 40, Lika's WEB-005 item 6): the four weigh the same; was '…, with research at the centre' / 'Research and projects are the centre. …'
+      h1: 'Four kinds of programme, chosen by grade and interests',
+      lead: 'Research and projects take a question through to a presentation. Lab courses steady the hands, competitions take one subject deep, and tests and school subjects cover application tests and schoolwork.',
       foot: 'We’ll work out with you where to begin.',
     },
     stages: {

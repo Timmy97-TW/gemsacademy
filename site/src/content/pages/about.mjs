@@ -24,13 +24,15 @@ const YEARS = [
 export default {
   zh: {
     meta: {
-      title: '關於 GEMS：台北內湖的學生科學研究孵化中心｜GEMS Academy',
-      description: 'GEMS Academy 在台北內湖，有自己的生物實驗室。我們把研究放在中心：不同學校的學生在這裡提問、動手，再把做出來的東西講給外面的人聽。',
+      // 2026-12-16（第四十批，對齊 Lika WEB-005 首頁第 1、4 點）：不再定位成科學研究孵化中心
+      title: '關於 GEMS：台北內湖的研究、實驗、學科競賽與升學課程｜GEMS Academy',
+      description: 'GEMS Academy 在台北內湖，課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，上課用的是大學等級的科研實驗室。不同學校的學生在這裡提問、動手，再把做出來的東西講給外面的人聽。',
     },
     hero: {
       kicker: '關於 GEMS',
-      h1: 'GEMS Academy，|把研究|放在中心',
-      lead: '一間自己的生物實驗室。|不同學校的孩子|在這裡提問、動手，|再把做出來的東西|講給外面的人聽。',
+      // 2026-12-16（第四十批）：原為「GEMS Academy，|把研究|放在中心」；新句取自下面創辦人那段「順著每個孩子的特質安排課程」
+      h1: 'GEMS Academy，|順著孩子的特質|安排學習',
+      lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學科競賽|與升學考試。',
       alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
     },
     founder: {
@@ -169,13 +171,15 @@ export default {
   },
   en: {
     meta: {
-      title: 'About GEMS: a student science research incubator in Neihu, Taipei | GEMS Academy',
-      description: 'GEMS Academy is in Neihu, Taipei, with its own biology lab. Research is at the centre: students from different schools ask, build, and present their work to people outside the lab.',
+      // 2026-12-16 (batch 40, in line with Lika's WEB-005 home-page items 1 and 4): no longer 'a science research incubator'
+      title: 'About GEMS: research, lab courses, competitions and school subjects in Neihu, Taipei | GEMS Academy',
+      description: 'GEMS Academy is in Neihu, Taipei. Four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, taught in a university-level research lab. Students from different schools ask, build, and present their work to people outside the lab.',
     },
     hero: {
       kicker: 'About GEMS',
-      h1: 'GEMS Academy puts research at the centre',
-      lead: 'A biology lab of our own. Students from different schools ask questions here, work with their hands, and present what they made to people outside the lab.',
+      // 2026-12-16 (batch 40): was 'GEMS Academy puts research at the centre'; the new line follows the founder's paragraph below
+      h1: 'GEMS Academy shapes learning around each child',
+      lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.',
       alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
     },
     founder: {
