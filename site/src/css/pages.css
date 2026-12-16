@@ -304,6 +304,8 @@ main > .section.section--flow.qa-hero { min-height: 0; padding-bottom: var(--s-8
 .qa-jump > a > span { font: 500 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (hover: hover) and (pointer: fine) { .qa-jump > a:hover { color: var(--action); } }
 .qa-jump a[hidden] { display: none; }
+/* 第四十二批（w2）：手機上跳轉膠囊至少 44px 高（原本 36–37px）；上下 padding 加大，文字仍照基線對齊 */
+@media (max-width: 639px) { .qa-jump > a { min-height: 44px; padding-block: 12px; } }
 main > .section.section--flow.qa { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
 main > .section.section--flow.qa.plate { padding-top: calc(var(--s-9) + var(--nav)); }
 .qa__side { display: grid; gap: var(--s-6); align-content: start; }
@@ -716,17 +718,19 @@ html:lang(zh) .wk-row__h { line-height: 1.5; }
   .wk-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
   .wk-plates, .wk-side__tiles { gap: var(--s-5) var(--s-3); }
   .wk-tag { white-space: normal; border-radius: 10px; }
-  /* 第四十一批（w2）：手機兩欄的卡片寬 (100vw − 60px) ÷ 2，「Nominated for Best Wiki」在 11.5px 等寬字要 180px，390 寬只有 165px，
-     斷成兩行。卡片上的標籤字級跟著畫面寬縮（390 約 10.9px、360 約 9.8px），字距歸零、左右各 6px，一行放得下；
-     字型比預期寬時仍會換行，不會被裁掉 */
-  .wk-tile__a .wk-tag { font-size: min(11.5px, calc((100vw - 90px) / 27.6)); letter-spacing: 0; padding-inline: 6px; }
+  /* 第四十一批（w2）：手機兩欄的卡片上，「Nominated for Best Wiki」在 11.5px 等寬字要 180px，390 寬的卡片只有 165px，斷成兩行。
+     第四十二批（w2）：字級改照卡片本身的寬（cqi）算，不照畫面寬：視窗有實體捲軸時卡片會再窄 7px，用 100vw 算就又斷行。
+     23 個等寬字約 13.8em，加左右 padding 12px、留 4px 餘裕；字距歸零。字型比預期寬時仍會換行，不會被裁掉 */
+  .wk-tile__a { container-type: inline-size; }
+  .wk-tile__a .wk-tag { font-size: min(11.5px, calc((100cqi - 16px) / 13.8)); letter-spacing: 0; padding-inline: 6px; }
   .wk-tile__h, .wk-row__h { font-size: 16px; }
   .wk-tile__p, .wk-row__p, .wk-num__p { font-size: 13.5px; }
   .wk-mosaic .wk-tile--lead .wk-tile__h { font-size: 19px; }
   .wk-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
   .wk-num__n { font-size: 64px; }
   .wk-rows--2 { columns: 1; }
-  .wk-row__a { grid-template-columns: 2.9em minmax(0, 1fr) auto; padding-block: 9px; }
+  /* 第四十二批（w2）：清單列的連結至少 44px 高（原本 padding 9px 時 41–42px） */
+  .wk-row__a { grid-template-columns: 2.9em minmax(0, 1fr) auto; padding-block: 11px; min-height: 44px; }
   .wk-strip { --wk-bleed: var(--wk-pad, 16px); gap: var(--s-3); }
   .wk-strip > li { flex-basis: 236px; }
   .wk-filter { font-size: 13.5px; }

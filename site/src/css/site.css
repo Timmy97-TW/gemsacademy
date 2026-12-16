@@ -851,7 +851,8 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 @media (hover: hover) and (pointer: fine) { .strip.is-live { cursor: grab; } .strip.is-live.is-dragging { cursor: grabbing; } }
 .strip.is-live:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }  /* 照片蓋住內側，框畫在列外（左右被首屏裁掉，上下兩條看得到） */
 /* 按鈕：上一張、下一張、暫停／繼續，排在右下角（暫停鈕在原本的位置），和套件的暫停鈕同一個圓 */
-.strip > .strip__ctrl { position: absolute; right: var(--gut); bottom: var(--s-3); z-index: 2; display: flex; gap: var(--s-2); cursor: auto; }
+/* 第四十二批（w2）：三顆鈕之間 12px，每顆的可點範圍是以按鈕為中心的 44×44（32 + 12 = 44），相鄰兩顆剛好接上、不重疊 */
+.strip > .strip__ctrl { position: absolute; right: var(--gut); bottom: var(--s-3); z-index: 2; display: flex; gap: 12px; cursor: auto; }
 .strip__ctrl > button.loop-pause, .strip__ctrl > .strip__step { position: relative; inset: auto; }
 .strip__step {
   display: grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
@@ -860,6 +861,7 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
   opacity: 0.88; transition: opacity 200ms ease, border-color 200ms ease; -webkit-tap-highlight-color: transparent;
 }
 .strip__step::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.strip__ctrl > button::before { inset: auto; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 0; transform: translate(-50%, -50%); }
 .strip__step:is(:hover, :focus-visible) { opacity: 1; border-color: color-mix(in oklab, var(--ink, #111) 32%, transparent); }
 .strip__step:focus-visible { outline: 2px solid var(--ink, #111); outline-offset: 2px; }
 .strip__step svg { display: block; width: 14px; height: 14px; fill: currentColor; }

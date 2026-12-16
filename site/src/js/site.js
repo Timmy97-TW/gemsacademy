@@ -198,10 +198,13 @@ document.querySelectorAll('[data-strip]').forEach(root => {
     const d = drag; drag = null;
     if (!d.on) return;
     moved = performance.now(); root.classList.remove('is-dragging');
-    const p = d.pts.filter(q => e.timeStamp - q[0] < 120), v = p.length > 1 ? (p[p.length - 1][1] - p[0][1]) / Math.max(1, p[p.length - 1][0] - p[0][0]) : 0;
+    // 第四十二批（w2）：速度的時間差至少算 16ms（事件幾乎同時到時速度不會爆大），往前滑的距離最多一個畫面寬，
+    // 停點只在這個範圍裡的照片左緣挑，所以快速甩一次最多前進一個畫面寬
+    const p = d.pts.filter(q => e.timeStamp - q[0] < 120), v = p.length > 1 ? (p[p.length - 1][1] - p[0][1]) / Math.max(16, p[p.length - 1][0] - p[0][0]) : 0;
     if (e.type === 'pointercancel' || calm.matches) { x = mod(x); draw(); return; }
-    const aim = x - v * 260, es = edges(aim);
-    let to = es.reduce((a, b) => (Math.abs(b - aim) < Math.abs(a - aim) ? b : a));
+    const cw = root.clientWidth, aim = x + Math.max(-cw, Math.min(cw, -v * 260));
+    const es = edges(aim).filter(q => Math.abs(q - x) <= cw + 1), near = es.length ? es : edges(aim);
+    let to = near.reduce((a, b) => (Math.abs(b - aim) < Math.abs(a - aim) ? b : a));
     // 拖了一段（40px 以上）卻會彈回原處時，改停在拖的方向上的下一張
     const dir = Math.sign(x - d.start);
     if (dir && Math.abs(x - d.start) > 40 && (to - d.start) * dir <= 2) { const ss = edges(d.start); to = dir > 0 ? Math.min(...ss.filter(e => e > d.start + 2)) : Math.max(...ss.filter(e => e < d.start - 2)); }
