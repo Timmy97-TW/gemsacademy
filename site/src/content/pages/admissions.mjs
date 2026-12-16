@@ -38,6 +38,15 @@ const UK = [
   ['imperial', 'ICL', 'Imperial College London', '倫敦帝國學院'],
   ['ucl', 'UCL', 'University College London', '倫敦大學學院'],
 ];
+// 首頁校徽牆（#admit）放哪 14 所、什麼順序。2026-12-16 依驗收 Lika（WEB-005 第 5 點）重選：
+// 放家長一眼認得的學校，最有代表性的排前面（桌機一排由左到右，手機第一排是前 7 所）。
+// 全部取自上面的 US／UK，名單外的學校不能加。前 9 所出自原始簡報的右欄（簡報自己挑出來的那一組），
+// 右欄的 UCL 還沒有校徽檔（會畫成縮寫盾牌），所以不上首頁；其餘 5 所從左欄挑台灣家長熟悉的。
+// 改這裡就好，home.mjs 照這個順序排，寫錯 slug 會在建置時報錯。
+export const WALL = [
+  'stanford', 'oxford', 'cambridge', 'princeton', 'columbia', 'upenn', 'cornell',
+  'berkeley', 'ucla', 'jhu', 'uchicago', 'imperial', 'duke', 'dartmouth',
+];
 const schools = (list, l) => list.map(([slug, abbr, en, zh]) => ({ slug, abbr, name: en, sub: l === 'zh' ? zh : '' }));
 const total = US.length + UK.length;
 

@@ -10,6 +10,7 @@
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { crest } from './admissions.mjs';
+import { WALL } from '../content/pages/admissions.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 // Neither row stays three-up all the way down: under 640 the lab row's first photograph takes the
@@ -311,10 +312,15 @@ function paths(ctx) {
 // 整面牆點下去到 admissions/。學校與數字全部取自 content/pages/admissions.mjs，校徽用那一頁 export 的 crest()。
 function admit(ctx) {
   // 2026-12-11（manager 轉達）：校徽牆收成一排（桌機一排 14 個，手機兩排各 7 個），完整名單在升學頁。
-  // 挑哪 14 個：照 admissions.mjs 的資料順序，英國取前 3 所、其餘名額給美國的前幾所，兩組都看得到；不另外排名。
+  // 挑哪 14 個、什麼順序：2026-12-16 起照 content/pages/admissions.mjs 的 WALL（Lika WEB-005 第 5 點，理由寫在那裡）。
+  // 一排 14 個是 site.css 的 .hadm__wall--row 定的，WALL 長度要跟著。
   const t = ctx.t.admit; const groups = ctx.t.admissions.adm.groups; const all = groups.flatMap(g => g.items);
-  const ROW = 14; const tail = groups.slice(1).flatMap(g => g.items.slice(0, 3));
-  const shown = [...groups[0].items.slice(0, ROW - tail.length), ...tail];
+  const shown = WALL.map(slug => {
+    const s = all.find(x => x.slug === slug);
+    if (!s) throw new Error(`首頁校徽牆：admissions.mjs 的名單裡沒有 ${slug}`);
+    return s;
+  });
+  if (shown.length !== 14) throw new Error(`首頁校徽牆要 14 所，WALL 有 ${shown.length} 所`);
   const fill = s => s.replace('{n}', all.length).replace('{k}', shown.length);
   return `<section class="section hadm" id="admit" aria-labelledby="admit-h">
     <div class="wrap">
