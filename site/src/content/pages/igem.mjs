@@ -98,9 +98,9 @@ export default {
       h2: 'iGEM 的一年',
       steps: [
         { m: 3, when: '12–2 月', name: '組隊與定題', d: '認識隊友、各自提案，選定題目，排出第一份路線圖。' },
-        { m: 3, when: '3–5 月', name: '打基礎', d: '上實驗室安全課，拜訪大學與研究機構，種下第一批幼苗，到市集問農民。' },
-        { m: 3, when: '6–8 月', name: '動手做', d: '組反應器與感測器，失敗了再重來；到國小、國中上課，下田跟著農民做。' },
-        { m: 2, when: '9–10 月', name: '公開檢驗', d: '公開論壇、研討會、模擬評審，寫完整年的 wiki。' },
+        { m: 3, when: '3–5 月', name: '打基礎', d: '上實驗室安全課，讀文獻、練實驗技術，拜訪大學與研究機構，向和題目有關的人請教。' }, // 2026-12-16 業主：寫通用的 iGEM 週期，不放某一年題目的場景（原有幼苗、農民）
+        { m: 3, when: '6–8 月', name: '動手做', d: '做實驗、做硬體或軟體，失敗了再重來；帶著題目走出實驗室，也到學校上科學課。' },
+        { m: 2, when: '9–10 月', name: '公開檢驗', d: '對外發表、請專家挑毛病、模擬評審，寫完整年的 wiki。' },
         { m: 1, when: '11 月', name: '巴黎', d: 'Grand Jamboree：攤位、評審、上台報告。' },
       ],
     },
@@ -197,9 +197,9 @@ export default {
       h2: 'The iGEM year',
       steps: [
         { m: 3, when: 'Dec–Feb', name: 'Team and question', d: 'Meeting the team, pitching ideas, choosing the project and drawing up a first roadmap.' },
-        { m: 3, when: 'Mar–May', name: 'Groundwork', d: 'Lab safety, visits to university and institute labs, the first seedlings, and asking farmers at a market.' },
-        { m: 3, when: 'Jun–Aug', name: 'Building', d: 'Putting the reactor and sensors together, failing and trying again; teaching at schools and working on a farm.' },
-        { m: 2, when: 'Sep–Oct', name: 'Tested in public', d: 'A public forum, a symposium, mock judging, and the wiki finished.' },
+        { m: 3, when: 'Mar–May', name: 'Groundwork', d: 'Lab safety, reading papers and learning lab skills, visits to university and institute labs, and asking people the question touches.' }, // 2026-12-16: a general iGEM year, not one year's topic
+        { m: 3, when: 'Jun–Aug', name: 'Building', d: 'Experiments, hardware or software, failing and trying again; taking the question outside the lab and teaching science at schools.' },
+        { m: 2, when: 'Sep–Oct', name: 'Tested in public', d: 'Presenting outside the team, asking experts to find the holes, mock judging, and the wiki finished.' },
         { m: 1, when: 'Nov', name: 'Paris', d: 'The Grand Jamboree: the booth, judging, the stage talk.' },
       ],
     },
