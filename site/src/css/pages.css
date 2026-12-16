@@ -1376,10 +1376,40 @@ main > .section.section--flow.adm, main > .section.section--flow.rs-voice { min-
    第四十四批（w3-2）：放大到桌機 34px、手機 28px，明顯比字大，一眼分得出學科；線不跟著放大，固定 1.25px。
    圖示和名稱上下置中；34px 和右邊第一列獎項的行高（約 36px）差不多，兩邊第一行仍然對齊。 */
 .adm-aw__sub { display: flex; align-items: center; gap: 12px; }
-.adm-aw__ic { flex: none; display: block; width: 34px; height: 34px; color: var(--p-accent); overflow: visible; }
+/* 2026-12-16 業主：icon 再大一點、顏色深一點，要有 liquid glass 的高級感。
+   網站的 WebGL 玻璃（src/glass）只給有東西從後面經過的浮動元件；這四塊是靜止的，用純 CSS 做同一種玻璃：
+   半透明白、霧化、上緣一道高光、下緣一點品牌青的折射、和頁首膠囊同一組陰影。
+   方塊 60px（手機 48px），負的上下邊距讓學科名稱那一行高度不變，仍和右邊第一列獎項對齊。 */
+.adm-aw__sub { --aw-tile: 60px; --aw-ic: 36px; gap: 16px; }
+.adm-aw__tile {
+  position: relative; isolation: isolate; flex: none; display: grid; place-items: center;
+  width: var(--aw-tile); height: var(--aw-tile); margin-block: calc((35px - var(--aw-tile)) / 2);
+  border-radius: calc(var(--aw-tile) * .3);
+  background: linear-gradient(155deg, rgb(255 255 255 / .94) 0%, rgb(255 255 255 / .62) 46%, rgb(222 239 241 / .66) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .85),
+    inset 0 1px 0 rgb(255 255 255),
+    inset 0 -12px 20px rgb(18 128 138 / .07),
+    0 0 0 1px rgb(14 44 58 / .06),
+    0 1px 2px rgb(14 44 58 / .06),
+    0 10px 26px rgb(14 44 58 / .11);
+}
+/* 上緣的高光：玻璃上半部一片由白到透明的反光 */
+.adm-aw__tile::before {
+  content: ""; position: absolute; z-index: -1; inset: 2px 2px 48%; pointer-events: none;
+  border-radius: calc(var(--aw-tile) * .28) calc(var(--aw-tile) * .28) 50% 50% / calc(var(--aw-tile) * .28) calc(var(--aw-tile) * .28) 14% 14%;
+  background: linear-gradient(180deg, rgb(255 255 255 / .9), rgb(255 255 255 / 0));
+}
+/* 右下角的折射：一點品牌青透進玻璃 */
+.adm-aw__tile::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 70% at 85% 105%, rgb(44 160 168 / .2), rgb(44 160 168 / 0) 70%);
+}
+.adm-aw__ic { position: relative; display: block; width: var(--aw-ic); height: var(--aw-ic); color: color-mix(in oklab, var(--p-action) 72%, #000); overflow: visible; filter: drop-shadow(0 1px 0 rgb(255 255 255 / .7)); }
 .adm-aw__ic * { vector-effect: non-scaling-stroke; } /* vector-effect 不會繼承，每個圖形都要掛 */
-.adm-aw__ic [stroke] { stroke-width: 1.25px; }
-@media (max-width: 639px) { .adm-aw__sub { gap: 10px; } .adm-aw__ic { width: 28px; height: 28px; } }
+.adm-aw__ic [stroke] { stroke-width: 1.5px; }
+@media (max-width: 639px) { .adm-aw__sub { gap: 12px; --aw-tile: 48px; --aw-ic: 30px; } }
 .adm-aw__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .adm-aw__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-5); }
 .adm-aw__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }

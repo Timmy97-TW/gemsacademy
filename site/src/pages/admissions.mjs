@@ -78,7 +78,8 @@ const SUBJECT_ICON = {
   econ: `<path ${FACE} d="M6.5 16.5L10.5 12L13.5 14.5L19.5 7.5V20.5H6.5Z"/>`
     + `<path ${LINE} d="M3.5 3.5v17h17M6.5 16.5l4-4.5 3 2.5 6-7M16.5 7.5h3v3"/>`,
 };
-const subjectIcon = k => SUBJECT_ICON[k] ? `<svg class="adm-aw__ic" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg>` : '';
+// 2026-12-16 業主：icon 再大、再深，要有 liquid glass 的高級感：icon 墊在一塊玻璃方塊上（純 CSS，見 pages.css .adm-aw__tile）
+const subjectIcon = k => SUBJECT_ICON[k] ? `<span class="adm-aw__tile" aria-hidden="true"><svg class="adm-aw__ic" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg></span>` : '';
 
 function awards(ctx) {
   const t = ctx.t.admissions.comp;
