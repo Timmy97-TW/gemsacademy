@@ -55,6 +55,29 @@ function schools(ctx) {
   </section>`;
 }
 
+// 第四十四批（w3，2026-12-16）：四個學科各一個小圖示，放在左欄學科名稱前，一眼分出哪一列是哪一科。
+// 自己畫的，沒有用任何圖示集，不需要另外標授權。畫法照原本頁尾寶石 SVG（第四十三批前的 layout.mjs GEM）：
+// 24 格的 viewBox、1px 細線、圓角接點、一塊 14% 的淡色面，顏色跟著 currentColor（樣式在 pages.css 的 .adm-aw__ic）。
+// 純裝飾：學科名稱就在旁邊，所以 aria-hidden，不給替代文字。照 12-11 業主指示，獎項本身仍然不畫獎牌與緞帶。
+const LINE = 'fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"';
+const FACE = 'fill="currentColor" fill-opacity=".14" stroke="none"';
+const SUBJECT_ICON = {
+  // 生物：DNA 雙股螺旋，兩股交叉處中間那一段填淡色，四條鹼基對
+  bio: `<path ${FACE} d="M12 7.5C14.5 8.5 17 9.5 17 12C17 14.5 14.5 15.5 12 16.5C9.5 15.5 7 14.5 7 12C7 9.5 9.5 8.5 12 7.5Z"/>`
+    + `<path ${LINE} d="M7 3C7 5.5 9.5 6.5 12 7.5C14.5 8.5 17 9.5 17 12C17 14.5 14.5 15.5 12 16.5C9.5 17.5 7 18.5 7 21M17 3C17 5.5 14.5 6.5 12 7.5C9.5 8.5 7 9.5 7 12C7 14.5 9.5 15.5 12 16.5C14.5 17.5 17 18.5 17 21M8.6 5.8h6.8M8.6 9.2h6.8M8.6 14.8h6.8M8.6 18.2h6.8"/>`,
+  // 物理：原子，三條軌道各帶一顆電子（相隔 120°），中間的原子核是淡色面加細線。不用實心核，免得像三條橢圓＋一點的軟體標誌
+  phy: `<g ${LINE}><ellipse cx="12" cy="12" rx="10" ry="3.8"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/></g>`
+    + `<circle cx="12" cy="12" r="2.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1"/>`
+    + `<g fill="currentColor"><circle cx="2" cy="12" r="1.1"/><circle cx="17" cy="20.66" r="1.1"/><circle cx="17" cy="3.34" r="1.1"/></g>`,
+  // 化學：錐形瓶，下面裝了淡色的液體
+  chem: `<path ${FACE} d="M7.24 14H16.76L19.4 18.6A1.6 1.6 0 0 1 18 21H6A1.6 1.6 0 0 1 4.6 18.6Z"/>`
+    + `<path ${LINE} d="M9 3h6M10 3v6.2L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.2V3M7.24 14h9.52M11 17.6h.01"/>`,
+  // 經濟：座標軸上一條往上走的折線，線下面填淡色
+  econ: `<path ${FACE} d="M6.5 16.5L10.5 12L13.5 14.5L19.5 7.5V20.5H6.5Z"/>`
+    + `<path ${LINE} d="M3.5 3.5v17h17M6.5 16.5l4-4.5 3 2.5 6-7M16.5 7.5h3v3"/>`,
+};
+const subjectIcon = k => SUBJECT_ICON[k] ? `<svg class="adm-aw__ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg>` : '';
+
 function awards(ctx) {
   const t = ctx.t.admissions.comp;
   return `<section class="section section--flow adm adm--awards plate plate--mist" id="${t.id}" aria-labelledby="${t.id}-h">
@@ -62,7 +85,7 @@ function awards(ctx) {
       ${head(t)}
       <div class="adm-aws">
         ${t.groups.map(g => `<div class="adm-aw">
-          <h3 class="adm-aw__sub">${esc(g.h3)}</h3>
+          <h3 class="adm-aw__sub">${subjectIcon(g.key)}<span>${esc(g.h3)}</span></h3>
           <ul class="adm-aw__list">
             ${g.items.map(a => `<li><span class="adm-aw__t"><span class="adm-aw__n" lang="en">${esc(a.name)}</span>${a.sub ? `<span class="adm-aw__s">${esc(a.sub)}</span>` : ''}</span><span class="adm-aw__y">${esc(a.year)}</span></li>`).join('\n            ')}
           </ul>

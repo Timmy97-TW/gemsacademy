@@ -1372,6 +1372,10 @@ main > .section.section--flow.adm, main > .section.section--flow.rs-voice { min-
 .adm-aw { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--gutter); align-items: start; }
 .adm-aw + .adm-aw { margin-top: var(--s-5); }
 .adm-aw__sub { margin: 0; font: var(--display-weight) clamp(18px, 1.3vw, 22px)/1.6 var(--font-display); letter-spacing: var(--display-tracking); color: var(--muted); }
+/* 第四十四批（w3）：學科名稱前的細線圖示（src/pages/admissions.mjs 的 SUBJECT_ICON）。24px 畫 24 格，線剛好 1px；
+   用品牌青綠，名稱維持原本的灰。圖示和名稱置中對齊，名稱的位置和行高不變。 */
+.adm-aw__sub { display: flex; align-items: center; gap: 10px; }
+.adm-aw__ic { flex: none; display: block; width: 24px; height: 24px; color: var(--p-accent); overflow: visible; }
 .adm-aw__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .adm-aw__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-5); }
 .adm-aw__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; }
