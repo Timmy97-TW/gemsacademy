@@ -3858,5 +3858,19 @@
   "desc": "iGEM 2024 Grand Jamboree 第四天（巴黎，2024-10-26 那一天的相簿）：一隻手捧著高中組總冠軍的綠色積木獎座，側面 iGEM 貼紙，銘牌刻著 2011–2016 歷屆得主。來源 iGEM 官方 Flickr igemhq/54139669484，攝影 Matteo Cogliati（EXIF），CC BY 2.0，頁面要求標註 iGEM Foundation。名牌在景深外讀不出字，不模糊。",
   "color": "rgb(8,8,8)",
   "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoUAA0APwFsrk+rJiQiMAgBYCAJQAAGREQBKihiQAD+70mLxpQLBp/kUDYFi6X07VQfDfE/u3keWtBwIaSEtl7oyXA54t1JV5RIAAAA"
+ },
+ "board-pair-backs": {
+  "w": 1620,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "兩個人的背影站在白板前一起推敲，一人拿著白板筆（直幅 3:4，由橫幅原圖裁出；白板上的字已模糊到讀不出，2026-12-16 課程頁學科競賽段）",
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABsAPwFwsE+rJqSiMAgBYCAJZwDOdCHzRUi/YzQtmcb+0vxiedm3fjQAAP7F3eHmYXqD7HoyNO50uyXEcdS5r07gQamu1mXYxTFIYt9F3y32unSyGFtLoVTkcrvT2gAAAA=="
  }
 }

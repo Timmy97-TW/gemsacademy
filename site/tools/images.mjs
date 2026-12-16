@@ -20,6 +20,7 @@ let manifest = {};
 try { manifest = JSON.parse(await fs.readFile(path.join(out, 'manifest.json'), 'utf8')); } catch {}
 // "soften": [[x0, y0, x1, y1], ...] in photos.json (fractions of the upright picture) blurs those boxes
 // before anything is resized: a block of students' names on a poster, a name badge, a screen.
+// An optional fifth number scales how strong the blur is (1 by default; 0.35 leaves a face only lightly softened).
 // "crop": [x0, y0, x1, y1] (fractions of the upright picture) keeps only that part: a closer cut of a photograph
 // that is already in the set, for a frame too small to show the whole of it.
 async function softened(src, boxes, crop) {
@@ -31,11 +32,11 @@ async function softened(src, boxes, crop) {
   if (!boxes?.length) return sharp(up.data);
   const { width: W, height: H } = up.info;
   const patches = [];
-  for (const [x0, y0, x1, y1] of boxes) {
+  for (const [x0, y0, x1, y1, k = 1] of boxes) {
     const left = Math.round(x0 * W), top = Math.round(y0 * H), width = Math.round((x1 - x0) * W), height = Math.round((y1 - y0) * H);
     const f = Math.max(3, Math.round(height * 0.06)); // feathered edge
     const mask = Buffer.from(`<svg width="${width}" height="${height}"><defs><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f / 2}"/></filter></defs><rect x="${f}" y="${f}" width="${width - 2 * f}" height="${height - 2 * f}" rx="${f}" fill="#fff" filter="url(#f)"/></svg>`);
-    const patch = await sharp(up.data).extract({ left, top, width, height }).blur(Math.max(3, height * 0.11)).ensureAlpha()
+    const patch = await sharp(up.data).extract({ left, top, width, height }).blur(Math.max(3, height * 0.11 * k)).ensureAlpha()
       .composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
     patches.push({ input: patch, left, top });
   }

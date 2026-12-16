@@ -31,7 +31,7 @@ const groups = {
         { k: '上場', v: '到國際學科競賽比一次，收穫留在成長檔案裡。' },
       ],
       p2: '適合哪一個比賽，看孩子的學科、年級和程度，見面時一起看。學生在生物、物理、化學與經濟拿過的獎，列在升學與競賽成果頁。',
-      link: '看學科競賽的獎項', photo: 'study-alone', alt: '一位學生的背影，獨自在教室裡面對白板與螢幕',
+      link: '看學科競賽的獎項', photo: 'board-pair-backs', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
@@ -73,7 +73,7 @@ const groups = {
         { k: 'The stage', v: 'One international competition; what they bring back goes into their portfolio.' },
       ],
       p2: 'Which competition suits a student depends on the subject, their year and their level; we work that out when we meet. Awards students have won in biology, physics, chemistry and economics are listed on the admissions and competitions page.',
-      link: 'Awards in subject competitions', photo: 'study-alone', alt: 'A student seen from behind, alone in a classroom facing the whiteboard and screen',
+      link: 'Awards in subject competitions', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
