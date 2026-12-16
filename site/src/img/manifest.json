@@ -3889,8 +3889,8 @@
   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUABsAPwF6tFOrJ6SiqAgBYCAJZQDBzA6yTmB5Rdh1vYHCxv3fUdmSlIKiUAAA99QOqYQAmWwq0nDn/wiiMOmWKATi9bsqDGqzffEvVG2N6niKHePi77hX5XV9NOblDMV/AAAA"
  },
  "reactor-booth-cabinet": {
-  "w": 3135,
-  "h": 4425,
+  "w": 3019,
+  "h": 4529,
   "widths": [
    480,
    800,
@@ -3899,8 +3899,20 @@
    2000
   ],
   "fallback": 1200,
-  "desc": "Grand Jamboree 攤位上的 ReLEAF 灌流式生物反應器整台機器，亮著綠光（直幅；由 reactor-booth 同一張原圖裁掉上方的人與筆電、右下的鞋，2026-12-16 研究成果頁硬體段「設計 vs 實體」的實體）",
+  "desc": "Grand Jamboree 攤位上的 ReLEAF 灌流式生物反應器整台機器，亮著綠光（直幅 2:3，貼著機器裁：上緣燈條完整、兩側不露出旁邊人的鞋；2026-12-16 第五十一批之二重裁，研究成果頁硬體段「設計 vs 實體」的實體）",
   "color": "rgb(8,8,8)",
-  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoUABwAPwFqrU8rJiQiMAgBYCAJZgCdKKrBofAjVAZY5FelFsphi8OfUAD9OY5GUr+X2kcXrvL4fwjkbSIF/tUpwrdeW0l1FF0rpmUNcH1z5fzB9ibGI3HPC+eK6H3sqeVxzsYCbOHXpmUmIhkSiFqUJ1YUPEXYUAAAAA=="
+  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBQCdASoUAB4APwFwrVCrJqQisBgIAWAgCWYAnTlBUtVfYNrlVfc5gVRM6YR0bRimjBoAAP1rN173fna8i/5q952SANndg2nygvC+8bgq7H4gJWi62KaDh8Wxf/eAHrvN62InX7NsUDD0NB7DDFDDGQG5edRlWx3OLWa9h/MKK31KDy9hAAAA"
+ },
+ "reactor-design-vs": {
+  "w": 1130,
+  "h": 1378,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "desc": "2026 年反應器的產品外觀圖（3D 渲染），貼著機器裁、上下留白和實體照一致（第五十一批之二，研究成果頁硬體段「設計 vs 實體」的設計；原圖同 wk-biz26）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoUABgAPulmpk6pJiOiN/qoASAdCWkA0FQhTImJlF+wsKrOPtAQwAD+8zTXFRzxK+jnCbpxzW0sLS8AFgD1450vg05oYwK+UUbnVMsei4FQ8yltAAA="
  }
 }

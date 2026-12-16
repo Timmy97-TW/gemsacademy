@@ -29,7 +29,9 @@ const PLAN = {
   // 2026-12-16 業主（第五十一批）：第一排只放生物反應器，左邊是設計（3D 渲染 wk-biz26），右邊是做出來的實體
   // （reactor-booth-cabinet，Grand Jamboree 攤位上那台）。vs 是「同一件成品的兩張圖並排」，標題與說明只出現一次；
   // 其餘圖卡照原本順序兩張一排（光度計＋光照板、光譜儀＋甜菜根皮），不留空格。
-  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], vs: ['wk-biz26', 'reactor-booth-cabinet'] },
+  // 第五十一批之二（業主：裁切更 balance）：兩張改成同樣的 4:5 黑底框，機器各自貼邊裁（reactor-design-vs、reactor-booth-cabinet），
+  // 在框裡同高、置中、底部對齊；設計圖原圖同 wk-biz26（#ask 那張照舊用 wk-biz26）。
+  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], vs: ['reactor-design-vs', 'reactor-booth-cabinet'] },
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
   parts: { kind: 'numbers' },
   bench: { kind: 'side', tiles: [0, 1] },
@@ -113,19 +115,23 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
     : list;
 }
 
-// 「設計 vs 實體」（第五十一批）：同一件成品的兩張圖並排、等高（寬度照各自的比例分），各標一個小標籤；
-// 年份、得獎標籤、名稱與一句話只出現一次。桌機與 1024 以上：圖在左（高度封頂 540px）、字在右下；
-// 1023 以下字放到圖下面；手機（639 以下）兩張仍並排，整寬。整塊帶同一組 id 與 data-y，年份篩選照舊。
+// 「設計 vs 實體」（第五十一批；之二改版）：兩個一樣大的 4:5 黑底框並排，各標一個小標籤；
+// 兩張圖都貼著機器裁（機器約佔圖高 97%），在框裡一樣高（框高的 86%）、水平置中、底部離框 7%，
+// 所以兩台機器一樣大、站在同一條線上。實體照四邊用 CSS 遮罩淡進黑底（設計圖本來就是黑底）。
+// 年份、得獎標籤、名稱與一句話只出現一次：1280 以上在右欄、垂直置中；1279 以下在圖下面。
+// 整塊帶同一組 id 與 data-y，年份篩選照舊。
 function vsBlock(ctx, g, k, [design, built]) {
   const t = ctx.t.works;
   const i = g.items[k];
-  const ars = [design, built].map(s => arOf(ctx, s) || 4 / 3), sum = ars.reduce((a, b) => a + b, 0);
+  const ars = [design, built].map(s => arOf(ctx, s) || 4 / 3);
   const lab = g.vs || {};
-  const fig = (s, n) => `<span class="wk-vs__fig" style="--ar:${ars[n]}">
-              <span class="wk-vs__pic">${img(ctx, s, { alt: (lab.alt || [])[n] || '', sizes: `(min-width: 1280px) ${Math.round(540 * ars[n])}px, (min-width: 1024px) ${Math.round(40 * ars[n])}vw, (min-width: 640px) ${Math.round(88 * ars[n] / sum)}vw, ${Math.round(90 * ars[n] / sum)}vw` })}</span>
+  // 圖的顯示寬 = 框高 × 0.86 × 圖的比例；框寬 1280 以上 380px（框高 475）、1024–1279 360px、以下約 46vw
+  const w = (fw, ar) => (fw * 1.25 * 0.86 * ar);
+  const fig = (s, n) => `<span class="wk-vs__fig wk-vs__fig--${n ? 'built' : 'design'}" style="--iar:${ars[n]}">
+              <span class="wk-vs__pic">${img(ctx, s, { alt: (lab.alt || [])[n] || '', sizes: `(min-width: 1280px) ${Math.round(w(380, ars[n]))}px, ${Math.round(w(45, ars[n]))}vw` })}</span>
               <span class="wk-vs__lab">${esc((lab.labels || [])[n] || '')}</span>
             </span>`;
-  return `<div class="wk-vs"${markOf(g, i)} style="--sum:${sum.toFixed(4)}">${linkOpen(i, 'wk-vs__a')}
+  return `<div class="wk-vs"${markOf(g, i)}>${linkOpen(i, 'wk-vs__a')}
           <span class="wk-vs__pics">
             ${fig(design, 0)}
             ${fig(built, 1)}
