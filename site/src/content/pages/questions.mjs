@@ -18,7 +18,7 @@ export default {
     photo: 'microscope-hair', photoAlt: '一位學生彎腰看顯微鏡，長髮遮住了臉',
     list: '六個問題',
     items: [
-      { q: 'GEMS 是補習班嗎？', a: ['和傳統補習班不同。學校學科與升學考試我們也教，另外有自己的生物實驗室，讓學生動手做實驗、做專題。'] },
+      { q: 'GEMS 是補習班嗎？', a: ['和傳統補習班不同。學校學科與升學考試我們也教，另外有大學等級的科研實驗室，讓學生動手做實驗、做專題。'] }, // 2026-12-16（第四十批 w1-2）：原為「自己的生物實驗室」
       { q: 'GEMS 教哪些東西？', a: ['四類：研究與專題（每年組隊參加 iGEM）、實驗課程、學科競賽、升學考試與學科。從哪一類開始，諮詢時依孩子的年級和興趣一起看。'], href: 'programs', link: '看四類課程' },
       { q: '幾年級可以來？', a: ['G5 到 G12，也就是小學五年級到高中三年級。'] },
       { q: '孩子沒做過實驗，可以來嗎？', a: ['可以。實驗課程從基本功教起；還不知道自己喜歡什麼也沒關係，諮詢時一起找起點。'] },
@@ -42,7 +42,7 @@ export default {
     photo: 'microscope-hair', photoAlt: 'A student bends over a microscope, long hair hiding the face',
     list: 'Six questions',
     items: [
-      { q: 'Is GEMS a cram school?', a: ['It is different from a traditional cram school. We teach school subjects and admissions tests too, and we have our own biology lab where students run experiments and projects.'] },
+      { q: 'Is GEMS a cram school?', a: ['It is different from a traditional cram school. We teach school subjects and admissions tests too, and we have a university-level research lab where students run experiments and projects.'] }, // 2026-12-16 (batch 40 w1-2): was 'our own biology lab'
       { q: 'What does GEMS teach?', a: ['Four kinds of programme: research and projects (with a team entering iGEM each year), lab courses, academic competitions, and admissions tests and school subjects. Where to begin depends on your child’s grade and interests; we look at it together at the consultation.'], href: 'programs', link: 'See the four programmes' },
       { q: 'Which grades do you take?', a: ['Grades 5 to 12.'] },
       { q: 'My child has never done an experiment. Is that all right?', a: ['Yes. Lab courses start from the basics, and not knowing yet what they like is fine too; we find a starting point together at the consultation.'] },
