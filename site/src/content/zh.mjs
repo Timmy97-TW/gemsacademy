@@ -31,7 +31,7 @@ export default {
       { href: 'faq', label: '常見問題' },
     ],
   },
-  a11y: { pause: '暫停照片捲動', play: '繼續照片捲動' },
+  a11y: { pause: '暫停照片捲動', play: '繼續照片捲動', prev: '上一張照片', next: '下一張照片' },
   hero: {
     kicker: '台北內湖', // 2026-12-16（Lika WEB-005 第 2 點）：拿掉「2019 年創立」；更早是「深耕教育近十年」
     record: { date: '2026.11', label: 'iGEM Grand Jamboree・巴黎・高中組三個獎項' },

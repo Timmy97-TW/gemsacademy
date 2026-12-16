@@ -91,34 +91,161 @@ if (share && matchMedia('(pointer: coarse)').matches) {
   share.parentElement.hidden = false;
 }
 
-// The strip of photographs drifts slowly where there is a pointer and motion is welcome (a touch screen keeps it
-// as a row to swipe). The row is doubled so it loops without a seam; it runs only while on screen, stops under
-// the pointer or the keyboard's focus, and has a pause button of its own.
+// 首屏的照片列（第三十九批 w2，Lika WEB-005 第 3 點：原本只能暫停或繼續，不能自己滑）。
+// 列的位置由這裡算（x，單位 px，0 到一份列寬之間循環），用 transform 畫出來；前面接一份、後面接至少一份複本，
+// 所以往哪邊轉都沒有接縫。手機用手指左右滑、桌機用滑鼠拖或觸控板橫向捲、鍵盤用左右方向鍵、上一張／下一張按鈕都改 x。
+// 自動捲動只在有滑鼠、沒有要求減少動態時跑（和原本一樣），只在畫面上時跑，滑鼠停在上面或鍵盤焦點在裡面時停。
+// 使用者一動手就切到「暫停」，按鈕跟著變成「繼續」；放開後不自己恢復，要按「繼續」。
+// 沒有 JS 時，.strip 是原生的橫向捲動列（site.css），照片一張不少。
 const fine = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-strip]').forEach(root => {
   const track = root.querySelector('.strip__track');
-  if (!track || track.children.length < 3 || !fine.matches || calm.matches || !('IntersectionObserver' in window)) return;
-  const n = track.children.length;
-  for (const li of [...track.children]) {
+  if (!track || track.children.length < 3 || !('ResizeObserver' in window)) return;
+  const items = [...track.children], n = items.length, speed = +root.dataset.stripSpeed || 36;
+  // 複本：不進無障礙樹；首頁的延後載入（layout.mjs）把還沒載的照片網址藏在 data-lz-*，複本放回原生 lazy
+  const copy = () => items.map(li => {
     const c = li.cloneNode(true); c.classList.add('strip__clone'); c.setAttribute('aria-hidden', 'true');
-    c.querySelectorAll('img').forEach(i => { i.alt = ''; i.loading = 'lazy'; i.removeAttribute('fetchpriority'); });
-    track.append(c);
-  }
-  const fit = () => {
-    const w = track.children[n].offsetLeft - track.children[0].offsetLeft;   // one copy of the row and its gap
-    if (w > 0) { root.style.setProperty('--strip-w', w + 'px'); root.style.setProperty('--strip-dur', (w / (+root.dataset.stripSpeed || 36)).toFixed(1) + 's'); }
+    c.querySelectorAll('img').forEach(i => {
+      ['srcset', 'src'].forEach(a => { const v = i.getAttribute('data-lz-' + a); if (v != null) { i.setAttribute(a, v); i.removeAttribute('data-lz-' + a); } });
+      i.alt = ''; i.loading = 'lazy'; i.removeAttribute('fetchpriority'); i.setAttribute('data-lz-skip', '');
+    });
+    return c;
+  });
+  track.prepend(...copy()); track.append(...copy());
+  track.querySelectorAll('img').forEach(i => { i.draggable = false; });
+
+  // 按鈕：上一張、下一張，有自動捲動時再加暫停／繼續（原本那顆，位置不變，在最右邊）
+  const auto = fine.matches;
+  const ctrl = document.createElement('div'); ctrl.className = 'strip__ctrl';
+  const svg = d => `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${d}"/></svg>`;
+  const btn = (cls, label, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; if (label) b.setAttribute('aria-label', label); if (d) b.innerHTML = svg(d); ctrl.append(b); return b; };
+  const prev = btn('strip__step', root.dataset.prev || 'Previous', 'M9.5 2.5L5 7l4.5 4.5L8.4 12.6 2.8 7l5.6-5.6z');
+  const next = btn('strip__step', root.dataset.next || 'Next', 'M4.5 2.5L9 7l-4.5 4.5 1.1 1.1L11.2 7 5.6 1.4z');
+  const pause = auto ? btn('loop-pause') : null;
+  const setPaused = p => {
+    root.classList.toggle('is-paused', p);
+    if (pause) { pause.setAttribute('aria-label', p ? root.dataset.play : root.dataset.pause); pause.innerHTML = svg(p ? 'M4 2l8 5-8 5z' : 'M3 2h3v10H3zM8 2h3v10H8z'); }
+    wake();
   };
-  const pause = document.createElement('button');
-  pause.type = 'button'; pause.className = 'loop-pause';
-  const icon = on => `<svg viewBox="0 0 14 14" aria-hidden="true">${on ? '<path d="M3 2h3v10H3zM8 2h3v10H8z"/>' : '<path d="M4 2l8 5-8 5z"/>'}</svg>`;
-  const setPaused = p => { root.classList.toggle('is-paused', p); pause.setAttribute('aria-label', p ? root.dataset.play : root.dataset.pause); pause.innerHTML = icon(!p); };
-  setPaused(false);
-  pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
-  root.append(pause);
+  root.append(ctrl);
+
+  // 版面：offs 是每張照片的左緣（相對第一張），w 是一份列寬（含最後一個間距），pre 是前面那份複本的寬
+  let x = 0, w = 0, pre = 0, offs = [];
+  const mod = v => (w ? ((v % w) + w) % w : 0);
+  const draw = () => { track.style.transform = `translate3d(${-(pre + mod(x))}px,0,0)`; };
+  const fit = () => {
+    const after = track.children[2 * n];
+    if (!after) return;
+    const base = items[0].offsetLeft, was = w;
+    offs = items.map(li => li.offsetLeft - base);
+    pre = base - track.children[0].offsetLeft;
+    w = after.offsetLeft - base;
+    if (!(w > 0)) return;
+    // 後面的複本要夠：畫面最寬時也看不到列的尾巴
+    while (track.children.length / n - 2 < Math.ceil(root.clientWidth / w)) track.append(...copy());
+    if (was && was !== w) { x = x * w / was; if (anim) { anim.from = anim.from * w / was; anim.to = anim.to * w / was; } }
+    draw();
+  };
+
+  // 一張一張走：從目前位置（正在走的話從要去的那張）找下一個或上一個照片左緣
+  let anim = null;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const go = (to, ms) => {
+    if (calm.matches || ms <= 0) { anim = null; x = mod(to); draw(); return; }
+    anim = { from: x, to, t0: performance.now(), ms }; wake();
+  };
+  const stop = () => { if (anim) { anim = null; x = mod(x); } };
+  const edges = v => { const k = Math.floor(v / w), out = []; for (let m = k - 1; m <= k + 1; m++) for (const o of offs) out.push(o + m * w); return out; };
+  const step = dir => {
+    if (!w) return;
+    const from = anim ? anim.to : x, es = edges(from);
+    const to = dir > 0 ? Math.min(...es.filter(e => e > from + 2)) : Math.max(...es.filter(e => e < from - 2));
+    if (anim) { x = anim.from + (anim.to - anim.from) * ease(Math.min(1, (performance.now() - anim.t0) / anim.ms)); }
+    go(to, Math.min(700, Math.max(380, Math.abs(to - x) * 0.9)));
+  };
+  const userMove = () => { if (!root.classList.contains('is-paused')) setPaused(true); };
+  prev.addEventListener('click', () => { userMove(); step(-1); });
+  next.addEventListener('click', () => { userMove(); step(1); });
+  if (pause) pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
+
+  // 鍵盤：焦點在列上（或它的按鈕上）時，左右方向鍵一次一張
+  root.tabIndex = 0;
+  root.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault(); userMove(); step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  // 拖曳與手指滑：橫向移動超過 6px 才算拖（直向交給頁面捲動，touch-action: pan-y）；放開時照速度往前滑一段，停在最近一張的左緣
+  let drag = null, moved = 0;
+  root.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button') || !w) return;
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, on: false, pts: [[e.timeStamp, e.clientX]] };
+  });
+  root.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - drag.sy) > Math.abs(dx)) { drag = null; return; }
+      drag.on = true; stop(); drag.x0 = x + dx; drag.start = x; userMove();
+      root.classList.add('is-dragging'); try { root.setPointerCapture(e.pointerId); } catch { /* none */ }
+    }
+    x = drag.x0 - dx; draw();
+    drag.pts.push([e.timeStamp, e.clientX]); if (drag.pts.length > 6) drag.pts.shift();
+  });
+  const release = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    moved = performance.now(); root.classList.remove('is-dragging');
+    const p = d.pts.filter(q => e.timeStamp - q[0] < 120), v = p.length > 1 ? (p[p.length - 1][1] - p[0][1]) / Math.max(1, p[p.length - 1][0] - p[0][0]) : 0;
+    if (e.type === 'pointercancel' || calm.matches) { x = mod(x); draw(); return; }
+    const aim = x - v * 260, es = edges(aim);
+    let to = es.reduce((a, b) => (Math.abs(b - aim) < Math.abs(a - aim) ? b : a));
+    // 拖了一段（40px 以上）卻會彈回原處時，改停在拖的方向上的下一張
+    const dir = Math.sign(x - d.start);
+    if (dir && Math.abs(x - d.start) > 40 && (to - d.start) * dir <= 2) { const ss = edges(d.start); to = dir > 0 ? Math.min(...ss.filter(e => e > d.start + 2)) : Math.max(...ss.filter(e => e < d.start - 2)); }
+    go(to, Math.min(700, Math.max(260, Math.abs(to - x) * 1.2)));
+  };
+  root.addEventListener('pointerup', release); root.addEventListener('pointercancel', release);
+  // 拖完放開不算點擊（照片日後若加連結或燈箱，也不會被誤觸）
+  root.addEventListener('click', e => { if (performance.now() - moved < 300 && !e.target.closest('button')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  root.addEventListener('dragstart', e => e.preventDefault());
+
+  // 觸控板橫向捲動（或 Shift＋滾輪）：照著移動；直向的滾輪照常捲頁面
+  root.addEventListener('wheel', e => {
+    let dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!dx || !w) return;
+    e.preventDefault();
+    if (e.deltaMode === 1) dx *= 16; else if (e.deltaMode === 2) dx *= root.clientWidth;
+    stop(); userMove(); x = mod(x + dx); draw();
+  }, { passive: false });
+
+  // 自動捲動：在畫面上、沒暫停、滑鼠不在上面、鍵盤焦點不在裡面
+  let seen = !('IntersectionObserver' in window), hover = false, raf = 0, last = 0;
+  const focusIn = () => { const a = document.activeElement; return !!a && root.contains(a) && a.matches(':focus-visible'); };
+  const drifting = () => auto && !calm.matches && seen && !hover && !drag && !root.classList.contains('is-paused') && !focusIn();
+  const frame = t => {
+    raf = 0;
+    const dt = last && t - last < 1000 ? t - last : 0; last = t;   // 分頁切走回來時不一次跳一大段
+    if (anim) {
+      const k = Math.min(1, (t - anim.t0) / anim.ms);
+      x = anim.from + (anim.to - anim.from) * ease(k);
+      if (k >= 1) { anim = null; x = mod(x); }
+    } else if (drifting()) x = mod(x + speed * dt / 1000);
+    else { last = 0; draw(); return; }
+    draw(); raf = requestAnimationFrame(frame);
+  };
+  function wake() { if (!raf && (anim || drifting())) { last = 0; raf = requestAnimationFrame(frame); } }
+  root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; } });
+  root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; wake(); } });
+  root.addEventListener('focusin', wake); root.addEventListener('focusout', () => setTimeout(wake));
+  if (!seen) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; wake(); }).observe(root);
+  calm.addEventListener('change', () => { if (calm.matches) setPaused(true); });
+
   root.scrollLeft = 0; root.classList.add('is-live');
   fit(); new ResizeObserver(fit).observe(root);
-  new IntersectionObserver(es => root.classList.toggle('is-on', es[es.length - 1].isIntersecting)).observe(root);
-  calm.addEventListener('change', () => { if (calm.matches) setPaused(true); });
+  setPaused(!auto || calm.matches);
 });
 
 // Liquid glass (src/glass): the header bar, 預約諮詢 and the language switch are drawn as glass where the browser

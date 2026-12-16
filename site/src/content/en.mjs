@@ -30,7 +30,7 @@ export default {
       { href: 'faq', label: 'FAQ' },
     ],
   },
-  a11y: { pause: 'Pause the photographs', play: 'Play the photographs' },
+  a11y: { pause: 'Pause the photographs', play: 'Play the photographs', prev: 'Previous photograph', next: 'Next photograph' },
   hero: {
     kicker: 'Neihu, Taipei', // 2026-12-16 (Lika, WEB-005 item 2): no founding year
     record: { date: '2026.11', label: 'iGEM Grand Jamboree, Paris: three High School awards' },

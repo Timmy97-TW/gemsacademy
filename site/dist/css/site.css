@@ -842,15 +842,27 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
 }
 /* a phone: the strip takes what the first screen leaves under the award (844 high: 284; a short phone: 150) */
 @media (max-width: 639px) { .hero--intro .strip { flex: none; height: clamp(150px, 100vh - 560px, 300px); height: clamp(150px, 100svh - 560px, 300px); max-height: none; } }
-/* live: two copies of the row pass, the second out of the accessibility tree; the row no longer scrolls by hand */
-.strip.is-live { overflow: hidden; scroll-snap-type: none; }
-.strip.is-live .strip__track { padding-right: 0; animation: strip-drift var(--strip-dur, 80s) linear infinite; animation-play-state: paused; will-change: transform; }
-.strip.is-live.is-on:not(.is-paused) .strip__track { animation-play-state: running; }
-@media (hover: hover) and (pointer: fine) { .strip.is-live:hover .strip__track { animation-play-state: paused; } }
-.strip.is-live:focus-within .strip__track { animation-play-state: paused; }
-@keyframes strip-drift { to { transform: translate3d(calc(-1 * var(--strip-w, 50%)), 0, 0); } }
-.strip > .loop-pause { position: absolute; right: var(--gut); bottom: var(--s-3); z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .strip.is-live { overflow-x: auto; } .strip.is-live .strip__track { animation: none; } .strip__clone { display: none; } }
+/* live（第三十九批 w2）：site.js 接手後，列的位置由 transform 決定（前後各有複本，不進無障礙樹），手指、滑鼠、觸控板、
+   方向鍵和按鈕都能移動它；直向的手勢仍交給頁面捲動。沒有 JS 時是上面那個原生的橫向捲動列。 */
+.strip.is-live { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; overscroll-behavior-x: contain; -webkit-user-select: none; user-select: none; }
+.strip.is-live .strip__track { padding-right: 0; will-change: transform; }
+.strip.is-live img { -webkit-user-drag: none; }
+@media (hover: hover) and (pointer: fine) { .strip.is-live { cursor: grab; } .strip.is-live.is-dragging { cursor: grabbing; } }
+.strip.is-live:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }  /* 照片蓋住內側，框畫在列外（左右被首屏裁掉，上下兩條看得到） */
+/* 按鈕：上一張、下一張、暫停／繼續，排在右下角（暫停鈕在原本的位置），和套件的暫停鈕同一個圓 */
+.strip > .strip__ctrl { position: absolute; right: var(--gut); bottom: var(--s-3); z-index: 2; display: flex; gap: var(--s-2); cursor: auto; }
+.strip__ctrl > button.loop-pause, .strip__ctrl > .strip__step { position: relative; inset: auto; }
+.strip__step {
+  display: grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--ink, #111) 16%, transparent); background: var(--bg, #fff); color: var(--ink, #111);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px -4px rgb(0 0 0 / 0.28);
+  opacity: 0.88; transition: opacity 200ms ease, border-color 200ms ease; -webkit-tap-highlight-color: transparent;
+}
+.strip__step::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.strip__step:is(:hover, :focus-visible) { opacity: 1; border-color: color-mix(in oklab, var(--ink, #111) 32%, transparent); }
+.strip__step:focus-visible { outline: 2px solid var(--ink, #111); outline-offset: 2px; }
+.strip__step svg { display: block; width: 14px; height: 14px; fill: currentColor; }
+@media (forced-colors: active) { .strip__step { border-color: ButtonText; } }
 
 /* ------------------------------------------------------------------ a justified row of photographs (.jrow)
    Photographs of different shapes on one line at one height, from the left line to the right one: each frame
@@ -1661,7 +1673,7 @@ main:not(.page) > #field.plate::before {
   .hero--intro .strip { flex: none; height: auto !important; max-height: none !important; min-height: 0; margin: var(--s-5) 0 0 !important; overflow: visible !important; }
   .hero--intro .strip__track { flex-wrap: wrap; width: auto; height: auto; padding: 0 !important; gap: 3mm; transform: none !important; }
   .hero--intro .strip__track > li { height: 38mm; break-inside: avoid; }
-  .strip__clone, .loop-pause, .strip__track > li:has(img[data-lz-src], img[data-lz-srcset]) { display: none !important; }
+  .strip__clone, .loop-pause, .strip__ctrl, .strip__track > li:has(img[data-lz-src], img[data-lz-srcset]) { display: none !important; }
   /* 首頁「先從兩個問題開始」是要點的按鈕，紙上用不到；成長檔案的照片（列印前才出現，來不及載入）也不印，只印三步的文字 */
   .door, .door__logo, .gr__still { display: none !important; }
   /* 照片不裁切：照自己的比例，最高不超過一頁的大約三分之二 */
