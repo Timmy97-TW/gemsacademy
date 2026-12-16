@@ -26,7 +26,10 @@ const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
 const PLAN = {
   // 2026-12-16 業主：2025 卡片改回 wiki 首頁截圖。wk-wiki25 已重截（等拼貼字母停好再截，第四十九批），不再用 wk-v25talk 代替
   wiki: { kind: 'sites' },
-  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], lead: 'wk-biz26' },
+  // 2026-12-16 業主（第五十一批）：第一排只放生物反應器，左邊是設計（3D 渲染 wk-biz26），右邊是做出來的實體
+  // （reactor-booth-cabinet，Grand Jamboree 攤位上那台）。vs 是「同一件成品的兩張圖並排」，標題與說明只出現一次；
+  // 其餘圖卡照原本順序兩張一排（光度計＋光照板、光譜儀＋甜菜根皮），不留空格。
+  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], vs: ['wk-biz26', 'reactor-booth-cabinet'] },
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
   parts: { kind: 'numbers' },
   bench: { kind: 'side', tiles: [0, 1] },
@@ -110,6 +113,47 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
     : list;
 }
 
+// 「設計 vs 實體」（第五十一批）：同一件成品的兩張圖並排、等高（寬度照各自的比例分），各標一個小標籤；
+// 年份、得獎標籤、名稱與一句話只出現一次。桌機與 1024 以上：圖在左（高度封頂 540px）、字在右下；
+// 1023 以下字放到圖下面；手機（639 以下）兩張仍並排，整寬。整塊帶同一組 id 與 data-y，年份篩選照舊。
+function vsBlock(ctx, g, k, [design, built]) {
+  const t = ctx.t.works;
+  const i = g.items[k];
+  const ars = [design, built].map(s => arOf(ctx, s) || 4 / 3), sum = ars.reduce((a, b) => a + b, 0);
+  const lab = g.vs || {};
+  const fig = (s, n) => `<span class="wk-vs__fig" style="--ar:${ars[n]}">
+              <span class="wk-vs__pic">${img(ctx, s, { alt: (lab.alt || [])[n] || '', sizes: `(min-width: 1280px) ${Math.round(540 * ars[n])}px, (min-width: 1024px) ${Math.round(40 * ars[n])}vw, (min-width: 640px) ${Math.round(88 * ars[n] / sum)}vw, ${Math.round(90 * ars[n] / sum)}vw` })}</span>
+              <span class="wk-vs__lab">${esc((lab.labels || [])[n] || '')}</span>
+            </span>`;
+  return `<div class="wk-vs"${markOf(g, i)} style="--sum:${sum.toFixed(4)}">${linkOpen(i, 'wk-vs__a')}
+          <span class="wk-vs__pics">
+            ${fig(design, 0)}
+            ${fig(built, 1)}
+          </span>
+          <span class="wk-tile__cap wk-vs__cap">
+            <span class="wk-meta"><span class="wk-y">${esc(i.y)}</span>${tagOf(t, i)}${kindOf(t, i)}</span>
+            <h3 class="wk-tile__h">${ph(i.h3)}${extOf(i)}</h3>
+            ${i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
+          </span>${newTab(t, i)}${linkClose(i)}</div>
+      `;
+}
+
+// 拼貼的列：每一列同高、寬度照比例分（第五十一批起，vs 之後的圖卡用這個排成每列 per 張）
+function mosaicRows(ctx, g, p, list, per) {
+  const ar = x => arOf(ctx, x.slug || g.im[x.k]) || 4 / 3;
+  const rowsOf = [];
+  for (let n = 0; n < list.length; n += per) rowsOf.push(list.slice(n, n + per));
+  return `<div class="wk-mosaic">
+        ${rowsOf.map(r => {
+          const sum = r.reduce((s, x) => s + ar(x), 0);
+          return `<ul class="wk-mrow">
+          ${r.map(x => tile(ctx, g, x.k, { sizes: rowSizes(ar(x) / sum) })).join('\n          ')}
+        </ul>`;
+        }).join('\n        ')}
+      </div>
+      ${rows(ctx, g, p.tiles, { fold: p.fold })}`;
+}
+
 const BODY = {
   // 六個網站並排，一年一張首頁
   sites: (ctx, g, p) => `<ul class="wk-sites">
@@ -119,6 +163,7 @@ const BODY = {
   // 照片拼貼（2026-12-11 巡檢第 1 條改版）：兩列，每一列的照片同高、寬度照各自的比例分配，所以每一張都完整。
   // 第一列是大的那張加一張（flip 時大的在右），第二列三張；其餘進清單。
   mosaic: (ctx, g, p) => {
+    if (p.vs) return vsBlock(ctx, g, p.tiles[0], p.vs) + mosaicRows(ctx, g, p, p.tiles.slice(1).map(k => ({ k })), 2);
     const list = p.tiles.map((k, n) => ({ k, slug: n === 0 ? p.lead : null, lead: n === 0 }));
     const rowsOf = [p.flip ? [list[1], list[0]] : [list[0], list[1]], list.slice(2)];
     const ar = x => arOf(ctx, x.slug || g.im[x.k]) || 4 / 3;

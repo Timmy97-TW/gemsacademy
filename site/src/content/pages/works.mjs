@@ -70,6 +70,8 @@ export default {
       },
       {
         id: 'hardware', im: IM.hardware, unit: '件', short: '自己設計的硬體',
+        // 第五十一批：第一排「設計 vs 實體」的兩個小標籤與兩張圖的替代文字（版面在 pages/works.mjs 的 vsBlock）
+        vs: { labels: ['設計', '實體'], alt: ['灌流式生物反應器的 3D 設計圖', '實際做出來的灌流式生物反應器，在 Grand Jamboree 攤位上亮著綠光'] },
         h2: '自己設計的|硬體', p: '',
         items: [
           { y: '2026', h3: '灌流式生物反應器', p: '菌留在裡面，製劑流出來。', url: W(2026, 'hardware-bioreactor'), tag: 'win', tagText: '最佳硬體' },
@@ -251,6 +253,7 @@ export default {
       },
       {
         id: 'hardware', im: IM.hardware, unit: 'pieces', short: 'Hardware of their own design',
+        vs: { labels: ['Design', 'Built'], alt: ['A 3D design render of the perfusion bioreactor', 'The perfusion bioreactor as built, glowing green at the Grand Jamboree booth'] },
         h2: 'Hardware of their own design', p: '',
         items: [
           { y: '2026', h3: 'A perfusion bioreactor', p: 'The bacteria stay inside and the product flows out.', url: W(2026, 'hardware-bioreactor'), tag: 'win', tagText: 'Best Hardware' },

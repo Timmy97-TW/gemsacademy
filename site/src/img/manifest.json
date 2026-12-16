@@ -3887,5 +3887,20 @@
   "desc": "戴手套的手舉起兩支離心管，後面是排好的微量吸管與整齊的實驗台，沒有人臉（直幅 3:4；faq 左欄，第五十批 w3）",
   "color": "rgb(216,216,216)",
   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBQCdASoUABsAPwF6tFOrJ6SiqAgBYCAJZQDBzA6yTmB5Rdh1vYHCxv3fUdmSlIKiUAAA99QOqYQAmWwq0nDn/wiiMOmWKATi9bsqDGqzffEvVG2N6niKHePi77hX5XV9NOblDMV/AAAA"
+ },
+ "reactor-booth-cabinet": {
+  "w": 3135,
+  "h": 4425,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "Grand Jamboree 攤位上的 ReLEAF 灌流式生物反應器整台機器，亮著綠光（直幅；由 reactor-booth 同一張原圖裁掉上方的人與筆電、右下的鞋，2026-12-16 研究成果頁硬體段「設計 vs 實體」的實體）",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoUABwAPwFqrU8rJiQiMAgBYCAJZgCdKKrBofAjVAZY5FelFsphi8OfUAD9OY5GUr+X2kcXrvL4fwjkbSIF/tUpwrdeW0l1FF0rpmUNcH1z5fzB9ibGI3HPC+eK6H3sqeVxzsYCbOHXpmUmIhkSiFqUJ1YUPEXYUAAAAA=="
  }
 }
