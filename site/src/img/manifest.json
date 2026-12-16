@@ -3843,5 +3843,20 @@
   "fallback": 800,
   "desc": "2026-07-11 自製光照板第一次全部點亮：麵包板上的紅綠 LED、紅黑導線與橘色標籤，沒有人臉（橫幅，業主 2026-12-12 選定，igem 2026 第一張）",
   "color": "rgb(8,8,8)"
+ },
+ "igem-grand-prize-brick": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "iGEM 2024 Grand Jamboree 第四天（巴黎，2024-10-26 那一天的相簿）：一隻手捧著高中組總冠軍的綠色積木獎座，側面 iGEM 貼紙，銘牌刻著 2011–2016 歷屆得主。來源 iGEM 官方 Flickr igemhq/54139669484，攝影 Matteo Cogliati（EXIF），CC BY 2.0，頁面要求標註 iGEM Foundation。名牌在景深外讀不出字，不模糊。",
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoUAA0APwFsrk+rJiQiMAgBYCAJQAAGREQBKihiQAD+70mLxpQLBp/kUDYFi6X07VQfDfE/u3keWtBwIaSEtl7oyXA54t1JV5RIAAAA"
  }
 }
