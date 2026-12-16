@@ -8,7 +8,7 @@
 html:lang(zh) { --t-label: 14px; --t-small: 15px; --t-h2: clamp(30px, 2.2vw + 22px, 56px); }
 html:lang(en) { --t-h2: clamp(30px, 2vw + 22px, 52px); }
 html:lang(zh) body { line-height: 1.75; line-break: strict; }
-html:lang(zh) :is(h1, h2, h3, h4) { hyphens: manual; -webkit-hyphens: manual; }
+:is(h1, h2, h3, h4) { hyphens: manual; -webkit-hyphens: manual; } /* 第四十一批（w3，RWD 第 9 項）：原本只限中文；英文標題在 390 寬會斷成「probi-／otics」，改成不分語言都不自動斷字 */
 html:lang(zh) :is(h2, .t-h2) { line-height: 1.3; }
 html:lang(zh) :is(h3, .t-h3) { line-height: 1.4; }
 html:lang(zh) :is(.t-lead, .section-head p, .hero .hero__lead) { line-height: 1.7; }
@@ -940,6 +940,9 @@ html:lang(en) .hero--intro h1 { font-size: min(80px, 10.6cqi); line-height: 1.04
    表單第一題「孩子現在的年級」的選項落在第一屏下面（390×700 在 723px）。639 以下把這兩段間距收小，字與順序都不動。 */
 @media (max-width: 639px) { .enq__reach { margin-top: 0; padding-top: var(--s-2); } main.page--enquire .enq__main { margin-top: var(--s-5); } }
 .reach { margin: 0; display: grid; gap: var(--s-3); }
+/* 第四十一批（w3，RWD 第 2 項）：兩列的間距至少讓每列佔 44px，LINE ID 和電話的點擊範圍才能撐到 44px 又不互相蓋住。
+   中文一列原本 40px、英文 36.8px，各多 4px／7.2px；字級、行高、字的位置不變。 */
+.reach { row-gap: max(var(--s-3), calc(44px - 1lh)); }
 .reach > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
 html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
 .reach dt { font-size: var(--t-small); color: var(--muted); }
@@ -948,7 +951,7 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
 /* 第三十一批（2026-12-15，巡檢-1215 第 4 條）：LINE ID 和電話原本只有字高 19px 可點。點擊範圍往上下各撐開，
    用同樣大小的負 margin 抵銷，字的位置、行高、段高都不變。兩列相距 40px（中文）／36.8px（英文），
    點擊範圍撐到 36px 為止，上下兩個不重疊（撐到 44px 會互相蓋住 4–7px，點在中間會點到另一個）。 */
-.reach a { display: inline-block; padding-block: calc((36px - 1lh) / 2); margin-block: calc((1lh - 36px) / 2); }
+.reach a { display: inline-block; padding-block: calc((44px - 1lh) / 2); margin-block: calc((1lh - 44px) / 2); } /* 第四十一批：36px → 44px，上面的 row-gap 讓兩列不重疊 */
 
 /* ---------- home: the link under the four groups ---------- */
 .programmes__go { margin: var(--s-6) 0 0; }
@@ -1695,3 +1698,17 @@ main:not(.page) > #field.plate::before {
   .footer__col--contact :is(li, a), .footer__legal span { font-size: inherit; }
   .footer__legal { order: -1; display: block; }
 }
+
+/* ------------------------------------------------------------------ 第四十一批（w3，RWD 第 4／7／8／17 項）
+   about #results：1024–1279 的標題欄 span-4 只有 267px，「想做研究，在這裡找得到自己的舞台」斷成「找得／到」、英文斷成五行。
+   這個寬度把標題欄放寬成 span-5（右欄本來就從第 6 欄開始，不會重疊），字級不動。 */
+@media (min-width: 1024px) and (max-width: 1279px) { main.page--about .ab-res__head { grid-column: auto / span 5; } }
+/* 預約諮詢（表單還沒接上時內容短）與 404：頁面比一屏短時，頁尾貼在畫面底部，頁尾下面不再留白。
+   只對這兩頁：body 變成上下排的 flex，main 撐開中間；頁面比一屏長時沒有作用。404 的內容在 main 裡上下置中，
+   原本 404 的段落有「一段至少一屏高」，頁尾要捲動才看得到，這裡把那個最低高度拿掉。 */
+body:is(:has(> main.page--enquire), :has(#nf-zh)) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body:is(:has(> main.page--enquire), :has(#nf-zh)) > main { flex: 1 0 auto; }
+body:has(#nf-zh) > main { display: flex; flex-direction: column; }
+body:has(#nf-zh) > main > .section.section--flow { flex: 1 0 auto; height: auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+body:has(#nf-zh) > main > .section.section--flow > .wrap { flex: 0 0 auto; height: auto; min-height: 0; }
+
