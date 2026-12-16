@@ -121,6 +121,14 @@ function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
 // 年份、得獎標籤、名稱、一段敘述與亮點（之二加的 lede、pts）只出現一次：1280 以上圖佔 7/12、文字 5/12 垂直置中；
 // 1279 以下文字在圖下面，亮點排成三欄（767 以下兩欄）。
 // 整塊帶同一組 id 與 data-y，年份篩選照舊。
+// 第五十七批（業主）：亮點第六條的三份 PDF（2026 wiki contribution 頁 Bioreactor 區塊）。整塊 .wk-vs 不是連結（iGEM 網域），
+// 所以這三個 <a> 不會巢狀；業主指定要連，是 12-11 規則的例外。PDF 圖示自己畫，畫法同升學頁的學科圖示
+// （24 格 viewBox、細線、圓角、14% 淡色面、currentColor），一張折角的紙，下半一條淡色帶，帶上細線寫 PDF 三個字母。
+const DOC_IC = '<svg class="wk-doc__ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">'
+  + '<path fill="currentColor" fill-opacity=".14" stroke="none" d="M3.5 12.5h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z"/>'
+  + '<path fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="M5.5 10V4.5A1.5 1.5 0 0 1 7 3h7.5L19.5 8v11.5A1.5 1.5 0 0 1 18 21H7a1.5 1.5 0 0 1-1.5-1.5v-1M14.5 3v5h5M3.5 12.5h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1ZM4.6 17.2v-3.4h1.3a1 1 0 0 1 0 2H4.6M8.4 13.8v3.4h.9a1.7 1.7 0 0 0 0-3.4ZM12.5 17.2v-3.4h2M12.5 15.5h1.6"/></svg>';
+const docList = x => `<span class="wk-docs">${x.docs.map(d => `<a class="wk-doc" href="${esc(d.url)}" target="_blank" rel="noopener">${DOC_IC}<span class="wk-doc__b"><span class="wk-doc__t">${esc(d.t)}</span><span class="wk-doc__m">${esc(d.m)}</span></span><span class="wk-sr">${esc(x.sr || '')}</span></a>`).join('')}</span>`;
+
 function vsBlock(ctx, g, k, [design, built]) {
   const t = ctx.t.works;
   const i = g.items[k];
@@ -142,7 +150,7 @@ function vsBlock(ctx, g, k, [design, built]) {
             <h3 class="wk-tile__h">${ph(i.h3)}${extOf(i)}</h3>
             ${lab.lede ? `<span class="wk-vs__lede">${esc(lab.lede)}</span>` : i.p ? `<span class="wk-tile__p">${esc(i.p)}</span>` : ''}
             ${(lab.pts || []).length ? `<ul class="wk-vs__pts">
-              ${lab.pts.map(x => `<li><span class="wk-vs__n">${esc(x.n)}<span class="wk-vs__u">${esc(x.u)}</span></span><b class="wk-vs__ph">${esc(x.h)}</b><span class="wk-vs__pd">${esc(x.d)}</span></li>`).join('\n              ')}
+              ${lab.pts.map((x, j, a) => `<li${x.docs ? ' class="wk-vs__pt--docs"' : a[j + 1] && a[j + 1].docs ? ' class="wk-vs__pt--wide"' : ''}><span class="wk-vs__n">${esc(x.n)}<span class="wk-vs__u">${esc(x.u)}</span></span><b class="wk-vs__ph">${esc(x.h)}</b>${x.d ? `<span class="wk-vs__pd">${esc(x.d)}</span>` : ''}${x.docs ? docList(x) : ''}</li>`).join('\n              ')}
             </ul>` : ''}
           </div>${newTab(t, i)}${linkClose(i)}</div>
       `;

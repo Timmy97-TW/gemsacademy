@@ -82,7 +82,13 @@ export default {
             { n: '0', u: '菌落', h: '菌留在裡面', d: '在測試的條件下，殼側培養液做了兩次平板，都沒有長菌。' },
             { n: '263', u: 'mL/min', h: '操作流量', d: '0.30\u00a0bar 下 11 根纖維都暢通；壓降和流量的二次式擬合 R² 0.995。' },
             { n: '0.286', u: 'h⁻¹', h: '反應器裡的生長', d: 'WB800 在 37 小時內 OD600 從 0.14 長到 2.71，落在模型預測的 0.2705–0.3300\u00a0h⁻¹ 內（第三次整合運轉）。' },
-            { n: '2', u: '份文件', h: '別人也能重做', d: '寫了組裝指南和使用手冊。' },
+            // 第五十七批（業主）：第六條直接放 2026 wiki contribution 頁「Bioreactor」區塊的三份 PDF，另開分頁。
+            // 業主指定要連，是 12-11「iGEM 網域只顯示不連」的例外（只限這三個）。
+            { n: '3', u: '份文件', h: '別人也能重做', sr: '（PDF，另開分頁）', docs: [
+              { t: '組裝指南', m: '10 頁 · 578 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-assembly-guide-contribution.pdf' },
+              { t: '使用手冊', m: '16 頁 · 498 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-user-manual-contribution.pdf' },
+              { t: 'BR-01 手冊', m: '17 頁 · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
+            ] },
           ],
         },
         h2: '自己設計的|硬體', p: '',
@@ -275,7 +281,11 @@ export default {
             { n: '0', u: 'colonies', h: 'The bacteria stay inside', d: 'Under the conditions tested, two platings of the shell-side medium grew nothing.' },
             { n: '263', u: 'mL/min', h: 'Operating flow', d: 'At 0.30\u00a0bar, all 11 fibres open; pressure–flow quadratic fit R² 0.995.' },
             { n: '0.286', u: 'h⁻¹', h: 'Growth in the reactor', d: 'WB800 went from OD600 0.14 to 2.71 in 37\u00a0h (third integrated run), inside the predicted 0.2705–0.3300\u00a0h⁻¹.' },
-            { n: '2', u: 'documents', h: 'Built to be rebuilt', d: 'An assembly guide and a user manual, so others can build one.' },
+            { n: '3', u: 'documents', h: 'Built to be rebuilt', sr: ' (PDF, opens in a new tab)', docs: [
+              { t: 'Assembly guide', m: '10 pages · 578 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-assembly-guide-contribution.pdf' },
+              { t: 'User manual', m: '16 pages · 498 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-user-manual-contribution.pdf' },
+              { t: 'BR-01 brochure', m: '17 pages · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
+            ] },
           ],
         },
         h2: 'Hardware of their own design', p: '',
