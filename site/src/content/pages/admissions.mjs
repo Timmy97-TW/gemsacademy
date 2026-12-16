@@ -22,7 +22,7 @@ const US = [
   ['ucla', 'UCLA', 'UCLA', '加州大學洛杉磯分校'],
   ['berkeley', 'Cal', 'UC Berkeley', '加州大學柏克萊分校'],
   ['rice', 'Rice', 'Rice University', '萊斯大學'],
-  ['vanderbilt', 'VU', 'Vanderbilt University', '范德堡大學'],
+  ['vanderbilt', 'VU', 'Vanderbilt University', '范登堡大學'],
   ['umich', 'UM', 'University of Michigan', '密西根大學'],
   ['emory', 'EU', 'Emory University', '埃默里大學'],
   ['washu', 'WU', 'Washington University in St. Louis', '聖路易華盛頓大學'],

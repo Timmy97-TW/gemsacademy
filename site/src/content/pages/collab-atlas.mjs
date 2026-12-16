@@ -878,7 +878,7 @@ export default {
   },
   {
    "id": "washington-university-in-st-louis",
-   "zh": "聖路易斯華盛頓大學",
+   "zh": "聖路易華盛頓大學",
    "en": "Washington University in St. Louis",
    "g": "uni",
    "yrs": [
