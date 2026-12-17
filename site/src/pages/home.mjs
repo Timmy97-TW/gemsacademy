@@ -8,7 +8,6 @@
 // portfolio; the list of courses comes after them, before the questions
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
-import { brandMark } from '../lib/brand.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { crest } from './admissions.mjs';
 import { WALL } from '../content/pages/admissions.mjs';
@@ -356,10 +355,12 @@ function faq(ctx) {
 // The doorway to the enquiry wizard: what happens next, and two of its first questions (grade, interests). The answers
 // are kept on the device (never in the URL) and the wizard page opens with them filled in. It is a
 // group of choices and a link, not a form: nothing is sent from here.
-// GEMS Academy 的標誌（首屏右側與諮詢區塊共用）。第五十四批（w3）：換成直式新標誌（徽章在上、字標在下，lib/brand.mjs）；
-// 首屏的徽章有掃光，諮詢區塊的不動。原本的 logo-1094.png＋寶石描線動畫留在 git 紀錄與 src/brand，可以改回。
+// GEMS Academy 的動態 logo（首屏右側與頁尾諮詢區塊共用）：字標是原圖，寶石是照原圖描的一筆線。
 function logoMark(ctx, cls = '') {
-  return `<div class="hero__logo hero__logo--gm${cls}" role="img" aria-label="GEMS Academy" data-logo>${brandMark({ stack: true, motion: !cls })}</div>`;
+  return `<div class="hero__logo${cls}" role="img" aria-label="GEMS Academy" data-logo>
+            <img class="hero__logo-word" src="${ctx.rel}brand/logo-1094.png" srcset="${ctx.rel}brand/logo.png 547w, ${ctx.rel}brand/logo-1094.png 1094w" sizes="300px" alt="" width="1641" height="480" decoding="async">
+            <svg class="hero__logo-gem" viewBox="0 0 270 270" aria-hidden="true" focusable="false"><path class="hero__logo-line" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/><path class="hero__logo-glint" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/></svg>
+          </div>`;
 }
 
 // 同日再改：使用者說白板照片還是不好看，拿掉；左欄三個步驟下面放動態 logo，右邊整塊是表單。

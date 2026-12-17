@@ -1,6 +1,5 @@
 // The page shell: <head>, the fixed nav, and the footer (the closing screen on the home page, a plain
 // dark footer on inner pages). Built on the design kit in /assets: its classes, tokens and scripts.
-import { brandMark, brandScript } from './brand.mjs';
 import { esc, ph, plain, img, shape, arrow, lineUrl } from './h.mjs';
 
 // Palette: the owner asked for a white ground (2026-12-07), then for other colours between sections so the page
@@ -102,12 +101,16 @@ export function nav(ctx) {
         </div>
       </div>`
     : `<div class="nav__item"><a class="nav__link" href="${to(n)}"${cur(n)}>${esc(n.label)}</a></div>`;
-  // 第五十四批（w3）：標誌改成 brand.mjs 的徽章＋真文字字標（取代 logo-320.png）。igem 深色段的白色版改由 site.css 的
-  // .ig-nav-dark 換顏色，原本「先 lazy 再換 src」的做法不再需要；pages/igem.mjs navTone 找不到 <img> 時直接略過。
+  // 第二十七批 a（2026-12-14）：igem 首屏是深色，頁面自己的 script（pages/igem.mjs navTone）在解析時就把頁首 logo 換成白色版。
+  // 原本預載掃描器先抓了黑色版（logo-320.png 13 KB）才被換掉。這一頁的頁首 logo 改成瀏覽器原生 lazy（第一屏內，排版後才抓，
+  // 那時 src 已經換好），只抓顯示的那一版；head 那段收照片的 script 不收它（data-lz-skip）。黑色版在讀者開始捲動時先抓進快取
+  // （data-lz-warm），捲到白色段換回來時不會閃。其他頁不變。
+  const darkTop = ctx.page.id === 'igem';
+  const logoSet = `${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w`;
   return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
-    <a class="nav__logo" href="${home}#top" aria-label="GEMS Academy">${brandMark({ motion: true })}</a>
+    <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${logoSet}" sizes="104px" alt="GEMS Academy" width="547" height="160"${darkTop ? ` loading="lazy" data-lz-skip data-lz-warm="${logoSet}"` : ''}></a>
     <nav class="nav__links" aria-label="${esc(t.nav.aria)}"${t.nav.expand ? ` data-expand="${esc(t.nav.expand)}"` : ''}>
       ${t.nav.items.map(item).join('\n      ')}
     </nav>
@@ -172,7 +175,7 @@ function footerLinks(ctx) {
   return `<div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="${home}#top" aria-label="GEMS Academy">${brandMark()}</a>
+          <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">${ph(t.footer.lede)}</p>
         </div>
         ${col(ctx, t.footer.who, whoLinks(ctx))}
@@ -250,10 +253,8 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <meta property="og:image:height" content="630">${/* 第三十九批（w3 QA-11）：分享圖固定 1200×630（tools/share.mjs）。先寫尺寸，Facebook 第一次分享就能排大圖，不必等抓完圖。
   origin 填了才有 og:url 和絕對網址的 og:image；origin 空著時 LINE、Facebook 抓不到相對路徑的圖，預覽沒有圖。 */''}${config.origin ? `\n<meta property="og:url" content="${url(lang)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${rel}brand/favicon.svg" type="image/svg+xml">${/* 第五十四批：新標誌的徽章（tools/favicon.mjs）；舊的 gem-32.png、gem.png 留著方便改回 */''}
-<link rel="icon" href="${rel}brand/icon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="${rel}brand/icon-16.png" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="${rel}brand/apple-touch-icon.png">
+<link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
+<link rel="apple-touch-icon" href="${rel}brand/gem.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">${/* 第三十二批（巡檢-1215-二 第 5 節）：Android Chrome「網頁內容自動深色」、三星瀏覽器的強制深色不反轉這個站，全站維持白底 */''}
 <meta name="format-detection" content="telephone=no">
@@ -306,7 +307,6 @@ ${foot}
 <script type="module" src="${rel}assets/motion/motion.js"></script>
 <script type="module" src="${rel}assets/layout/layout.js"></script>
 <script type="module" src="${rel}js/site.js"></script>
-${brandScript}
 ${scripts.map(s => `<script type="module" src="${rel}${s}"></script>`).join('\n')}
 </body>
 </html>
