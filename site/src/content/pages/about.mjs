@@ -148,18 +148,18 @@ export default {
       alt: '牆上掛著一排實驗衣',
       caption: '',
       groups: [
-        { h2: '經營與規劃', p: '決定 GEMS 往哪裡走，和每一年的研究怎麼排。', people: [
+        { h2: '經營與規劃', p: '規劃 GEMS 的方向與每一年的研究。', people: [
           { name: 'Jason', role: '創辦人' },
           { name: 'Lika', role: '行政主管' },
           { name: 'Timmy', role: '專案總監' },
         ] },
-        { h2: '研究指導', p: '規劃課程、帶實驗，和學生一起把研究做完。', people: [
+        { h2: '研究指導', p: '規劃課程，帶領實驗，指導學生完成研究。', people: [
           { name: 'Pak', role: '指導教授' },
           { name: 'Chars', role: '研究員' },
           { name: 'Gabriel', role: '研究員' },
           { name: 'Gina', role: '研究員' },
         ] },
-        { h2: '行政團隊', p: '排課、聯絡與日常大小事。您打電話或傳 LINE，回覆您的就是他們。', people: [
+        { h2: '行政團隊', p: '排課、聯絡與日常事務，也回覆電話與 LINE。', people: [
           { name: 'Akie', role: '行政人員' },
           { name: 'Vivian', role: '行政人員' },
           { name: 'Mona', role: '行政人員' },
@@ -280,18 +280,18 @@ export default {
       alt: 'A row of lab coats hanging on a wall',
       caption: '',
       groups: [
-        { h2: 'Direction and planning', p: 'Where GEMS is going, and how each year of research is planned.', people: [
+        { h2: 'Direction and planning', p: 'They set the direction of GEMS and plan each year of research.', people: [
           { name: 'Jason', role: 'Founder' },
           { name: 'Lika', role: 'Head of Administration' },
           { name: 'Timmy', role: 'Programme Director' },
         ] },
-        { h2: 'Research mentors', p: 'They plan the courses, run the lab, and finish the research alongside students.', people: [
+        { h2: 'Research mentors', p: 'They plan the courses, lead the lab work, and guide students through their research.', people: [
           { name: 'Pak', role: 'Advising Professor' },
           { name: 'Chars', role: 'Researcher' },
           { name: 'Gabriel', role: 'Researcher' },
           { name: 'Gina', role: 'Researcher' },
         ] },
-        { h2: 'Administration', p: 'Scheduling, communication and everything day to day. When you call or message on LINE, they are the ones who reply.', people: [
+        { h2: 'Administration', p: 'They handle scheduling and daily operations, and reply to calls and LINE messages.', people: [
           { name: 'Akie', role: 'Administration' },
           { name: 'Vivian', role: 'Administration' },
           { name: 'Mona', role: 'Administration' },

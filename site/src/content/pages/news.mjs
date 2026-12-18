@@ -14,7 +14,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand\u00a0Jamboree・巴黎：|金牌、Top\u00a010 |與三個獎項', // 第四十一批：隊名、獎名中間用不斷行空格（U+00A0）
-        p: '第六年的隊伍拿到金牌、進入全球高中組前十名（Top 10），並在總決賽 Grand Jamboree 的高中組拿下三個獎項：量測、硬體，以及把研究和人連起來的整合人類實踐。隊伍由八所學校的高中生組成，題目 ReLEAF 處理作物的高溫與鹽害：細菌留在反應器裡做出保護蛋白，田裡的感測器和數學模型決定給多少。過程中的受訪者有 31 組，包括農民、業界、學者與公部門。另有三項提名：Best Presentation、Best Wiki、Best Village Project。',
+        p: '題目 ReLEAF 處理作物的高溫與鹽害，隊員來自八所學校。另有三項提名：Best Presentation、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10'], ['Best Measurement', '最佳量測'], ['Best Hardware', '最佳硬體'], ['Best Integrated Human Practices', '最佳整合人類實踐']],
         photo: 'trophies-close', alt: '三座 iGEM 2026 獎座的近照',
         href: 'igem', hash: 'ig-2026', link: '看 2026 年的成績',
@@ -65,7 +65,7 @@ export default {
         // 第六十三批（w2）：官方公告 28–31 October, 2025（https://jamboree.igem.org/2025/home ，2026-12-18 查）
         date: '2025.10', tag: 'iGEM',
         title: 'iGEM 2025：|金牌、Top\u00a010 |與五項提名',
-        p: 'GEMS-Taiwan 拿到金牌並進入全球高中組 Top 10，這是連續第三年進入 Top 10、連續第五年金牌。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village Project。',
+        p: '連續第五年金牌，連續第三年進入高中組 Top 10。另有五項提名：Best Model、Best Measurement、Best Education、Best Wiki、Best Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
         photo: 'igem25-clothes', alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
         href: 'igem', hash: 'ig-2025', link: '看 2025 年的題目',
@@ -109,8 +109,8 @@ export default {
     // 結尾兩個連結：iGEM 是研究與專題的成績，學科競賽的獎項在升學與競賽成果頁
     archive: { links: [{ href: 'igem', label: '看 iGEM 的六年' }, { href: 'admissions', label: '看升學與競賽成果' }] },
     close: {
-      h2: '下一則消息，|也許有|您的孩子',
-      p: '先聊聊他|現在喜歡什麼。',
+      h2: '想了解|課程？',
+      p: '先說說孩子|現在的年級和興趣。',
     },
   },
   en: {
@@ -125,7 +125,7 @@ export default {
       {
         date: '2026.11', tag: 'iGEM',
         title: 'iGEM Grand\u00a0Jamboree, Paris: Gold\u00a0Medal, Top\u00a010 and three awards', // batch 41: no-break spaces (U+00A0) inside team and award names
-        p: 'The sixth-year team won a gold medal, made the Top 10, and took three High School awards at the Grand Jamboree: measurement, hardware, and integrated human practices, the award for tying research to people. The team drew high-school students from eight schools; their project, ReLEAF, takes on heat and salt stress in crops: bacteria make protective proteins inside a bioreactor, and sensors in the field and a model decide the dose. Along the way they interviewed 31 people and organisations: farmers, industry, academics and government. It was also nominated for Best Presentation, Best Wiki and Best Village Project.',
+        p: 'The project, ReLEAF, takes on heat and salt stress in crops. The team came from eight schools, and was also nominated for Best Presentation, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10'], ['Best Measurement'], ['Best Hardware'], ['Best Integrated Human Practices']],
         photo: 'trophies-close', alt: 'A close view of three iGEM 2026 trophies',
         href: 'igem', hash: 'ig-2026', link: 'See the 2026 results',
@@ -165,7 +165,7 @@ export default {
         // 第六十三批（w2）：官方公告 28–31 October, 2025（https://jamboree.igem.org/2025/home ，2026-12-18 查）
         date: '2025.10', tag: 'iGEM',
         title: 'iGEM 2025: Gold\u00a0Medal, Top\u00a010 and five nominations',
-        p: 'GEMS-Taiwan won a gold medal and made the High School Top 10: the third Top 10 in a row and the fifth gold medal in a row. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village Project.',
+        p: 'The fifth gold medal in a row and the third year in a row in the High School Top 10. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village Project.',
         awards: [['Gold Medal'], ['Top 10']],
         photo: 'igem25-clothes', alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
         href: 'igem', hash: 'ig-2025', link: 'See the 2025 project',
@@ -208,8 +208,8 @@ export default {
     ],
     archive: { links: [{ href: 'igem', label: 'See six years of iGEM' }, { href: 'admissions', label: 'Admissions and competition results' }] },
     close: {
-      h2: 'The next entry may be your child’s',
-      p: 'Start by telling us what they like now.',
+      h2: 'Want to know about our courses?',
+      p: 'Start by telling us your child’s grade and interests.',
     },
   },
 };

@@ -1,8 +1,6 @@
-// Research (/research/): the menu's fifth item. The page answers one question a parent asks — what does a
-// child actually go through doing research here — by walking one real project, ReLEAF (2026), from the first
-// question to the talk in Paris: five steps, each with what the students did, what they ran into, and what came
-// out of it. Every fact is on that year's own wiki (human-practices, results, jamboree); the copy and the
-// sources are in src/content/pages/research.mjs. The six-year record is not retold here.
+// Research (/research/): how a student does research here, in five steps. Each step is one sentence on what is done
+// every year and one example from 2026 (ReLEAF); every fact is on that year's own wiki. Copy and sources are in
+// src/content/pages/research.mjs. The six-year record is on /igem/ and is not retold here.
 // 2026-12-12：結尾那一段「其他年份的題目，在 iGEM 那一頁」（#record）業主評 🔴，刪掉：業主不要一直把人導去別頁。
 // 2026-12-10: the home page's lab, field and portfolio sections were rendered here word for word; they are
 // gone from this page, so nothing on it repeats the home page. The portfolio (#portfolio) stays on the home
@@ -13,11 +11,11 @@ import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 // 一列照片等高、每一張都是自己的比例，寬度照比例分配（pages.css 的 .rs-photos）。sizes 照同一個比例算：
-// 整列約佔 90vw，一張就是 90vw × 自己那一份；640px 以下改成一張一張整寬疊著。
+// 1024 以上整列佔版心 7/12（約 53vw、封頂 750px），一張就是整列 × 自己那一份；639 以下只剩第一張，整寬。
 const rowSizes = (ctx, list, p) => {
   const sum = list.map(x => shape(ctx, x.slug).ar).reduce((a, b) => a + b, 0);
   const share = shape(ctx, p.slug).ar / sum;
-  return `(min-width:1024px) ${Math.round(90 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
+  return `(min-width:1440px) ${Math.round(750 * share)}px, (min-width:1024px) ${Math.round(53 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
 };
 
 function hero(ctx) {
@@ -40,53 +38,26 @@ function hero(ctx) {
   </section>`;
 }
 
-// 2026-12-12 業主評 🔴，重做：拿掉三個數字的清單（「三十一位學生」查不到出處），只留一句問題、一行出處和一張大照片。
-function intro(ctx) {
+// 第七十七批（2026-12-18）：五步收成一段清單，每步左邊標題、一句做法、一句 2026 年的例子，右邊一排兩張等高照片；
+// 手機只放第一張。原本的 #one-project（第一個問題，來自迦納的農民）併進第一步的例子。#step-01～05 的 id 保留，舊連結還有效。
+function steps(ctx) {
   const t = ctx.t.research.story;
-  return `<section class="section section--flow rs-intro" id="one-project" aria-labelledby="intro-h">
+  return `<section class="section section--flow rs-steps" id="steps" aria-label="${esc(t.label)}">
     <div class="wrap">
-      <div class="rs-intro__grid">
-        <div class="section-head">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-          <h2 id="intro-h">${ph(t.h2)}</h2>
-          <p>${esc(t.p)}</p>
-          <p class="rs-src">${esc(t.src)}</p>
-        </div>
-        <figure class="rs-intro__shot" style="--ar:${shape(ctx, t.photo.slug).ar}">
-          ${img(ctx, t.photo.slug, { alt: t.photo.alt, sizes: '(min-width:1440px) 700px, (min-width:1024px) 50vw, calc(100vw - 48px)' })}
-        </figure>
-      </div>
-    </div>
-  </section>`;
-}
-
-// one step of the year: its number, what they did, what they ran into, what came out, then the photographs
-function step(ctx, s, i) {
-  const t = ctx.t.research.story, id = `step-${s.n}`;
-  const ground = [1, 3].includes(i) ? ` plate plate--${i === 1 ? 'mist' : 'sage'}` : '';
-  return `<section class="section section--flow rs-step${ground}" id="${id}" aria-labelledby="${id}-h">
-    <div class="wrap">
-      <header class="rs-step__head">
-        <p class="rs-step__n" aria-hidden="true" lang="en">${esc(s.n)}</p>
-        <div class="rs-step__title">
-          <h2 id="${id}-h">${esc(s.h3)}</h2>
-          <p class="rs-step__span">${esc(s.span)}</p>
-        </div>
-      </header>
-      <div class="rs-step__grid">
-        <div class="rs-step__text">
-          <p><span class="rs-label">${esc(t.labels.did)}</span>${esc(s.did)}</p>
-          <p><span class="rs-label">${esc(t.labels.turn)}</span>${esc(s.turn)}</p>
-        </div>
-        <div class="rs-step__got">
-          <p class="rs-label">${esc(t.labels.got)}</p>
-          <p>${esc(s.got)}</p>
-          ${s.link ? `<p class="rs-step__more"><a class="link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.text)}${arrow}</a></p>` : ''}
-        </div>
-      </div>
-      <div class="rs-photos rs-photos--${s.photos.length}">
-        ${s.photos.map(p => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: rowSizes(ctx, s.photos, p) })}</figure>`).join('\n        ')}
-      </div>
+      <ol class="rs-list">
+        ${t.steps.map(s => `<li class="rs-st" id="step-${s.n}">
+          <div class="rs-st__text">
+            <p class="rs-st__n" aria-hidden="true" lang="en">${esc(s.n)}</p>
+            <h2>${esc(s.h)}</h2>
+            <p class="rs-st__p">${ph(s.p)}</p>
+            <p class="rs-st__ex"><span class="rs-st__when">${esc(s.when)}</span>${esc(s.ex)}</p>
+          </div>
+          <div class="rs-photos">
+            ${s.photos.map(p => `<figure class="rs-fig" style="--ar:${shape(ctx, p.slug).ar}">${img(ctx, p.slug, { alt: p.alt, sizes: rowSizes(ctx, s.photos, p) })}</figure>`).join('')}
+          </div>
+        </li>`).join('\n        ')}
+      </ol>
+      <p class="rs-src">${esc(t.src)}</p>
     </div>
   </section>`;
 }
@@ -112,9 +83,7 @@ export function render(ctx) {
   const main = `<main id="top" class="page page--research">
   ${hero(ctx)}
 
-  ${intro(ctx)}
-
-  ${t.story.steps.map((s, i) => step(ctx, s, i)).join('\n\n  ')}
+  ${steps(ctx)}
 
   ${voice(ctx)}
 </main>`;

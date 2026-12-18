@@ -83,9 +83,9 @@ export default {
       alt: 'Grand Jamboree 的入口，大看板寫著多國語言的歡迎、iGEM 標誌與「合成生物學的世界博覽會」，下面是排隊進場的人',
       h2: 'iGEM 是什麼',
       p: [
-        'iGEM 2003 年從麻省理工學院（MIT）一門一月的寒假課程開始，2004 年變成暑期競賽，第一年有 5 支隊伍；2011 年開了高中組，2013 年起由獨立的非營利組織 iGEM 基金會主辦。',
-        '2026 年有 430 多支隊伍、來自 74 個國家與地區，約 5,000 人參加。每一隊用好幾個月設計並做出一套生物系統，把設計、實驗與修正寫成公開的網站，秋天到巴黎的 Grand Jamboree 發表。',
-        '評審是合成生物學各領域的專家，2026 年超過 350 位。獎牌不分名次：每一隊對照銅、銀、金三級的標準，各自達標。高中、大學與研究所各有自己的 Grand Prize，依專題、簡報與網站的加權分數評出；高中組的總冠軍獎盃叫 Green BioBrick Trophy。',
+        'iGEM 是國際合成生物學競賽，源自麻省理工學院（MIT）2003 年的一門課程，現由非營利的 iGEM 基金會主辦，2011 年起設高中組。',
+        '每一隊用好幾個月設計並做出一套生物系統，把過程寫成公開的網站，秋天到巴黎的 Grand Jamboree 發表。',
+        '獎牌不分名次，各隊依銅、銀、金三級標準分別評定。Grand Prize 是各組的總冠軍，依專題、簡報與網站的加權分數評出。',
       ],
       facts: [['2004', '第一屆競賽，5 支隊伍'], ['430+', '2026 年的隊伍，來自 74 個國家與地區'], ['350+', '2026 年的評審']],
     },
@@ -169,8 +169,8 @@ export default {
       'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
     },
     close: {
-      h2: '下一個題目，|還沒有人做',
-      p: '想知道孩子適不適合，|先聊聊他現在喜歡什麼。',
+      h2: '想了解|研究課程？',
+      p: '先說說孩子|現在的年級和興趣。',
     },
   },
 
@@ -192,9 +192,9 @@ export default {
       alt: 'The Grand Jamboree entrance: a board with welcome in several languages, the iGEM logo and “The World Expo of Synthetic Biology”, people queuing to go in',
       h2: 'What iGEM is',
       p: [
-        'iGEM began in 2003 as a January course at MIT and became a summer competition in 2004, with five teams. A High School division opened in 2011, and since 2013 the competition has been run by the independent, non-profit iGEM Foundation.',
-        'In 2026 more than 430 teams from 74 countries and regions took part, about 5,000 people in all. Over several months each team designs and builds a biological system, documents the design, the experiments and the changes on a public website, and presents it at the Grand Jamboree in Paris in the autumn.',
-        'Projects are judged by experts in synthetic biology, more than 350 of them in 2026. Medals are not a ranking: each team is measured against the bronze, silver and gold criteria. High school, undergraduate and overgraduate teams each have their own Grand Prize, decided by weighted scores for the project, the presentation and the wiki; the high school trophy is the Green BioBrick Trophy.',
+        'iGEM is an international synthetic biology competition. It grew out of a 2003 course at MIT, is run by the non-profit iGEM Foundation, and has had a High School division since 2011.',
+        'Over several months each team designs and builds a biological system, documents the work on a public website, and presents it at the Grand Jamboree in Paris in the autumn.',
+        'Medals are not a ranking: each team is measured against the bronze, silver and gold criteria. The Grand Prize goes to the overall winner of each division, decided by weighted scores for the project, the presentation and the wiki.',
       ],
       facts: [['2004', 'The first competition, five teams'], ['430+', 'Teams in 2026, from 74 countries and regions'], ['350+', 'Judges in 2026']],
     },
@@ -270,8 +270,8 @@ export default {
       'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
     },
     close: {
-      h2: 'The next problem is not taken yet',
-      p: 'To find out whether it suits your child, start with what they like now.',
+      h2: 'Interested in the research programme?',
+      p: 'Start by telling us your child’s grade and interests.',
     },
   },
 };

@@ -42,7 +42,7 @@ export default {
     },
     kicker: '研究成果 · 2021–2026',
     h1: '件|公開的成品', // 第四十一批（manager 定）：原為「件公開的|成品」，1440 會斷成「107 件公開的／成品」；數字由 src/pages/works.mjs 放在前面
-    lead: '六年的研究隊伍留在網路上的東西，分成八類。',
+    lead: '六年研究隊伍的公開成果，分成八類。',
     ui: {
       video: '影片', pdf: 'PDF', newTab: '（另開分頁）',
       more: (n, unit) => `其餘 ${n} ${unit}`,
@@ -57,7 +57,7 @@ export default {
     groups: [
       {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: '個', short: '公開的 wiki',
-        h2: '六個|公開的 wiki', p: 'iGEM 要求每支隊伍把一年的工作寫成一個網站。六年的都還在線上，由當年的隊員自己寫。',
+        h2: '六個|公開的 wiki', p: '每支隊伍把一年的工作寫成一個網站，由當年的隊員撰寫。',
         items: [
           // 第二十四批：原本寫「31 位學生」，找不到出處（wiki team 頁的 Team Members 合計 30），等待業主清單第 12、32 條回答前先拿掉
           { link: true, y: '2026', h3: 'ReLEAF：|作物的高溫與鹽害', url: W(2026), tag: 'nom', tagText: '提名最佳 wiki' },
@@ -247,7 +247,7 @@ export default {
     },
     kicker: 'Research output · 2021–2026',
     h1: 'pieces of public work',
-    lead: 'What six years of research teams left online, in eight kinds.',
+    lead: 'Six years of published work by the research teams, in eight kinds.',
     ui: {
       video: 'Video', pdf: 'PDF', newTab: ' (opens in a new tab)',
       more: (n, unit) => `The other ${n}`,
@@ -262,7 +262,7 @@ export default {
     groups: [
       {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: 'wikis', short: 'Public wikis',
-        h2: 'Six public wikis', p: 'iGEM asks every team to write its year up as a website. All six are still online, written by that year’s team members.',
+        h2: 'Six public wikis', p: 'Each team writes its year up as a website, written by that year’s members.',
         items: [
           // Batch 24: the old "Thirty-one students" had no source (the wiki team page lists 30 Team Members); removed until owner-list items 12 and 32 are answered
           { link: true, y: '2026', h3: 'ReLEAF: heat and salt stress in crops', url: W(2026), tag: 'nom', tagText: 'Nominated for Best Wiki' },
