@@ -76,7 +76,7 @@ export default {
         title: 'iGEM 2024：|高中組 Grand\u00a0Prize',
         p: 'GEMS-Taiwan 在 10 月進入決賽前二，最後拿下 iGEM 2024 高中組的 Grand Prize。另有三項提名：Best Model、Best Education、Best Presentation。',
         awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal', '金牌'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
-        photo: 'igem24-grand-prize', alt: '2024 Grand Jamboree 的舞台，螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上',
+        photo: 'good-igem24-stage', alt: '2024 Grand Jamboree 的舞台，隊伍站在大螢幕前報告研究',
         href: 'igem', hash: 'ig-2024', link: '看 2024 年的題目',
       },
       {
@@ -176,7 +176,7 @@ export default {
         title: 'iGEM 2024: the High\u00a0School Grand\u00a0Prize',
         p: 'GEMS-Taiwan reached the final two in October and went on to win the High School Grand Prize at iGEM 2024. The team was also nominated for Best Model, Best Education and Best Presentation.',
         awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
-        photo: 'igem24-grand-prize', alt: 'The 2024 Grand Jamboree stage, the screen naming GEMS-Taiwan as High School Grand Prize winner, the team on stage',
+        photo: 'good-igem24-stage', alt: 'The 2024 Grand Jamboree stage, the team presenting in front of the large screen',
         href: 'igem', hash: 'ig-2024', link: 'See the 2024 project',
       },
       {

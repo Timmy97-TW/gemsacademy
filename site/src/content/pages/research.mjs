@@ -59,7 +59,7 @@ export default {
           turn: '農民最常提到的是病蟲害，不是高溫。自然農法的農友說，給太多反而會讓作物失去自己活下去的能力。也有農友當場問：這套東西會不會違反有機認證？',
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
-            { slug: 'field-farmer-rows', alt: '農民蹲在田壟邊，伸手指著土裡的苗，身旁放著竹籃' },
+            { slug: 'good-farm-trellis', alt: '農場的瓜棚邊，隊員背對鏡頭，跟著農友採收' },
             { slug: 'about-okra-basket', alt: '淡水的農場裡，一隻手提著一籃剛採的秋葵' },
           ],
         },
@@ -157,7 +157,7 @@ export default {
           turn: 'Farmers brought up pests and disease more often than heat. The natural-farming growers said that giving a crop too much takes away its own ability to cope. One asked on the spot whether this would break organic certification.',
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
-            { slug: 'field-farmer-rows', alt: 'A farmer crouching by a row in the field, reaching toward the seedlings, a bamboo basket beside her' },
+            { slug: 'good-farm-trellis', alt: 'Beside a trellis on the farm, team members seen from behind harvesting with the farmer' },
             { slug: 'about-okra-basket', alt: 'A hand holding a basket of freshly picked okra on the farm in Tamsui' },
           ],
         },

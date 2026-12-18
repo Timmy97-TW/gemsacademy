@@ -46,7 +46,7 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪室內垂直農場' },
       { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學，提供研究用的枯草桿菌菌株' },
-      { slug: 'out-nchu-poster', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明', y: '2026', cap: '中興大學國際研討會，海報發表' },
+      { slug: 'good-ntu-lab', alt: '植物培養室裡，老師站在培養箱前說明，學生背對鏡頭圍著聽', y: '2026', cap: '國立臺灣大學，請教實驗植物的選擇' },
       { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '參訪台灣香蕉研究所' },
     ],
     wall: {
@@ -136,7 +136,7 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
       { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University, which supplied the Bacillus subtilis strain' },
-      { slug: 'out-nchu-poster', alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors', y: '2026', cap: 'Poster presentation, international symposium at NCHU' },
+      { slug: 'good-ntu-lab', alt: 'In a plant growth room, a professor explains beside a growth chamber while students listen, seen from behind', y: '2026', cap: 'National Taiwan University, consulted on the choice of test plant' },
       { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'Visit to the Taiwan Banana Research Institute' },
     ],
     wall: {

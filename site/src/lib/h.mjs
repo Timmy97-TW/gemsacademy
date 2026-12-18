@@ -39,9 +39,9 @@ export function shape(ctx, slug) {
 }
 
 // 2026-12-18 第七十二批（業主：「用到 iGEM Jamboree 官方照片的，記得 attribute iGEM Foundation」）：官方照片清單，圖上右下角放一行小字。
-// 前五張原檔作者欄寫著 Matteo Cogliati／iGEM Foundation；後四張沒有作者欄，尺寸與拍法和官方 Flickr 相簿一致，一併標。來源細節在 src/brand/igem/來源.md。
+// 前五張原檔作者欄寫著 Matteo Cogliati／iGEM Foundation；後五張沒有作者欄，尺寸與拍法和官方 Flickr 相簿一致，一併標。來源細節在 src/brand/igem/來源.md。
 const IGEM_OFFICIAL = new Set(['igem-venue', 'igem24-grand-prize', 'jam-winners-screen', 'igem-grand-prize-brick', 'res-grand-prize',
-  'igem-final-stage', 'igem24-stage-cheer', 'igem24-stage-talk', 'igem-entrance-welcome']);
+  'igem-final-stage', 'igem24-stage-cheer', 'igem24-stage-talk', 'igem-entrance-welcome', 'good-igem24-stage']);
 export const credit = slug => IGEM_OFFICIAL.has(slug) ? '<small class="ph-credit" lang="en">© iGEM Foundation</small>' : '';
 
 export const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
