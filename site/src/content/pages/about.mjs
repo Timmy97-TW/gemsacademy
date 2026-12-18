@@ -33,7 +33,7 @@ export default {
       // 2026-12-16（第四十批）：原為「GEMS Academy，|把研究|放在中心」；新句取自下面創辦人那段「順著每個孩子的特質安排課程」
       h1: 'GEMS Academy，|順著孩子的特質|安排學習',
       lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學科競賽|與升學考試。',
-      alt: '穿實驗衣、戴手套的學生背對鏡頭，雙手捧著一盒培養盤送進櫃子',
+      alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
     },
     founder: {
       kicker: '創辦人',
@@ -182,7 +182,7 @@ export default {
       // 2026-12-16 (batch 40): was 'GEMS Academy puts research at the centre'; the new line follows the founder's paragraph below
       h1: 'GEMS Academy shapes learning around each child',
       lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.',
-      alt: 'A student in a lab coat and gloves, seen from behind, lifting a box of culture plates into a cabinet',
+      alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
     },
     founder: {
       kicker: 'Founder',

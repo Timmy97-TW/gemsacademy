@@ -17,7 +17,9 @@ const groups = {
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
       p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
-      link: '先和我們談一次', linkTo: 'enquire', photo: 'microscope-hair', alt: '學生彎腰看顯微鏡，長髮遮住了臉',
+      link: '先和我們談一次', linkTo: 'enquire', photo: 'lab-plate-draw', alt: '戴著手套的手用玻璃棒在培養皿上塗開菌液',
+      // 2026-12-18 第六十九批：OP 分享的上課照片。兩張一組：先畫，長出來會發光
+      photo2: 'lab-plate-clover', alt2: '培養皿上長出一片發著綠光的四葉幸運草', cap: '用會發螢光的菌，在培養皿上畫一片四葉幸運草。',
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
@@ -42,7 +44,7 @@ const groups = {
         { k: '照時程排', v: '哪一項先考、哪一項晚一點，照申請時程排。' },
         { k: '放在一起', v: '研究、課內與考試在同一個地方，哪一科吃力，不必等成績單才發現。' },
       ],
-      link: '看常見問題', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影',
+      link: '看常見問題', photo: 'small-class-table', alt: '小教室裡，五位學生圍著一張木桌上課，前方是白板和螢幕',
     },
   ],
   en: [
@@ -58,7 +60,8 @@ const groups = {
       line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
       p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
-      link: 'Talk with us first', linkTo: 'enquire', photo: 'microscope-hair', alt: 'A student bending over a microscope, long hair hiding the face',
+      link: 'Talk with us first', linkTo: 'enquire', photo: 'lab-plate-draw', alt: 'Gloved hands spreading a culture over a dish with a glass rod',
+      photo2: 'lab-plate-clover', alt2: 'A four-leaf clover glowing green on a culture dish', cap: 'A four-leaf clover, drawn on a culture dish with bacteria that glow.',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
@@ -82,7 +85,7 @@ const groups = {
         { k: 'In order', v: 'What to sit first and what can wait follows the application timeline.' },
         { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a slipping subject shows up before the report card does.' },
       ],
-      link: 'Read the FAQ', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind',
+      link: 'Read the FAQ', photo: 'small-class-table', alt: 'Five students around a wooden table in a small classroom, a whiteboard and a screen at the front',
     },
   ],
 };

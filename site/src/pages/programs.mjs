@@ -63,7 +63,10 @@ function group(ctx, g, i) {
           <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
           ${g.more ? `<p><a class="link" href="${ctx.href(g.more.href)}">${esc(g.more.label)}${arrow}</a></p>` : ''}
         </div>
-        <figure class="prog__media span-6 start-7" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>
+        ${g.photo2 ? `<figure class="prog__pair span-6 start-7">
+          <div>${[[g.photo, g.alt], [g.photo2, g.alt2]].map(([s, alt]) => `<span style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 340px, (min-width:1024px) 24vw, 50vw' })}</span>`).join('')}</div>
+          <figcaption>${esc(g.cap)}</figcaption>
+        </figure>` : `<figure class="prog__media span-6 start-7" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>`}
       </div>
     </div>
   </section>`;

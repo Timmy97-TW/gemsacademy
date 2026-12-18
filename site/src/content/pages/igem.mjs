@@ -30,15 +30,15 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // plate-photo-box 業主也退，兩輪候選後選 lpa-first-light（2026-07-11 光照板第一次全部點亮）。
 const ROWS = {
   2026: [
-    ['lpa-first-light', 'reactor-incubator', 'reactor-fiber-membrane'], // 第六十四批：各頁照片不重複，reactor-booth（首頁成長檔案）、field-farmer-kneel（首頁）、out-nchu-croc（collaborate）換掉
-    ['field-farmer-basket', 'field-trellis-backs', 'forum-booth-crowd'],
+    ['lpa-first-light', 'reactor-incubator', 'reactor-fiber-membrane'], // 第六十四批：各頁照片不重複，reactor-booth（首頁成長檔案）、field-farmer-kneel（首頁）換掉
+    ['field-farmer-basket', 'field-trellis-backs', 'out-nchu-croc'],
     ['forum-hall', 'jam-stage-talk', 'igem26-booth-crowd'],
     ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
   ],
   2025: [['igem25-clothes', 'igem25-game', 'igem25-school-class']], // 12-12 業主：第一張換成沒有正臉的 igem25-clothes
   2024: [['igem24-beetroot', 'igem24-stage-cheer', 'igem24-stage-talk']], // 第六十四批：igem24-grand-prize 上面「站上世界的舞台」已經有一張
   2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
-  2022: [['igem22-park-survey', 'igem22-stage', 'igem22-prize']], // 第六十四批：igem22-tbri-visit 留給 collaborate
+  2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
   2021: [['igem21-meet', 'igem21-gel']],
 };
 // 2026-12-15（第三十四批，提案-1215-record 第 2 項）：中文頁的 Top 10 原本沒有中文小字，補「高中組前十名」；出處見檔頭第 6–7 行
