@@ -58,7 +58,7 @@ for (const [slug, { src, desc, soften, crop, max }] of Object.entries(list)) {
   const fallback = widths.includes(1200) ? 1200 : widths[widths.length - 1];
   const stats = await sharp(path.join(out, `${slug}-${widths[0]}.webp`)).stats();
   const d = stats.dominant;
-  manifest[slug] = { w: meta.width, h: meta.height, widths, fallback, desc, color: `rgb(${d.r},${d.g},${d.b})` };
+  manifest[slug] = { w: meta.width, h: meta.height, widths, fallback, color: `rgb(${d.r},${d.g},${d.b})` };
   console.log(slug, meta.width + 'x' + meta.height, widths.join(','));
 }
 await fs.writeFile(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));

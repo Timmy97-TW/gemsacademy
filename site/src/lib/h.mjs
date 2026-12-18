@@ -22,7 +22,7 @@ export function img(ctx, slug, { alt = '', sizes = '100vw', cls = '', eager = fa
   // a tiny blurred preview behind the photograph (tools/lqip.mjs), so its frame is never empty on a slow line
   const style = [pos && `--ly-pos:${pos};--pos:${pos};object-position:${pos}`, posPhone && `--ly-pos-phone:${posPhone}`, lqip && m.lqip && `background:url(${m.lqip}) center/cover no-repeat`].filter(Boolean).join(';');
   return `<img${cls ? ` class="${cls}"` : ''} src="${base}-${m.fallback}.jpg" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${m.w}" height="${m.h}"` +
-    `${eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"'} data-source="client" data-subject="${esc(m.desc || slug)}"` +
+    `${eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"'}` +
     `${style ? ` style="${style}"` : ''}${attrs ? ' ' + attrs : ''}>`;
 }
 

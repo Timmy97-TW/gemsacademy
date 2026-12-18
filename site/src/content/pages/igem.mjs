@@ -176,7 +176,7 @@ export default {
       p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，和新隊員使用同樣的資源，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
       photos: [
         { slug: 'advisor-demo', alt: '實驗桌前，Advisor 拿著微量吸管示範操作，隊員圍著看' },
-        { slug: 'advisor-lesson', alt: '兩位 Advisor 站在實驗桌前講解，隊員坐著聽，背對鏡頭' },
+        { slug: 'advisor-watch', alt: 'Advisor 站在實驗桌前講解，隊員背對鏡頭圍著看' },
       ],
       cap: '2026 年 4 月，Advisor 在實驗室帶隊員練習。',
       h3: '五個階段，五種角色',
@@ -296,9 +296,9 @@ export default {
       p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.'],
       photos: [
         { slug: 'advisor-demo', alt: 'At the bench, an advisor demonstrates with a micropipette while team members watch' },
-        { slug: 'advisor-lesson', alt: 'Two advisors teaching at the bench, team members seated with their backs to the camera' },
+        { slug: 'advisor-watch', alt: 'An advisor explaining at the bench, team members gathered round with their backs to the camera' },
       ],
-      cap: 'April 2026: advisors training team members in the lab.',
+      cap: 'April 2026: an advisor training team members in the lab.',
       h3: 'Five stages, five roles',
       steps: [
         { when: 'Dec–Jan', name: 'Scout', d: 'Researches candidate topics, checks the literature and past projects, and weighs the options with the mentors.' },

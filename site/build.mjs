@@ -52,6 +52,29 @@ async function load(rel) {
   return import(pathToFileURL(path.join(SRC, rel)).href + '?t=' + Date.now());
 }
 
+// 第八十批（2026-12-18）：樣式與程式裡有內部註解，發布前去掉註解與空白（只動空白，不改名、不改語法）。
+// src/css、src/js 各檔，以及頁面裡的 inline <script>（JSON 資料除外）。glass.js 在 glass() 已經壓過。
+async function slim() {
+  const { transform } = await import('esbuild');
+  for (const [dir, loader] of [['css', 'css'], ['js', 'js']]) {
+    for (const f of await fs.readdir(path.join(SRC, dir))) {
+      if (!f.endsWith('.' + loader)) continue;
+      const { code } = await transform(await fs.readFile(path.join(SRC, dir, f), 'utf8'), { loader, minifyWhitespace: true, charset: 'utf8', legalComments: 'none' });
+      await fs.writeFile(path.join(DIST, dir, f), code);
+    }
+  }
+}
+const slimmed = new Map();
+async function slimInline(html) {
+  const { transform } = await import('esbuild');
+  for (const m of [...html.matchAll(/(<script>)([\s\S]*?)(<\/script>)/g)]) {
+    if (!/\/\*|\/\//.test(m[2])) continue;
+    if (!slimmed.has(m[2])) slimmed.set(m[2], (await transform(m[2], { loader: 'js', minifyWhitespace: true, charset: 'utf8', legalComments: 'none' })).code.trim());
+    html = html.replace(m[0], () => m[1] + slimmed.get(m[2]) + m[3]);
+  }
+  return html;
+}
+
 // The liquid glass bundle: src/glass/island.tsx with the glass kit (src/glass/liquid-glass, copied
 // verbatim) in one file, dist/js/glass.js. site.js asks for it only where WebGL2 exists. Built again only when
 // something under src/glass changed.
@@ -97,6 +120,7 @@ export async function build() {
   await copy(path.join(SRC, 'js'), path.join(DIST, 'js'));
   await copy(path.join(SRC, 'static'), DIST);
   await glass();
+  await slim();
 
   let count = 0;
   const used = new Set(); // image files the pages actually ask for
@@ -111,7 +135,7 @@ export async function build() {
         href: (p = '') => rel + [lang.prefix, p].filter(Boolean).map(s => s + '/').join(''),
         alt: (other) => rel + [other.prefix, page.path].filter(Boolean).map(s => s + '/').join(''),
       };
-      const html = page.render(ctx);
+      const html = await slimInline(page.render(ctx));
       const out = path.join(DIST, dir, 'index.html');
       await fs.mkdir(path.dirname(out), { recursive: true });
       await fs.writeFile(out, html);
@@ -128,7 +152,7 @@ export async function build() {
       href: (p = '') => rel + [lang.prefix, p].filter(Boolean).map(s => s + '/').join(''),
       alt: (other) => rel + [other.prefix].filter(Boolean).map(s => s + '/').join(''),
     };
-    const html = render(ctx);
+    const html = await slimInline(render(ctx));
     await fs.writeFile(path.join(DIST, '404.html'), html);
     for (const m of html.matchAll(/img\/([a-z0-9-]+\.(?:webp|jpe?g|png))/g)) used.add(m[1]);
   }

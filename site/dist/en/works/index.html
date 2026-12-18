@@ -23,7 +23,7 @@
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <script>document.documentElement.classList.add('js')</script>
-<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
+<script>(function(){var d=document;if(!("IntersectionObserver"in window&&"MutationObserver"in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute("loading")!=="lazy"||i.hasAttribute("data-lz-skip"))return;["srcset","src"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=="data:"){i.setAttribute("data-lz-"+a,v);i.removeAttribute(a)}});if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src")){if(!i.hasAttribute("src"))i.setAttribute("src","data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22"+(i.getAttribute("width")||1)+"%22 height=%22"+(i.getAttribute("height")||1)+"%22/%3E");held.push(i)}}function put(i){["srcset","src"].forEach(function(a){var v=i.getAttribute("data-lz-"+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute("data-lz-"+a)}})}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")hold(n);else n.querySelectorAll("img").forEach(hold)})})}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target)}})},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src"))io.observe(i)})}function start(){if(go++)return;removeEventListener("scroll",start,true);watch("300px");d.querySelectorAll("img[data-lz-warm]").forEach(function(i){var w=new Image;w.sizes=i.sizes;w.srcset=i.getAttribute("data-lz-warm")})}d.addEventListener("DOMContentLoaded",function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch("0px");addEventListener("scroll",start,{capture:true,passive:true});addEventListener("keydown",start,{once:true});if(location.hash||scrollY)start()},{once:true})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B2%C2%B5%C2%B7%C2%B9%E2%80%91%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%81%BB%E2%86%92&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20!%25%26()%2C-.%2F0123456789%3A%3BABCDEFGHIJKLMNOPQRSTUVW_abcdefghijklmnopqrstuvwxyz%7C%C2%A0%C2%A9%C2%B2%C2%B5%C2%B7%C2%B9%E2%80%91%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%81%BB%E2%86%92&display=swap" rel="stylesheet">
@@ -125,33 +125,33 @@
     <div class="wrap"><div class="wk-hero__grid">
       <div class="wk-hero__pic">
         <div class="wk-num107" style="--cols:11;--cols2:7" role="img" aria-label="The number 107, spelled in pictures of the work">
-          <span style="--r:2;--c:1;--r2:2;--c2:1"><img src="../../img/wk-wiki26-1200.jpg" srcset="../../img/wk-wiki26-480.webp 480w, ../../img/wk-wiki26-800.webp 800w, ../../img/wk-wiki26-1200.webp 1200w, ../../img/wk-wiki26-1600.webp 1600w, ../../img/wk-wiki26-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2026 年隊伍網站首頁，田裡的隊員背影"></span>
-          <span style="--r:5;--c:1;--r2:5;--c2:1"><img src="../../img/wk-biz26-1200.jpg" srcset="../../img/wk-biz26-480.webp 480w, ../../img/wk-biz26-800.webp 800w, ../../img/wk-biz26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="1680" loading="lazy" decoding="async" data-source="client" data-subject="2026 年反應器的產品外觀圖"></span>
-          <span style="--r:1;--c:2;--r2:1;--c2:2"><img src="../../img/wk-wiki24-1200.jpg" srcset="../../img/wk-wiki24-480.webp 480w, ../../img/wk-wiki24-800.webp 800w, ../../img/wk-wiki24-1200.webp 1200w, ../../img/wk-wiki24-1600.webp 1600w, ../../img/wk-wiki24-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2024 年隊伍網站首頁，甜菜根與蚊子插畫"></span>
-          <span style="--r:2;--c:2;--r2:2;--c2:2"><img src="../../img/wk-plate22-1200.jpg" srcset="../../img/wk-plate22-480.webp 480w, ../../img/wk-plate22-800.webp 800w, ../../img/wk-plate22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1501" height="1999" loading="lazy" decoding="async" data-source="client" data-subject="2022 年共培養的培養皿，皿上有手寫標記"></span>
-          <span style="--r:3;--c:2;--r2:3;--c2:2"><img src="../../img/wk-photometer26-1200.jpg" srcset="../../img/wk-photometer26-480.webp 480w, ../../img/wk-photometer26-800.webp 800w, ../../img/wk-photometer26-1200.webp 1200w, ../../img/wk-photometer26-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1034" loading="lazy" decoding="async" data-source="client" data-subject="2026 年兩款光度計的產品圖"></span>
-          <span style="--r:4;--c:2;--r2:4;--c2:2"><img src="../../img/wk-wiki25-1200.jpg" srcset="../../img/wk-wiki25-480.webp 480w, ../../img/wk-wiki25-800.webp 800w, ../../img/wk-wiki25-1200.webp 1200w, ../../img/wk-wiki25-1600.webp 1600w, ../../img/wk-wiki25-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2025 年隊伍網站首頁，織品字母"></span>
-          <span style="--r:5;--c:2;--r2:5;--c2:2"><img src="../../img/wk-spectro25-1200.jpg" srcset="../../img/wk-spectro25-480.webp 480w, ../../img/wk-spectro25-800.webp 800w, ../../img/wk-spectro25-1200.webp 1200w, ../../img/wk-spectro25-1600.webp 1600w, ../../img/wk-spectro25-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="6240" height="4160" loading="lazy" decoding="async" data-source="client" data-subject="2025 年自製光譜儀放在實驗桌上"></span>
-          <span style="--r:5;--c:3;--r2:5;--c2:3"><img src="../../img/wk-amino24-1200.jpg" srcset="../../img/wk-amino24-480.webp 480w, ../../img/wk-amino24-800.webp 800w, ../../img/wk-amino24-1200.webp 1200w, ../../img/wk-amino24-1600.webp 1600w, ../../img/wk-amino24-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="4032" height="3024" loading="lazy" decoding="async" data-source="client" data-subject="2024 年桌遊攤在桌上"></span>
-          <span style="--r:1;--c:5;--r2:1;--c2:5"><img src="../../img/wk-twin26-1200.jpg" srcset="../../img/wk-twin26-480.webp 480w, ../../img/wk-twin26-800.webp 800w, ../../img/wk-twin26-1200.webp 1200w, ../../img/wk-twin26-1600.webp 1600w, ../../img/wk-twin26-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2000" height="1376" loading="lazy" decoding="async" data-source="client" data-subject="2026 年數位分身的監控畫面"></span>
-          <span style="--r:2;--c:5;--r2:2;--c2:5"><img src="../../img/wk-lpa26-800.jpg" srcset="../../img/wk-lpa26-480.webp 480w, ../../img/wk-lpa26-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1050" height="1400" loading="lazy" decoding="async" data-source="client" data-subject="2026 年可程式光照板，孔內亮著紅綠光"></span>
-          <span style="--r:3;--c:5;--r2:3;--c2:5"><img src="../../img/wk-measure26-1200.jpg" srcset="../../img/wk-measure26-480.webp 480w, ../../img/wk-measure26-800.webp 800w, ../../img/wk-measure26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="773" loading="lazy" decoding="async" data-source="client" data-subject="2026 年量測裝置與接線的實驗桌"></span>
-          <span style="--r:4;--c:5;--r2:4;--c2:5"><img src="../../img/wk-v24talk-800.jpg" srcset="../../img/wk-v24talk-480.webp 480w, ../../img/wk-v24talk-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2024 年簡報影片的首幀，Dengue Beeters"></span>
-          <span style="--r:5;--c:5;--r2:5;--c2:5"><img src="../../img/wk-gel22-1200.jpg" srcset="../../img/wk-gel22-480.webp 480w, ../../img/wk-gel22-800.webp 800w, ../../img/wk-gel22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1385" height="822" loading="lazy" decoding="async" data-source="client" data-subject="2022 年電泳膠片照片"></span>
-          <span style="--r:1;--c:6;--r2:1;--c2:6"><img src="../../img/notebook-page-800.jpg" srcset="../../img/notebook-page-480.webp 480w, ../../img/notebook-page-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1253" height="1253" loading="lazy" decoding="async" data-source="client" data-subject="實驗記錄本特寫：一隻手拿筆寫在方格筆記本上（不露臉；左右兩頁寫著的學生姓名已模糊，2026-12-16）"></span>
-          <span style="--r:5;--c:6;--r2:5;--c2:6"><img src="../../img/wk-class25-1200.jpg" srcset="../../img/wk-class25-480.webp 480w, ../../img/wk-class25-800.webp 800w, ../../img/wk-class25-1200.webp 1200w, ../../img/wk-class25-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-source="client" data-subject="2025 年隊員在教室上課"></span>
-          <span style="--r:1;--c:7;--r2:1;--c2:7"><img src="../../img/wk-wiki22-1200.jpg" srcset="../../img/wk-wiki22-480.webp 480w, ../../img/wk-wiki22-800.webp 800w, ../../img/wk-wiki22-1200.webp 1200w, ../../img/wk-wiki22-1600.webp 1600w, ../../img/wk-wiki22-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2022 年隊伍網站首頁，香蕉園道路"></span>
-          <span style="--r:2;--c:7;--r2:2;--c2:7"><img src="../../img/wk-bench26-800.jpg" srcset="../../img/wk-bench26-480.webp 480w, ../../img/wk-bench26-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1000" height="562" loading="lazy" decoding="async" data-source="client" data-subject="2026 年實驗桌，瓶子、筆電與白板"></span>
-          <span style="--r:3;--c:7;--r2:3;--c2:7"><img src="../../img/wk-mahjong25-1200.jpg" srcset="../../img/wk-mahjong25-480.webp 480w, ../../img/wk-mahjong25-800.webp 800w, ../../img/wk-mahjong25-1200.webp 1200w, ../../img/wk-mahjong25-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-source="client" data-subject="2025 年桌遊的盒裝與規則書"></span>
-          <span style="--r:4;--c:7;--r2:4;--c2:7"><img src="../../img/wk-v25film-800.jpg" srcset="../../img/wk-v25film-480.webp 480w, ../../img/wk-v25film-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2025 年影片的首幀，Textile Fighters"></span>
-          <span style="--r:5;--c:7;--r2:5;--c2:7"><img src="../../img/wk-eduvid22-1200.jpg" srcset="../../img/wk-eduvid22-480.webp 480w, ../../img/wk-eduvid22-800.webp 800w, ../../img/wk-eduvid22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1478" height="1108" loading="lazy" decoding="async" data-source="client" data-subject="國小教室裡學生看著投影幕（名牌、椅背、白板、名單、班牌、海報與書包上的字已模糊，2026-12-12）"></span>
-          <span style="--r:1;--c:9;--r2:7;--c2:3"><img src="../../img/good-data-map-1200.jpg" srcset="../../img/good-data-map-480.webp 480w, ../../img/good-data-map-800.webp 800w, ../../img/good-data-map-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1280" height="721" loading="lazy" decoding="async" data-source="client" data-subject="學生低頭把電線焊進台灣形狀的立體地圖（橫幅；2026/8/29；業主 12-18 提供）"></span>
-          <span style="--r:1;--c:10;--r2:7;--c2:4"><img src="../../img/wk-poster26-1200.jpg" srcset="../../img/wk-poster26-480.webp 480w, ../../img/wk-poster26-800.webp 800w, ../../img/wk-poster26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="933" loading="lazy" decoding="async" data-source="client" data-subject="2026 年隊員在研討會向學者解說海報"></span>
-          <span style="--r:3;--c:10;--r2:9;--c2:4"><img src="../../img/wk-wiki23-1200.jpg" srcset="../../img/wk-wiki23-480.webp 480w, ../../img/wk-wiki23-800.webp 800w, ../../img/wk-wiki23-1200.webp 1200w, ../../img/wk-wiki23-1600.webp 1600w, ../../img/wk-wiki23-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2023 年隊伍網站首頁，珊瑚礁"></span>
-          <span style="--r:4;--c:10;--r2:10;--c2:4"><img src="../../img/wk-v24final-800.jpg" srcset="../../img/wk-v24final-480.webp 480w, ../../img/wk-v24final-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2024 年隊伍在大會決賽舞台上"></span>
-          <span style="--r:5;--c:10;--r2:11;--c2:4"><img src="../../img/wk-v26film-1200.jpg" srcset="../../img/wk-v26film-480.webp 480w, ../../img/wk-v26film-800.webp 800w, ../../img/wk-v26film-1200.webp 1200w, ../../img/wk-v26film-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-source="client" data-subject="2026 年專題影片的首幀，ReLEAF"></span>
-          <span style="--r:1;--c:11;--r2:7;--c2:5"><img src="../../img/igem25-booth-1200.jpg" srcset="../../img/igem25-booth-480.webp 480w, ../../img/igem25-booth-800.webp 800w, ../../img/igem25-booth-1200.webp 1200w, ../../img/igem25-booth-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1742" height="1308" loading="lazy" decoding="async" data-source="client" data-subject="2025 隊員在市集攤位向民眾解說看板（來源：2025 wiki）"></span>
-          <span style="--r:2;--c:11;--r2:8;--c2:5"><img src="../../img/wk-beet24-1200.jpg" srcset="../../img/wk-beet24-480.webp 480w, ../../img/wk-beet24-800.webp 800w, ../../img/wk-beet24-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1414" height="792" loading="lazy" decoding="async" data-source="client" data-subject="2024 年甜菜根皮粉末、瓶裝與膠囊"></span>
+          <span style="--r:2;--c:1;--r2:2;--c2:1"><img src="../../img/wk-wiki26-1200.jpg" srcset="../../img/wk-wiki26-480.webp 480w, ../../img/wk-wiki26-800.webp 800w, ../../img/wk-wiki26-1200.webp 1200w, ../../img/wk-wiki26-1600.webp 1600w, ../../img/wk-wiki26-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:1;--r2:5;--c2:1"><img src="../../img/wk-biz26-1200.jpg" srcset="../../img/wk-biz26-480.webp 480w, ../../img/wk-biz26-800.webp 800w, ../../img/wk-biz26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="1680" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:2;--r2:1;--c2:2"><img src="../../img/wk-wiki24-1200.jpg" srcset="../../img/wk-wiki24-480.webp 480w, ../../img/wk-wiki24-800.webp 800w, ../../img/wk-wiki24-1200.webp 1200w, ../../img/wk-wiki24-1600.webp 1600w, ../../img/wk-wiki24-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async"></span>
+          <span style="--r:2;--c:2;--r2:2;--c2:2"><img src="../../img/wk-plate22-1200.jpg" srcset="../../img/wk-plate22-480.webp 480w, ../../img/wk-plate22-800.webp 800w, ../../img/wk-plate22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1501" height="1999" loading="lazy" decoding="async"></span>
+          <span style="--r:3;--c:2;--r2:3;--c2:2"><img src="../../img/wk-photometer26-1200.jpg" srcset="../../img/wk-photometer26-480.webp 480w, ../../img/wk-photometer26-800.webp 800w, ../../img/wk-photometer26-1200.webp 1200w, ../../img/wk-photometer26-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1034" loading="lazy" decoding="async"></span>
+          <span style="--r:4;--c:2;--r2:4;--c2:2"><img src="../../img/wk-wiki25-1200.jpg" srcset="../../img/wk-wiki25-480.webp 480w, ../../img/wk-wiki25-800.webp 800w, ../../img/wk-wiki25-1200.webp 1200w, ../../img/wk-wiki25-1600.webp 1600w, ../../img/wk-wiki25-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:2;--r2:5;--c2:2"><img src="../../img/wk-spectro25-1200.jpg" srcset="../../img/wk-spectro25-480.webp 480w, ../../img/wk-spectro25-800.webp 800w, ../../img/wk-spectro25-1200.webp 1200w, ../../img/wk-spectro25-1600.webp 1600w, ../../img/wk-spectro25-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="6240" height="4160" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:3;--r2:5;--c2:3"><img src="../../img/wk-amino24-1200.jpg" srcset="../../img/wk-amino24-480.webp 480w, ../../img/wk-amino24-800.webp 800w, ../../img/wk-amino24-1200.webp 1200w, ../../img/wk-amino24-1600.webp 1600w, ../../img/wk-amino24-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="4032" height="3024" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:5;--r2:1;--c2:5"><img src="../../img/wk-twin26-1200.jpg" srcset="../../img/wk-twin26-480.webp 480w, ../../img/wk-twin26-800.webp 800w, ../../img/wk-twin26-1200.webp 1200w, ../../img/wk-twin26-1600.webp 1600w, ../../img/wk-twin26-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2000" height="1376" loading="lazy" decoding="async"></span>
+          <span style="--r:2;--c:5;--r2:2;--c2:5"><img src="../../img/wk-lpa26-800.jpg" srcset="../../img/wk-lpa26-480.webp 480w, ../../img/wk-lpa26-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1050" height="1400" loading="lazy" decoding="async"></span>
+          <span style="--r:3;--c:5;--r2:3;--c2:5"><img src="../../img/wk-measure26-1200.jpg" srcset="../../img/wk-measure26-480.webp 480w, ../../img/wk-measure26-800.webp 800w, ../../img/wk-measure26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="773" loading="lazy" decoding="async"></span>
+          <span style="--r:4;--c:5;--r2:4;--c2:5"><img src="../../img/wk-v24talk-800.jpg" srcset="../../img/wk-v24talk-480.webp 480w, ../../img/wk-v24talk-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:5;--r2:5;--c2:5"><img src="../../img/wk-gel22-1200.jpg" srcset="../../img/wk-gel22-480.webp 480w, ../../img/wk-gel22-800.webp 800w, ../../img/wk-gel22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1385" height="822" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:6;--r2:1;--c2:6"><img src="../../img/notebook-page-800.jpg" srcset="../../img/notebook-page-480.webp 480w, ../../img/notebook-page-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1253" height="1253" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:6;--r2:5;--c2:6"><img src="../../img/wk-class25-1200.jpg" srcset="../../img/wk-class25-480.webp 480w, ../../img/wk-class25-800.webp 800w, ../../img/wk-class25-1200.webp 1200w, ../../img/wk-class25-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1200" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:7;--r2:1;--c2:7"><img src="../../img/wk-wiki22-1200.jpg" srcset="../../img/wk-wiki22-480.webp 480w, ../../img/wk-wiki22-800.webp 800w, ../../img/wk-wiki22-1200.webp 1200w, ../../img/wk-wiki22-1600.webp 1600w, ../../img/wk-wiki22-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async"></span>
+          <span style="--r:2;--c:7;--r2:2;--c2:7"><img src="../../img/wk-bench26-800.jpg" srcset="../../img/wk-bench26-480.webp 480w, ../../img/wk-bench26-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1000" height="562" loading="lazy" decoding="async"></span>
+          <span style="--r:3;--c:7;--r2:3;--c2:7"><img src="../../img/wk-mahjong25-1200.jpg" srcset="../../img/wk-mahjong25-480.webp 480w, ../../img/wk-mahjong25-800.webp 800w, ../../img/wk-mahjong25-1200.webp 1200w, ../../img/wk-mahjong25-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1600" height="1200" loading="lazy" decoding="async"></span>
+          <span style="--r:4;--c:7;--r2:4;--c2:7"><img src="../../img/wk-v25film-800.jpg" srcset="../../img/wk-v25film-480.webp 480w, ../../img/wk-v25film-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:7;--r2:5;--c2:7"><img src="../../img/wk-eduvid22-1200.jpg" srcset="../../img/wk-eduvid22-480.webp 480w, ../../img/wk-eduvid22-800.webp 800w, ../../img/wk-eduvid22-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1478" height="1108" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:9;--r2:7;--c2:3"><img src="../../img/good-data-map-1200.jpg" srcset="../../img/good-data-map-480.webp 480w, ../../img/good-data-map-800.webp 800w, ../../img/good-data-map-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1280" height="721" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:10;--r2:7;--c2:4"><img src="../../img/wk-poster26-1200.jpg" srcset="../../img/wk-poster26-480.webp 480w, ../../img/wk-poster26-800.webp 800w, ../../img/wk-poster26-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1400" height="933" loading="lazy" decoding="async"></span>
+          <span style="--r:3;--c:10;--r2:9;--c2:4"><img src="../../img/wk-wiki23-1200.jpg" srcset="../../img/wk-wiki23-480.webp 480w, ../../img/wk-wiki23-800.webp 800w, ../../img/wk-wiki23-1200.webp 1200w, ../../img/wk-wiki23-1600.webp 1600w, ../../img/wk-wiki23-2000.webp 2000w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="2560" height="1720" loading="lazy" decoding="async"></span>
+          <span style="--r:4;--c:10;--r2:10;--c2:4"><img src="../../img/wk-v24final-800.jpg" srcset="../../img/wk-v24final-480.webp 480w, ../../img/wk-v24final-800.webp 800w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="850" height="480" loading="lazy" decoding="async"></span>
+          <span style="--r:5;--c:10;--r2:11;--c2:4"><img src="../../img/wk-v26film-1200.jpg" srcset="../../img/wk-v26film-480.webp 480w, ../../img/wk-v26film-800.webp 800w, ../../img/wk-v26film-1200.webp 1200w, ../../img/wk-v26film-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+          <span style="--r:1;--c:11;--r2:7;--c2:5"><img src="../../img/igem25-booth-1200.jpg" srcset="../../img/igem25-booth-480.webp 480w, ../../img/igem25-booth-800.webp 800w, ../../img/igem25-booth-1200.webp 1200w, ../../img/igem25-booth-1600.webp 1600w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1742" height="1308" loading="lazy" decoding="async"></span>
+          <span style="--r:2;--c:11;--r2:8;--c2:5"><img src="../../img/wk-beet24-1200.jpg" srcset="../../img/wk-beet24-480.webp 480w, ../../img/wk-beet24-800.webp 800w, ../../img/wk-beet24-1200.webp 1200w" sizes="(min-width: 768px) 80px, 13vw" alt="" width="1414" height="792" loading="lazy" decoding="async"></span>
         </div>
       </div>
       <header class="wk-hero__text">
@@ -224,42 +224,42 @@
       </header>
       <ul class="wk-sites">
         <li class="wk-tile" id="wiki-2026-1" data-y="2026" data-aw="1" style="--ar:1.5"><a class="wk-tile__a" href="https://2026.igem.wiki/gems-taiwan/" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki26-1200.jpg" srcset="../../img/wk-wiki26-480.webp 480w, ../../img/wk-wiki26-800.webp 800w, ../../img/wk-wiki26-1200.webp 1200w, ../../img/wk-wiki26-1600.webp 1600w, ../../img/wk-wiki26-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2026 年隊伍網站首頁，田裡的隊員背影" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAA0APwFsrk+rJiQiMAgBYCAJYwAAW9IQia1+Tum+AAD9nSlOO+pn5kYn8Wk1Sy4veqKxL6NV38wqm7V6AAAA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki26-1200.jpg" srcset="../../img/wk-wiki26-480.webp 480w, ../../img/wk-wiki26-800.webp 800w, ../../img/wk-wiki26-1200.webp 1200w, ../../img/wk-wiki26-1600.webp 1600w, ../../img/wk-wiki26-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAA0APwFsrk+rJiQiMAgBYCAJYwAAW9IQia1+Tum+AAD9nSlOO+pn5kYn8Wk1Sy4veqKxL6NV38wqm7V6AAAA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span><span class="wk-tag wk-tag--nom">Nominated for Best Wiki</span></span>
               <h3 class="wk-tile__h">ReLEAF: heat and salt stress in crops<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="wiki-2025-1" data-y="2025" data-aw="1" style="--ar:1.5"><a class="wk-tile__a" href="https://2025.igem.wiki/gems-taiwan/" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki25-1200.jpg" srcset="../../img/wk-wiki25-480.webp 480w, ../../img/wk-wiki25-800.webp 800w, ../../img/wk-wiki25-1200.webp 1200w, ../../img/wk-wiki25-1600.webp 1600w, ../../img/wk-wiki25-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2025 年隊伍網站首頁，織品字母" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA0APwFssE6rJiUiMAgBYCAJZwDE2CHfxtcB7yrkAAD+sjx/pll3LwPPUVz7PVEmvjgc0eE8e3m5V8SAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki25-1200.jpg" srcset="../../img/wk-wiki25-480.webp 480w, ../../img/wk-wiki25-800.webp 800w, ../../img/wk-wiki25-1200.webp 1200w, ../../img/wk-wiki25-1600.webp 1600w, ../../img/wk-wiki25-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA0APwFssE6rJiUiMAgBYCAJZwDE2CHfxtcB7yrkAAD+sjx/pll3LwPPUVz7PVEmvjgc0eE8e3m5V8SAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span><span class="wk-tag wk-tag--nom">Nominated for Best Wiki</span></span>
               <h3 class="wk-tile__h">Textile Fighters: recycling blended textiles<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="wiki-2024-1" data-y="2024" data-aw="1" style="--ar:1.5"><a class="wk-tile__a" href="https://2024.igem.wiki/gems-taiwan/" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki24-1200.jpg" srcset="../../img/wk-wiki24-480.webp 480w, ../../img/wk-wiki24-800.webp 800w, ../../img/wk-wiki24-1200.webp 1200w, ../../img/wk-wiki24-1600.webp 1600w, ../../img/wk-wiki24-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2024 年隊伍網站首頁，甜菜根與蚊子插畫" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJZQCsACHgDeprvbWAAP7UUb0Y663mnlkToQHOXTCOca1Iq92TPFyAAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki24-1200.jpg" srcset="../../img/wk-wiki24-480.webp 480w, ../../img/wk-wiki24-800.webp 800w, ../../img/wk-wiki24-1200.webp 1200w, ../../img/wk-wiki24-1600.webp 1600w, ../../img/wk-wiki24-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJZQCsACHgDeprvbWAAP7UUb0Y663mnlkToQHOXTCOca1Iq92TPFyAAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2024</span><span class="wk-tag wk-tag--win">Best Wiki</span></span>
               <h3 class="wk-tile__h">Dengue Beeters: the mosquitoes that carry dengue<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               <span class="wk-tile__p">The team taught themselves to code and built the wiki as a single-page site.</span>
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="wiki-2023-1" data-y="2023" style="--ar:1.5"><a class="wk-tile__a" href="https://2023.igem.wiki/gems-taiwan/" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki23-1200.jpg" srcset="../../img/wk-wiki23-480.webp 480w, ../../img/wk-wiki23-800.webp 800w, ../../img/wk-wiki23-1200.webp 1200w, ../../img/wk-wiki23-1600.webp 1600w, ../../img/wk-wiki23-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2023 年隊伍網站首頁，珊瑚礁" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoUAA0APwFsrU8rJiQiMAgBYCAJYwDKACHw88cOIaCC0bBGkAD+7FG5XwZt9cZzSnhXTTs8dXeCSOPfbk80EyA1IgAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki23-1200.jpg" srcset="../../img/wk-wiki23-480.webp 480w, ../../img/wk-wiki23-800.webp 800w, ../../img/wk-wiki23-1200.webp 1200w, ../../img/wk-wiki23-1600.webp 1600w, ../../img/wk-wiki23-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoUAA0APwFsrU8rJiQiMAgBYCAJYwDKACHw88cOIaCC0bBGkAD+7FG5XwZt9cZzSnhXTTs8dXeCSOPfbk80EyA1IgAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2023</span></span>
               <h3 class="wk-tile__h">Cure‑All Reef: probiotics for coral reefs<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="wiki-2022-1" data-y="2022" data-aw="1" style="--ar:1.5"><a class="wk-tile__a" href="https://2022.igem.wiki/gems-taiwan/" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki22-1200.jpg" srcset="../../img/wk-wiki22-480.webp 480w, ../../img/wk-wiki22-800.webp 800w, ../../img/wk-wiki22-1200.webp 1200w, ../../img/wk-wiki22-1600.webp 1600w, ../../img/wk-wiki22-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" data-source="client" data-subject="2022 年隊伍網站首頁，香蕉園道路" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAA0APwFssE6rJiUiMAgBYCAJZQCAAAfbjMDnaLX7YAAA/eJaHXX+GtSul0qKbhP6A9z/1YlNKA2juWDaqLBf80viEVC8IAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki22-1200.jpg" srcset="../../img/wk-wiki22-480.webp 480w, ../../img/wk-wiki22-800.webp 800w, ../../img/wk-wiki22-1200.webp 1200w, ../../img/wk-wiki22-1600.webp 1600w, ../../img/wk-wiki22-2000.webp 2000w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="2560" height="1720" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAA0APwFssE6rJiUiMAgBYCAJZQCAAAfbjMDnaLX7YAAA/eJaHXX+GtSul0qKbhP6A9z/1YlNKA2juWDaqLBf80viEVC8IAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2022</span><span class="wk-tag wk-tag--nom">Nominated for Best Wiki</span></span>
               <h3 class="wk-tile__h">Fusarium Won’t: Fusarium wilt of banana<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="wiki-2021-1" data-y="2021" style="--ar:1.5"><a class="wk-tile__a" href="https://2021.igem.org/Team:KCIS_NewTaipei" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-wiki21-800.jpg" srcset="../../img/wk-wiki21-480.webp 480w, ../../img/wk-wiki21-800.webp 800w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="800" height="537" loading="lazy" decoding="async" data-source="client" data-subject="2021 年隊伍網站首頁，D-licious" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJZACdMoR3ADfLGU47ZAD+7sgFWC56N6dlZGPDRe+USP5DBWFaR95TwYAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-wiki21-800.jpg" srcset="../../img/wk-wiki21-480.webp 480w, ../../img/wk-wiki21-800.webp 800w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 31vw, (min-width: 768px) 44vw, 46vw" alt="" width="800" height="537" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJZACdMoR3ADfLGU47ZAD+7sgFWC56N6dlZGPDRe+USP5DBWFaR95TwYAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2021</span></span>
               <h3 class="wk-tile__h">D‑licious: absorbing vitamin D<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
@@ -279,11 +279,11 @@
       <div class="wk-vs" id="hardware-2026-1" data-y="2026" data-aw="1"><div class="wk-vs__a">
           <span class="wk-vs__pics">
             <span class="wk-vs__fig wk-vs__fig--design" style="--iar:0.82">
-              <span class="wk-vs__pic"><img src="../../img/reactor-design-vs-800.jpg" srcset="../../img/reactor-design-vs-480.webp 480w, ../../img/reactor-design-vs-800.webp 800w" sizes="(min-width: 1280px) 309px, 40vw" alt="A 3D design render of the perfusion bioreactor" width="1130" height="1378" loading="lazy" decoding="async" data-source="client" data-subject="2026 年反應器的產品外觀圖（3D 渲染），貼著機器裁、上下留白和實體照一致（第五十一批之二，研究成果頁硬體段「設計 vs 實體」的設計；原圖同 wk-biz26）" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoUABgAPulmpk6pJiOiN/qoASAdCWkA0FQhTImJlF+wsKrOPtAQwAD+8zTXFRzxK+jnCbpxzW0sLS8AFgD1450vg05oYwK+UUbnVMsei4FQ8yltAAA=) center/cover no-repeat"></span>
+              <span class="wk-vs__pic"><img src="../../img/reactor-design-vs-800.jpg" srcset="../../img/reactor-design-vs-480.webp 480w, ../../img/reactor-design-vs-800.webp 800w" sizes="(min-width: 1280px) 309px, 40vw" alt="A 3D design render of the perfusion bioreactor" width="1130" height="1378" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoUABgAPulmpk6pJiOiN/qoASAdCWkA0FQhTImJlF+wsKrOPtAQwAD+8zTXFRzxK+jnCbpxzW0sLS8AFgD1450vg05oYwK+UUbnVMsei4FQ8yltAAA=) center/cover no-repeat"></span>
               <span class="wk-vs__lab">Design</span>
             </span>
             <span class="wk-vs__fig wk-vs__fig--built" style="--iar:0.6667">
-              <span class="wk-vs__pic"><img src="../../img/reactor-booth-cabinet-1200.jpg" srcset="../../img/reactor-booth-cabinet-480.webp 480w, ../../img/reactor-booth-cabinet-800.webp 800w, ../../img/reactor-booth-cabinet-1200.webp 1200w, ../../img/reactor-booth-cabinet-1600.webp 1600w, ../../img/reactor-booth-cabinet-2000.webp 2000w" sizes="(min-width: 1280px) 251px, 32vw" alt="The perfusion bioreactor as built, glowing green at the Grand Jamboree booth" width="3019" height="4529" loading="lazy" decoding="async" data-source="client" data-subject="Grand Jamboree 攤位上的 ReLEAF 灌流式生物反應器整台機器，亮著綠光（直幅 2:3，貼著機器裁：上緣燈條完整、兩側不露出旁邊人的鞋；2026-12-16 第五十一批之二重裁，研究成果頁硬體段「設計 vs 實體」的實體）" style="background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBQCdASoUAB4APwFwrVCrJqQisBgIAWAgCWYAnTlBUtVfYNrlVfc5gVRM6YR0bRimjBoAAP1rN173fna8i/5q952SANndg2nygvC+8bgq7H4gJWi62KaDh8Wxf/eAHrvN62InX7NsUDD0NB7DDFDDGQG5edRlWx3OLWa9h/MKK31KDy9hAAAA) center/cover no-repeat"></span>
+              <span class="wk-vs__pic"><img src="../../img/reactor-booth-cabinet-1200.jpg" srcset="../../img/reactor-booth-cabinet-480.webp 480w, ../../img/reactor-booth-cabinet-800.webp 800w, ../../img/reactor-booth-cabinet-1200.webp 1200w, ../../img/reactor-booth-cabinet-1600.webp 1600w, ../../img/reactor-booth-cabinet-2000.webp 2000w" sizes="(min-width: 1280px) 251px, 32vw" alt="The perfusion bioreactor as built, glowing green at the Grand Jamboree booth" width="3019" height="4529" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBQCdASoUAB4APwFwrVCrJqQisBgIAWAgCWYAnTlBUtVfYNrlVfc5gVRM6YR0bRimjBoAAP1rN173fna8i/5q952SANndg2nygvC+8bgq7H4gJWi62KaDh8Wxf/eAHrvN62InX7NsUDD0NB7DDFDDGQG5edRlWx3OLWa9h/MKK31KDy9hAAAA) center/cover no-repeat"></span>
               <span class="wk-vs__lab">Built</span>
             </span>
           </span>
@@ -303,14 +303,14 @@
       <div class="wk-mosaic" style="--mar:1.7778">
         <ul class="wk-mrow">
           <li class="wk-tile" id="hardware-2026-2" data-y="2026" style="--ar:1.5474"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-photometer26-1200.jpg" srcset="../../img/wk-photometer26-480.webp 480w, ../../img/wk-photometer26-800.webp 800w, ../../img/wk-photometer26-1200.webp 1200w, ../../img/wk-photometer26-1600.webp 1600w" sizes="(min-width: 1280px) 775px, (min-width: 1024px) 59vw, (min-width: 640px) 62vw, 92vw" alt="" width="1600" height="1034" loading="lazy" decoding="async" data-source="client" data-subject="2026 年兩款光度計的產品圖" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJaQAASoYPWK173NgAAP7D0Ukp9hnfbEOYmhBIGFOK8uQhTQ3uB4AA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-photometer26-1200.jpg" srcset="../../img/wk-photometer26-480.webp 480w, ../../img/wk-photometer26-800.webp 800w, ../../img/wk-photometer26-1200.webp 1200w, ../../img/wk-photometer26-1600.webp 1600w" sizes="(min-width: 1280px) 775px, (min-width: 1024px) 59vw, (min-width: 640px) 62vw, 92vw" alt="" width="1600" height="1034" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJaQAASoYPWK173NgAAP7D0Ukp9hnfbEOYmhBIGFOK8uQhTQ3uB4AA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">An in-line photometer</h3>
               <span class="wk-tile__p">It reads how cloudy the culture is without opening the loop. Built in a full and a simplified version.</span>
             </span></div></li>
           <li class="wk-tile" id="hardware-2026-3" data-y="2026" style="--ar:0.75"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-lpa26-800.jpg" srcset="../../img/wk-lpa26-480.webp 480w, ../../img/wk-lpa26-800.webp 800w" sizes="(min-width: 1280px) 375px, (min-width: 1024px) 29vw, (min-width: 640px) 30vw, 92vw" alt="" width="1050" height="1400" loading="lazy" decoding="async" data-source="client" data-subject="2026 年可程式光照板，孔內亮著紅綠光" style="background:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoUABsAPwF4s1SrJqQjKAgBYCAJQBkTCj33O+rpQZsTX0ILtp4ZhR8BdkEAAP7tnrDLIMtay2akUg2/iore/WFLDrvpz8Vvibw6AjOzfN7H++PoBEZl1Ak2iLzTfAQAAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-lpa26-800.jpg" srcset="../../img/wk-lpa26-480.webp 480w, ../../img/wk-lpa26-800.webp 800w" sizes="(min-width: 1280px) 375px, (min-width: 1024px) 29vw, (min-width: 640px) 30vw, 92vw" alt="" width="1050" height="1400" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoUABsAPwF4s1SrJqQjKAgBYCAJQBkTCj33O+rpQZsTX0ILtp4ZhR8BdkEAAP7tnrDLIMtay2akUg2/iore/WFLDrvpz8Vvibw6AjOzfN7H++PoBEZl1Ak2iLzTfAQAAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">A light plate</h3>
@@ -319,14 +319,14 @@
         </ul>
         <ul class="wk-mrow">
           <li class="wk-tile" id="hardware-2025-1" data-y="2025" style="--ar:1.5"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-spectro25-1200.jpg" srcset="../../img/wk-spectro25-480.webp 480w, ../../img/wk-spectro25-800.webp 800w, ../../img/wk-spectro25-1200.webp 1200w, ../../img/wk-spectro25-1600.webp 1600w, ../../img/wk-spectro25-2000.webp 2000w" sizes="(min-width: 1280px) 526px, (min-width: 1024px) 40vw, (min-width: 640px) 42vw, 92vw" alt="" width="6240" height="4160" loading="lazy" decoding="async" data-source="client" data-subject="2025 年自製光譜儀放在實驗桌上" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoUAA0APwF6sFCrKKSisAgBYCAJQBdgA9BK6iOcHoQA/p74pY+eqe7BDUoRp5boHazeW8D7p/ZaXPVAoIhqwQziSMYeZFjwAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-spectro25-1200.jpg" srcset="../../img/wk-spectro25-480.webp 480w, ../../img/wk-spectro25-800.webp 800w, ../../img/wk-spectro25-1200.webp 1200w, ../../img/wk-spectro25-1600.webp 1600w, ../../img/wk-spectro25-2000.webp 2000w" sizes="(min-width: 1280px) 526px, (min-width: 1024px) 40vw, (min-width: 640px) 42vw, 92vw" alt="" width="6240" height="4160" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoUAA0APwF6sFCrKKSisAgBYCAJQBdgA9BK6iOcHoQA/p74pY+eqe7BDUoRp5boHazeW8D7p/ZaXPVAoIhqwQziSMYeZFjwAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span></span>
               <h3 class="wk-tile__h">A home-built UV spectrometer</h3>
               <span class="wk-tile__p">For following polyester degradation continuously, in place of costly analytical equipment.</span>
             </span></div></li>
           <li class="wk-tile" id="hardware-2024-2" data-y="2024" style="--ar:1.7778"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-beet24-1200.jpg" srcset="../../img/wk-beet24-480.webp 480w, ../../img/wk-beet24-800.webp 800w, ../../img/wk-beet24-1200.webp 1200w" sizes="(min-width: 1280px) 624px, (min-width: 1024px) 48vw, (min-width: 640px) 50vw, 92vw" alt="" width="1414" height="792" loading="lazy" decoding="async" data-source="client" data-subject="2024 年甜菜根皮粉末、瓶裝與膠囊" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoUAAsAPwFsrU6rJiQiMAgBYCAJaQAASENP6hYgAAD90hO3dzxjr1TS1dXfzlLWPUZ7KCbReBAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-beet24-1200.jpg" srcset="../../img/wk-beet24-480.webp 480w, ../../img/wk-beet24-800.webp 800w, ../../img/wk-beet24-1200.webp 1200w" sizes="(min-width: 1280px) 624px, (min-width: 1024px) 48vw, (min-width: 640px) 50vw, 92vw" alt="" width="1414" height="792" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoUAAsAPwFsrU6rJiQiMAgBYCAJaQAASENP6hYgAAD90hO3dzxjr1TS1dXfzlLWPUZ7KCbReBAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2024</span></span>
               <h3 class="wk-tile__h">A beetroot peel attractant</h3>
@@ -372,28 +372,28 @@
       </header>
       <ul class="wk-plates">
         <li class="wk-tile wk-tile--shot" id="model-2026-1" data-y="2026"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-stress26-1200.jpg" srcset="../../img/wk-stress26-480.webp 480w, ../../img/wk-stress26-800.webp 800w, ../../img/wk-stress26-1200.webp 1200w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="1509" height="892" loading="lazy" decoding="async" data-source="client" data-subject="2026 年水稻產量預測與誤差圖"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-stress26-1200.jpg" srcset="../../img/wk-stress26-480.webp 480w, ../../img/wk-stress26-800.webp 800w, ../../img/wk-stress26-1200.webp 1200w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="1509" height="892" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">A model that predicts crop stress</h3>
               <span class="wk-tile__p">Adding weather data to 25 years of rice yield records cut prediction error by 32% against the baseline trend model. It also estimates how much protectant is needed, and when.</span>
             </span></div></li>
         <li class="wk-tile" id="model-2026-2" data-y="2026" style="--ar:1.4535"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-twin26-1200.jpg" srcset="../../img/wk-twin26-480.webp 480w, ../../img/wk-twin26-800.webp 800w, ../../img/wk-twin26-1200.webp 1200w, ../../img/wk-twin26-1600.webp 1600w, ../../img/wk-twin26-2000.webp 2000w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="2000" height="1376" loading="lazy" decoding="async" data-source="client" data-subject="2026 年數位分身的監控畫面" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA4APwFsrE6rJiQiMAgBYCAJZACdMoADTq7glhitUyIjgAD+oVw306pEX1KgdLjLL2ux+mNRz89z4msNxNt7Vv8jCPBCnXIddAAA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-twin26-1200.jpg" srcset="../../img/wk-twin26-480.webp 480w, ../../img/wk-twin26-800.webp 800w, ../../img/wk-twin26-1200.webp 1200w, ../../img/wk-twin26-1600.webp 1600w, ../../img/wk-twin26-2000.webp 2000w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="2000" height="1376" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA4APwFsrE6rJiQiMAgBYCAJZACdMoADTq7glhitUyIjgAD+oVw306pEX1KgdLjLL2ux+mNRz89z4msNxNt7Vv8jCPBCnXIddAAA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">A digital twin</h3>
               <span class="wk-tile__p">Field sensors, bioreactor readings and automated control in one interface.</span>
             </span></div></li>
         <li class="wk-tile wk-tile--shot" id="model-2026-4" data-y="2026"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-protein26-800.jpg" srcset="../../img/wk-protein26-480.webp 480w, ../../img/wk-protein26-800.webp 800w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="900" height="900" loading="lazy" decoding="async" data-source="client" data-subject="2026 年蛋白質結構模擬畫面"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-protein26-800.jpg" srcset="../../img/wk-protein26-480.webp 480w, ../../img/wk-protein26-800.webp 800w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="900" height="900" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">Protein design</h3>
               <span class="wk-tile__p">Protectant proteins designed by structural simulation, molecular dynamics included.</span>
             </span></div></li>
         <li class="wk-tile wk-tile--shot" id="model-2025-3" data-y="2025"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-fiber25-800.jpg" srcset="../../img/wk-fiber25-480.webp 480w, ../../img/wk-fiber25-800.webp 800w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="1080" height="565" loading="lazy" decoding="async" data-source="client" data-subject="2025 年布料辨識網站的操作畫面"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-fiber25-800.jpg" srcset="../../img/wk-fiber25-480.webp 480w, ../../img/wk-fiber25-800.webp 800w" sizes="(min-width: 1280px) 320px, (min-width: 1024px) 24vw, (min-width: 768px) 44vw, 46vw" alt="" width="1080" height="565" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span></span>
               <h3 class="wk-tile__h">Software that identifies fabric</h3>
@@ -541,14 +541,14 @@
       <div class="wk-side wk-side--2" style="--mar:1.7778">
         <ul class="wk-side__tiles">
           <li class="wk-tile" id="bench-2026-1" data-y="2026" data-aw="1" style="--ar:1.7778"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-bench26-800.jpg" srcset="../../img/wk-bench26-480.webp 480w, ../../img/wk-bench26-800.webp 800w" sizes="(min-width: 1024px) 29vw, (min-width: 640px) 59vw, 92vw" alt="" width="1000" height="562" loading="lazy" decoding="async" data-source="client" data-subject="2026 年實驗桌，瓶子、筆電與白板" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPwFssE+rJiSiMAgBYCAJZQC7AB5p3rj80Rj9wAD9303Cu54jsffW07f6pgYKM8f+EXq6wmUL4gDKuwAA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-bench26-800.jpg" srcset="../../img/wk-bench26-480.webp 480w, ../../img/wk-bench26-800.webp 800w" sizes="(min-width: 1024px) 29vw, (min-width: 640px) 59vw, 92vw" alt="" width="1000" height="562" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAsAPwFssE+rJiSiMAgBYCAJZQC7AB5p3rj80Rj9wAD9303Cu54jsffW07f6pgYKM8f+EXq6wmUL4gDKuwAA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span><span class="wk-tag wk-tag--win">Best Measurement</span></span>
               <h3 class="wk-tile__h">Measurement across five stages</h3>
               <span class="wk-tile__p">Principle, calibration, controls and raw data are all written down, so that another team could repeat them.</span>
             </span></div></li>
           <li class="wk-tile" id="bench-2026-2" data-y="2026" style="--ar:1"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/notebook-page-800.jpg" srcset="../../img/notebook-page-480.webp 480w, ../../img/notebook-page-800.webp 800w" sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 92vw" alt="" width="1253" height="1253" loading="lazy" decoding="async" data-source="client" data-subject="實驗記錄本特寫：一隻手拿筆寫在方格筆記本上（不露臉；左右兩頁寫著的學生姓名已模糊，2026-12-16）" style="background:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoUABQAPv1irE6rJSQiN/VYAWAfiWMAvkgO670578G31KjX1PQnLoAA/exZWdCoBBos1M2BHllcnazjRLhOYyjHQ6zXIUKmxJdSoUyONJYIUdNwV+ke0kEDbAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/notebook-page-800.jpg" srcset="../../img/notebook-page-480.webp 480w, ../../img/notebook-page-800.webp 800w" sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 92vw" alt="" width="1253" height="1253" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoUABQAPv1irE6rJSQiN/VYAWAfiWMAvkgO670578G31KjX1PQnLoAA/exZWdCoBBos1M2BHllcnazjRLhOYyjHQ6zXIUKmxJdSoUyONJYIUdNwV+ke0kEDbAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">684 notebook entries</h3>
@@ -589,14 +589,14 @@
       <div class="wk-mosaic wk-mosaic--flip" style="--mar:1.7778">
         <ul class="wk-mrow">
           <li class="wk-tile" id="teach-2024-2" data-y="2024" style="--ar:1.3333"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-amino24-1200.jpg" srcset="../../img/wk-amino24-480.webp 480w, ../../img/wk-amino24-800.webp 800w, ../../img/wk-amino24-1200.webp 1200w, ../../img/wk-amino24-1600.webp 1600w, ../../img/wk-amino24-2000.webp 2000w" sizes="(min-width: 1280px) 575px, (min-width: 1024px) 44vw, (min-width: 640px) 46vw, 92vw" alt="" width="4032" height="3024" loading="lazy" decoding="async" data-source="client" data-subject="2024 年桌遊攤在桌上" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJQAAFxTqQIyf3OsYAAPIWO+Nwfi9YTZ3uGlz+Cu7HPQYA069+ws1kx9BpOkFNUupKoAAA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-amino24-1200.jpg" srcset="../../img/wk-amino24-480.webp 480w, ../../img/wk-amino24-800.webp 800w, ../../img/wk-amino24-1200.webp 1200w, ../../img/wk-amino24-1600.webp 1600w, ../../img/wk-amino24-2000.webp 2000w" sizes="(min-width: 1280px) 575px, (min-width: 1024px) 44vw, (min-width: 640px) 46vw, 92vw" alt="" width="4032" height="3024" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJQAAFxTqQIyf3OsYAAPIWO+Nwfi9YTZ3uGlz+Cu7HPQYA069+ws1kx9BpOkFNUupKoAAA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2024</span></span>
               <h3 class="wk-tile__h">Three board games</h3>
               <span class="wk-tile__p">One for each age group.</span>
             </span></div></li>
           <li class="wk-tile wk-tile--lead" id="teach-2025-1" data-y="2025" style="--ar:1.3333"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-mahjong25-1200.jpg" srcset="../../img/wk-mahjong25-480.webp 480w, ../../img/wk-mahjong25-800.webp 800w, ../../img/wk-mahjong25-1200.webp 1200w, ../../img/wk-mahjong25-1600.webp 1600w" sizes="(min-width: 1280px) 575px, (min-width: 1024px) 44vw, (min-width: 640px) 46vw, 92vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-source="client" data-subject="2025 年桌遊的盒裝與規則書" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUAA8APwF6sFCrKKSisAgBYCAJYgCdMoAAwM+GsSLAANT/OGszEEiMFtz66q67gG8Mb6SUJGxVOaNo50MqwDW8A6z4oAAA) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-mahjong25-1200.jpg" srcset="../../img/wk-mahjong25-480.webp 480w, ../../img/wk-mahjong25-800.webp 800w, ../../img/wk-mahjong25-1200.webp 1200w, ../../img/wk-mahjong25-1600.webp 1600w" sizes="(min-width: 1280px) 575px, (min-width: 1024px) 44vw, (min-width: 640px) 46vw, 92vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUAA8APwF6sFCrKKSisAgBYCAJYgCdMoAAwM+GsSLAANT/OGszEEiMFtz66q67gG8Mb6SUJGxVOaNo50MqwDW8A6z4oAAA) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span></span>
               <h3 class="wk-tile__h">Genetic Match, a board game</h3>
@@ -605,21 +605,21 @@
         </ul>
         <ul class="wk-mrow">
           <li class="wk-tile" id="teach-2026-3" data-y="2026" style="--ar:1.7778"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/good-data-map-1200.jpg" srcset="../../img/good-data-map-480.webp 480w, ../../img/good-data-map-800.webp 800w, ../../img/good-data-map-1200.webp 1200w" sizes="(min-width: 1280px) 460px, (min-width: 1024px) 35vw, (min-width: 640px) 37vw, 92vw" alt="" width="1280" height="721" loading="lazy" decoding="async" data-source="client" data-subject="學生低頭把電線焊進台灣形狀的立體地圖（橫幅；2026/8/29；業主 12-18 提供）"></span>
+            <span class="wk-tile__pic"><img src="../../img/good-data-map-1200.jpg" srcset="../../img/good-data-map-480.webp 480w, ../../img/good-data-map-800.webp 800w, ../../img/good-data-map-1200.webp 1200w" sizes="(min-width: 1280px) 460px, (min-width: 1024px) 35vw, (min-width: 640px) 37vw, 92vw" alt="" width="1280" height="721" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">Data you can see and hear</h3>
               <span class="wk-tile__p">Crop yields and stress across Taiwan built as a physical map, with a second site that turns plant stress into sound. The exhibition drew 116 visitors.</span>
             </span></div></li>
           <li class="wk-tile" id="teach-2025-7" data-y="2025" style="--ar:1.3333"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-class25-1200.jpg" srcset="../../img/wk-class25-480.webp 480w, ../../img/wk-class25-800.webp 800w, ../../img/wk-class25-1200.webp 1200w, ../../img/wk-class25-1600.webp 1600w" sizes="(min-width: 1280px) 345px, (min-width: 1024px) 26vw, (min-width: 640px) 28vw, 92vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-source="client" data-subject="2025 年隊員在教室上課" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA8APwForE6rJaQiMAgBYCAJZwDImB04RA51rgRewADaC9Y3LHuaMJpx0EU3qWChSMGnDrjtiA+/JPqYGMAAC2UHyEsA5QAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-class25-1200.jpg" srcset="../../img/wk-class25-480.webp 480w, ../../img/wk-class25-800.webp 800w, ../../img/wk-class25-1200.webp 1200w, ../../img/wk-class25-1600.webp 1600w" sizes="(min-width: 1280px) 345px, (min-width: 1024px) 26vw, (min-width: 640px) 28vw, 92vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA8APwForE6rJaQiMAgBYCAJZwDImB04RA51rgRewADaC9Y3LHuaMJpx0EU3qWChSMGnDrjtiA+/JPqYGMAAC2UHyEsA5QAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span></span>
               <h3 class="wk-tile__h">Lesson materials for three school levels</h3>
               <span class="wk-tile__p">Three lesson plans and slide decks, free to download.</span>
             </span></div></li>
           <li class="wk-tile wk-tile--shot" id="teach-2023-1" data-y="2023"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-book23-800.jpg" srcset="../../img/wk-book23-480.webp 480w, ../../img/wk-book23-800.webp 800w" sizes="(min-width: 1280px) 345px, (min-width: 1024px) 26vw, (min-width: 640px) 28vw, 92vw" alt="" width="1080" height="1080" loading="lazy" decoding="async" data-source="client" data-subject="2023 年繪本的封面"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-book23-800.jpg" srcset="../../img/wk-book23-480.webp 480w, ../../img/wk-book23-800.webp 800w" sizes="(min-width: 1280px) 345px, (min-width: 1024px) 26vw, (min-width: 640px) 28vw, 92vw" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2023</span></span>
               <h3 class="wk-tile__h">A picture book</h3>
@@ -721,91 +721,91 @@
       </header>
       <ul class="wk-strip" tabindex="0" aria-label="Films, posters and talks">
         <li class="wk-tile wk-tile--play" id="film-2026-1" data-y="2026" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/e5LLU13UyDpAELE9RS5ky1" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v26film-1200.jpg" srcset="../../img/wk-v26film-480.webp 480w, ../../img/wk-v26film-800.webp 800w, ../../img/wk-v26film-1200.webp 1200w, ../../img/wk-v26film-1600.webp 1600w" sizes="(min-width: 768px) 300px, 240px" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-source="client" data-subject="2026 年專題影片的首幀，ReLEAF" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAAsAPwFqrE6rJiQiMAgBYCAJYgAAUgp0w+oIsvKQAP7nQI7OGhT9cnSOe+/eFF2C8/vXc8gbnNewdY2/SqsAAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v26film-1200.jpg" srcset="../../img/wk-v26film-480.webp 480w, ../../img/wk-v26film-800.webp 800w, ../../img/wk-v26film-1200.webp 1200w, ../../img/wk-v26film-1600.webp 1600w" sizes="(min-width: 768px) 300px, 240px" alt="" width="1920" height="1080" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAAsAPwFqrE6rJiQiMAgBYCAJYgAAUgp0w+oIsvKQAP7nQI7OGhT9cnSOe+/eFF2C8/vXc8gbnNewdY2/SqsAAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The project film<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile" id="film-2026-2" data-y="2026" style="--ar:1.5"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-poster26-1200.jpg" srcset="../../img/wk-poster26-480.webp 480w, ../../img/wk-poster26-800.webp 800w, ../../img/wk-poster26-1200.webp 1200w" sizes="(min-width: 768px) 300px, 240px" alt="" width="1400" height="933" loading="lazy" decoding="async" data-source="client" data-subject="2026 年隊員在研討會向學者解說海報" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APwForE6rJaQiMAgBYCAJZwAAWp1eU2pWgIwAAP7Y7H7JF2XWVjaYoJWbNiO1VbBaxO5YK2oAAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-poster26-1200.jpg" srcset="../../img/wk-poster26-480.webp 480w, ../../img/wk-poster26-800.webp 800w, ../../img/wk-poster26-1200.webp 1200w" sizes="(min-width: 768px) 300px, 240px" alt="" width="1400" height="933" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APwForE6rJaQiMAgBYCAJZwAAWp1eU2pWgIwAAP7Y7H7JF2XWVjaYoJWbNiO1VbBaxO5YK2oAAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2026</span></span>
               <h3 class="wk-tile__h">A symposium poster</h3>
               <span class="wk-tile__p">Presented on 11 September at an international symposium at National Chung Hsing University.</span>
             </span></div></li>
         <li class="wk-tile wk-tile--play" id="film-2025-1" data-y="2025" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/9A1QFPesgWbgcRMQ9HmWgK" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v25film-800.jpg" srcset="../../img/wk-v25film-480.webp 480w, ../../img/wk-v25film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2025 年影片的首幀，Textile Fighters" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoUAAsAPwFIu1grIqckmAFgIAllAMb0IeFU5kKx55J7AAAA/uGSIvzRyEc+AnmI8i80rt34gmzX98AwmAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v25film-800.jpg" srcset="../../img/wk-v25film-480.webp 480w, ../../img/wk-v25film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoUAAsAPwFIu1grIqckmAFgIAllAMb0IeFU5kKx55J7AAAA/uGSIvzRyEc+AnmI8i80rt34gmzX98AwmAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2025</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The project film<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2024-1" data-y="2024" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/nGrpCnJ15VadU5WnZLnJNi" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v24talk-800.jpg" srcset="../../img/wk-v24talk-480.webp 480w, ../../img/wk-v24talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2024 年簡報影片的首幀，Dengue Beeters" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoUAAsAPwFsrU6rJiQiMAgBYCAJQBgbg9jzQVZvCFaSyuvSAAD+t2f/ZIj5WsW5aZG5UdU0K3naAJeX0OcV/YycaJAR96EzTX+h2Qs2nI61V9QsnwAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v24talk-800.jpg" srcset="../../img/wk-v24talk-480.webp 480w, ../../img/wk-v24talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoUAAsAPwFsrU6rJiQiMAgBYCAJQBgbg9jzQVZvCFaSyuvSAAD+t2f/ZIj5WsW5aZG5UdU0K3naAJeX0OcV/YycaJAR96EzTX+h2Qs2nI61V9QsnwAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2024</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The team presentation<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               <span class="wk-tile__p">Fourteen minutes on the project.</span>
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2024-2" data-y="2024" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/kTBYg3dn6zaG3iW5EcyE6H" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v24final-800.jpg" srcset="../../img/wk-v24final-480.webp 480w, ../../img/wk-v24final-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2024 年隊伍在大會決賽舞台上" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPwFqrU6rJiQiMAgBYCAJYwC06B6Rx4U7QNT54pqEAP7p/dELroc1O/g6Nq1eTkES0wh0aKP3/Z25YcIinj6oLxUAAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v24final-800.jpg" srcset="../../img/wk-v24final-480.webp 480w, ../../img/wk-v24final-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAsAPwFqrU6rJiQiMAgBYCAJYwC06B6Rx4U7QNT54pqEAP7p/dELroc1O/g6Nq1eTkES0wh0aKP3/Z25YcIinj6oLxUAAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2024</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The grand final<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               <span class="wk-tile__p">The whole project, on the final stage.</span>
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2023-1" data-y="2023" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/2993GjusCByY6ZfYLXY4C6" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v23film-800.jpg" srcset="../../img/wk-v23film-480.webp 480w, ../../img/wk-v23film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2023 年專題影片的一幀，珊瑚插畫" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwBACdASoUAAsAPwFqrE8rJaQiMAgBYCAJbACdMoRwIswAxn0Hnw0Z99EFAAD+E4eUK34lDZ9P5gmOpD/sUkPACYFOhdJFoledV9FRVobAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v23film-800.jpg" srcset="../../img/wk-v23film-480.webp 480w, ../../img/wk-v23film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwBACdASoUAAsAPwFqrE8rJaQiMAgBYCAJbACdMoRwIswAxn0Hnw0Z99EFAAD+E4eUK34lDZ9P5gmOpD/sUkPACYFOhdJFoledV9FRVobAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2023</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The project film<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2023-2" data-y="2023" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/h2pAMgBAhepGUDbaG8TBn2" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v23talk-800.jpg" srcset="../../img/wk-v23talk-480.webp 480w, ../../img/wk-v23talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2023 年簡報影片的首幀，Cure-All Reef" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPwFqrE8rJiQiMAgBYCAJagCdMoACiaX04eqqaFskAP2FvE0tsPoMLez5mYZlsXlcvq6+K5HTlHiFHn4V7larNliDCAgAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v23talk-800.jpg" srcset="../../img/wk-v23talk-480.webp 480w, ../../img/wk-v23talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPwFqrE8rJiQiMAgBYCAJagCdMoACiaX04eqqaFskAP2FvE0tsPoMLez5mYZlsXlcvq6+K5HTlHiFHn4V7larNliDCAgAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2023</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The team presentation<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2023-3" data-y="2023" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/3USAB1CH7bKbUKcANdLY2h" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v23stats-800.jpg" srcset="../../img/wk-v23stats-480.webp 480w, ../../img/wk-v23stats-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2023 年統計教學影片的畫面" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAwCdASoUAAsAPwFqrk8rJiQiMAgBYCAJaQAAXFr+A3PUnaAA/t+dQMeSMCoGbx0D6HU7gAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v23stats-800.jpg" srcset="../../img/wk-v23stats-480.webp 480w, ../../img/wk-v23stats-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAwCdASoUAAsAPwFqrk8rJiQiMAgBYCAJaQAAXFr+A3PUnaAA/t+dQMeSMCoGbx0D6HU7gAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2023</span><span class="wk-tag wk-tag--share">For other teams</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">A statistics tutorial<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               <span class="wk-tile__p">Ten minutes on a free analysis tool, put on iGEM’s video platform for other teams.</span>
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2022-1" data-y="2022" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/xfsD8qbjB5AS5etB6WC9gg" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v22film-800.jpg" srcset="../../img/wk-v22film-480.webp 480w, ../../img/wk-v22film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2022 年專題影片的一幀，手繪香蕉動畫" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoUAAsAPwFurk+rJqQiMAgBYCAJaQAAW+p7lXDL0si8AAD9U9Hm5oAPhoxePoEc78Gf0noVAXVP5RKEAAA=) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v22film-800.jpg" srcset="../../img/wk-v22film-480.webp 480w, ../../img/wk-v22film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoUAAsAPwFurk+rJqQiMAgBYCAJaQAAW+p7lXDL0si8AAD9U9Hm5oAPhoxePoEc78Gf0noVAXVP5RKEAAA=) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2022</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The project film<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2022-2" data-y="2022" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/qipZFtyxZXBFqq2nfwYmip" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v22talk-800.jpg" srcset="../../img/wk-v22talk-480.webp 480w, ../../img/wk-v22talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2022 年隊伍在大會舞台上簡報" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAwCdASoUAAsAPwFsrU8rJiQiMAgBYCAJYgAAHdzRooxsAAD+6O6JlJpovknYSMo7ts+VYEKS28d6u4hf0QvBCPSkg9eLtEuetXg6JoAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v22talk-800.jpg" srcset="../../img/wk-v22talk-480.webp 480w, ../../img/wk-v22talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAwCdASoUAAsAPwFsrU8rJiQiMAgBYCAJYgAAHdzRooxsAAD+6O6JlJpovknYSMo7ts+VYEKS28d6u4hf0QvBCPSkg9eLtEuetXg6JoAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2022</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The presentation at the venue<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--shot" id="film-2022-3" data-y="2022"><div class="wk-tile__a">
-            <span class="wk-tile__pic"><img src="../../img/wk-pres22-800.jpg" srcset="../../img/wk-pres22-480.webp 480w, ../../img/wk-pres22-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="800" height="450" loading="lazy" decoding="async" data-source="client" data-subject="2022 年專題簡報的首頁"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-pres22-800.jpg" srcset="../../img/wk-pres22-480.webp 480w, ../../img/wk-pres22-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2022</span></span>
               <h3 class="wk-tile__h">The project deck</h3>
               
             </span></div></li>
         <li class="wk-tile wk-tile--play" id="film-2021-1" data-y="2021" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/5DQpD8uBH1e7HG4NbdiPGp" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v21film-800.jpg" srcset="../../img/wk-v21film-480.webp 480w, ../../img/wk-v21film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2021 年專題影片的首幀，D-Licious" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAAsAPwFsrk+2piQiMAgC0CAJZQCdAC0HyDLVoAD+8BHdaxXK6x+ed7gZZNahpkOAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v21film-800.jpg" srcset="../../img/wk-v21film-480.webp 480w, ../../img/wk-v21film-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAAsAPwFsrk+2piQiMAgC0CAJZQCdAC0HyDLVoAD+8BHdaxXK6x+ed7gZZNahpkOAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2021</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The project film<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
               <span class="wk-tile__p">One minute fifty-five.</span>
             </span><span class="wk-sr"> (opens in a new tab)</span></a></li>
         <li class="wk-tile wk-tile--play" id="film-2021-2" data-y="2021" style="--ar:1.7778"><a class="wk-tile__a" href="https://video.igem.org/w/bGDgnKTptzjmVkbwpjBLB4" target="_blank" rel="noopener">
-            <span class="wk-tile__pic"><img src="../../img/wk-v21talk-800.jpg" srcset="../../img/wk-v21talk-480.webp 480w, ../../img/wk-v21talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" data-source="client" data-subject="2021 年簡報影片的一幀，白板上的方程式" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoUAAsAPwFqrU6rJiQmMAgBYCAJaQAAeyAA/u3BIepNwXKqtsAAAA==) center/cover no-repeat"></span>
+            <span class="wk-tile__pic"><img src="../../img/wk-v21talk-800.jpg" srcset="../../img/wk-v21talk-480.webp 480w, ../../img/wk-v21talk-800.webp 800w" sizes="(min-width: 768px) 300px, 240px" alt="" width="850" height="480" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoUAAsAPwFqrU6rJiQmMAgBYCAJaQAAeyAA/u3BIepNwXKqtsAAAA==) center/cover no-repeat"></span>
             <span class="wk-tile__cap">
               <span class="wk-meta"><span class="wk-y">2021</span><span class="wk-kind">Video</span></span>
               <h3 class="wk-tile__h">The team presentation<svg class="wk-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></h3>
@@ -835,7 +835,7 @@
       <div class="wk-side wk-side--1" style="--mar:1.3333333333333333">
         <ul class="wk-side__tiles">
           <li class="wk-tile wk-tile--shot wk-tile--many" data-many style="--ar:1.7778"><div class="wk-tile__a">
-            <span class="wk-tile__pic" data-pic="ask-2025-2"><img src="../../img/wk-biz25-1200.jpg" srcset="../../img/wk-biz25-480.webp 480w, ../../img/wk-biz25-800.webp 800w, ../../img/wk-biz25-1200.webp 1200w, ../../img/wk-biz25-1600.webp 1600w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 33vw, calc(100vw - 48px)" alt="" width="1600" height="897" loading="lazy" decoding="async" data-source="client" data-subject="紡織品回收的商業模式圖"></span>
+            <span class="wk-tile__pic" data-pic="ask-2025-2"><img src="../../img/wk-biz25-1200.jpg" srcset="../../img/wk-biz25-480.webp 480w, ../../img/wk-biz25-800.webp 800w, ../../img/wk-biz25-1200.webp 1200w, ../../img/wk-biz25-1600.webp 1600w" sizes="(min-width: 1280px) 430px, (min-width: 1024px) 33vw, calc(100vw - 48px)" alt="" width="1600" height="897" loading="lazy" decoding="async"></span>
             <div class="wk-tile__cap"><h3 class="wk-tile__h">Business plans</h3><ul class="wk-ys"><li class="wk-ys__i" id="ask-2026-1" data-y="2026"><div class="wk-ys__a"><span class="wk-y">2026</span><span class="wk-ys__n">with a user manual</span></div></li><li class="wk-ys__i" id="ask-2025-2" data-y="2025"><div class="wk-ys__a"><span class="wk-y">2025</span><span class="wk-ys__n">the finalists’ version</span></div></li><li class="wk-ys__i" id="ask-2024-2" data-y="2024"><div class="wk-ys__a"><span class="wk-y">2024</span></div></li><li class="wk-ys__i" id="ask-2023-2" data-y="2023"><div class="wk-ys__a"><span class="wk-y">2023</span></div></li><li class="wk-ys__i" id="ask-2022-2" data-y="2022" data-aw="1"><div class="wk-ys__a"><span class="wk-y">2022</span><span class="wk-ys__n">with a marketing plan</span><span class="wk-tag wk-tag--win">Best Supporting Entrepreneurship</span></div></li><li class="wk-ys__i" id="ask-2021-2" data-y="2021"><div class="wk-ys__a"><span class="wk-y">2021</span></div></li></ul></div></div></li>
         </ul>
         <details class="wk-fold wk-fold--phone" open><summary><span>The other 5</span></summary><ul class="wk-rows wk-rows--2">
@@ -865,116 +865,7 @@
   </section>
 
   <p class="wk-filter" role="status" hidden data-only="{y} only: {n} pieces" data-only-aw="Awards and nominations only: {n} pieces" data-only-both="{y}, awards and nominations only: {n} pieces"><span class="wk-filter__t"></span><button type="button" class="wk-filter__x">Show all</button><a class="wk-filter__y link" hidden href="../../en/igem/" data-base="../../en/igem/" data-tpl="What {y} was about"><span class="wk-filter__yt"></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
-<script>
-/* 年份與「只看得獎與提名的」兩個篩選，都寫進網址（/works/?y=2024&aw=1），別人打開那個網址看到同一個畫面。
-   每一件成品有自己的錨點（/works/#hardware-2026-1），從網址進來會自動展開收合的清單並捲過去。
-   沒有這段 script，年份就是普通的欄標題，整頁照常讀。 */
-(function () {
-  var root = document.querySelector('.page--works');
-  if (!root) return;
-  var heads = [].slice.call(root.querySelectorAll('.wk-map thead th[data-year]'));
-  var cells = [].slice.call(root.querySelectorAll('.wk-map [data-year]'));
-  var items = [].slice.call(root.querySelectorAll('[data-y]'));
-  var secs = [].slice.call(root.querySelectorAll('.wk-sec'));
-  var folds = [].slice.call(root.querySelectorAll('details.wk-fold'));
-  var bar = root.querySelector('.wk-filter');
-  var awb = root.querySelector('.wk-aw');
-  var yl = root.querySelector('.wk-filter__y');
-  var many = [].slice.call(root.querySelectorAll('[data-many]'));
-  /* 手機才收的清單：639 以下關起來，轉成寬螢幕再攤開；篩選中先不動，只記下篩完要回到的樣子 */
-  var phone = window.matchMedia('(max-width: 639px)');
-  function side() {
-    folds.forEach(function (d) {
-      if (!d.classList.contains('wk-fold--phone')) return;
-      if (d.hasAttribute('data-was')) d.setAttribute('data-was', phone.matches ? '0' : '1'); else d.open = !phone.matches;
-    });
-  }
-  side();
-  if (phone.addEventListener) phone.addEventListener('change', side);
-  if (!heads.length || !bar) return;
-  var years = heads.map(function (th) { return th.dataset.year; });
-  var cur = null, awOn = false, btns = [];
-  heads.forEach(function (th) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'wk-yr'; b.textContent = th.dataset.year;
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { set(cur === th.dataset.year ? null : th.dataset.year, awOn, true); });
-    th.textContent = ''; th.appendChild(b); btns.push(b);
-  });
-  root.classList.add('wk-js');
-  bar.querySelector('button').addEventListener('click', function () { set(null, false, false); });
-  if (awb) { awb.hidden = false; awb.addEventListener('click', function () { set(cur, !awOn, true); }); }
-  function fromUrl() {
-    var sp = new URLSearchParams(location.search);
-    var y = sp.get('y');
-    var m = /^#y([0-9]{4})$/.exec(location.hash);
-    if (!y && m) y = m[1];
-    if (years.indexOf(y) < 0) y = null;
-    return { y: y, aw: sp.get('aw') === '1' };
-  }
-  function toUrl() {
-    var sp = new URLSearchParams(location.search);
-    if (cur) sp.set('y', cur); else sp.delete('y');
-    if (awOn) sp.set('aw', '1'); else sp.delete('aw');
-    var q = sp.toString();
-    var h = /^#y[0-9]{4}$/.test(location.hash) ? '' : location.hash;
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + h);
-  }
-  function set(y, aw, jump) {
-    cur = y; awOn = !!aw;
-    var n = 0;
-    items.forEach(function (el) {
-      var on = (!y || el.dataset.y === y) && (!awOn || el.dataset.aw === '1');
-      el.hidden = !on; if (on) n++;
-    });
-    many.forEach(function (m) {
-      m.hidden = ![].slice.call(m.querySelectorAll('[data-y]')).some(function (el) { return !el.hidden; });
-      var pic = m.querySelector('[data-pic]');
-      if (pic) pic.hidden = document.getElementById(pic.getAttribute('data-pic')).hidden;
-    });
-    cells.forEach(function (c) { c.classList.toggle('is-dim', !!y && c.dataset.year !== y); });
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === y)); });
-    if (awb) awb.setAttribute('aria-pressed', String(awOn));
-    folds.forEach(function (d) {
-      if (y || awOn) { if (!d.hasAttribute('data-was')) d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; }
-      else if (d.hasAttribute('data-was')) { d.open = d.getAttribute('data-was') === '1'; d.removeAttribute('data-was'); }
-    });
-    var first = null;
-    secs.forEach(function (s) {
-      var any = !![].slice.call(s.querySelectorAll('[data-y]')).filter(function (el) { return !el.hidden; }).length;
-      s.hidden = !any; if (any && !first) first = s;
-    });
-    root.classList.toggle('is-filtered', !!(y || awOn));
-    bar.hidden = !(y || awOn);
-    if (y || awOn) {
-      var tpl = y && awOn ? bar.dataset.onlyBoth : (awOn ? bar.dataset.onlyAw : bar.dataset.only);
-      bar.querySelector('.wk-filter__t').textContent = tpl.replace('{y}', y || '').replace('{n}', n);
-    }
-    if (yl) {
-      yl.hidden = !y;
-      if (y) { yl.href = yl.dataset.base + '#ig-' + y; yl.querySelector('.wk-filter__yt').textContent = yl.dataset.tpl.replace('{y}', y); }
-    }
-    toUrl();
-    if (jump && first) {
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      first.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    }
-  }
-  var at = fromUrl();
-  if (at.y || at.aw) set(at.y, at.aw, false);
-  /* 單一件成品的錨點：收合的清單先展開，再捲過去。 */
-  var hash = location.hash;
-  if (/^#[a-z]+-[0-9]{4}-[0-9]+$/.test(hash)) {
-    var el = document.getElementById(hash.slice(1));
-    if (el) {
-      var fold = el.closest('details.wk-fold');
-      if (fold) fold.open = true;
-      if (el.hidden) { el.hidden = false; var mn = el.closest('[data-many]'); if (mn) mn.hidden = false; var sec = el.closest('.wk-sec'); if (sec) sec.hidden = false; }
-      el.scrollIntoView({ block: 'center' });
-    }
-  }
-})();
-</script>
+<script>(function(){var root=document.querySelector(".page--works");if(!root)return;var heads=[].slice.call(root.querySelectorAll(".wk-map thead th[data-year]"));var cells=[].slice.call(root.querySelectorAll(".wk-map [data-year]"));var items=[].slice.call(root.querySelectorAll("[data-y]"));var secs=[].slice.call(root.querySelectorAll(".wk-sec"));var folds=[].slice.call(root.querySelectorAll("details.wk-fold"));var bar=root.querySelector(".wk-filter");var awb=root.querySelector(".wk-aw");var yl=root.querySelector(".wk-filter__y");var many=[].slice.call(root.querySelectorAll("[data-many]"));var phone=window.matchMedia("(max-width: 639px)");function side(){folds.forEach(function(d){if(!d.classList.contains("wk-fold--phone"))return;if(d.hasAttribute("data-was"))d.setAttribute("data-was",phone.matches?"0":"1");else d.open=!phone.matches})}side();if(phone.addEventListener)phone.addEventListener("change",side);if(!heads.length||!bar)return;var years=heads.map(function(th){return th.dataset.year});var cur=null,awOn=false,btns=[];heads.forEach(function(th){var b=document.createElement("button");b.type="button";b.className="wk-yr";b.textContent=th.dataset.year;b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){set(cur===th.dataset.year?null:th.dataset.year,awOn,true)});th.textContent="";th.appendChild(b);btns.push(b)});root.classList.add("wk-js");bar.querySelector("button").addEventListener("click",function(){set(null,false,false)});if(awb){awb.hidden=false;awb.addEventListener("click",function(){set(cur,!awOn,true)})}function fromUrl(){var sp=new URLSearchParams(location.search);var y=sp.get("y");var m=/^#y([0-9]{4})$/.exec(location.hash);if(!y&&m)y=m[1];if(years.indexOf(y)<0)y=null;return{y,aw:sp.get("aw")==="1"}}function toUrl(){var sp=new URLSearchParams(location.search);if(cur)sp.set("y",cur);else sp.delete("y");if(awOn)sp.set("aw","1");else sp.delete("aw");var q=sp.toString();var h=/^#y[0-9]{4}$/.test(location.hash)?"":location.hash;history.replaceState(null,"",location.pathname+(q?"?"+q:"")+h)}function set(y,aw,jump){cur=y;awOn=!!aw;var n=0;items.forEach(function(el2){var on=(!y||el2.dataset.y===y)&&(!awOn||el2.dataset.aw==="1");el2.hidden=!on;if(on)n++});many.forEach(function(m){m.hidden=![].slice.call(m.querySelectorAll("[data-y]")).some(function(el2){return!el2.hidden});var pic=m.querySelector("[data-pic]");if(pic)pic.hidden=document.getElementById(pic.getAttribute("data-pic")).hidden});cells.forEach(function(c){c.classList.toggle("is-dim",!!y&&c.dataset.year!==y)});btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===y))});if(awb)awb.setAttribute("aria-pressed",String(awOn));folds.forEach(function(d){if(y||awOn){if(!d.hasAttribute("data-was"))d.setAttribute("data-was",d.open?"1":"0");d.open=true}else if(d.hasAttribute("data-was")){d.open=d.getAttribute("data-was")==="1";d.removeAttribute("data-was")}});var first=null;secs.forEach(function(s){var any=!![].slice.call(s.querySelectorAll("[data-y]")).filter(function(el2){return!el2.hidden}).length;s.hidden=!any;if(any&&!first)first=s});root.classList.toggle("is-filtered",!!(y||awOn));bar.hidden=!(y||awOn);if(y||awOn){var tpl=y&&awOn?bar.dataset.onlyBoth:awOn?bar.dataset.onlyAw:bar.dataset.only;bar.querySelector(".wk-filter__t").textContent=tpl.replace("{y}",y||"").replace("{n}",n)}if(yl){yl.hidden=!y;if(y){yl.href=yl.dataset.base+"#ig-"+y;yl.querySelector(".wk-filter__yt").textContent=yl.dataset.tpl.replace("{y}",y)}}toUrl();if(jump&&first){var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;first.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}}var at=fromUrl();if(at.y||at.aw)set(at.y,at.aw,false);var hash=location.hash;if(/^#[a-z]+-[0-9]{4}-[0-9]+$/.test(hash)){var el=document.getElementById(hash.slice(1));if(el){var fold=el.closest("details.wk-fold");if(fold)fold.open=true;if(el.hidden){el.hidden=false;var mn=el.closest("[data-many]");if(mn)mn.hidden=false;var sec=el.closest(".wk-sec");if(sec)sec.hidden=false}el.scrollIntoView({block:"center"})}}})();</script>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
