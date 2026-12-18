@@ -47,7 +47,6 @@ export default {
       { slug: 'cabinet-over-shoulder', alt: '從學生肩後看：戴手套的手用鑷子處理培養盤' },
       { slug: 'plate-seedlings-hand', alt: '一隻手托著圓形培養皿，裡面長滿綠色的幼苗' },
       { slug: 'field-woods-backs', alt: '穿隊服的學生排成一列走進樹林裡的小路，背對鏡頭' },
-      { slug: 'jam-hall', alt: 'Grand Jamboree 的主會場，一排排空著的座椅，前方是舞台的大螢幕' },
       { slug: 'jam-cheer-fists', alt: '巴黎頒獎典禮的觀眾席，穿隊服的學生站起來舉拳歡呼，背對鏡頭' },
       { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
       { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗' },
