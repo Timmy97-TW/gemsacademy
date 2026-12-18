@@ -180,6 +180,62 @@ main > .section .prog__side .section-head { display: grid; grid-template-columns
 
 /* 第六十三批（w2）：這張照片漏了圓角，和 about 其他照片同一個半徑 */
 .ab-teamhead__shot > div { border-radius: var(--r-md, 12px); overflow: hidden; }
+/* 融進底色的整幅首屏（第八十六批）：關於頁淺青、研究頁深綠。照片貼右緣，左緣淡進底色；手機在文字下面，上緣淡進底色。 */
+main > .section.section--flow.bhero { --ground: #e6eef0; position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; min-height: clamp(540px, 78svh, 740px); padding-block: calc(var(--nav, 72px) + 40px) 56px; background: var(--ground); }
+.bhero > .wrap { flex: none; }
+.bhero__text { max-width: 27em; }
+.bhero__text h1 { margin: var(--s-4) 0 0; max-width: 11em; font-size: clamp(38px, 4.3vw, 64px); line-height: 1.16; }
+html:lang(zh) .bhero__text h1 { line-height: 1.34; }
+html:lang(en) .bhero__text h1 { max-width: 10em; font-size: clamp(34px, 3.7vw, 56px); }
+.bhero__lead { margin: var(--s-5) 0 0; max-width: 23em; font-size: var(--t-lead, 18px); line-height: 1.75; }
+html:lang(en) .bhero__lead { line-height: 1.55; }
+.bhero .btn-row { margin-top: var(--s-6); }
+.bhero__pic { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(74vw, calc(50vw + 340px)); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); }
+.bhero__pic img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; }
+.bhero--about .bhero__pic img { height: 118%; object-position: 0 100%; }
+main > .section.section--flow.bhero--research { --ground: #14241c; color: #f3f7f4; }
+.bhero--research .bhero__text h1 { color: #fff; }
+.bhero--research .hero__kicker { color: #b9d9a6; }
+.bhero--research .bhero__pic img { object-position: 50% 70%; }
+html:lang(zh) .bhero--about .bhero__text h1 { font-size: clamp(36px, 3.5vw, 52px); }
+@media (min-width: 1024px) and (max-width: 1279px) { .bhero__pic { width: 64vw; } .bhero__lead { max-width: 19em; } }
+@media (prefers-reduced-motion: no-preference) { .bhero__pic { animation: team-glow 1.2s ease-out both; } }
+@media (max-width: 1023px) {
+  main > .section.section--flow.bhero { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + 28px) 0; }
+  .bhero__pic { position: relative; inset: auto; width: 100%; height: clamp(280px, 78vw, 560px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); }
+  .bhero { display: flex !important; flex-direction: column; }
+  .bhero > .wrap { order: -1; }
+  .bhero--about .bhero__pic img { height: 100%; object-position: 0 100%; }
+}
+
+/* 消息頁首屏（第八十六批）：獎座去背（1388×884），--tr-cut 是邊界線落在照片的哪個高度，底座在線下的白底上 */
+.page--news { --tr-w: min(50vw, 780px); --tr-cut: .83; --tr-h: calc(var(--tr-w) * .6369); }
+main > .section.section--flow.news-hero { position: relative; isolation: isolate; z-index: 2; display: flex; align-items: center; min-height: clamp(540px, 74svh, 700px); padding-block: calc(var(--nav, 72px) + 32px) 48px; background: linear-gradient(100deg, #071a33 0%, #0a2a52 56%, #0f4478 100%); color: #fff; }
+.news-hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: radial-gradient(40% 62% at 74% 52%, rgb(122 190 255 / .5), transparent 72%), radial-gradient(26% 40% at 96% 12%, rgb(150 236 226 / .22), transparent 72%); }
+.news-hero > .wrap { flex: none; }
+.news-hero__text { max-width: min(44%, 560px); }
+.news-hero h1 { margin: var(--s-4) 0 0; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.16; color: #fff; }
+html:lang(zh) .news-hero h1 { line-height: 1.32; }
+.news-hero .hero__kicker { color: #9fd3f5; }
+.news-hero__top { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .2); }
+.news-hero__top h2 { margin: var(--s-2) 0 0; font: var(--display-weight) clamp(21px, 1.7vw, 25px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: #fff; }
+.news-hero__top .news__when time { color: #9fd3f5; }
+.news-hero__top .news__awards { margin-top: var(--s-4); }
+.news-hero__top .news__awards > li { background: rgb(255 255 255 / .13); color: #fff; }
+.news-hero__top .news__gloss { color: rgb(255 255 255 / .76); }
+.news-hero__top .news__more { margin: var(--s-4) 0 0; }
+.news-hero__top .link { color: #fff; }
+.news-hero__pic { position: absolute; z-index: -1; right: max(20px, calc((100vw - 1440px) / 2 + 40px)); bottom: calc(var(--tr-h) * (var(--tr-cut) - 1)); width: var(--tr-w); pointer-events: none; filter: drop-shadow(0 22px 18px rgb(6 22 46 / .34)); }
+.news-hero__pic img { display: block; width: 100%; height: auto; }
+main > .section.section--flow.news { padding-top: calc(var(--tr-h) * (1 - var(--tr-cut)) + clamp(40px, 4vw, 64px)); }
+@media (prefers-reduced-motion: no-preference) { .news-hero__pic { animation: team-in 1.4s cubic-bezier(.2, .7, .2, 1) both; } .news-hero::before { animation: team-glow 2.4s ease-out both; } }
+@media (max-width: 1023px) {
+  .page--news { --tr-w: min(90vw, 620px); }
+  main > .section.section--flow.news-hero { min-height: 0; padding-block: calc(var(--nav, 72px) + 28px) calc(var(--tr-h) * var(--tr-cut) + 28px); }
+  .news-hero__text { max-width: none; }
+  .news-hero__pic { right: calc(50% - var(--tr-w) / 2); }
+}
+
 /* 團隊頁首屏（第八十二批；第八十五批業主選 C1：「弧形處理，我也不滿意」→ 直線邊界，整排衣襬垂到白底上）。
    --w 照片寬、--h 照片高（1530×1900）、--cut 邊界線落在照片的哪個高度；首屏高度由這三個數字決定。 */
 .page--team { --coat-w: min(50vw, 780px); --coat-cut: .53; --coat-h: calc(var(--coat-w) * 1.2418); }
@@ -260,8 +316,6 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 .prog-gr__scale > li.is-on { color: var(--ink); }
 .prog-gr__scale > li.is-on::before { background: var(--p-accent); }
 /* 2026-12-18 第六十九批：兩張一組（實驗課程：畫菌的手、發光的四葉幸運草），等高並排，寬度依各自比例分，照片不裁切 */
-@media (max-width: 1023px) {
-}
 /* 2026-12-11（複查第二批）：720–1023 也是文字左、照片右兩欄（原本 1024 才兩欄，768 單欄時四張照片寬度不一、全部靠左）。
    照片的 sizes 在 pages/programs.mjs（HALF），兩處一起改 */
 @media (min-width: 720px) and (max-width: 1023px) {
@@ -280,20 +334,11 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
    768 寬時中文版 99px、英文版 180px（英文標題少一行），同一頁兩個語言差了 80px。
    改成照片往下靠之後，空白回到文字和照片之間，照片到下一段標題兩種語言都是 64＋96px。
    手機（639 以下）site.css 自己就是 margin-top: auto，這裡只補上中間這一段寬度。 */
-@media (min-width: 640px) and (max-width: 1023px) {
-  main.page--research > .hero--split .hero__media { margin-top: auto; }
-}
 /* 2026-12-15（巡檢-1215 第 1 條）：直立的平板（640–1023 寬、長比寬高）首屏不撐滿一屏，照內容決定高度，
    和下面 1024 以上直立那一條同一個做法。撐滿一屏時照片貼底，按鈕到照片之間空：768×1024 中 147／英 228，
    820×1180 377／382，834×1194 391／395。改成照片接在按鈕下面（site.css 在 1023 以下原本的 --s-6），
    照片大小不變（510×340，寬度只看 34svh 封頂 340px，和首屏高度無關），所以 sizes 不用改。
    橫放（寬比長大，例如 900×700）照舊走上面那一條。 */
-@media (min-width: 640px) and (max-width: 1023px) and (max-aspect-ratio: 1 / 1) {
-  main.page--research > .hero--split { height: auto; min-height: 0; }
-  main.page--research > .hero--split > .wrap,
-  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
-  main.page--research > .hero--split .hero__media { margin-top: var(--s-6); }
-}
 /* 2026-12-11（複查第六批 2，第二次）：直立的平板（1024 寬以上、長比寬高）首屏改成單欄，
    而且不撐滿一屏——照內容決定高度。
    1024 以上本來是左文字右照片兩欄、兩欄各自垂直置中，照片受欄寬限制長不大，空白全留在照片下面。
@@ -304,29 +349,10 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
    走的是上面那一條（照片貼第一屏的底）。
    照片寬度用和 site.css 在 1023 以下同一種寫法，上限放寬成 40svh 封頂 480px 再乘自己的比例；
    src/pages/research.mjs 的 sizes 跟著加了同一個條件，兩處要一起改。 */
-@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
-  main.page--research > .hero--split { height: auto; min-height: 0; }
-  main.page--research > .hero--split > .wrap,
-  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
-  main.page--research > .hero--split .hero__grid { display: flex; flex-direction: column; }
-  main.page--research > .hero--split .hero__text { width: 100%; height: auto; justify-content: start; }
-  main.page--research > .hero--split .hero__text > .hero__foot { display: none; }
-  main.page--research > .hero--split .hero__media {
-    width: min(100%, calc(min(40svh, 480px) * var(--ar, 1.3333)));
-    height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
-  }
-  main.page--research > .hero--split .hero__media > img { object-fit: contain; }
-}
 
 /* 2026-12-11（巡檢第 7 條）：1024 以上的首屏也照內容決定高度。撐滿一屏時，1366×1024 內容下面空 253px、
    1920×1080 空 266px。左下那行「台北內湖・自己的生物實驗室」原本放在灰底圓角框（.hero__foot）裡，
    框拿掉、只留字，接在按鈕下面。首屏文案不動。 */
-@media (min-width: 1024px) {
-  main.page--research > .hero--split { height: auto; min-height: 0; }
-  main.page--research > .hero--split > .wrap,
-  main.page--research > .hero--split .hero__grid { height: auto; min-height: 0; }
-  main.page--research > .hero--split .hero__text > .hero__foot { margin: var(--s-6) 0 0; padding: 0; border-radius: 0; background: none; }
-}
 
 /* 第七十七批（2026-12-18）：研究頁五步清單。左 5 欄文字、右 7 欄一排兩張等高照片，每張都是自己的比例、不裁切。 */
 main > .section.section--flow.rs-steps { min-height: 0; padding-block: var(--s-9); }
@@ -408,7 +434,7 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 .news__stats dt { order: 2; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .news__stats dd { margin: 0; font: var(--display-weight) 34px/1.15 var(--font-display); letter-spacing: var(--display-tracking); color: #0d5f6b; font-variant-numeric: lining-nums; }
 /* 第八十批之二：照片最高 240（直幅不再拖長整頁）；沒有照片的消息放一塊圖示 */
-.news__item:not(.is-lead) .news__shot { width: min(100%, calc(240px * var(--ar, 1.5))); }
+.news__item .news__shot { width: min(100%, calc(240px * var(--ar, 1.5))); }
 .news__ic { grid-column: 8 / -1; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 28px; background: #e6f0f1; }
 .news__ic > .c-ic { width: 50px; height: 50px; }
 .news__item:nth-child(even) .news__ic { background: #f3ead6; } .news__item:nth-child(even) .news__ic > .c-ic { color: #8a6a1f; }
@@ -430,7 +456,6 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 @media (max-width: 767px) { .wk-map .c-ic { display: none; } }
 .news__credit { display: none; font-size: 12px; color: var(--muted); }
 .news__body h3 { font-size: var(--t-card); line-height: 1.35; }
-.news__item.is-lead .news__body h3 { font-size: var(--t-h3); line-height: 1.3; }
 .news__body > p { max-width: 36em; }
 .news__body > p:not(.news__when):not(.news__more) { color: var(--muted); }
 .news__awards { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
@@ -441,15 +466,13 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 .news__more--out { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 /* 2026-12-11：縮圖照原比例（aspect-ratio 寫在 figure 的 style 上），同寬、不裁成方形 */
 .news__shot { grid-column: 8 / -1; background: var(--surface); }
-.news__item.is-lead .news__body { grid-column: 1 / span 5; }
-.news__item.is-lead .news__shot { grid-column: 6 / -1; }
 @media (max-width: 1023px) {
   .news__group { display: block; padding-top: var(--s-5); }
   .news__group + .news__group { margin-top: var(--s-8); }
   .news__year, .page-head + .news__year { position: static; margin-bottom: var(--s-6); font-size: 32px; }
   .news__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); padding-block: var(--s-6); }
-  .news__item .news__body, .news__item:not(.has-shot) .news__body, .news__item.is-lead .news__body,
-  .news__item .news__shot, .news__item.is-lead .news__shot { grid-column: 1 / -1; }
+  .news__item .news__body, .news__item:not(.has-shot) .news__body,
+  .news__item .news__shot { grid-column: 1 / -1; }
   .news__when { grid-auto-flow: row; }
   /* 2026-12-11（複查第四批 #4）：最長那顆在 375／390 也放得進一行；放不下時中文整段換到下一行、靠左 */
   .news__awards > li { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-inline: 8px; font-size: 13px; border-radius: 18px; }
@@ -464,18 +487,16 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 @media (max-width: 639px) { .news__item .news__shot { order: 0; } }
 /* 第七十九批：手機上除了第一則，照片縮成右邊 104px 的小圖（自己的比例、不裁切），和標題、說明並排；獎項與連結在下面佔整寬 */
 @media (max-width: 639px) {
-  .news__item.has-shot:not(.is-lead) { grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: var(--s-2); }
-  .news__item.has-shot:not(.is-lead) > .news__body { display: contents; }
-  .news__item.has-shot:not(.is-lead) > .news__body > * { grid-column: 1; }
-  .news__item.has-shot:not(.is-lead) > .news__body > :is(.news__awards, .news__more, .news__stats) { grid-column: 1 / -1; }
-  .news__item.has-shot:not(.is-lead) > .news__shot { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
-  .news__item.has-shot:not(.is-lead) .ph-credit { display: none; }
+  .news__item.has-shot { grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: var(--s-2); }
+  .news__item.has-shot > .news__body { display: contents; }
+  .news__item.has-shot > .news__body > * { grid-column: 1; }
+  .news__item.has-shot > .news__body > :is(.news__awards, .news__more, .news__stats) { grid-column: 1 / -1; }
+  .news__item.has-shot > .news__shot { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .news__item.has-shot .ph-credit { display: none; }
   .news__credit { display: block; }
 }
 /* 第二十八批：第一則照片兩份（pages/news.mjs 的 lead）：≥640 顯示桌機那份，≤639 顯示 lazy 的手機那份 */
 .news__shot > picture, .news__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.news__shot--phone { display: none; }
-@media (max-width: 639px) { .news__shot--wide { display: none; } .news__shot--phone { display: block; } }
 /* 2026-12-15（第三十三批，放大 200%）：195／240 寬時整頁寬到 246。獎名的膠囊不換行（「Best Integrated Human Practice」
    「Best Supporting Entrepreneurship」約 204–214px），英文標題「Competitions,」在 38px 時一個字就 219px，都比 163 寬的欄寬。
    300 以下：膠囊裡的字可以換行；英文 h1 改 28px（一個字放得下）。320 以上不受影響。 */
@@ -997,8 +1018,6 @@ main.page--co > .section.section--flow:is(.co-chg, .co-ev) { min-height: 0; padd
 }
 @media (min-width: 640px) { .co-ev__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .co-ev__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 767px) {
-}
 
 /* 交流的次數與地方 */
 .co-c--uni { --c: #12808a; } .co-c--biz { --c: #0e2c3a; } .co-c--school { --c: #7fc3c8; } .co-c--ngo { --c: #c8a76a; }
@@ -1439,15 +1458,9 @@ html:lang(en) .ig-pub__top > header > p { line-height: 1.6; }
 .ig-pub figcaption { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .ig-pub__low { margin-top: var(--s-9); align-items: start; }
 .ig-pub h3 { margin: 0 0 var(--s-4); font: var(--display-weight) var(--t-h3)/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
-.ig-pub__map { grid-column: 1 / span 7; }
-.ig-pub__map > div { overflow: hidden; border-radius: var(--r-lg, 20px); }
-.ig-pub__time { grid-column: 9 / -1; }
-.ig-pub__time ol { position: relative; list-style: none; margin: 0; padding: 0; height: 340px; }
-.ig-pub__time ol::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: linear-gradient(#8fe0cd, #0d5f6b); }
-.ig-pub__time li { position: absolute; left: 0; top: calc(var(--d) * (100% - 26px)); display: flex; align-items: baseline; gap: 14px; padding-left: 32px; line-height: 26px; }
-.ig-pub__time li::before { content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px color-mix(in oklab, #0d5f6b calc(var(--d) * 100%), #4fbfa9); }
-.ig-pub__time li span { min-width: 3.4em; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ig-pub__time li b { font: var(--display-weight) 20px/26px var(--font-display); }
+.ig-pub__low > header { grid-column: 1 / span 5; }
+.ig-pub__low > header p { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+.ig-pub__map { grid-column: 6 / -1; overflow: hidden; border-radius: var(--r-lg, 20px); }
 @media (min-width: 640px) and (max-width: 1023px) { .ig-pub__tag { font-size: 14px; } }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .ig-pub__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1455,8 +1468,9 @@ html:lang(en) .ig-pub__top > header > p { line-height: 1.6; }
   .ig-pub__stats > div:nth-child(3) dt { max-width: none; }
 }
 @media (max-width: 1023px) {
-  .ig-pub__top > header, .ig-pub__cover, .ig-pub__map, .ig-pub__time { grid-column: 1 / -1; }
-  .ig-pub__cover, .ig-pub__time { margin-top: var(--s-7); }
+  .ig-pub__top > header, .ig-pub__cover, .ig-pub__low > header, .ig-pub__map { grid-column: 1 / -1; }
+  .ig-pub__cover { margin-top: var(--s-7); }
+  .ig-pub__map { margin-top: var(--s-5); }
 }
 @media (max-width: 639px) {
   .ig-pub__low { margin-top: var(--s-8); }
@@ -1465,7 +1479,6 @@ html:lang(en) .ig-pub__top > header > p { line-height: 1.6; }
   .ig-pub__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
   .ig-pub__stats > div:nth-child(3) { grid-column: 1 / -1; }
   .ig-pub__stats > div:nth-child(3) dt { max-width: none; }
-  .ig-pub__time ol { height: 300px; }
 }
 
 /* 第七十九批：Advisor。第八十二批（業主：「背景顏色也要轉換 tone，昇華到 advisor，做出區隔」）：深青底接到頁尾同一個顏色，
@@ -1776,25 +1789,8 @@ main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(-
    判斷用長寬比、不用寬度：橫放的 1024×768、桌機 1440×900 與 1440×780、1023 以下都不受影響。
    照片寬度上限是 min(40svh, 480px) 乘照片自己的比例；src/pages/about.mjs 首屏的 sizes 跟著加了
    同一個條件（740px），兩處要一起改，不然直立平板會拿到太小的檔。 */
-@media (min-width: 1024px) and (max-aspect-ratio: 1 / 1) {
-  main.page--about > .hero--split { height: auto; min-height: 0; }
-  main.page--about > .hero--split > .wrap,
-  main.page--about > .hero--split .hero__grid { height: auto; min-height: 0; }
-  main.page--about > .hero--split .hero__grid { display: flex; flex-direction: column; }
-  main.page--about > .hero--split .hero__text { width: 100%; height: auto; justify-content: start; }
-  main.page--about > .hero--split .hero__media {
-    width: min(100%, calc(min(40svh, 480px) * var(--ar, 1.3333)));
-    height: auto; max-height: none; align-self: stretch; margin: var(--s-6) auto 0;
-  }
-  main.page--about > .hero--split .hero__media > img { object-fit: contain; }
-}
 
 /* 2026-12-12（第二十批）：關於首屏在 1024 以上的橫向螢幕也照內容決定高度，和 research 首屏同一套。
    撐滿一屏時內容只有約 440px 高，1440×900 上下各空 220～245px、1920×1080 空 310～335px（垂直置中，空白只是分成上下兩份）。
    改成高度跟著內容走：上面是首屏原本的上內距，照片下面接段落自己的下內距。文案、照片、兩欄結構都不動，
    照片大小不變，所以 about.mjs 的 sizes 不用改。直立平板那一條（上面 max-aspect-ratio 1/1）照舊。 */
-@media (min-width: 1024px) {
-  main.page--about > .ab-hero { height: auto; min-height: 0; }
-  main.page--about > .ab-hero > .wrap,
-  main.page--about > .ab-hero .hero__grid { height: auto; min-height: 0; }
-}

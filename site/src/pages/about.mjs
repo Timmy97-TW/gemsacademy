@@ -67,22 +67,16 @@ function notdo(ctx) {
   </section>`;
 }
 
+// 第八十六批：方框照片改成融進淺青底的整幅照片（業主 12-18 團隊頁：「有質感，圖片要 blended」）。樣式是共用的 .bhero（css/pages.css）
 function hero(ctx) {
-  const t = ctx.t.about.hero, s = 'cabinet-pipette-back';
-  return `<section class="hero hero--split ab-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-        <h1 id="hero-h">${ph(t.h1)}</h1>
-        <p class="hero__lead">${ph(t.lead)}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
-      </div>
-      <div class="hero__media span-6 start-7" style="--ar:${ratio(ctx, s).ar}">
-        ${/* 直立平板（1024 以上、長比寬高）首屏改成單欄，照片比兩欄時寬，sizes 要跟著放大；
-             寬度上限是 min(40svh, 480px) × 照片比例（1.78），所以螢幕高 1200 以上是 853px，以下才是 40svh 算出來的。
-             條件和 css/pages.css 最後那一塊一樣，兩處要一起改。 */ ''}
-        ${img(ctx, s, { alt: t.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) and (min-height:1200px) 860px, (min-width:1024px) and (max-aspect-ratio:1/1) 740px, ' + HALF, eager: true })}
-      </div>
+  const t = ctx.t.about.hero;
+  return `<section class="section section--flow bhero bhero--about" aria-labelledby="hero-h">
+    <div class="bhero__pic">${img(ctx, 'cabinet-pipette-back', { alt: t.alt, sizes: '(min-width:1024px) 82vw, 122vw', eager: true, lqip: false })}</div>
+    <div class="wrap"><div class="bhero__text">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+      <h1 id="hero-h">${ph(t.h1)}</h1>
+      <p class="bhero__lead">${ph(t.lead)}</p>
+      <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
     </div></div>
   </section>`;
 }

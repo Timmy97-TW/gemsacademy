@@ -15,7 +15,6 @@ export default {
       kicker: '研究・G5–G12',
       h1: '從一個問題，|做到|一場報告',
       lead: '不同學校的學生|一起做一個題目：|提問、實驗、請教、|修改，再對外發表。',
-      foot: '大學等級的科研實驗室', // 2026-12-16（第四十批）：原為「台北內湖・自己的生物實驗室」
       alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭',
     },
     // 第七十七批（2026-12-18）：依業主偏好改短、改客觀。每一步一句通用的做法（換年度也成立），加一句 2026 年的例子；
@@ -105,7 +104,6 @@ export default {
       kicker: 'Research · Grades 5–12',
       h1: 'From one question to one talk',
       lead: 'Students from different schools work on one project together: they ask, experiment, seek advice, revise, and present it outside.',
-      foot: 'A university-level research lab', // 2026-12-16 (batch 40): was 'Neihu, Taipei · our own biology lab'
       alt: 'Students in team shirts walking in a line along a field path, seen from behind',
     },
     story: {

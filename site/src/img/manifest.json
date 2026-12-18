@@ -4180,5 +4180,16 @@
   ],
   "fallback": 1200,
   "color": "rgb(8,8,8)"
+ },
+ "trophies-cut": {
+  "w": 1388,
+  "h": 884,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
  }
 }

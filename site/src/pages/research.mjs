@@ -9,6 +9,7 @@
 // equipment, a bench or a plan on a whiteboard. Each frame is cut to its own photograph's shape.
 import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { NAV_SCRIPT } from './igem.mjs';
 
 // 一列照片等高、每一張都是自己的比例，寬度照比例分配（pages.css 的 .rs-photos）。sizes 照同一個比例算：
 // 1024 以上整列佔版心 7/12（約 53vw、封頂 750px），一張就是整列 × 自己那一份；639 以下只剩第一張，整寬。
@@ -18,22 +19,16 @@ const rowSizes = (ctx, list, p) => {
   return `(min-width:1440px) ${Math.round(750 * share)}px, (min-width:1024px) ${Math.round(53 * share)}vw, (min-width:640px) ${Math.round(95 * share)}vw, calc(100vw - 48px)`;
 };
 
+// 第八十六批：方框照片改成融進深綠底的整幅照片，和關於頁共用 .bhero；選單在深色上的樣子沿用 iGEM 頁的 NAV_SCRIPT
 function hero(ctx) {
   const t = ctx.t.research.hero;
-  return `<section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-        <h1 id="hero-h">${ph(t.h1)}</h1>
-        <p class="hero__lead">${ph(t.lead)}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
-        <div class="hero__foot"><p><span>${esc(t.foot)}</span></p></div>
-      </div>
-      <div class="hero__media span-7 start-6" style="--ar:${shape(ctx, 'field-line-walk').ar}">
-        ${/* 直立的平板（1024 以上、長比寬高）首屏改成單欄、照片貼底，寬度是 40svh×比例、封頂 480px×比例＝720px；
-             這個條件要排在 1440 前面，不然 1440 寬的直立螢幕會拿到 760px。版面在 css/pages.css 的同一條件裡。 */''}
-        ${img(ctx, 'field-line-walk', { alt: t.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) 740px, (min-width:1440px) 760px, (min-width:1024px) 54vw, 100vw', eager: true })}
-      </div>
+  return `<section class="section section--flow bhero bhero--research" data-ig-dark aria-labelledby="hero-h">
+    <div class="bhero__pic">${img(ctx, 'field-line-walk', { alt: t.alt, sizes: '(min-width:1024px) 74vw, 110vw', eager: true, lqip: false })}</div>
+    <div class="wrap"><div class="bhero__text">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+      <h1 id="hero-h">${ph(t.h1)}</h1>
+      <p class="bhero__lead">${ph(t.lead)}</p>
+      <div class="btn-row"><a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(ctx.t.talk || ctx.t.cta)}${arrow}</a></div>
     </div></div>
   </section>`;
 }
@@ -86,7 +81,8 @@ export function render(ctx) {
   ${steps(ctx)}
 
   ${voice(ctx)}
-</main>`;
+</main>
+${NAV_SCRIPT}`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, enter: true, styles: ['pages.css'] });
 }

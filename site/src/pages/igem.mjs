@@ -148,9 +148,9 @@ function year(ctx, y) {
   </section>`;
 }
 
-// 第八十二批（業主）：論文。左邊說明與三個數字、右邊論文首頁（作者姓名已模糊、GEMS 標黃）；下面讀者地圖與投稿時程（點的位置照天數）
+// 第八十二批（業主）：論文。左邊說明與三個數字、右邊論文首頁（作者姓名已模糊、GEMS 標黃）；下面讀者地圖（投稿時程業主 12-18「這個不用 show 出來」，拿掉）
 function pub(ctx) {
-  const t = ctx.t.igem.pub, span = t.line[t.line.length - 1][0];
+  const t = ctx.t.igem.pub;
   return `<section class="section section--flow ig-pub" id="publication" aria-labelledby="pub-h">
     <div class="wrap">
       <div class="ig-pub__top">
@@ -167,15 +167,8 @@ function pub(ctx) {
         </figure>
       </div>
       <div class="ig-pub__low">
-        <figure class="ig-pub__map">
-          <h3>${esc(t.mapH)}</h3>
-          <div style="aspect-ratio:${shape(ctx, t.map).ar}">${img(ctx, t.map, { alt: t.mapAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}</div>
-          <figcaption>${esc(t.mapCap)}</figcaption>
-        </figure>
-        <div class="ig-pub__time">
-          <h3>${esc(t.lineH)}</h3>
-          <ol>${t.line.map(([d, when, what]) => `<li style="--d:${(d / span).toFixed(3)}"><span>${esc(when)}</span><b>${esc(what)}</b></li>`).join('')}</ol>
-        </div>
+        <header><h3>${esc(t.mapH)}</h3><p>${esc(t.mapCap)}</p></header>
+        <div class="ig-pub__map" style="aspect-ratio:${shape(ctx, t.map).ar}">${img(ctx, t.map, { alt: t.mapAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}</div>
       </div>
     </div>
   </section>`;

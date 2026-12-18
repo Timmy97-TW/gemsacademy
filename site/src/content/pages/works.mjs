@@ -87,7 +87,7 @@ export default {
             { n: '3', u: '份文件', h: '別人也能重做', sr: '（PDF，另開分頁）', docs: [
               { t: '組裝指南', m: '10 頁 · 578 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-assembly-guide-contribution.pdf' },
               { t: '使用手冊', m: '16 頁 · 498 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-user-manual-contribution.pdf' },
-              { t: 'BR-01 手冊', m: '17 頁 · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
+              { t: '產品手冊', m: '17 頁 · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
             ] },
           ],
         },
@@ -287,7 +287,7 @@ export default {
             { n: '3', u: 'documents', h: 'Built to be rebuilt', sr: ' (PDF, opens in a new tab)', docs: [
               { t: 'Assembly guide', m: '10 pages · 578 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-assembly-guide-contribution.pdf' },
               { t: 'User manual', m: '16 pages · 498 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-user-manual-contribution.pdf' },
-              { t: 'BR-01 brochure', m: '17 pages · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
+              { t: 'Product brochure', m: '17 pages · 2.1 MB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-brochure-contribution.pdf' },
             ] },
           ],
         },

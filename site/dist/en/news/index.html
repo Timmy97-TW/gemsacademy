@@ -121,29 +121,24 @@
 </header>
 
 <main id="top" class="page page--news">
-  <section class="section section--flow news" aria-labelledby="news-h">
+  <section class="section section--flow news-hero" data-ig-dark aria-labelledby="news-h">
+    <div class="news-hero__pic"><img src="../../img/trophies-cut-1200.jpg" srcset="../../img/trophies-cut-480.webp 480w, ../../img/trophies-cut-800.webp 800w, ../../img/trophies-cut-1200.webp 1200w" sizes="(min-width:1560px) 780px, (min-width:1024px) 50vw, 90vw" alt="A close view of three iGEM 2026 trophies" width="1388" height="884" fetchpriority="high" decoding="sync"></div>
+    <div class="wrap"><div class="news-hero__text">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>GEMS News</p>
+      <h1 id="news-h">Competitions, talks and events</h1>
+      <div class="news-hero__top">
+        <p class="news__when"><time datetime="2026-11">November 2026</time></p>
+        <h2>iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards</h2>
+        <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li><li><span lang="en">Best Measurement</span></li><li><span lang="en">Best Hardware</span></li><li><span lang="en">Best Integrated Human Practices</span></li></ul>
+        <p class="news__more"><a class="link" href="../../en/igem/#ig-2026">See the 2026 results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+      </div>
+    </div></div>
+  </section>
+  <section class="section section--flow news" aria-label="GEMS News">
     <div class="wrap">
-      <header class="page-head">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>GEMS News</p>
-        <h1 id="news-h">Competitions, talks and events</h1>
-        
-      </header>
       <section class="news__group" aria-labelledby="y2026">
         <h2 class="news__year" id="y2026">2026</h2>
         <ol class="news__list">
-        <li class="news__item has-shot is-lead">
-          <div class="news__body">
-            <p class="news__when"><time datetime="2026-11">November</time><span class="news__tag">iGEM</span></p>
-            <h3>iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards</h3>
-            <p>The project, ReLEAF, takes on heat and salt stress in crops. The team came from eight schools, and was also nominated for Best Presentation, Best Wiki and Best Village Project.</p>
-            <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li><li><span lang="en">Best Measurement</span></li><li><span lang="en">Best Hardware</span></li><li><span lang="en">Best Integrated Human Practices</span></li></ul>
-            
-            
-            
-            <p class="news__more"><a class="link" href="../../en/igem/#ig-2026">See the 2026 results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
-          </div>
-          <figure class="news__shot news__shot--wide" style="aspect-ratio:1.7066"><picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../../img/trophies-close-1200.jpg" srcset="../../img/trophies-close-480.webp 480w, ../../img/trophies-close-800.webp 800w, ../../img/trophies-close-1200.webp 1200w" sizes="(min-width:1440px) 520px, (min-width:1024px) 36vw, 40vw" alt="A close view of three iGEM 2026 trophies" width="1495" height="876" fetchpriority="high" decoding="sync" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAAwAPwFsrE6rJiQiMAgBYCAJZACdMoAC+/uk/EJvI5tzCAD+cp3hNBNUCoBc+8kR2IKF3qr4w80SNh25DlGM3AQorICkL3AAAA==) center/cover no-repeat"></picture></figure><figure class="news__shot news__shot--phone" style="aspect-ratio:1.7066"><picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../../img/trophies-close-1200.jpg" srcset="../../img/trophies-close-480.webp 480w, ../../img/trophies-close-800.webp 800w, ../../img/trophies-close-1200.webp 1200w" sizes="calc(100vw - 48px)" alt="A close view of three iGEM 2026 trophies" width="1495" height="876" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAAwAPwFsrE6rJiQiMAgBYCAJZACdMoAC+/uk/EJvI5tzCAD+cp3hNBNUCoBc+8kR2IKF3qr4w80SNh25DlGM3AQorICkL3AAAA==) center/cover no-repeat"></picture></figure>
-        </li>
         <li class="news__item has-ic">
           <div class="news__body">
             <p class="news__when"><time datetime="2026-10">October</time><span class="news__tag">Outreach</span></p>
@@ -460,6 +455,7 @@
     </div>
   </section>
 </main>
+<script>(function(){var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;var nums=document.querySelectorAll(".ig-nums b[data-to]");if(!calm&&nums.length){nums.forEach(function(el){el.textContent="0"});setTimeout(function(){var t0=performance.now(),dur=900;(function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(function(el){el.textContent=String(Math.round(e*+el.dataset.to))});if(p<1)requestAnimationFrame(step)})(t0)},700)}navTone();function navTone(){var root=document.documentElement,bar=document.querySelector(".nav__bar"),logo=document.querySelector(".nav__logo img");if(!bar)return;root.classList.add("page-igem-nav");var lsrc=logo&&logo.getAttribute("src"),lset=logo&&logo.getAttribute("srcset");var inv=function(v){return v.replace(/logo(-[0-9]+)?[.]png/g,function(m,n){return"logo-inverse"+(n||"")+".png"})};var on=null,queued=false;function tone(){queued=false;var r=bar.getBoundingClientRect(),y=r.top+r.height/2;var d=[].slice.call(document.querySelectorAll("[data-ig-dark], .footer--dark")).some(function(el){var b=el.getBoundingClientRect();return b.top<=y&&b.bottom>=y});if(d===on)return;on=d;root.classList.toggle("ig-nav-dark",d);if(logo){logo.setAttribute("src",d?inv(lsrc):lsrc);if(lset)logo.setAttribute("srcset",d?inv(lset):lset)}}addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(tone)}},{passive:true});addEventListener("resize",tone);tone();document.addEventListener("DOMContentLoaded",tone)}})();</script>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
