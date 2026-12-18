@@ -34,6 +34,56 @@ function text(f, name, def, { type = 'text', required = false, autocomplete = 'o
           </div>`;
 }
 
+// 第六十二批：表單網址還沒接上時的預約諮詢頁。右邊（手機在中間）是年級與方向兩題，選了就組成一段可以直接傳 LINE 的訊息，
+// 按鈕複製；左邊是 LINE ID（可複製）、電話與地址。選擇只留在這台裝置（和首頁那兩題同一份），不送出、不進網址。
+// 沒有 JavaScript 時訊息那一塊不出現（它要靠程式組字與複製），LINE ID、電話、地址照樣看得到。
+// LINE ID 只寫出來、不做連結：這個 ID 能不能用網址加好友沒有確認過。
+const enquireJs = () => fs.readFileSync(new URL('../js/enquire.js', import.meta.url), 'utf8');
+function off(ctx) {
+  const { t, config, lang } = ctx; const f = t.form; const o = f.off; const c = config.contact;
+  const chip = (name, [value, label], type = 'radio') => `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span>${esc(label)}</span></label>`;
+  const where = c.address?.[lang.code];
+  const i18n = { msg: o.msg, labels: Object.fromEntries(f.interests.options), copied: o.copied, copyFailed: o.copyFailed };
+  return `<main id="top" class="page page--enquire page--enquire-off">
+  <section class="section section--flow" aria-labelledby="enq-h">
+    <div class="wrap">
+      <div class="enqo">
+        <div class="enqo__head">
+          <h1 id="enq-h">${esc(f.h1)}</h1>
+          <p class="t-lead">${esc(o.lead)}</p>
+        </div>
+        <div class="enqo__panel" role="group" aria-labelledby="enqo-msg-h" data-enquire hidden>
+          <fieldset class="chips"><legend>${esc(f.grade.label)}</legend>
+            <div class="chips__row chips__row--grades">${[5, 6, 7, 8, 9, 10, 11, 12].map(g => chip('grade', [String(g), 'G' + g])).join('')}</div>
+          </fieldset>
+          <fieldset class="chips"><legend>${esc(f.interests.label)}<span class="opt">${esc(f.multi)}</span></legend>
+            <div class="chips__row">${f.interests.options.map(x => chip('interests', x, 'checkbox')).join('')}</div>
+          </fieldset>
+          <div class="enqo__msg">
+            <h2 class="t-label muted" id="enqo-msg-h">${esc(o.msgLabel)}</h2>
+            <p class="enqo__text" data-msg>${esc(o.msg.hello + o.msg.none)}</p>
+            <div class="enqo__go">
+              <button class="btn btn--primary" type="button" data-copy-msg data-label="${esc(o.copyMsg)}"><span data-copy-label>${esc(o.copyMsg)}</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="enqo__reach" id="reach">
+          <h2 class="t-label muted">${esc(f.reach.title)}</h2>
+          <dl class="reach">
+            ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
+            ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${esc(where)}${c.mapUrl ? `<br><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(f.reach.map)}${arrow}</a>` : ''}</dd></div>` : ''}
+          </dl>
+        </div>
+        <p class="sr-only" role="status" data-copy-status></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="enquire-i18n">${JSON.stringify(i18n).replace(/</g, '\\u003c')}</script>
+<script>(function(){${enquireJs().replace(/<\/script/gi, '<\\/script')}})()</script>`;
+}
+
 export function render(ctx) {
   const { t, config, lang } = ctx; const f = t.form; const c = config.contact;
   const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
@@ -58,19 +108,7 @@ export function render(ctx) {
               ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
             </dl>
           </div>` : '';
-  if (!ready) return layout(ctx, { title: f.title, description: f.description, bodyClass: 'is-inner', foot: footer(ctx), main: `<main id="top" class="page page--enquire page--enquire-off">
-  <section class="section section--flow" aria-labelledby="enq-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 enq__side">
-          <h1 id="enq-h">${esc(f.h1)}</h1>
-          <p class="t-lead">${esc(f.notReady)}</p>
-          ${reachBlock}
-        </div>
-      </div>
-    </div>
-  </section>
-</main>` });
+  if (!ready) return layout(ctx, { title: f.title, description: f.off.description, bodyClass: 'is-inner', foot: footer(ctx), main: off(ctx) });
   const main =`<main id="top" class="page page--enquire">
   <section class="section section--flow" aria-labelledby="enq-h">
     <div class="wrap">

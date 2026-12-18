@@ -955,6 +955,35 @@ html:lang(en) .reach > div { grid-template-columns: 5em minmax(0, 1fr); }
    點擊範圍撐到 36px 為止，上下兩個不重疊（撐到 44px 會互相蓋住 4–7px，點在中間會點到另一個）。 */
 .reach a { display: inline-block; padding-block: calc((44px - 1lh) / 2); margin-block: calc((1lh - 44px) / 2); } /* 第四十一批：36px → 44px，上面的 row-gap 讓兩列不重疊 */
 
+/* ---------- 第六十二批：預約諮詢頁，表單網址還沒接上時（pages/enquire.mjs 的 off()） ----------
+   三塊：標題、訊息卡（年級、方向、組好的 LINE 訊息與複製鈕）、聯絡方式（LINE ID、電話、地址）。
+   1024 以上兩欄：左邊標題與聯絡方式，右邊訊息卡；以下一欄：標題、訊息卡、聯絡方式（先複製訊息，再看 LINE ID）。
+   沒有 JavaScript 時訊息卡不出現（hidden），剩標題與聯絡方式。 */
+.enqo { display: grid; gap: var(--s-6); }
+.enqo__head { display: grid; gap: var(--s-5); align-content: start; }
+.enqo__panel { display: grid; gap: var(--s-6); align-content: start; padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-mist); }
+.enqo__panel[hidden] { display: none; }
+.enqo__msg { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.enqo__text { margin: 0; font-size: var(--t-lead, 1.125rem); line-height: 1.7; overflow-wrap: anywhere; }
+.enqo__go { display: flex; margin-top: var(--s-2); }
+.enqo__go > .btn { min-width: 9em; justify-content: center; }
+.enqo__reach { display: grid; gap: var(--s-3); align-content: start; }
+.enqo__reach .reach a:not(.link) { text-decoration: underline; text-decoration-color: var(--line-strong); }
+.enqo__reach .reach a.link { display: inline-flex; } /* 上面 .reach a 的 inline-block 會讓箭頭掉到下一行 */
+.enqo__copy { margin-left: var(--s-3); padding: calc((44px - 1lh) / 2) var(--s-2); margin-block: calc((1lh - 44px) / 2); font-size: var(--t-small); }
+.enqo__copy.is-copied { text-decoration-color: transparent; }
+.enqo [data-copy-status] { margin: 0; grid-column: 1 / -1; font-size: var(--t-small); color: var(--muted); }
+.enqo [data-copy-status]:not([data-failed]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1024px) {
+  .enqo { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: var(--s-7); }
+  .enqo__head { grid-column: 1 / span 5; grid-row: 1; }
+  .enqo__reach { grid-column: 1 / span 5; grid-row: 2; }
+  .enqo__panel { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .enqo__panel .chips__row--grades { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .enqo__panel { padding: var(--s-5); gap: var(--s-5); } .enqo__go > .btn { width: 100%; } }
+@media print { .enqo__panel, .enqo__copy { display: none !important; } }
+
 /* ---------- home: the link under the four groups ---------- */
 .programmes__go { margin: var(--s-6) 0 0; }
 

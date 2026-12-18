@@ -153,6 +153,12 @@ export default {
     steps: ['Fill in a short form.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk about your child, then you decide whether to start.'],
     formTitle: 'Start with two questions',
     next: 'Continue',
+    // 第六十二批: used while the form has no address (form.endpoint); nothing here mentions a form
+    off: {
+      p: 'Tell us your child’s grade and what interests you, so we can get straight to it.',
+      steps: ['Message us on LINE, or call.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk about your child, then you decide whether to start.'],
+      next: 'Contact us',
+    },
     photo: 'hallway-gems-board',
     alt: 'The glass board in the hallway, with GEMS Academy written on it by hand',
   },
@@ -186,8 +192,14 @@ export default {
     description: 'Book a consultation with GEMS Academy in two steps: tell us about your child, then how to reach you. No school reports needed.',
     h1: 'Book a consultation',
     intro: 'Tell us about your child, then how to reach you. No school reports needed, and it is fine not to know yet what your child likes.',
-    reach: { title: 'Reach us directly', line: 'LINE ID', phone: 'Phone' },
-    notReady: 'The online form is not ready yet. Please reach us on LINE or by phone for now.', // 第三十四批: shown instead of the form until it has an address
+    reach: { title: 'Reach us directly', line: 'LINE ID', phone: 'Phone', address: 'Address', map: 'Open in Google Maps' },
+    // 第六十二批: while the form has no address, this page is a message ready to send on LINE, with the LINE ID, phone and address
+    off: {
+      description: 'Book a consultation with GEMS Academy in Neihu, Taipei: message us on LINE, or call. No school reports needed.',
+      lead: 'Message us on LINE, or call.',
+      msgLabel: 'LINE message', copyMsg: 'Copy message', copyId: 'Copy', copyIdLabel: 'Copy LINE ID', copied: 'Copied', copyFailed: 'Could not copy. Please select the text instead.',
+      msg: { hello: 'Hello. ', grade: 'My child is in G{g}. ', want: 'We would like to know about {list}.', join: ', ', lower: true, advise: 'We are not sure of a direction yet and would like to talk first.', none: 'We would like to book a consultation.' },
+    },
     privacyLink: 'privacy notice',
     progress: 'Step {n} of 2',
     optional: 'Optional', multi: 'Choose any',

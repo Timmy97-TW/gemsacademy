@@ -366,7 +366,11 @@ function logoMark(ctx, cls = '') {
 // 同日再改：使用者說白板照片還是不好看，拿掉；左欄三個步驟下面放動態 logo，右邊整塊是表單。
 // 2026-12-10：白板照片從左欄搬進右邊的表單卡片頂端，只取板面（不含深色外框），使用者意見：原本的照片融不進白底。
 function door(ctx) {
-  const t = ctx.t.door; const f = ctx.t.form;
+  const f = ctx.t.form;
+  // 第六十二批：表單網址（form.endpoint）還沒接上時，步驟與按鈕說的是 LINE 與電話（door.off），不提填表單；
+  // 兩題照舊，選的東西留在這台裝置，/enquire/ 用它組好一段 LINE 訊息。判斷和 enquire.mjs 相同。
+  const formReady = Boolean(String(ctx.config.form.endpoint || '').trim()) || Boolean(ctx.config.form.preview);
+  const t = formReady ? ctx.t.door : { ...ctx.t.door, ...ctx.t.door.off };
   const chip = (name, [value, label], type = 'radio') => `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span>${esc(label)}</span></label>`;
   return `<section class="section section--contact" id="enquire" aria-labelledby="enquire-h">
     <div class="wrap">

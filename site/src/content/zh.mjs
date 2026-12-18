@@ -158,6 +158,12 @@ export default {
     steps: ['填一份簡單的表單。', '我們依年級與方向準備，再約時間。', '一起談孩子的狀況，再決定要不要開始。'],
     formTitle: '先從兩個問題開始',
     next: '繼續填寫',
+    // 第六十二批：表單網址（form.endpoint）還沒接上時用這一組，不提填表單；接上後自動用上面的
+    off: {
+      p: '先說孩子的年級和想了解的方向，聯絡時就能直接談。',
+      steps: ['傳 LINE 或打電話給我們。', '我們依年級與方向準備，再約時間。', '一起談孩子的狀況，再決定要不要開始。'],
+      next: '聯絡我們',
+    },
     photo: 'hallway-gems-board',
     alt: '走廊的玻璃白板上手寫著 GEMS Academy 與勤思國際',
   },
@@ -193,8 +199,14 @@ export default {
     description: '兩個步驟預約 GEMS Academy（台北內湖）的諮詢：先認識孩子，再留聯絡方式。不用準備成績單。',
     h1: '預約諮詢',
     intro: '先認識孩子，再留聯絡方式；不用準備成績單，還不確定孩子喜歡什麼也沒關係。',
-    reach: { title: '直接聯絡', line: '官方 LINE ID', phone: '電話諮詢' },
-    notReady: '線上表單還在準備，請先用 LINE 或電話和我們聯絡。', // 第三十四批：還沒有表單網址時，這句取代表單（manager 定稿）
+    reach: { title: '直接聯絡', line: 'LINE ID', phone: '電話諮詢', address: '地址', map: '在 Google 地圖上看' },
+    // 第六十二批：還沒有表單網址時，這一頁是一段可以直接傳 LINE 的訊息（依年級與方向組好），加 LINE ID、電話與地址
+    off: {
+      description: '預約 GEMS Academy（台北內湖）的諮詢：傳 LINE 或打電話。不用準備成績單。',
+      lead: '傳 LINE 或打電話都可以。',
+      msgLabel: 'LINE 訊息', copyMsg: '複製訊息', copyId: '複製', copyIdLabel: '複製 LINE ID', copied: '已複製', copyFailed: '沒有複製成功，請直接選取文字。',
+      msg: { hello: '您好，', grade: '孩子 G{g}，', want: '想了解{list}。', join: '、', advise: '還不確定方向，想先聊聊。', none: '想預約諮詢。' },
+    },
     privacyLink: '個資告知',
     progress: '步驟 {n} / 2',
     optional: '選填', multi: '可複選',
