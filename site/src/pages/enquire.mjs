@@ -72,7 +72,7 @@ function off(ctx) {
           <dl class="reach">
             ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
             ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
-            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${esc(where)}${c.mapUrl ? `<br><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(f.reach.map)}${arrow}</a>` : ''}</dd></div>` : ''}
+            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${esc(where).replace(/\d+巷\d+號/, m => `<span class="ph">${m}</span>`)}${c.mapUrl ? `<br><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(f.reach.map)}${arrow}</a>` : ''}</dd></div>` : ''}
           </dl>
         </div>
         <p class="sr-only" role="status" data-copy-status></p>
