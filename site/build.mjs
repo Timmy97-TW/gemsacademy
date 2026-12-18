@@ -28,14 +28,18 @@ const KIT_COPY = [
   'moments/pinned-chapters', 'moments/word-highlight', 'moments/photo-chapters',
 ];
 
-async function copy(from, to) {
+// 第六十七批：src/brand 裡只當來源留著、沒有頁面引用的檔，不複製到線上。四個 iGEM 圖示目前沒有對應的獎項
+// （src/pages/igem.mjs 的 ICON 用到時從這裡拿掉）；hubot-sans.ttf 是 hubot-sans.woff2 的來源（tools/hubot.py）。
+const BRAND_SRC_ONLY = new Set(['education.svg', 'igem-competition.svg', 'presentation.svg', 'safety-and-security.svg', '來源.md', 'hubot-sans.ttf']);
+
+async function copy(from, to, skip) {
   const st = await fs.stat(from).catch(() => null);
   if (!st) return;
   if (st.isDirectory()) {
     await fs.mkdir(to, { recursive: true });
     for (const e of await fs.readdir(from)) {
-      if (e === '.DS_Store' || e.startsWith('demo') || e.startsWith('_')) continue;
-      await copy(path.join(from, e), path.join(to, e));
+      if (e === '.DS_Store' || e.startsWith('demo') || e.startsWith('_') || skip?.has(e)) continue;
+      await copy(path.join(from, e), path.join(to, e), skip);
     }
   } else {
     await fs.mkdir(path.dirname(to), { recursive: true });
@@ -48,7 +52,7 @@ async function load(rel) {
   return import(pathToFileURL(path.join(SRC, rel)).href + '?t=' + Date.now());
 }
 
-// The liquid glass bundle: src/glass/island.tsx with React and the glass kit (src/glass/liquid-glass, copied
+// The liquid glass bundle: src/glass/island.tsx with the glass kit (src/glass/liquid-glass, copied
 // verbatim) in one file, dist/js/glass.js. site.js asks for it only where WebGL2 exists. Built again only when
 // something under src/glass changed.
 async function glass() {
@@ -61,7 +65,9 @@ async function glass() {
   await bundle({
     entryPoints: [path.join(dir, 'island.tsx')], outfile: out, bundle: true, format: 'esm', target: 'es2020', minify: true,
     jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'none', logLevel: 'warning',
-    banner: { js: '/* Liquid Glass (MIT, github.com/bilalgursen/liquid-glass) and React (MIT), bundled for GEMS Academy. */' },
+    // 第六十七批：the kit's React imports go to src/glass/tiny-react.js (the few hooks it uses), not react-dom: 337 KB -> under 130 KB
+    alias: Object.fromEntries(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime'].map(m => [m, path.join(dir, 'tiny-react.js')])),
+    banner: { js: '/* Liquid Glass (MIT, github.com/bilalgursen/liquid-glass), bundled for GEMS Academy. */' },
   });
 }
 
@@ -86,7 +92,7 @@ export async function build() {
 
   await fs.mkdir(DIST, { recursive: true });
   for (const k of KIT_COPY) await copy(path.join(KIT, k), path.join(DIST, 'assets', k));
-  await copy(path.join(SRC, 'brand'), path.join(DIST, 'brand'));
+  await copy(path.join(SRC, 'brand'), path.join(DIST, 'brand'), BRAND_SRC_ONLY);
   await copy(path.join(SRC, 'css'), path.join(DIST, 'css'));
   await copy(path.join(SRC, 'js'), path.join(DIST, 'js'));
   await copy(path.join(SRC, 'static'), DIST);

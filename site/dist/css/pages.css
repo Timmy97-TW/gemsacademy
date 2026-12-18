@@ -1140,7 +1140,8 @@ main.page--about > section#motto.ab-vpm { min-height: 0; }
    「The Final Stage」的全黑整版舞台照與疊在照片下緣的大標。英文獎名與數字用 iGEM 的字體 Hubot Sans（業主核准的例外）。
    黑底只在這一頁：首屏、「iGEM 是什麼」（隨捲動由白轉黑）、舞台段；舞台段最後由黑轉回白，接六年。
    舊版的 .ig-top / .ig-sum / .ig-pz / .ig-basics / .ig-prow / .ig-fig / .ig-jump / .ig-threads 等規則隨改版刪掉。 */
-@font-face { font-family: "Hubot Sans"; src: url(../brand/igem/hubot-sans.ttf) format("truetype"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+/* 第六十七批：342 KB 的 ttf 換成 woff2，只留寬度 100%、正體與拉丁字元，字重軸不動（tools/hubot.py；來源 ttf 留在 src） */
+@font-face { font-family: "Hubot Sans"; src: url(../brand/igem/hubot-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
 .page--igem { --ig-font: "Hubot Sans", var(--font-text); --ig-teal: #12808a; }
 .page--igem { --night: #020A22; --g1: #B8FBE3; --g2: #6FE3F2; --g3: #8FA8FF; --sky: #61ABFE; --mint: #00D492; }
 .ig-gt { background: linear-gradient(160deg, var(--g1) 0%, var(--g2) 40%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
