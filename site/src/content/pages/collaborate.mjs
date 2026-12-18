@@ -117,7 +117,7 @@ export default {
         { g: 'uni', name: 'Boston University', yrs: ['2021'], cc: 'US' },
         { g: 'biz', name: 'Agriweather', yrs: ['2026'] },
         { g: 'biz', name: 'Owl Lab', yrs: ['2026'] },
-        { g: 'gov', name: 'Bureau Français de Taipei', yrs: ['2026'], cc: 'TW' },
+        { g: 'gov', name: 'Bureau français de Taipei', yrs: ['2026'], cc: 'TW' },
         { g: 'igem', name: 'TAS_Taipei', yrs: ['2021'], cc: 'TW' },
         { g: 'igem', name: 'ASIJ_Tokyo', yrs: ['2021'], cc: 'JP' },
       ],
@@ -140,7 +140,7 @@ export default {
       facts: [
         { k: 'Phone', kind: 'tel', v: '+886 2 8792 4755', note: 'Say it is about academic or industry collaboration and you will be put through to the teacher responsible.' },
         { k: 'LINE', kind: 'line', v: 'ID 0931050195', note: '' },
-        { k: 'Address', v: '2F-1, No. 15, Lane 174, Section 3, Chenggong Road, Neihu District, Taipei', note: 'You are welcome to arrange a visit to the lab.' },
+        { k: 'Address', v: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei', note: 'You are welcome to arrange a visit to the lab.' },
         { k: 'Language', v: 'Chinese or English', note: '' },
       ],
       link: 'Leave your details on the form',

@@ -1708,3 +1708,22 @@ body:has(#nf-zh) > main { display: flex; flex-direction: column; }
 body:has(#nf-zh) > main > .section.section--flow { flex: 1 0 auto; height: auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 body:has(#nf-zh) > main > .section.section--flow > .wrap { flex: 0 0 auto; height: auto; min-height: 0; }
 
+
+/* ---------- 第六十六批（w1）：只影響英文版的斷行修正。中文頁不受影響（選擇器都以 html:lang(en) 開頭） ----------
+   1. 首頁成長檔案（1024 以上）：「Whole picture」和旁邊的「A year of research」擠在同一列，各自折成兩行。
+      兩段都不折，放不下時名稱整段換到下一行。
+   2. 升學頁獎項（640–1279）：科目欄是 2fr，「Chemistry」「Economics」比欄寬，1024 時貼到獎名、820 時疊上去。
+      科目欄改成固定寬度，四科的獎名仍對齊同一條線。
+   3. 研究成果頁的獎項標籤：「Best Supporting Entrepreneurship」「Best New Basic Part」不換行時比所在的欄寬
+      （1024 寬超出 47px，蓋到隔壁欄），允許在欄內換行。
+   4. 結尾段標題：寬度上限約 14 個字寬是照中文定的，英文會折成三行、中間一行只有一個字
+      （Not sure which / programme / to start with?）。放寬到兩行。 */
+@media (min-width: 1024px) {
+  html:lang(en) .growth .gr__step h3 { flex-wrap: wrap; row-gap: 0; }
+  html:lang(en) .growth .gr__step h3 > :is(.gr__mark, .gr__name) { white-space: nowrap; }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  html:lang(en) .adm-aw { grid-template-columns: 208px minmax(0, 1fr); }
+}
+html:lang(en) :is(.wk-num, .wk-row) .wk-tag { white-space: normal; max-width: 100%; }
+html:lang(en) .closing__cta:not(.closing__cta--blend, .closing__cta--photo) > .section-head > h2 { max-width: 19em; }

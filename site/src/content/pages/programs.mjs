@@ -81,7 +81,7 @@ const groups = {
       h2: 'Tests & school subjects',
       p: 'The subjects of the international curricula, and the tests university applications require, one-to-one or in small groups.',
       facts: [
-        { k: 'For applying', v: 'Each test is prepared for the application the student will send.' },
+        { k: 'For applying', v: 'Preparation for each test is aimed at the applications the student will send.' },
         { k: 'In order', v: 'What to sit first and what can wait follows the application timeline.' },
         { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a slipping subject shows up before the report card does.' },
       ],
@@ -131,13 +131,13 @@ export default {
       kicker: 'Programmes · Grades 5–12',
       // 2026-12-16 (batch 40, Lika's WEB-005 item 6): the four weigh the same; was '…, with research at the centre' / 'Research and projects are the centre. …'
       h1: 'Four kinds of programme, chosen by grade and interests',
-      lead: 'Research and projects take a question through to a presentation. Lab courses steady the hands, competitions take one subject deep, and tests and school subjects cover application tests and schoolwork.',
+      lead: 'Research and projects take a question through to a presentation. Lab courses build steady hands, competitions go deep in one subject, and tests and school subjects cover application tests and schoolwork.',
       foot: 'We’ll work out with you where to begin.',
     },
     stages: {
       h2: 'Where to start, by the grade your child is in',
       items: [
-        { k: 'Grades 5–6', v: 'Lab courses come first, getting the basics steady in the lab. From Grade 6, tests and school subjects too.', to: 'lab', link: 'Lab courses' },
+        { k: 'Grades 5–6', v: 'Lab courses come first, to build sound basics in the lab. From Grade 6, tests and school subjects too.', to: 'lab', link: 'Lab courses' },
         { k: 'Grades 7–9', v: 'All four: research and projects, lab courses, academic competitions, and tests and school subjects.', to: 'research', link: 'Research & projects' },
         { k: 'Grades 10–12', v: 'All four, with research and projects running to Grade 11. A student can also specialise in one subject through academic competitions, or prepare for the tests applications require.', to: 'clubs', link: 'Academic competitions' },
       ],

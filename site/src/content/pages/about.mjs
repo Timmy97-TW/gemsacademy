@@ -295,7 +295,7 @@ export default {
           { name: 'Gabriel', role: 'Researcher' },
           { name: 'Gina', role: 'Researcher' },
         ] },
-        { h2: 'Administration', p: 'Scheduling, contact and everything day to day. When you call or message on LINE, they are the ones who reply.', people: [
+        { h2: 'Administration', p: 'Scheduling, communication and everything day to day. When you call or message on LINE, they are the ones who reply.', people: [
           { name: 'Akie', role: 'Administration' },
           { name: 'Vivian', role: 'Administration' },
           { name: 'Mona', role: 'Administration' },

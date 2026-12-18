@@ -57,8 +57,8 @@ export default {
     ],
   },
   programmes: {
-    h2: 'Four kinds of programmes',
-    p: 'From research to school tests: start with what suits your child’s grade and interests.', // 2026-12-16 (Lika, WEB-005 item 6): the four weigh the same
+    h2: 'Four kinds of programme',
+    p: 'From research to tests and school subjects: start with what suits your child’s grade and interests.', // 2026-12-16 (Lika, WEB-005 item 6): the four weigh the same
     link: 'See every programme and the grades it suits',
     rows: [
       { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to writing up the results and presenting them.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
@@ -134,7 +134,7 @@ export default {
   admit: {
     h2: 'Where GEMS students were admitted',
     p: '',
-    link: 'All {n} universities, and competition awards',
+    link: 'See all {n} universities and the competition awards',
     wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',
   },
   faq: {
