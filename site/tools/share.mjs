@@ -12,11 +12,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const dir = path.join(dist, '_share');
 const SHOOT = path.resolve(root, '../.claude/skills/design-taste-frontend/scripts/shoot.mjs');
+// 這台沒有上面那支截圖腳本時，直接用本機 Chrome 的 headless 截圖（CHROME 可以指到別的執行檔）。
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const hasShoot = await fs.access(SHOOT).then(() => true, () => false);
 const PHOTO = 'trophies-close'; // a photograph the home page publishes (dist/img holds only used ones)
 
+// 第六十批（2026-12-18）：大字跟著首頁首屏標題（Lika WEB-005 第 1 點，定位不只講科學研究）；原本是「學生科學研究孵化中心」。
 const CARDS = [
-  { file: 'share.jpg', lang: 'zh-Hant-TW', h1: '學生科學研究<br>孵化中心', p: '台北內湖・G5–G12<br>iGEM 2026 高中組三個獎項', size: 60 },
-  { file: 'share-en.jpg', lang: 'en', h1: 'A student science<br>research incubator', p: 'Neihu, Taipei · G5–G12<br>iGEM 2026 · three awards', size: 52 },
+  { file: 'share.jpg', lang: 'zh-Hant-TW', h1: '研究、實驗、<br>競賽與學科', p: '台北內湖・G5–G12<br>iGEM 2026 高中組三個獎項', size: 60 },
+  { file: 'share-en.jpg', lang: 'en', h1: 'Research, Labs,<br>Competitions &amp;&nbsp;Subjects', p: 'Neihu, Taipei · G5–G12<br>iGEM 2026 · three awards', size: 52 },
 ];
 const page = c => `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=1200"><title>share</title><meta name="robots" content="noindex">
@@ -43,7 +47,10 @@ await fs.mkdir(path.join(root, 'src/static'), { recursive: true });
 for (const c of CARDS) {
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), page(c));
-  const r = spawnSync(process.execPath, [SHOOT, '--url', url, '--w', '1200', '--h', '630', '--no-tiles', '--out', png, '--profile', path.join(root, '.taste-skill/chrome-shoot')], { cwd: root, stdio: 'inherit' });
+  await fs.mkdir(path.dirname(png), { recursive: true });
+  const r = hasShoot
+    ? spawnSync(process.execPath, [SHOOT, '--url', url, '--w', '1200', '--h', '630', '--no-tiles', '--out', png, '--profile', path.join(root, '.taste-skill/chrome-shoot')], { cwd: root, stdio: 'inherit' })
+    : spawnSync(CHROME, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', '--virtual-time-budget=10000', '--user-data-dir=' + path.join(root, '.taste-skill/chrome-shoot'), '--screenshot=' + png, url], { cwd: root, stdio: 'ignore' });
   if (r.status !== 0) process.exit(r.status || 1);
   const out = path.join(root, 'src/static', c.file);
   await sharp(png).extract({ left: 0, top: 0, width: 1200, height: 630 }).jpeg({ quality: 84, mozjpeg: true }).toFile(out);
