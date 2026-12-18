@@ -157,7 +157,6 @@ export default {
           { name: 'Pak', role: '指導教授' },
           { name: 'Chars', role: '研究員' },
           { name: 'Gabriel', role: '研究員' },
-          { name: 'Gina', role: '研究員' },
         ] },
       ],
       // 第三十七批：表單網址（form.endpoint）還沒接上時，結尾這句改用 pNoForm（只拿掉「填表單」），接上後自動用 p
@@ -282,7 +281,6 @@ export default {
           { name: 'Pak', role: 'Advising Professor' },
           { name: 'Chars', role: 'Researcher' },
           { name: 'Gabriel', role: 'Researcher' },
-          { name: 'Gina', role: 'Researcher' },
         ] },
       ],
       // 第三十七批: pNoForm is used while the form has no address (form.endpoint); only "The form" is dropped, and "all" becomes "both" for two
