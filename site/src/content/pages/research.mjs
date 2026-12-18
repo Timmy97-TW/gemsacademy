@@ -67,7 +67,7 @@ export default {
           n: '04',
           h3: '回來改設計',
           span: '七月到十月',
-          did: '聽到的話一句一句變成設計上的決定。農友擔心野外的容器會被動物或天災弄壞，裡面的菌跑出來；也提到颱風過後，種子常常就沒了。',
+          did: '農友擔心野外的容器會被動物或天災弄壞，裡面的菌跑出來；也提到颱風過後，種子常常就沒了。',
           turn: '自然農法的農友反對「多給就是好」，而學生自己算過，作物被氣候逆境打壞的速度，比植物自己適應的速度快。',
           got: '他們做了一個數學模型，把田裡的狀況換算成逆境指數，只在需要的時候放適量的保護劑；容器改成放室內，感測器留在戶外；另外做了一個種子交換平台，讓種子的來源可以追。',
           photos: [
@@ -165,7 +165,7 @@ export default {
           n: '04',
           h3: 'Changing the design',
           span: 'July to October',
-          did: 'What they heard turned into decisions one by one. Farmers were worried that a reactor left in a field would be wrecked by animals or a typhoon and the bacteria released, and that seeds are often lost after a storm.',
+          did: 'Farmers were worried that a reactor left in a field would be wrecked by animals or a typhoon and the bacteria released, and that seeds are often lost after a storm.',
           turn: 'The natural-farming growers argued against giving crops more, while the students’ own reading was that climate stress damages a crop faster than the plant adapts.',
           got: 'They built a mathematical model that turns field conditions into a stress index and releases only as much protectant as the moment needs; the reactor moved indoors with the sensor left outside; and they built a seed exchange platform that keeps track of whose seeds are whose.',
           photos: [

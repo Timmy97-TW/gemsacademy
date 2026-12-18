@@ -328,7 +328,7 @@ function admit(ctx) {
     <div class="wrap">
       <div class="grid grid--top hadm__grid">
         <div class="section-head span-5"><h2 id="admit-h">${ph(t.h2)}</h2></div>
-        <div class="hadm__text span-6 start-7"><p>${esc(fill(t.p))}</p><p><a class="link" href="${ctx.href('admissions')}">${esc(fill(t.link))}${arrow}</a></p></div>
+        <div class="hadm__text span-6 start-7">${t.p ? `<p>${esc(fill(t.p))}</p>` : ''}<p><a class="link" href="${ctx.href('admissions')}">${esc(fill(t.link))}${arrow}</a></p></div>
       </div>
       <a class="hadm__wall hadm__wall--row m-nolift" href="${ctx.href('admissions')}" aria-label="${esc(fill(t.wall))}">
         ${shown.map(x => crest(ctx, x)).join('\n        ')}

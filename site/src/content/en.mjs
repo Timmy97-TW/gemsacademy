@@ -119,7 +119,7 @@ export default {
     steps: [
       { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
       { mark: 'Line', h3: 'One research study', p: 'Several results join up into one study, on a poster that explains it clearly.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
-      { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions: the student’s own portfolio.' },
+      { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions, gathered into one portfolio.' },
     ],
   },
   // the home page's three plain entries into the research pages (2026-12-10)
@@ -133,7 +133,7 @@ export default {
   },
   admit: {
     h2: 'Where GEMS students were admitted',
-    p: 'The admissions page lists {n} of the universities that have admitted GEMS students.',
+    p: '',
     link: 'All {n} universities, and competition awards',
     wall: 'Crests of {k} of the {n} universities that have admitted GEMS students; all are on the admissions page',
   },

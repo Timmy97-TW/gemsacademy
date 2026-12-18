@@ -36,7 +36,7 @@ function hero(ctx) {
 
 const head = t => `<header class="adm-head">
         <h2 id="${t.id}-h">${ph(t.h2)}</h2>
-        <div><p>${esc(t.p)}</p>${t.p2 ? `<p class="adm-note">${esc(t.p2)}</p>` : ''}</div>
+        <div>${t.p ? `<p>${esc(t.p)}</p>` : ''}${t.p2 ? `<p class="adm-note">${esc(t.p2)}</p>` : ''}</div>
       </header>`;
 
 function schools(ctx) {

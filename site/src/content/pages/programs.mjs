@@ -30,7 +30,6 @@ const groups = {
         { k: '有人一起', v: '對同一科著迷的同學彼此講解，講到清楚為止。' },
         { k: '上場', v: '到國際學科競賽比一次，收穫留在成長檔案裡。' },
       ],
-      p2: '學生在生物、物理、化學與經濟拿過的獎，列在升學與競賽成果頁。',
       link: '看學科競賽的獎項', photo: 'board-pair-backs', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
@@ -71,7 +70,6 @@ const groups = {
         { k: 'Companions', v: 'Students who love the same subject explain it to each other until it is clear.' },
         { k: 'The stage', v: 'One international competition; what they bring back goes into their portfolio.' },
       ],
-      p2: 'Awards students have won in biology, physics, chemistry and economics are listed on the admissions and competitions page.',
       link: 'Awards in subject competitions', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
