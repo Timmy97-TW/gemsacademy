@@ -10,6 +10,7 @@
 // To move the founder back down, move the founder(ctx) line in render(); nothing else depends on its place.
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { icon } from '../lib/course-icons.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 const ext = '<svg class="ab-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>';
@@ -235,6 +236,7 @@ ${SHOW_INQUIRY ? `
 function person(p) {
   const rich = !!(p.bg || p.line);
   return `<li class="person${rich ? ' person--rich' : ''}">
+    <span class="person__av" aria-hidden="true">${esc(p.name[0])}</span>
     <span class="person__name" lang="en">${esc(p.name)}</span>
     <span class="person__role">${esc(p.role)}</span>
     ${p.bg ? `<span class="person__bg">${esc(p.bg)}</span>` : ''}
@@ -272,7 +274,7 @@ export function renderTeam(ctx) {
   ${t.groups.map((g, i) => `<section class="section section--flow team${i === 1 ? ' plate plate--mist' : ''}" aria-labelledby="team-${i}-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-4"><div class="section-head team__head"><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
+        <div class="span-4"><div class="section-head team__head"><span class="prog__tile" aria-hidden="true">${icon(['compass', 'lab', 'phone'][i])}</span><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
         <ul class="team__list span-7 start-6">
           ${g.people.map(person).join('\n          ')}
         </ul>

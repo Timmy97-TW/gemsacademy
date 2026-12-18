@@ -6,6 +6,7 @@
 // (src/content/pages/news.mjs). The page runs at its natural height: it is a list, and it will grow.
 import { esc, ph, img, shape, arrow, credit } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { icon } from '../lib/course-icons.mjs';
 
 const iso = d => d.replace(/\./g, '-');
 // 第二十八批：第一則的照片在桌機是 LCP（1440×900），要優先載入；手機（≤639）照片排在文字後面、落在第一屏外，
@@ -34,7 +35,7 @@ function byYear(items) {
 // to a square). The first entry of the page is the lead: a wider column.
 const GOLD = /^(Gold Medal|Grand Prize)/;
 function entry(ctx, e, i) {
-  return `<li class="news__item${e.photo ? ' has-shot' : ''}${i === 0 ? ' is-lead' : ''}">
+  return `<li class="news__item${e.photo ? ' has-shot' : e.icon ? ' has-ic' : ''}${i === 0 ? ' is-lead' : ''}">
           <div class="news__body">
             <p class="news__when">${month(ctx, e.date) ? `<time datetime="${iso(e.date)}">${esc(month(ctx, e.date))}</time>` : ''}<span class="news__tag">${esc(e.tag)}</span></p>
             <h3>${ph(e.title)}</h3>
@@ -45,7 +46,7 @@ function entry(ctx, e, i) {
             ${e.links ? `<p class="news__more news__more--out">${e.links.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr-only">${ctx.lang.code === 'zh' ? '（另開分頁）' : ' (opens in a new tab)'}</span>${arrow}</a>`).join(' ')}</p>` : ''}
             ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}${e.hash ? '#' + e.hash : ''}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px' })}${credit(e.photo)}</figure>`) : ''}
+          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="--ar:${shape(ctx, e.photo).ar};aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px' })}${credit(e.photo)}</figure>`) : e.icon ? `<span class="news__ic" aria-hidden="true">${icon(e.icon)}</span>` : ''}
         </li>`;
 }
 

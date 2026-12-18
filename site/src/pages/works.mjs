@@ -16,6 +16,9 @@
 // 樣式用 .wk- 前綴，在 pages.css 的「研究成果 /works/」那一段。
 import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { icon } from '../lib/course-icons.mjs';
+// 第八十批之二：總表每一類前面一個圖示
+const KIND = { wiki: 'globe', hardware: 'reactor', model: 'data', parts: 'dna', bench: 'note', teach: 'dice', film: 'play', ask: 'check' };
 
 const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
 
@@ -325,7 +328,7 @@ function map(ctx, groups, count) {
           </thead>
           <tbody>
             ${groups.map(g => `<tr>
-              <th scope="row"><a href="#${g.id}">${esc(g.short)}${arrow}</a></th>
+              <th scope="row"><a href="#${g.id}">${icon(KIND[g.id])}${esc(g.short)}${arrow}</a></th>
               ${YEARS.map(y => {
                 const items = g.items.filter(i => i.y === y);
                 return `<td data-year="${y}">${items.length ? `<span class="wk-sr">${items.length}</span><span class="wk-dots" aria-hidden="true">${dots(items)}</span>` : ''}</td>`;
