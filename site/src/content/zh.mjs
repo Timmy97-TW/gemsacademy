@@ -46,12 +46,12 @@ export default {
     strip: [
       { slug: 'cabinet-over-shoulder', alt: '從學生肩後看：戴手套的手用鑷子處理培養盤' },
       { slug: 'plate-seedlings-hand', alt: '一隻手托著圓形培養皿，裡面長滿綠色的幼苗' },
-      { slug: 'field-line-walk', alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭' },
-      { slug: 'trophies-table', alt: '桌上三座 iGEM 2026 獎座' },
+      { slug: 'field-woods-backs', alt: '穿隊服的學生排成一列走進樹林裡的小路，背對鏡頭' },
+      { slug: 'jam-audience-blue', alt: 'Grand Jamboree 的觀眾席，穿隊服的學生坐在人群裡，背對鏡頭，前方是藍色的舞台光' },
       { slug: 'jam-cheer-fists', alt: '巴黎頒獎典禮的觀眾席，穿隊服的學生站起來舉拳歡呼，背對鏡頭' },
       { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
       { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗' },
-      { slug: 'field-trellis-backs', alt: '穿隊服的學生背影，在田邊的竹架前' },
+      { slug: 'field-kneel-soil', alt: '一位穿隊服的學生跪在田裡，兩手伸進翻過的土' },
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
       { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗' },
       { slug: 'plate-two-heads', alt: '兩位穿實驗衣的學生低著頭，一起在同一個培養盤上挑種子' },
@@ -129,9 +129,9 @@ export default {
   paths: {
     h2: '學生的|研究',
     items: [
-      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'igem24-grand-prize', alt: '2024 年 Grand Jamboree 舞台上，大螢幕顯示高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合影' },
+      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'jam-walk-in-backs', alt: '2026 年 Grand Jamboree 會場，全隊往裡走的背影' },
       { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'wk-spectro25', alt: '2025 年隊伍自製的光譜儀，放在實驗桌上' },
-      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。', photo: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽' }, // 2026-12-11 晚業主：原為「走出實驗室」
+      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。', photo: 'chbio-greenhouse-backs', alt: '兩位穿隊服的學生走在溫室的步道上，背對鏡頭' }, // 2026-12-11 晚業主：原為「走出實驗室」
     ],
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從

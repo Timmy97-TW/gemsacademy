@@ -44,7 +44,7 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪一座室內垂直農場' },
       { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學給了隊伍一株枯草桿菌，那一年的反應器就用它' },
-      { slug: 'out-nchu-poster', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明', y: '2026', cap: '受邀在中興大學的國際研討會發表海報' },
+      { slug: 'poster-point-backs', alt: '研討會現場，兩位學生背對鏡頭，把研究海報貼上展板', y: '2026', cap: '受邀在中興大學的國際研討會發表海報' },
       { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '在台灣香蕉研究所待了一天' },
     ],
     wall: {
@@ -104,7 +104,7 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'A visit to an indoor vertical farm' },
       { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University gave the team the Bacillus subtilis strain its reactor ran on' },
-      { slug: 'out-nchu-poster', alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors', y: '2026', cap: 'A poster at an international symposium at NCHU, by invitation' },
+      { slug: 'poster-point-backs', alt: 'At the symposium, two students seen from behind putting their research poster up on the board', y: '2026', cap: 'A poster at an international symposium at NCHU, by invitation' },
       { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'A day at the Taiwan Banana Research Institute' },
     ],
     wall: {

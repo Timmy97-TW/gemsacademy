@@ -35,8 +35,8 @@ export default {
           turn: '原本的構想是讓改造過的枯草桿菌直接住在土裡，一次對付高溫、鹽分、乾旱與滲透壓四種逆境。問過之後，題目被削窄了。',
           got: '目標植物換成阿拉伯芥，滲透壓從目標裡拿掉，方向從補給保護物質改成順著植物自己的反應走。台灣大學的鄭教授給了他們種子。',
           photos: [
-            { slug: 'field-walk-in', alt: '學生走進樹林之間的田地，背對鏡頭' },
-            { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是阿拉伯芥幼苗' },
+            { slug: 'field-okra-bend', alt: '田裡，一位穿隊服的學生彎腰用剪刀採秋葵，後面站著其他隊員' },
+            { slug: 'root-plate', alt: '影像箱裡直立的方形培養盤，一排幼苗的根往下長' },
           ],
         },
         {
@@ -47,7 +47,7 @@ export default {
           turn: '四月，陳教授直接說不要把改造過的菌放進土裡。整套設計從「把菌灑到田裡」改成「菌留在容器裡，保護劑流出去」。',
           got: '他們在運轉之前先寫下對生長速率的預測，後來量到的值落在自己寫的區間裡。另一次運轉十小時就中斷，這一次沒有算進去。',
           photos: [
-            { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗，旁邊排著量測用的幼苗' },
+            { slug: 'plate-backlit-hand', alt: '戴手套的手把培養皿舉到光前面看' },
             { slug: 'membrane-tray', alt: '從上方看戴手套的雙手在紅色托盤裡處理轉漬膜' },
           ],
         },
@@ -59,7 +59,7 @@ export default {
           turn: '農民最常提到的是病蟲害，不是高溫。自然農法的農友說，給太多反而會讓作物失去自己活下去的能力。也有農友當場問：這套東西會不會違反有機認證？',
           got: '目標從非生物逆境擴大到也處理生物逆境。學生回頭查了有機農業的法規，自己寫下結論：這套系統不能用在有機農場。',
           photos: [
-            { slug: 'field-farmer-kneel', alt: '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看，背對鏡頭' },
+            { slug: 'field-farmer-rows', alt: '農民蹲在田壟邊，伸手指著土裡的苗，身旁放著竹籃' },
             { slug: 'about-okra-basket', alt: '淡水的農場裡，一隻手提著一籃剛採的秋葵' },
           ],
         },
@@ -71,7 +71,7 @@ export default {
           turn: '自然農法的農友反對「多給就是好」，而學生自己算過，作物被氣候逆境打壞的速度，比植物自己適應的速度快。',
           got: '他們做了一個數學模型，把田裡的狀況換算成逆境指數，只在需要的時候放適量的保護劑；容器改成放室內，感測器留在戶外；另外做了一個種子交換平台，讓種子的來源可以追。',
           photos: [
-            { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒，桌上排著四株由小到大的幼苗' },
+            { slug: 'reactor-case-hands', alt: '兩隻手把擋板裝進黑色的機殼' },
             { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件，一人看筆電上的程式' },
           ],
         },
@@ -83,7 +83,7 @@ export default {
           turn: '研討會上的教授要他們把實驗數據和酵素的機制講得更清楚。在智慧農業週，他們發現會停下來看的多是年輕農民，年紀大的農友還需要別的說法。',
           got: '他們回去補上數據的解讀，把整個敘述改成從農民的問題講起。在巴黎，這一年的工作拿到金牌、進入 Top 10，並拿下三個單項獎。',
           photos: [
-            { slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字' },
+            { slug: 'forum-stall-backs', alt: '戶外的攤位上，三位穿 ReLEAF 隊服的學生背對鏡頭，面向來逛的民眾' },
             { slug: 'out-nchu-poster', alt: '中興大學的研討會上，學生背對鏡頭指著海報，向兩位教授說明' },
           ],
         },
@@ -133,8 +133,8 @@ export default {
           turn: 'The original idea was to let engineered Bacillus subtilis live in the soil and handle heat, salt, drought and osmotic stress all at once. After those conversations the project got narrower.',
           got: 'The model plant became Arabidopsis, osmotic stress was dropped, and the aim shifted from supplying protective compounds to working with the plant’s own response. Prof. Cheng at National Taiwan University gave them the seeds.',
           photos: [
-            { slug: 'field-walk-in', alt: 'Students walking into a field between trees, seen from behind' },
-            { slug: 'plantlets-hand', alt: 'A hand holding a petri dish of Arabidopsis seedlings' },
+            { slug: 'field-okra-bend', alt: 'In a field, a student in a team shirt bending to cut okra with scissors, teammates standing behind' },
+            { slug: 'root-plate', alt: 'A square plate standing upright in an imaging box, a row of seedlings sending roots down' },
           ],
         },
         {
@@ -145,7 +145,7 @@ export default {
           turn: 'In April Prof. Chen told them plainly not to release modified bacteria into soil. The whole design moved from spreading bacteria on a field to keeping them inside a bioreactor and letting the protectant out.',
           got: 'Before a run they wrote down what they expected the growth rate to be, and the value they went on to measure fell inside their own interval. Another run broke down after ten hours, and that one was left out.',
           photos: [
-            { slug: 'seedling-roots', alt: 'Gloved hands lifting a long-rooted seedling with tweezers, measured seedlings laid out beside it' },
+            { slug: 'plate-backlit-hand', alt: 'A gloved hand holding a petri dish up against the light' },
             { slug: 'membrane-tray', alt: 'Gloved hands handling a blotting membrane in a red tray, seen from above' },
           ],
         },
@@ -157,7 +157,7 @@ export default {
           turn: 'Farmers brought up pests and disease more often than heat. The natural-farming growers said that giving a crop too much takes away its own ability to cope. One asked on the spot whether this would break organic certification.',
           got: 'Biotic stress was added to the targets. The students went back to the organic farming regulations and wrote down their own conclusion: this system cannot be used on a certified organic farm.',
           photos: [
-            { slug: 'field-farmer-kneel', alt: 'A farmer kneeling at the edge of a field pointing at seedlings in the soil, two students crouching beside the farmer, seen from behind' },
+            { slug: 'field-farmer-rows', alt: 'A farmer crouching by a row in the field, reaching toward the seedlings, a bamboo basket beside her' },
             { slug: 'about-okra-basket', alt: 'A hand holding a basket of freshly picked okra on the farm in Tamsui' },
           ],
         },
@@ -169,7 +169,7 @@ export default {
           turn: 'The natural-farming growers argued against giving crops more, while the students’ own reading was that climate stress damages a crop faster than the plant adapts.',
           got: 'They built a mathematical model that turns field conditions into a stress index and releases only as much protectant as the moment needs; the reactor moved indoors with the sensor left outside; and they built a seed exchange platform that keeps track of whose seeds are whose.',
           photos: [
-            { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers, four seedlings laid out by size' },
+            { slug: 'reactor-case-hands', alt: 'Two hands fitting a panel into a black case' },
             { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a component, the other reading code on a laptop' },
           ],
         },
@@ -181,7 +181,7 @@ export default {
           turn: 'Professors at the symposium asked them to explain their data and the enzyme’s mechanism more clearly. At Agriweek they found that the people who stopped were mostly young farmers, and that older growers would need a different pitch.',
           got: 'They went back and added an explanation of how to read the data, and retold the whole project starting from the farmers’ problem. In Paris the year’s work took a Gold Medal, a Top 10 place and three awards.',
           photos: [
-            { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker' },
+            { slug: 'forum-stall-backs', alt: 'At an outdoor stall, three students in ReLEAF shirts seen from behind, facing the visitors' },
             { slug: 'out-nchu-poster', alt: 'At the symposium at National Chung Hsing University, a student seen from behind points to the poster for two professors' },
           ],
         },

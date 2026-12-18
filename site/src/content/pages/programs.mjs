@@ -10,14 +10,14 @@ const groups = {
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: '從一個問題出發：學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
-      link: '看研究怎麼做', photo: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗',
+      link: '看研究怎麼做', photo: 'seedling-phone', alt: '一位學生戴著手套，用手機拍桌上一排種著小苗的罐子',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: { from: 5, to: 12, label: '小五到高三' },
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
       p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
-      link: '先和我們談一次', linkTo: 'enquire', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上',
+      link: '先和我們談一次', linkTo: 'enquire', photo: 'microscope-hair', alt: '學生彎腰看顯微鏡，長髮遮住了臉',
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
@@ -51,14 +51,14 @@ const groups = {
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
       p: 'Start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
-      link: 'See how research is done', photo: 'plantlets-hand', alt: 'A hand holding a culture dish with newly sprouted seedlings',
+      link: 'See how research is done', photo: 'seedling-phone', alt: 'A student in gloves photographing a row of seedling jars with a phone',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: { from: 5, to: 12, label: 'Grades 5 to 12' },
       line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
       p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
-      link: 'Talk with us first', linkTo: 'enquire', photo: 'pipette-hands', alt: 'Gloved hands spotting a sample onto test paper with a micropipette',
+      link: 'Talk with us first', linkTo: 'enquire', photo: 'microscope-hair', alt: 'A student bending over a microscope, long hair hiding the face',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },

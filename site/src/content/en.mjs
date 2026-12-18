@@ -44,12 +44,12 @@ export default {
     strip: [
       { slug: 'cabinet-over-shoulder', alt: 'Over a student’s shoulder: gloved hands handling a culture plate with tweezers' },
       { slug: 'plate-seedlings-hand', alt: 'A hand holding a round plate covered in green seedlings' },
-      { slug: 'field-line-walk', alt: 'Students in team shirts walking in a line along a field path, seen from behind' },
-      { slug: 'trophies-table', alt: 'Three iGEM 2026 trophies on a table' },
+      { slug: 'field-woods-backs', alt: 'Students in team shirts walking in a line down a path into the trees, seen from behind' },
+      { slug: 'jam-audience-blue', alt: 'The Grand Jamboree audience: students in team shirts seated in the crowd, seen from behind, blue stage light ahead' },
       { slug: 'jam-cheer-fists', alt: 'In the audience at the awards ceremony in Paris, students in team shirts on their feet, fists raised, seen from behind' },
       { slug: 'pipette-hands', alt: 'Gloved hands holding a micropipette, spotting a sample onto a test strip' },
       { slug: 'seedling-roots', alt: 'A gloved hand lifting a seedling with long roots with tweezers' },
-      { slug: 'field-trellis-backs', alt: 'Students in team shirts seen from behind at a bamboo trellis in a field' },
+      { slug: 'field-kneel-soil', alt: 'A student in a team shirt kneeling in a field, both hands in the turned soil' },
       { slug: 'incubator-two-backs', alt: 'Two students in lab coats seen from behind, reaching together for tubes glowing green' },
       { slug: 'plantlets-hand', alt: 'A hand holding a culture dish of newly sprouted seedlings' },
       { slug: 'plate-two-heads', alt: 'Two students in lab coats with their heads bowed, picking seeds from the same plate' },
@@ -126,9 +126,9 @@ export default {
   paths: {
     h2: 'Students’ research',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'igem24-grand-prize', alt: 'On stage at the 2024 Grand Jamboree: the screen names GEMS-Taiwan as High School Grand Prize winner, the whole team below it' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'jam-walk-in-backs', alt: 'The team walking into the 2026 Grand Jamboree venue, seen from behind' },
       { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
-      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.', photo: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind' },
+      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.', photo: 'chbio-greenhouse-backs', alt: 'Two students in team shirts on a path through a greenhouse, seen from behind' },
     ],
   },
   admit: {

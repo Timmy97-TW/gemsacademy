@@ -30,15 +30,15 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // plate-photo-box 業主也退，兩輪候選後選 lpa-first-light（2026-07-11 光照板第一次全部點亮）。
 const ROWS = {
   2026: [
-    ['lpa-first-light', 'reactor-incubator', 'reactor-booth'],
-    ['field-farmer-kneel', 'field-trellis-backs', 'out-nchu-croc'],
+    ['lpa-first-light', 'reactor-incubator', 'reactor-fiber-membrane'], // 第六十四批：各頁照片不重複，reactor-booth（首頁成長檔案）、field-farmer-kneel（首頁）、out-nchu-croc（collaborate）換掉
+    ['field-farmer-basket', 'field-trellis-backs', 'forum-booth-crowd'],
     ['forum-hall', 'jam-stage-talk', 'igem26-booth-crowd'],
     ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
   ],
   2025: [['igem25-clothes', 'igem25-game', 'igem25-school-class']], // 12-12 業主：第一張換成沒有正臉的 igem25-clothes
-  2024: [['igem24-beetroot', 'igem24-grand-prize', 'igem24-stage-talk']],
+  2024: [['igem24-beetroot', 'igem24-stage-cheer', 'igem24-stage-talk']], // 第六十四批：igem24-grand-prize 上面「站上世界的舞台」已經有一張
   2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
-  2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
+  2022: [['igem22-park-survey', 'igem22-stage', 'igem22-prize']], // 第六十四批：igem22-tbri-visit 留給 collaborate
   2021: [['igem21-meet', 'igem21-gel']],
 };
 // 2026-12-15（第三十四批，提案-1215-record 第 2 項）：中文頁的 Top 10 原本沒有中文小字，補「高中組前十名」；出處見檔頭第 6–7 行
@@ -135,6 +135,11 @@ export default {
       'seedling-transplant': '兩隻手用鑷子把幼苗移進水耕盒，桌上排著由小到大的幼苗',
       'reactor-incubator': '培養箱裡接好線路的生物反應器原型，上面是蠕動幫浦',
       'reactor-booth': 'Grand Jamboree 攤位上發著綠光的 ReLEAF 生物反應器',
+      'reactor-fiber-membrane': '黑色機殼裡直立的白色中空纖維膜管柱，旁邊是接著軟管的藍蓋玻璃瓶',
+      'field-farmer-basket': '田裡，農民提著竹籃說話，隊員圍著聽，一位蹲著、一位跪在地上看土，背對鏡頭',
+      'forum-booth-crowd': '戶外的攤位前圍著大人和小孩，背對鏡頭看看板，隊員站在看板後面',
+      'igem24-stage-cheer': '2024 年 Grand Jamboree 的舞台上，全隊高舉雙手歡呼',
+      'igem22-park-survey': '2022 年在公園做問卷：兩位隊員拿著心形看板說明，受訪的長者坐在長椅上背對鏡頭',
       'field-trellis-backs': '穿 ReLEAF 隊服的學生跟著提籃子的農民走到竹棚前，背對鏡頭',
       'out-nchu-croc': '中興大學生命科學院，教授在標本桌旁講解，穿隊服的隊員背對鏡頭圍著聽',
       'igem26-hardware-stage': '頒獎台上，Best Hardware 的得獎螢幕下隊員舉起獎座',
@@ -231,6 +236,11 @@ export default {
       'seedling-transplant': 'Two hands moving seedlings into a hydroponic box with tweezers',
       'reactor-incubator': 'The wired bioreactor prototype inside an incubator, a peristaltic pump on top',
       'reactor-booth': 'The ReLEAF bioreactor glowing green at the Grand Jamboree booth',
+      'reactor-fiber-membrane': 'A white hollow-fibre membrane column standing in a black case beside a blue-capped glass bottle with tubing',
+      'field-farmer-basket': 'In a field, a farmer with a bamboo basket talking as team members gather round, one crouching and one kneeling to look at the soil, seen from behind',
+      'forum-booth-crowd': 'Adults and children gathered at an outdoor stall, seen from behind reading the boards, team members behind the display',
+      'igem24-stage-cheer': 'The whole team cheering with arms raised on the 2024 Grand Jamboree stage',
+      'igem22-park-survey': 'A park survey in 2022: two team members with a heart-shaped board, an older respondent on a bench seen from behind',
       'field-trellis-backs': 'Students in ReLEAF shirts following a farmer with a basket to a bamboo trellis, seen from behind',
       'out-nchu-croc': 'At National Chung Hsing University a professor explains at a specimen table, team members in team shirts listening, seen from behind',
       'igem26-hardware-stage': 'Team members raising their trophy on stage under the Best Hardware winners screen',
