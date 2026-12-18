@@ -414,6 +414,7 @@ main.page--enquire > .section.section--flow { min-height: 0; }
   .footer .nav__logo img { height: 36px; }
   .closing__links { gap: var(--s-4); }
   .closing__links > .grid { row-gap: var(--s-3); }
+  .closing__links > .grid > :first-child { margin-bottom: var(--s-5); } /* 第六十三批（w2）：標誌下那一行和「我們是誰」原本只隔 12px */
   /* a phone: the three parts of the last line each on a line of their own, from the left line, in both languages
      (side by side they wrapped differently: the Chinese links went right, the English ones under, on the left) */
   .closing__links > .footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-2) var(--s-3); }

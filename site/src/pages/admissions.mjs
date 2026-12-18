@@ -3,6 +3,7 @@
 // 校徽：src/static/crests/<slug>.svg|png|webp 有檔案就用，沒有就畫一面盾牌放縮寫。
 // 2026-12-11 業主指示：獎項不再畫成獎狀卡片（假獎狀不好看），改成一張「學科 × 獎項」的字表：四列學科，
 // 每列右邊一個獎一行，英文原名在前、中文在後、年份靠右成一欄。白底、沒有卡片、沒有底色、沒有橫線，也不畫獎牌與緞帶。
+// 第六十三批（w2）：640 以上改成兩欄兩列，年份緊跟在獎名後面（pages.css 的 .adm-aws）；手機照舊。
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { esc, ph, arrow } from '../lib/h.mjs';

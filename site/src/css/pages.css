@@ -106,7 +106,8 @@ main > .section .prog__side .section-head { display: grid; grid-template-columns
 .founder__shot figcaption { margin-top: 12px; }
 .founder__text h2 { margin: 12px 0 0; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.05; }
 .founder__role { margin: 10px 0 0; opacity: .65; }
-.founder__p { margin: 24px 0 24px; font-size: 1.1rem; line-height: 1.85; max-width: 30em; }
+/* 第六十三批（w2）：HTML 的 class 早就從 founder__p 改成 ab-letter（pages/about.mjs），這一條沒跟著改名，所以一直沒生效 */
+.ab-letter { margin: 24px 0 24px; font-size: 1.1rem; line-height: 1.85; max-width: 30em; }
 /* 第三十六批（團隊頁-1216-方案 2-1）：名字在上、職稱在下，靠左；不再把職稱推到欄的另一端。
    桌機與平板一組排三欄（研究指導四人排兩欄，二加二），手機兩欄，300 以下（放大 200%）一欄。不加線、不加框。 */
 .team__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
@@ -137,6 +138,8 @@ main > .section .prog__side .section-head { display: grid; grid-template-columns
 .feat__text .facts { margin: 24px 0; }
 @media (max-width: 1023px) { .feat__shot { max-width: 420px; } .feat__text { margin-top: 28px; } }
 
+/* 第六十三批（w2）：這張照片漏了圓角，和 about 其他照片同一個半徑 */
+.ab-teamhead__shot > div { border-radius: var(--r-md, 12px); overflow: hidden; }
 main .section.team-hero { padding-bottom: 0; }
 main .team-hero .page-head { margin-bottom: 0; }
 main .section.team-hero + .section.team { padding-top: clamp(40px, 5vw, 72px); }
@@ -190,7 +193,8 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 .prog__media { margin: 0; align-self: start; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 520px; }
 .prog__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {
-  .prog__media { grid-column: 1 / -1; margin-top: var(--s-6); max-height: 360px; }
+  .prog__media { grid-column: 1 / -1; max-height: 360px; }
+  .prog__grid > .prog__media { margin-top: var(--s-6); } /* 第六十三批（w2）：原本寫在上一行，被 site.css 給首頁的 .prog figure { margin: 0 } 蓋掉 */
 }
 /* 2026-12-11（複查第二批）：720–1023 也是文字左、照片右兩欄（原本 1024 才兩欄，768 單欄時四張照片寬度不一、全部靠左）。
    照片的 sizes 在 pages/programs.mjs（HALF），兩處一起改 */
@@ -268,7 +272,9 @@ main > .section.section--flow.rs-intro { padding-top: var(--s-9); padding-bottom
 main > .section .rs-intro__grid > .section-head { margin-bottom: 0; }
 .rs-intro__grid .section-head h2 { font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .rs-intro__grid .section-head h2 { line-height: 1.3; }
-.rs-src { margin: var(--s-5) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+/* 第六十三批（w2）：只寫 .rs-src 時，字級、顏色、行高都被套件 system.css 的 .section-head p 蓋掉，選擇器加重 */
+.section-head .hero__kicker { font-size: var(--t-small); color: var(--muted); } /* 同一條也蓋掉這一段的小標（layout.css 的 .hero__kicker） */
+.section-head .rs-src { margin: var(--s-5) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 .rs-src .link { color: var(--ink); }
 
 main > .section.section--flow.rs-step { min-height: 0; padding-block: var(--s-9); scroll-margin-top: 0; }
@@ -342,7 +348,7 @@ html:lang(zh) .qa__item :is(h2, h3) { line-height: 1.45; }
 /* 2026-12-13（pages-c）：答案最後一行不剩一個字；桌機上左欄照片跟著問題一起捲，不在第一題旁邊就留下長長一片空白 */
 .qa__item :is(h2, p), .qa-hero .t-lead { text-wrap: pretty; }
 @media (min-width: 1024px) { #list .qa__side { position: sticky; top: calc(var(--nav, 72px) + var(--s-6)); align-self: start; } }
-.qa__more { margin-top: var(--s-1); }
+.qa__item .qa__more { margin-top: var(--s-1); } /* 第六十三批（w2）：原本被上面的 .qa__item p { margin: 0 } 蓋掉 */
 @media (max-width: 1023px) {
   .qa-hero__grid > *, .qa > .wrap > .grid > * { grid-column: 1 / -1; }
   .qa-hero__shot { margin-top: var(--s-6); }
@@ -1417,6 +1423,8 @@ main.page--team + footer.closing { min-height: 0; }
   .ab-results .ab-st__end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, transparent 45%, rgb(3 5 14 / .82) 88%); pointer-events: none; }
   .ab-results .ab-st__record { position: absolute; z-index: 1; right: 0; bottom: 0; width: 50%; padding: 0 var(--s-7) var(--s-7) 0; }
 }
+/* 第六十三批（w2）：about 這幾段的小標放在 .section-head 外面，吃不到它的 gap，原本和大標之間是 0；補成同一個距離 */
+main.page--about .hero__kicker + .section-head { margin-top: var(--s-4); }
 
 /* 2026-12-11 about/「GEMS 的故事」：業主給文字前不顯示（SHOW_STORY）。白底、沒有線和框，
    左五欄一張照片（原比例，不裁切）、右六欄文字；沒有照片就是置中的八欄文字。高度照內容，不套一屏高。
@@ -1440,7 +1448,7 @@ main > .section.section--flow.ab-days { min-height: 0; padding-top: calc(var(--n
 .ab-days .ab-album__head { max-width: 34rem; margin-bottom: clamp(12px, 2.4svh, 24px); }
 main > .section .ab-days .section-head, main > .section.ab-days .section-head { margin-bottom: 0; }
 .ab-scatter { --g: 10px; --pr: calc(1200 / 2132);
-  --h: min((100cqw - 2 * var(--g) - var(--g) * var(--pr)) / (32 / 9 + 2 * var(--pr)), (100svh - var(--nav) - var(--ab-rest, 236px) - var(--g)) / 2);
+  --h: min((100cqw - 2 * var(--g) - var(--g) * var(--pr)) / (32 / 9 + 2 * var(--pr)), (100svh - var(--nav) - var(--ab-rest, 252px) - var(--g)) / 2);
   --pw: calc((2 * var(--h) + var(--g)) * var(--pr)); --lw: calc(var(--h) * 16 / 9);
   display: grid; gap: var(--g); justify-content: start;
   grid-template-columns: var(--lw) var(--pw) var(--lw); grid-template-rows: var(--h) var(--h); }
@@ -1480,7 +1488,6 @@ main > .section.section--flow.adm, main > .section.section--flow.rs-voice { min-
 .adm-crest text { fill: #fff; font-family: var(--font-display); font-weight: 400; letter-spacing: .02em; }
 .adm-school__n { font-size: 15px; line-height: 1.4; font-weight: 500; overflow-wrap: anywhere; }
 .adm-school__s { font-size: 13px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
-/* 字表的寬度和校徽牆一樣是整個內容區，年份欄靠右緣，不懸在中間（他山之石第四輪第 2 點） */
 .adm-aws { max-width: none; }
 .adm-aw { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--gutter); align-items: start; }
 .adm-aw + .adm-aw { margin-top: var(--s-5); }
@@ -1532,6 +1539,17 @@ main > .section.section--flow.adm, main > .section.section--flow.rs-voice { min-
 /* 整段要在一屏以內：這一段的留白比校徽牆那一段收一點 */
 main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-8); }
 .adm--awards .adm-head { margin-bottom: var(--s-5); }
+/* 第六十三批（w2）：640 以上排成兩欄兩列（生物、物理／化學、經濟），學科在上、獎項在下，年份緊跟在獎名後面成一欄
+   （原本在整個內容區的最右邊，離獎名六百多 px）。標題到第一組的距離拉開。639 以下不變。
+   玻璃方塊比學科名稱那一行高，上下各伸出 12.5px，所以間距都比看起來的多 12.5px。 */
+@media (min-width: 640px) {
+  .adm--awards .adm-head { margin-bottom: var(--s-8); }
+  .adm-aws { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  .adm-aw { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: var(--s-5); }
+  .adm-aw + .adm-aw { margin-top: 0; }
+  .adm-aw__list { grid-template-columns: max-content auto; justify-content: start; column-gap: var(--s-6); }
+  .adm-aw__list > li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
 .adm--awards .adm-links { margin-top: var(--s-6); }
 .adm-links { margin: var(--s-8) 0 0; }
 @media (max-width: 1023px) {
