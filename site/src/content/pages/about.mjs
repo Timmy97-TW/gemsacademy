@@ -140,7 +140,7 @@ export default {
       // 每個人的 bg：背景一行（例如「○○大學博士，在 GEMS 第 N 年」）。line：本人的一句話。
       // helpers：歷年協助的老師與單位，一行字加往 collaborate/ 的連結。
       // 三組的順序（研究指導要不要移到第一組）也待業主決定，現在維持原順序。
-      intro: '', photo: 'hallway-gems-board', photoAlt: '走廊的玻璃白板上手寫著 GEMS Academy',
+      intro: '', photo: '', photoAlt: '',
       helpers: null,
       kicker: '研究團隊',
       h1: '帶研究的人，|和每天|在這裡的人',
@@ -272,7 +272,7 @@ export default {
         title: 'Research team: the teachers and staff behind the research | GEMS Academy',
         description: 'The GEMS Academy team: founder, programme director, advising professor, researchers, and the staff who are here every day.',
       },
-      intro: '', photo: 'hallway-gems-board', photoAlt: 'GEMS Academy handwritten on a glass board in the hallway',
+      intro: '', photo: '', photoAlt: '',
       helpers: null,
       kicker: 'Research team',
       h1: 'The people who lead research, and the people here every day',

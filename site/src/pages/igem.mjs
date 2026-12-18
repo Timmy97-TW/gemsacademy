@@ -148,11 +148,44 @@ function year(ctx, y) {
   </section>`;
 }
 
+// 第八十二批（業主）：論文。左邊說明與三個數字、右邊論文首頁（作者姓名已模糊、GEMS 標黃）；下面讀者地圖與投稿時程（點的位置照天數）
+function pub(ctx) {
+  const t = ctx.t.igem.pub, span = t.line[t.line.length - 1][0];
+  return `<section class="section section--flow ig-pub" id="publication" aria-labelledby="pub-h">
+    <div class="wrap">
+      <div class="ig-pub__top">
+        <header>
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span lang="en">${esc(t.kicker)}</span></p>
+          <h2 id="pub-h">${ph(t.h2)}</h2>
+          <p>${esc(t.p)}</p>
+          <dl class="ig-pub__stats">${t.stats.map(([n, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>
+          <p><a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.link)}<span class="sr-only">${esc(t.out)}</span>${arrow}</a></p>
+        </header>
+        <figure class="ig-pub__cover">
+          <div style="aspect-ratio:${shape(ctx, t.cover).ar}">${img(ctx, t.cover, { alt: t.coverAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}<span class="ig-pub__tag" aria-hidden="true">${esc(t.tag)}</span></div>
+          <figcaption>${esc(t.coverCap)}</figcaption>
+        </figure>
+      </div>
+      <div class="ig-pub__low">
+        <figure class="ig-pub__map">
+          <h3>${esc(t.mapH)}</h3>
+          <div style="aspect-ratio:${shape(ctx, t.map).ar}">${img(ctx, t.map, { alt: t.mapAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}</div>
+          <figcaption>${esc(t.mapCap)}</figcaption>
+        </figure>
+        <div class="ig-pub__time">
+          <h3>${esc(t.lineH)}</h3>
+          <ol>${t.line.map(([d, when, what]) => `<li style="--d:${(d / span).toFixed(3)}"><span>${esc(when)}</span><b>${esc(what)}</b></li>`).join('')}</ol>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 // 第七十九批（業主）：2021 之後的 Advisor 一段。左邊一句話與說明、右邊兩張等高照片，下面五個階段的時間軸（和「iGEM 的一年」同一種畫法，白底）
 function advisor(ctx) {
   const a = ctx.t.igem.advisor, ars = a.photos.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((x, y) => x + y, 0);
   const sz = k => `(min-width:1440px) ${Math.round(740 * ars[k] / sum)}px, (min-width:1024px) ${Math.round(53 * ars[k] / sum)}vw, ${Math.round(100 * ars[k] / sum)}vw`;
-  return `<section class="section section--flow ig-adv" id="advisor" aria-labelledby="advisor-h">
+  return `<section class="section section--flow ig-adv" data-ig-dark id="advisor" aria-labelledby="advisor-h">
     <div class="wrap">
       <div class="ig-adv__top">
         <header>
@@ -174,7 +207,7 @@ function advisor(ctx) {
   </section>`;
 }
 
-const SCRIPT = `<script>
+export const NAV_SCRIPT = `<script>
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nums = document.querySelectorAll('.ig-nums b[data-to]');
@@ -230,9 +263,11 @@ export function render(ctx) {
   <h2 class="ig-sr">${esc(t.yearsH)}</h2>
   ${t.years.map(y => year(ctx, y)).join('\n\n  ')}
 
+  ${pub(ctx)}
+
   ${advisor(ctx)}
 </main>
-${SCRIPT}`;
+${NAV_SCRIPT}`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, styles: ['pages.css'] });
 }

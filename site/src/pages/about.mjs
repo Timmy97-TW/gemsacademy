@@ -11,6 +11,7 @@
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
+import { NAV_SCRIPT } from './igem.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 const ext = '<svg class="ab-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>';
@@ -251,23 +252,18 @@ function helpers(t, href) {
 
 export function renderTeam(ctx) {
   const t = ctx.t.about.team;
-  // 合照（方案 A 的第 1 點）有就用，沒有就維持牆上那排實驗衣
-  const s = t.photo && ctx.manifest[t.photo] ? t.photo : 'labcoats-wall';
-  const alt = s === t.photo ? (t.photoAlt || t.alt) : t.alt;
   const main = `<main id="top" class="page page--team">
-  <section class="section section--flow team-hero" aria-labelledby="hero-h">
+  <section class="section section--flow team-hero" data-ig-dark aria-labelledby="hero-h">
+    ${/* 第八十二批（業主：「做一個特別的 web design，有質感，圖片要 blended」）：深青色的光影裡掛著一排實驗衣，照片去背、衣襬淡入底色；
+         下緣是白色頁面的大圓角。選單在深色上的樣子沿用 iGEM 頁的 navTone（NAV_SCRIPT）。 */''}
+    <div class="team-hero__coats">${img(ctx, 'labcoats-cut', { alt: t.alt, sizes: '(min-width:1024px) 720px, 100vw', eager: true, lqip: false })}</div>
     <div class="wrap">
-      <div class="grid ab-teamhead">
-        <header class="page-head span-6">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-          <h1 id="hero-h">${ph(t.h1)}</h1>
-          ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
-          ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}
-        </header>
-        <figure class="span-4 start-9 ab-teamhead__shot">
-          <div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 420px, (min-width:1024px) 30vw, (min-width:768px) 420px, 100vw', eager: true })}</div>
-        </figure>
-      </div>
+      <header class="team-hero__text">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
+        <h1 id="hero-h">${ph(t.h1)}</h1>
+        ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
+        ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}
+      </header>
     </div>
   </section>
 
@@ -282,7 +278,8 @@ export function renderTeam(ctx) {
       ${i === t.groups.length - 1 ? helpers(t.helpers, ctx.href('collaborate')) : ''}
     </div>
   </section>`).join('\n\n  ')}
-</main>`;
+</main>
+${NAV_SCRIPT}`;
   // 第三十七批：表單還沒有網址時（和 enquire 同一個判斷，見 pages/enquire.mjs），結尾那句不提表單
   const formReady = Boolean(String(ctx.config.form.endpoint || '').trim()) || Boolean(ctx.config.form.preview);
   const close = formReady || !t.close.pNoForm ? t.close : { ...t.close, p: t.close.pNoForm };

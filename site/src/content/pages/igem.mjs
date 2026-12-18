@@ -168,6 +168,20 @@ export default {
       'igem21-meet': '2021 年隊員在線上對學生上課的畫面',
       'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
     },
+    // 第八十二批（2026-12-18，業主）：年份之後的論文段。時程、閱讀次數、讀者地圖出自業主的 Post-iGEM 家長同意書「去年我們已經完整走過一次」；
+    // 14.3 倍出自論文摘要（A65H/L90A/I213S，pretreated mesh textile，相對 wild-type）。作者姓名在圖上已模糊，頁面上也不寫學生姓名。
+    pub: {
+      kicker: 'Publication',
+      h2: '比賽之後，|把研究寫成論文',
+      p: '2025 年的題目 Textile Fighters，賽後由學生與老師補做近半年的實驗，通過兩輪審查，刊登於國際期刊 Frontiers in Systems Biology。',
+      link: '讀這篇論文', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full', out: '（另開分頁）',
+      cover: 'paper-cover', coverAlt: '論文首頁：Engineering Thermobifida fusca cutinase variants for the sustainable recycling of PET from cotton-blended textiles，單位 GEMS Academy 標成黃色，作者姓名已模糊',
+      tag: '第一單位：GEMS Academy', coverCap: 'Front. Syst. Biol. 6:1914536，CC BY 授權。作者姓名已模糊，單位為後製標示。',
+      stats: [['1,601', '次閱讀'], ['48', '天，從投稿到接受'], ['14.3', '倍，最佳酵素變異體在預處理網布上的效果，與原始酵素相比']],
+      mapH: '讀者分布', map: 'paper-readers', mapAlt: '世界地圖上的讀者分布：北美、南美、歐洲、非洲、亞洲與大洋洲都有標記', mapCap: 'Frontiers 後台統計，2026 年 11 月 26 日。',
+      lineH: '2026 年的投稿過程',
+      line: [[0, '6/20', '投稿'], [25, '7/15', '第二稿'], [40, '7/30', '第三稿'], [48, '8/7', '接受'], [80, '9/8', '刊登']],
+    },
     // 第七十九批（2026-12-18，業主）：2021 之後加 Advisor 一段。內容取自業主的「GEMS-Taiwan 2027 iGEM Advisor 參與同意書」第一、二、四節；
     // 時數、考核門檻、strike、費用、保密與升學的敘述是內部條款，不寫上來。照片用業主指定的那位 Advisor，圖說不寫名字。
     advisor: {
@@ -176,7 +190,7 @@ export default {
       p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，和新隊員使用同樣的資源，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
       photos: [
         { slug: 'advisor-demo', alt: '實驗桌前，Advisor 拿著微量吸管示範操作，隊員圍著看' },
-        { slug: 'advisor-watch', alt: 'Advisor 站在實驗桌前講解，隊員背對鏡頭圍著看' },
+        { slug: 'lab-demo-point', alt: 'Advisor 站著指向白板講解，隊員圍著實驗桌看過去' },
       ],
       cap: '2026 年 4 月，Advisor 在實驗室帶隊員練習。',
       h3: '五個階段，五種角色',
@@ -290,13 +304,25 @@ export default {
       'igem21-meet': 'The 2021 team teaching students online',
       'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
     },
+    pub: {
+      kicker: 'Publication',
+      h2: 'After the competition, the research became a paper',
+      p: 'Students and mentors added nearly six months of experiments to the 2025 project, Textile Fighters. The paper passed two rounds of review and was published in the international journal Frontiers in Systems Biology.',
+      link: 'Read the paper', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full', out: ' (opens in a new tab)',
+      cover: 'paper-cover', coverAlt: 'First page of the paper, Engineering Thermobifida fusca cutinase variants for the sustainable recycling of PET from cotton-blended textiles, with the affiliation GEMS Academy highlighted and the authors’ names blurred',
+      tag: 'Affiliation: GEMS Academy', coverCap: 'Front. Syst. Biol. 6:1914536, CC BY. Authors’ names blurred and affiliation highlighted by us.',
+      stats: [['1,601', 'views'], ['48', 'days from submission to acceptance'], ['14.3', 'times the original enzyme: the best variant, on pretreated mesh textile']],
+      mapH: 'Where the readers are', map: 'paper-readers', mapAlt: 'A world map of readers, with markers in North and South America, Europe, Africa, Asia and Oceania', mapCap: 'Frontiers statistics, 26 November 2026.',
+      lineH: 'From submission to publication, 2026',
+      line: [[0, '20 Jun', 'Submitted'], [25, '15 Jul', 'Revision 1'], [40, '30 Jul', 'Revision 2'], [48, '7 Aug', 'Accepted'], [80, '8 Sep', 'Published']],
+    },
     advisor: {
       kicker: 'Student advisors',
       h2: 'A year in, back to guide the next team',
       p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.'],
       photos: [
         { slug: 'advisor-demo', alt: 'At the bench, an advisor demonstrates with a micropipette while team members watch' },
-        { slug: 'advisor-watch', alt: 'An advisor explaining at the bench, team members gathered round with their backs to the camera' },
+        { slug: 'lab-demo-point', alt: 'An advisor pointing at a whiteboard while team members look on around the bench' },
       ],
       cap: 'April 2026: an advisor training team members in the lab.',
       h3: 'Five stages, five roles',

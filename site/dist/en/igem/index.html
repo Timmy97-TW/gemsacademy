@@ -26,7 +26,7 @@
 <script>(function(){var d=document;if(!("IntersectionObserver"in window&&"MutationObserver"in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute("loading")!=="lazy"||i.hasAttribute("data-lz-skip"))return;["srcset","src"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=="data:"){i.setAttribute("data-lz-"+a,v);i.removeAttribute(a)}});if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src")){if(!i.hasAttribute("src"))i.setAttribute("src","data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22"+(i.getAttribute("width")||1)+"%22 height=%22"+(i.getAttribute("height")||1)+"%22/%3E");held.push(i)}}function put(i){["srcset","src"].forEach(function(a){var v=i.getAttribute("data-lz-"+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute("data-lz-"+a)}})}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")hold(n);else n.querySelectorAll("img").forEach(hold)})})}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target)}})},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src"))io.observe(i)})}function start(){if(go++)return;removeEventListener("scroll",start,true);watch("300px");d.querySelectorAll("img[data-lz-warm]").forEach(function(i){var w=new Image;w.sizes=i.sizes;w.srcset=i.getAttribute("data-lz-warm")})}d.addEventListener("DOMContentLoaded",function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch("0px");addEventListener("scroll",start,{capture:true,passive:true});addEventListener("keydown",start,{once:true});if(location.hash||scrollY)start()},{once:true})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%AD%C2%B7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2B%2C-.0123456789%3A%3B%3FABCDEFGHIJLMNOPQRSTVWabcdefghijklmnopqrstuvwxyz%7C%C2%A9%C2%AD%C2%B7%E2%80%93%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2B%2C-.0123456789%3A%3B%3FABCDEFGHIJLMNOPQRSTVWYabcdefghijklmnopqrstuvwxyz%7C%C2%A9%C2%AD%C2%B7%E2%80%93%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -331,7 +331,36 @@
     </div></div>
   </section>
 
-  <section class="section section--flow ig-adv" id="advisor" aria-labelledby="advisor-h">
+  <section class="section section--flow ig-pub" id="publication" aria-labelledby="pub-h">
+    <div class="wrap">
+      <div class="ig-pub__top">
+        <header>
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span lang="en">Publication</span></p>
+          <h2 id="pub-h">After the competition, the research became a paper</h2>
+          <p>Students and mentors added nearly six months of experiments to the 2025 project, Textile Fighters. The paper passed two rounds of review and was published in the international journal Frontiers in Systems Biology.</p>
+          <dl class="ig-pub__stats"><div><dt>views</dt><dd>1,601</dd></div><div><dt>days from submission to acceptance</dt><dd>48</dd></div><div><dt>times the original enzyme: the best variant, on pretreated mesh textile</dt><dd>14.3</dd></div></dl>
+          <p><a class="link" href="https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full" target="_blank" rel="noopener">Read the paper<span class="sr-only"> (opens in a new tab)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+        </header>
+        <figure class="ig-pub__cover">
+          <div style="aspect-ratio:1.5731"><img src="../../img/paper-cover-1200.jpg" srcset="../../img/paper-cover-480.webp 480w, ../../img/paper-cover-800.webp 800w, ../../img/paper-cover-1200.webp 1200w, ../../img/paper-cover-1600.webp 1600w" sizes="(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)" alt="First page of the paper, Engineering Thermobifida fusca cutinase variants for the sustainable recycling of PET from cotton-blended textiles, with the affiliation GEMS Academy highlighted and the authors’ names blurred" width="1699" height="1080" loading="lazy" decoding="async"><span class="ig-pub__tag" aria-hidden="true">Affiliation: GEMS Academy</span></div>
+          <figcaption>Front. Syst. Biol. 6:1914536, CC BY. Authors’ names blurred and affiliation highlighted by us.</figcaption>
+        </figure>
+      </div>
+      <div class="ig-pub__low">
+        <figure class="ig-pub__map">
+          <h3>Where the readers are</h3>
+          <div style="aspect-ratio:2"><img src="../../img/paper-readers-1200.jpg" srcset="../../img/paper-readers-480.webp 480w, ../../img/paper-readers-800.webp 800w, ../../img/paper-readers-1200.webp 1200w, ../../img/paper-readers-1600.webp 1600w" sizes="(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)" alt="A world map of readers, with markers in North and South America, Europe, Africa, Asia and Oceania" width="2000" height="1000" loading="lazy" decoding="async"></div>
+          <figcaption>Frontiers statistics, 26 November 2026.</figcaption>
+        </figure>
+        <div class="ig-pub__time">
+          <h3>From submission to publication, 2026</h3>
+          <ol><li style="--d:0.000"><span>20 Jun</span><b>Submitted</b></li><li style="--d:0.313"><span>15 Jul</span><b>Revision 1</b></li><li style="--d:0.500"><span>30 Jul</span><b>Revision 2</b></li><li style="--d:0.600"><span>7 Aug</span><b>Accepted</b></li><li style="--d:1.000"><span>8 Sep</span><b>Published</b></li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flow ig-adv" data-ig-dark id="advisor" aria-labelledby="advisor-h">
     <div class="wrap">
       <div class="ig-adv__top">
         <header>
@@ -340,7 +369,7 @@
           <p>In the first year they take part. In the second they start to see what others miss.</p><p>Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.</p>
         </header>
         <figure class="ig-adv__pics">
-          <div><span style="--ar:0.9802"><img src="../../img/advisor-demo-1200.jpg" srcset="../../img/advisor-demo-480.webp 480w, ../../img/advisor-demo-800.webp 800w, ../../img/advisor-demo-1200.webp 1200w, ../../img/advisor-demo-1600.webp 1600w" sizes="(min-width:1440px) 366px, (min-width:1024px) 26vw, 50vw" alt="At the bench, an advisor demonstrates with a micropipette while team members watch" width="1976" height="2016" loading="lazy" decoding="async"></span><span style="--ar:1"><img src="../../img/advisor-watch-1200.jpg" srcset="../../img/advisor-watch-480.webp 480w, ../../img/advisor-watch-800.webp 800w, ../../img/advisor-watch-1200.webp 1200w, ../../img/advisor-watch-1600.webp 1600w" sizes="(min-width:1440px) 374px, (min-width:1024px) 27vw, 50vw" alt="An advisor explaining at the bench, team members gathered round with their backs to the camera" width="2160" height="2160" loading="lazy" decoding="async"></span></div>
+          <div><span style="--ar:0.9802"><img src="../../img/advisor-demo-1200.jpg" srcset="../../img/advisor-demo-480.webp 480w, ../../img/advisor-demo-800.webp 800w, ../../img/advisor-demo-1200.webp 1200w, ../../img/advisor-demo-1600.webp 1600w" sizes="(min-width:1440px) 314px, (min-width:1024px) 22vw, 42vw" alt="At the bench, an advisor demonstrates with a micropipette while team members watch" width="1976" height="2016" loading="lazy" decoding="async"></span><span style="--ar:1.3333"><img src="../../img/lab-demo-point-1200.jpg" srcset="../../img/lab-demo-point-480.webp 480w, ../../img/lab-demo-point-800.webp 800w, ../../img/lab-demo-point-1200.webp 1200w, ../../img/lab-demo-point-1600.webp 1600w" sizes="(min-width:1440px) 426px, (min-width:1024px) 31vw, 58vw" alt="An advisor pointing at a whiteboard while team members look on around the bench" width="2000" height="1500" loading="lazy" decoding="async"></span></div>
           <figcaption>April 2026: an advisor training team members in the lab.</figcaption>
         </figure>
       </div>

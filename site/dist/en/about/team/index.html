@@ -121,19 +121,16 @@
 </header>
 
 <main id="top" class="page page--team">
-  <section class="section section--flow team-hero" aria-labelledby="hero-h">
+  <section class="section section--flow team-hero" data-ig-dark aria-labelledby="hero-h">
+    
+    <div class="team-hero__coats"><img src="../../../img/labcoats-cut-1200.jpg" srcset="../../../img/labcoats-cut-480.webp 480w, ../../../img/labcoats-cut-800.webp 800w, ../../../img/labcoats-cut-1200.webp 1200w" sizes="(min-width:1024px) 720px, 100vw" alt="A row of lab coats hanging on a wall" width="1530" height="1720" fetchpriority="high" decoding="sync"></div>
     <div class="wrap">
-      <div class="grid ab-teamhead">
-        <header class="page-head span-6">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Research team</p>
-          <h1 id="hero-h">The people who lead research, and the people here every day</h1>
-          
-          
-        </header>
-        <figure class="span-4 start-9 ab-teamhead__shot">
-          <div style="--ar:1.9108"><img src="../../../img/hallway-gems-board-1200.jpg" srcset="../../../img/hallway-gems-board-480.webp 480w, ../../../img/hallway-gems-board-800.webp 800w, ../../../img/hallway-gems-board-1200.webp 1200w, ../../../img/hallway-gems-board-1600.webp 1600w, ../../../img/hallway-gems-board-2000.webp 2000w" sizes="(min-width:1440px) 420px, (min-width:1024px) 30vw, (min-width:768px) 420px, 100vw" alt="GEMS Academy handwritten on a glass board in the hallway" width="2400" height="1256" fetchpriority="high" decoding="sync" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoUAAoAPwFsrk+rJiQiMAgBYCAJZwAAUrlzo01yy9JnjAAA/tHaGjRt9JOj+9TPX4C8nuuOR5zFYAAA) center/cover no-repeat"></div>
-        </figure>
-      </div>
+      <header class="team-hero__text">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Research team</p>
+        <h1 id="hero-h">The people who lead research, and the people here every day</h1>
+        
+        
+      </header>
     </div>
   </section>
 
@@ -254,6 +251,7 @@
     </div>
   </section>
 </main>
+<script>(function(){var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;var nums=document.querySelectorAll(".ig-nums b[data-to]");if(!calm&&nums.length){nums.forEach(function(el){el.textContent="0"});setTimeout(function(){var t0=performance.now(),dur=900;(function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(function(el){el.textContent=String(Math.round(e*+el.dataset.to))});if(p<1)requestAnimationFrame(step)})(t0)},700)}navTone();function navTone(){var root=document.documentElement,bar=document.querySelector(".nav__bar"),logo=document.querySelector(".nav__logo img");if(!bar)return;root.classList.add("page-igem-nav");var lsrc=logo&&logo.getAttribute("src"),lset=logo&&logo.getAttribute("srcset");var inv=function(v){return v.replace(/logo(-[0-9]+)?[.]png/g,function(m,n){return"logo-inverse"+(n||"")+".png"})};var on=null,queued=false;function tone(){queued=false;var r=bar.getBoundingClientRect(),y=r.top+r.height/2;var d=[].slice.call(document.querySelectorAll("[data-ig-dark], .footer--dark")).some(function(el){var b=el.getBoundingClientRect();return b.top<=y&&b.bottom>=y});if(d===on)return;on=d;root.classList.toggle("ig-nav-dark",d);if(logo){logo.setAttribute("src",d?inv(lsrc):lsrc);if(lset)logo.setAttribute("srcset",d?inv(lset):lset)}}addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(tone)}},{passive:true});addEventListener("resize",tone);tone();document.addEventListener("DOMContentLoaded",tone)}})();</script>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
