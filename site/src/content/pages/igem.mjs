@@ -32,7 +32,7 @@ const ROWS = {
   2026: [
     ['lpa-first-light', 'reactor-incubator', 'reactor-fiber-membrane'], // 第六十四批：各頁照片不重複，reactor-booth（首頁成長檔案）、field-farmer-kneel（首頁）換掉
     ['field-farmer-basket', 'field-trellis-backs', 'out-nchu-croc'],
-    ['forum-hall', 'jam-stage-talk', 'igem26-booth-crowd'],
+    ['forum-booth-crowd', 'jam-stage-talk', 'igem26-booth-crowd'],
     ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
   ],
   2025: [['igem25-clothes', 'igem25-game', 'igem25-school-class']], // 12-12 業主：第一張換成沒有正臉的 igem25-clothes
@@ -149,7 +149,7 @@ export default {
       'jam-winners-screen': '舞台大螢幕寫著 Best Integrated Human Practices，高中組是 GEMS-Taiwan，全隊站在台上',
       'trophies-table': '桌上三座 2026 年的 iGEM 獎座',
       'field-farmer-kneel': '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
-      'forum-hall': '論壇講廳裡聽眾的背影，台上是 ReLEAF 的投影',
+      'forum-booth-crowd': '2026 年 9 月的農夫市集，民眾圍在隊伍的攤位前看看板',
       'jam-stage-talk': '隊伍在 Grand Jamboree 的舞台上報告，身後螢幕是生物反應器',
       'igem26-group-prizes': '2026 年巴黎頒獎典禮後，全隊在會場舉著獎座合影',
       'igem25-recycler-team': '隊員在舊衣回收廠堆成小山的舊衣前合照',
@@ -250,7 +250,7 @@ export default {
       'jam-winners-screen': 'The giant screen reads Best Integrated Human Practices, GEMS-Taiwan for the high school division, the whole team on stage',
       'trophies-table': 'Three 2026 iGEM trophies on a table',
       'field-farmer-kneel': 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her',
-      'forum-hall': 'The audience at the forum seen from behind, ReLEAF on the screen',
+      'forum-booth-crowd': 'Visitors gathered at the team’s booth at a farmers’ market, September 2026',
       'jam-stage-talk': 'The team presenting on a Grand Jamboree stage, the bioreactor on the screen behind',
       'igem26-group-prizes': 'The whole team holding their trophies after the 2026 award ceremony in Paris',
       'igem25-recycler-team': 'The team in front of a mountain of used clothes at a recycling plant',

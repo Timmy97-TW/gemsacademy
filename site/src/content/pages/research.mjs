@@ -75,7 +75,7 @@ export default {
           ex: '先後在生技展、智慧農業週、中興大學國際研討會與巴黎的 Grand Jamboree 發表，並依教授的意見補上數據的說明。',
           photos: [
             { slug: 'forum-stall-backs', alt: '戶外的攤位上，三位穿 ReLEAF 隊服的學生背對鏡頭，面向來逛的民眾' },
-            { slug: 'out-nchu-poster', alt: '中興大學的研討會上，學生背對鏡頭指著海報，向兩位教授說明' },
+            { slug: 'poster-point-backs', alt: '中興大學的研討會上，兩位學生把研究海報貼上展板' },
           ],
         },
       ],
@@ -163,7 +163,7 @@ export default {
           ex: 'The team presented at BIO Asia-Taiwan, Taiwan SMART Agriweek, a symposium at National Chung Hsing University and the Grand Jamboree in Paris, and added an explanation of the data on the professors’ advice.',
           photos: [
             { slug: 'forum-stall-backs', alt: 'At an outdoor stall, three students in ReLEAF shirts seen from behind, facing the visitors' },
-            { slug: 'out-nchu-poster', alt: 'At the symposium at National Chung Hsing University, a student seen from behind points to the poster for two professors' },
+            { slug: 'poster-point-backs', alt: 'At the symposium at National Chung Hsing University, two students putting up their research poster' },
           ],
         },
       ],

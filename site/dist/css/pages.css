@@ -1346,7 +1346,8 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 .ig-row__pics figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
 /* 2026-12-18 第七十二批：iGEM 官方照片的出處，圖上右下角一行小字（lib/h.mjs 的 credit()） */
 :is(.ig-what__photo, .ig-row__pics figure, .news__shot, .ig-stage, .ig-hero) { position: relative; }
-.ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 11px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: rgb(255 255 255 / .82); text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; }
+.ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 11px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: rgb(255 255 255 / .82); text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; white-space: nowrap; }
+@media (max-width: 639px) { .ig-row__pics .ph-credit { right: 5px; bottom: 3px; font-size: 9px; letter-spacing: 0; } } /* 第七十八批：手機小圖上原本折成兩行蓋住照片 */
 .ig-row__pics img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
 /* 一列只有一張時不撐滿整欄，高度封頂 460px（寬度跟著自己的比例） */
 .ig-row__pics figure:only-child { flex: none; width: min(100%, calc(var(--ar) * 460px)); }
