@@ -1414,6 +1414,8 @@ main.page--team + footer.closing { min-height: 0; }
 .ab-results .ab-st__record p { margin: 0 0 var(--s-4); font: var(--display-weight) clamp(22px, 1.7vw + 12px, 38px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: #fff; }
 .ab-results .ab-st__record p > span { display: block; }
 .ab-results .ab-st__record p > wbr { display: none; }
+.ab-results .ab-st__record > div { display: grid; gap: 2px; }
+.ab-results .ab-st__record small { font-size: 12px; line-height: 1.6; color: rgb(255 255 255 / .62); }
 .ab-results .ab-st__record .link { color: #fff; min-height: 44px; display: inline-flex; align-items: center; background-image: none !important; text-decoration: none; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .ab-results .ab-st__scene--4 .ab-st__shot { width: 60%; }
@@ -1428,8 +1430,12 @@ main.page--team + footer.closing { min-height: 0; }
   .ab-results .ab-st__scene--3 { grid-column: 1 / span 6; grid-row: 2; margin-top: var(--s-8); }
   .ab-results .ab-st__scene--4 { grid-column: 8 / -1; grid-row: 2; margin-top: calc(var(--s-8) + 64px); }
   .ab-results .ab-st__note { grid-column: 1 / span 6; grid-row: 2; align-self: end; }
-  .ab-results .ab-st__end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, transparent 45%, rgb(3 5 14 / .82) 88%); pointer-events: none; }
-  .ab-results .ab-st__record { position: absolute; z-index: 1; right: 0; bottom: 0; width: 50%; padding: 0 var(--s-7) var(--s-7) 0; }
+  .ab-results .ab-st__end::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(3 5 10 / .9) 62%); pointer-events: none; }
+  .ab-results .ab-st__record { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: var(--gutter); padding: 0 var(--s-6) var(--s-5); }
+  .ab-results .ab-st__record p { margin: 0; font-size: clamp(22px, 1.1vw + 14px, 32px); }
+  .ab-results .ab-st__record p > span { display: inline; }
+  .ab-results .ab-st__record p > span:first-child { display: block; }
+  .ab-results .ab-st__record > div { flex: none; justify-items: end; }
 }
 /* 第六十三批（w2）：about 這幾段的小標放在 .section-head 外面，吃不到它的 gap，原本和大標之間是 0；補成同一個距離 */
 main.page--about .hero__kicker + .section-head { margin-top: var(--s-4); }
@@ -1447,32 +1453,24 @@ main > .section.section--flow.ab-story { min-height: 0; padding-bottom: var(--s-
 .ab-story__body p { margin: 0; font-size: 1.05rem; line-height: 1.9; max-width: 32em; }
 .ab-story__body p + p { margin-top: var(--s-4); }
 @media (min-width: 640px) and (max-width: 1023px) { .ab-story__shot { max-width: 40vw; } }
-/* 2026-12-10 (owner): the album fits one window with its heading, no scrolling. Five prints packed edge to edge:
-   every cell is its photograph's own shape (four at 16:9, the corridor at 1200:2132), so nothing is cropped.
-   --h is one landscape's height: the smaller of what the width allows and what the window's height leaves.
-   Wide: landscape pair | corridor | landscape pair. Phone: corridor beside a pair, then a pair below. */
+/* 2026-12-10 (owner): the album fits one window with its heading, no scrolling. 2026-12-18（第七十批）：七張，兩排；
+   每格是照片自己的比例。整塊高約為寬的 .548，寬度取「版心」與「視窗高剩下的」兩者較小的。 */
 main > .section.section--flow.ab-days { min-height: 0; padding-top: calc(var(--nav) + var(--s-5)); padding-bottom: var(--s-7); }
 .ab-days > .wrap { container-type: inline-size; }
 .ab-days .ab-album__head { max-width: 34rem; margin-bottom: clamp(12px, 2.4svh, 24px); }
 main > .section .ab-days .section-head, main > .section.ab-days .section-head { margin-bottom: 0; }
-.ab-scatter { --g: 10px; --pr: calc(1200 / 2132);
-  --h: min((100cqw - 2 * var(--g) - var(--g) * var(--pr)) / (32 / 9 + 2 * var(--pr)), (100svh - var(--nav) - var(--ab-rest, 252px) - var(--g)) / 2);
-  --pw: calc((2 * var(--h) + var(--g)) * var(--pr)); --lw: calc(var(--h) * 16 / 9);
-  display: grid; gap: var(--g); justify-content: start;
-  grid-template-columns: var(--lw) var(--pw) var(--lw); grid-template-rows: var(--h) var(--h); }
-.ab-scatter .ab-print { margin: 0; min-width: 0; animation: none; border-radius: var(--r-md, 12px); overflow: clip; background: var(--surface); }
-.ab-scatter .ab-print__img, .ab-scatter .ab-print img { display: block; width: 100%; height: 100%; aspect-ratio: auto; }
-.ab-scatter .ab-print img { object-fit: cover; }
-.ab-s1 { grid-area: 1 / 1; } .ab-s2 { grid-area: 1 / 2 / 3 / 3; } .ab-s3 { grid-area: 1 / 3; }
-.ab-s4 { grid-area: 2 / 1; } .ab-s5 { grid-area: 2 / 3; }
+.ab-mosaic { --g: 10px; display: grid; gap: var(--g);
+  width: min(100%, (100svh - var(--nav) - var(--ab-rest, 118px)) / .548); }
+.ab-mosaic__row { display: flex; gap: var(--g); }
+.ab-mosaic .ab-print { margin: 0; min-width: 0; flex: var(--ar) 1 0; aspect-ratio: var(--ar); animation: none; border-radius: var(--r-md, 12px); overflow: clip; background: var(--surface); }
+.ab-mosaic .ab-print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-mosaic__stack { flex: .889 1 0; min-width: 0; display: grid; gap: var(--g); align-content: start; }
+.ab-mosaic__stack .ab-print { flex: none; }
 @media (max-width: 639px) {
   main > .section.section--flow.ab-days { padding-top: calc(var(--nav) + var(--s-4)); padding-bottom: var(--s-6); }
-  .ab-scatter { --g: 6px; --h: calc((100cqw - var(--g) - var(--g) * var(--pr)) / (16 / 9 + 2 * var(--pr)));
-    --w2: calc((100cqw - var(--g)) / 2);
-    grid-template-columns: var(--pw) calc(var(--w2) - var(--pw) - var(--g)) var(--w2);
-    grid-template-rows: var(--h) var(--h) calc(var(--w2) * 9 / 16); }
-  .ab-s2 { grid-area: 1 / 1 / 3 / 2; } .ab-s1 { grid-area: 1 / 2 / 2 / 4; } .ab-s3 { grid-area: 2 / 2 / 3 / 4; }
-  .ab-s4 { grid-area: 3 / 1 / 4 / 3; } .ab-s5 { grid-area: 3 / 3; }
+  .ab-mosaic { --g: 6px; width: 100%; }
+  .ab-mosaic__row { flex-wrap: wrap; }
+  .ab-mosaic__row--top > .ab-print:first-child, .ab-mosaic__row--low > .ab-print:first-child { flex: 0 0 100%; }
 }
 
 /* ─────────────────────────────────────────────────────────────── 2026-12-10 升學與競賽成果（/admissions/）與研究歷程的引言

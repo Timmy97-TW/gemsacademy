@@ -165,7 +165,7 @@ function motto(ctx) {
 // 網址記在 content/pages/about.mjs 開頭的註解，要改回再加一個函式即可。
 
 // results（2026-12-18 第六十八批重做）：標題一列，下面四個畫面左右錯開往下走（走出去問 → 來實驗室 → 寫下來 → 一起推進會場），
-// 收在一張滿版心的照片上：台下的背影望著舞台，成績與連結壓在右下暗處（手機放在照片下面的深色塊）。照片都照原比例，不裁切。
+// 收在一張滿版心的照片上：2024 年站上舞台的全隊，成績與連結壓在下緣的暗處（手機放在照片下面的深色塊）。照片都照原比例，不裁切。
 function results(ctx) {
   const t = ctx.t.about.results;
   const f = t.finale;
@@ -192,7 +192,7 @@ function results(ctx) {
         <figure class="ab-st__stage" style="--ar:${ratio(ctx, f.slug).ar}">${img(ctx, f.slug, { alt: f.alt, sizes: '(min-width:1440px) 1280px, (min-width:1024px) calc(100vw - 160px), calc(100vw - 48px)' })}</figure>
         <div class="ab-st__record">
           <p>${ph(t.record)}</p>
-          ${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}
+          <div>${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}${f.credit ? `<small>${esc(f.credit)}</small>` : ''}</div>
         </div>
       </div>
     </div>
@@ -202,16 +202,19 @@ function results(ctx) {
 // the album: three to five photographs thrown down like prints on a table, each a little turned, overlapping
 function days(ctx) {
   const t = ctx.t.about.days;
+  const SIZES = ['(min-width:640px) 48vw, calc(100vw - 48px)', '(min-width:640px) 20vw, 36vw', '(min-width:640px) 32vw, 58vw', '(min-width:640px) 32vw, 58vw', '(min-width:640px) 32vw, calc(100vw - 48px)', '(min-width:640px) 32vw, 48vw', '(min-width:640px) 32vw, 48vw'];
+  const print = i => { const it = t.items[i]; return `<figure class="ab-print" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: SIZES[i] })}</figure>`; };
   return `<section class="section section--flow plate plate--paper ab-days" id="days" aria-labelledby="days-h">
     <div class="wrap">
       <div class="ab-album__head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <div class="section-head"><h2 id="days-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
       </div>
-      ${/* 2026-12-14（front）：直幅那張（about-hallway-alone）實際只有橫幅的三分之二寬：1440×900 是 307px、1024 寬 207px、390 寬 132px，
-           sizes 照 40vw 會下載 1200w；直幅另給自己的 sizes。橫幅四張不變。 */ ''}
-      <div class="ab-scatter ab-scatter--${t.items.length}">
-        ${t.items.map((it, i) => `<figure class="ab-print ab-s${i + 1}"><div class="ab-print__img" style="--ar:${ratio(ctx, it.slug).ar}">${img(ctx, it.slug, { alt: it.alt, sizes: ratio(ctx, it.slug).ar < 1 ? '(min-width:1024px) 22vw, (min-width:640px) 20vw, 34vw' : '(min-width:1024px) 40vw, (min-width:640px) 34vw, 55vw' })}</div></figure>`).join('\n        ')}
+      ${/* 2026-12-18 第七十批：業主加兩張（玩遊戲、燒壞的電路板），五張改七張。上排：玩遊戲｜走廊直幅｜下棋疊電路板；下排三張 16:9。
+           每格都是照片自己的比例，不裁切；寬度同時受視窗高限制，標題加拼貼一個畫面看得完。順序就是 content 的 days.items。 */ ''}
+      <div class="ab-mosaic">
+        <div class="ab-mosaic__row ab-mosaic__row--top">${print(0)}${print(1)}<div class="ab-mosaic__stack">${print(2)}${print(3)}</div></div>
+        <div class="ab-mosaic__row ab-mosaic__row--low">${print(4)}${print(5)}${print(6)}</div>
       </div>
     </div>
   </section>`;

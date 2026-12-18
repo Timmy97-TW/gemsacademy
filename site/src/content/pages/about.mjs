@@ -105,11 +105,11 @@ export default {
       p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。\n2021 年起，|他們每年組隊參加 iGEM。',
       scenes: [
         { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', n: '31', unit: '組受訪者', k: '自己走出去問', v: '農民、業界、學者與公部門都有，|聽到的話帶回實驗室。' },
-        { slug: 'about-shoe-cabinet', alt: '一位學生站在實驗室門口的鞋櫃前用筆電，背對鏡頭', k: '來了打卡，|做了什麼都記下來', v: '每個人來實驗室都打卡，|每個人做了什麼，都有具體的紀錄。' },
+        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '來了打卡，|做了什麼都記下來', v: '每個人來實驗室都打卡，|每個人做了什麼，都有具體的紀錄。' },
         { slug: 'res-notebook-hands', alt: '一雙手在木桌上，往方格的實驗記錄本寫字', n: '684', unit: '筆實驗紀錄', k: '每一次實驗|都寫下來', v: '寫了七個月，|做失敗的也在裡面。' },
         { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向巴黎會場的大門', k: '一起拼，|但不代做', v: '老師陪到做完；|動手和做決定的，是學生自己。' },
       ],
-      finale: { slug: 'jam-audience-blue', alt: '巴黎 Grand Jamboree 的觀眾席，穿隊服的隊員背影望著藍色燈光的舞台' },
+      finale: { slug: 'res-grand-prize', alt: '2024 年 Grand Jamboree 的舞台，螢幕寫著高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合照', credit: '照片：iGEM Foundation' }, // 業主 12-18 指名；CC BY 2.0，要標出處
       note: '31 組與 684 筆出自 2026 年隊伍的公開 wiki。',
       record: '六屆都拿到金牌，|2024 年是 Grand\u00a0Prize\u00a0Winner|（高中組總冠軍）。', // 第三十五批：譯名照 content/pages/igem.mjs 的 ['Grand Prize Winner', '高中組總冠軍']；| 是斷行處，「高中組總冠軍」不從中間斷
       links: [{ href: 'igem', label: '看 iGEM 的六年' }],
@@ -119,11 +119,13 @@ export default {
       h2: '實驗室裡的|小事',
       p: '', // 第五十九批：原為「這裡是學生平常的樣子。」
       items: [
-        { at: 'a', slug: 'lab-stretch', alt: '一位學生趴在實驗桌邊，另一位在後面繼續操作' },
-        { at: 'b', slug: 'about-hallway-alone', alt: '昏暗的走廊盡頭，一個人戴著耳機坐在椅子上看手機' },
-        { at: 'c', slug: 'about-floor-chess', alt: '從上往下看，兩個人趴在地板和懶骨頭上下棋' },
-        { at: 'g', slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字，長髮遮住了臉' },
-        { at: 'f', slug: 'about-team-shirt', alt: '隊服背後 ReLEAF 2026 圖案的特寫' },
+        { slug: 'days-playing', alt: '教室裡，同學圍坐成一圈，看前面兩個人比手畫腳' },
+        { slug: 'about-hallway-alone', alt: '昏暗的走廊盡頭，一個人戴著耳機坐在椅子上看手機' },
+        { slug: 'about-floor-chess', alt: '從上往下看，兩個人趴在地板和懶骨頭上下棋' },
+        { slug: 'days-arduino', alt: '燒壞的電路板和零件散在地板上' },
+        { slug: 'lab-stretch', alt: '一位學生趴在實驗桌邊，另一位在後面繼續操作' },
+        { slug: 'write-whiteboard', alt: '一隻手拿白板筆在白板上寫字，長髮遮住了臉' },
+        { slug: 'about-team-shirt', alt: '隊服背後 ReLEAF 2026 圖案的特寫' },
       ],
     },
     close: {
@@ -242,11 +244,11 @@ export default {
       p: 'Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works. Since 2021 they have entered iGEM as a team every year.',
       scenes: [
         { slug: 'res-ask-farmer', alt: 'Beside a rice field, a farmer with a basket is speaking while three team members listen', n: '31', unit: 'people and organisations', k: 'They go out and ask', v: 'Farmers, industry, academics and the public sector. What they heard came back to the lab.' },
-        { slug: 'about-shoe-cabinet', alt: 'A student at the shoe cabinet by the lab door, using a laptop, seen from behind', k: 'They check in, and what they do is written down', v: 'Everyone checks in at the lab, and what each person did is written down in detail.' },
+        { slug: 'res-record-laptop', alt: 'A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench', k: 'They check in, and what they do is written down', v: 'Everyone checks in at the lab, and what each person did is written down in detail.' },
         { slug: 'res-notebook-hands', alt: 'Two hands on a wooden table, writing in a squared lab notebook', n: '684', unit: 'notebook entries', k: 'Every experiment is written down', v: 'Seven months of work, the failures included.' },
         { slug: 'res-push-reactor', alt: 'Three people, seen from behind, pushing a large black case towards the Paris venue', k: 'We work hard alongside them, but never do it for them', v: 'Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.' },
       ],
-      finale: { slug: 'jam-audience-blue', alt: 'The audience at the Grand Jamboree in Paris: team members, seen from behind, look towards a stage lit in blue' },
+      finale: { slug: 'res-grand-prize', alt: 'The 2024 Grand Jamboree stage: the screen names GEMS-Taiwan winner of the High School Grand Prize, the whole team below it', credit: 'Photo: iGEM Foundation' },
       note: 'The 31 and the 684 come from the 2026 team’s public wiki.',
       record: 'A gold medal in all six years;|Grand\u00a0Prize\u00a0Winner in 2024.',
       links: [{ href: 'igem', label: 'Six years of iGEM' }],
@@ -256,11 +258,13 @@ export default {
       h2: 'Small things in the lab',
       p: '',
       items: [
-        { at: 'a', slug: 'lab-stretch', alt: 'A student slumped over the edge of a lab bench while another keeps working behind' },
-        { at: 'b', slug: 'about-hallway-alone', alt: 'At the end of a dim corridor, someone in headphones sits on a chair looking at a phone' },
-        { at: 'c', slug: 'about-floor-chess', alt: 'Seen from above, two people lying on the floor and a beanbag playing chess' },
-        { at: 'g', slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker, long hair hiding the face' },
-        { at: 'f', slug: 'about-team-shirt', alt: 'Close-up of the ReLEAF 2026 design on the back of a team shirt' },
+        { slug: 'days-playing', alt: 'Classmates sit in a ring watching two people act something out' },
+        { slug: 'about-hallway-alone', alt: 'At the end of a dim corridor, someone in headphones sits on a chair looking at a phone' },
+        { slug: 'about-floor-chess', alt: 'Seen from above, two people lying on the floor and a beanbag playing chess' },
+        { slug: 'days-arduino', alt: 'Burnt-out circuit boards and parts scattered on the floor' },
+        { slug: 'lab-stretch', alt: 'A student slumped over the edge of a lab bench while another keeps working behind' },
+        { slug: 'write-whiteboard', alt: 'A hand writing on a whiteboard with a marker, long hair hiding the face' },
+        { slug: 'about-team-shirt', alt: 'Close-up of the ReLEAF 2026 design on the back of a team shirt' },
       ],
     },
     close: {
