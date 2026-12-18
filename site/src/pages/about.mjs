@@ -254,9 +254,9 @@ export function renderTeam(ctx) {
   const t = ctx.t.about.team;
   const main = `<main id="top" class="page page--team">
   <section class="section section--flow team-hero" data-ig-dark aria-labelledby="hero-h">
-    ${/* 第八十二批（業主：「做一個特別的 web design，有質感，圖片要 blended」）：深青色的光影裡掛著一排實驗衣，照片去背、衣襬淡入底色；
-         下緣是白色頁面的大圓角。選單在深色上的樣子沿用 iGEM 頁的 navTone（NAV_SCRIPT）。 */''}
-    <div class="team-hero__coats">${img(ctx, 'labcoats-cut', { alt: t.alt, sizes: '(min-width:1024px) 720px, 100vw', eager: true, lqip: false })}</div>
+    ${/* 第八十五批（業主選 C1）：深青色的光影裡掛著一排實驗衣，衣襬垂過直線邊界、落在下一段的白底上；第一組的名單排在左半邊讓開。
+         選單在深色上的樣子沿用 iGEM 頁的 navTone（NAV_SCRIPT）。 */''}
+    <div class="team-hero__coats">${img(ctx, 'labcoats-cut', { alt: t.alt, sizes: '(min-width:1560px) 780px, (min-width:1024px) 50vw, 88vw', eager: true, lqip: false })}</div>
     <div class="wrap">
       <header class="team-hero__text">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
@@ -267,7 +267,7 @@ export function renderTeam(ctx) {
     </div>
   </section>
 
-  ${t.groups.map((g, i) => `<section class="section section--flow team${i === 1 ? ' plate plate--mist' : ''}" aria-labelledby="team-${i}-h">
+  ${t.groups.map((g, i) => `<section class="section section--flow team${i === 0 ? ' team--first' : ''}${i === 1 ? ' plate plate--mist' : ''}" aria-labelledby="team-${i}-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-4"><div class="section-head team__head"><span class="prog__tile" aria-hidden="true">${icon(['compass', 'lab'][i])}</span><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
