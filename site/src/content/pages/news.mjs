@@ -9,7 +9,7 @@ export default {
     },
     kicker: 'GEMS 消息',
     h1: '比賽、報告|與活動',
-    lead: 'GEMS 學生最近做的事。',
+    lead: '', // 第五十九批：原為「GEMS 學生最近做的事。」
     items: [
       {
         date: '2026.11', tag: 'iGEM',
@@ -116,7 +116,7 @@ export default {
     },
     kicker: 'GEMS News',
     h1: 'Competitions, talks and events',
-    lead: 'What GEMS students have been doing lately.',
+    lead: '',
     items: [
       {
         date: '2026.11', tag: 'iGEM',

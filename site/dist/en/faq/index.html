@@ -26,7 +26,7 @@
 <script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2C-.0123456789%3A%3B%3FABCDEFGHILMNOPQRSTVWYabcdefghijklmnopqrstuvwxy%7C%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2C-.0123456789%3A%3FABCDEFGHILMNOPQRSTVWYabcdefghijklmnopqrstuvwxy%7C%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -127,7 +127,7 @@
         <header class="page-head span-6">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>FAQ</p>
           <h1 id="qa-h">What parents and students ask most</h1>
-          <p class="t-lead">The six things we are asked most before a consultation.</p>
+          <p class="t-lead"></p>
         </header>
         <figure class="qa-hero__shot span-5 start-8" style="aspect-ratio:0.8654">
           <picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../../img/window-two-backs-1200.jpg" srcset="../../img/window-two-backs-480.webp 480w, ../../img/window-two-backs-800.webp 800w, ../../img/window-two-backs-1200.webp 1200w, ../../img/window-two-backs-1600.webp 1600w, ../../img/window-two-backs-2000.webp 2000w" sizes="(min-width:1440px) 520px, (min-width:1024px) 40vw, 100vw" alt="Two students seen from behind at a window, looking out over the city" width="2160" height="2496" fetchpriority="high" decoding="sync" data-source="client" data-subject="兩位學生的背影站在窗邊，看著窗外的城市樓房（直幅，裁掉上方窗框，業主選定）" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoUABcAPvlsrE6qpiQiMBgMAVAfCWUAyywRd88fYBC/PqR6EGAA/Z66UT1Br/45LV7o3omHTo7kmWRg4XVB8vYCs7o9uYOj4rj5rHgmy2eEBDhgAAA=) center/cover no-repeat"></picture>
@@ -150,7 +150,7 @@
           </div>
           <div class="qa__item">
             <h2>What does GEMS teach?</h2>
-            <p>Four kinds of programme: research and projects (with a team entering iGEM each year), lab courses, academic competitions, and admissions tests and school subjects. Where to begin depends on your child’s grade and interests; we look at it together at the consultation.</p>
+            <p>Four kinds of programme: research and projects (with a team entering iGEM each year), lab courses, academic competitions, and admissions tests and school subjects.</p>
             <p class="qa__more"><a class="link" href="../../en/programs/">See the four programmes<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
           <div class="qa__item">
@@ -160,7 +160,7 @@
           </div>
           <div class="qa__item">
             <h2>My child has never done an experiment. Is that all right?</h2>
-            <p>Yes. Lab courses start from the basics, and not knowing yet what they like is fine too; we find a starting point together at the consultation.</p>
+            <p>Yes. Lab courses start from the basics, and not knowing yet what they like is fine too.</p>
             
           </div>
           <div class="qa__item">

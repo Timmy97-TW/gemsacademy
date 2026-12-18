@@ -23,7 +23,7 @@ export default {
       // 2026-12-12 重做。出處：2026 wiki human-practices 頁 "ReLEAF started with one question from the farmers in Ghana"、
       //   "are abiotic stresses really affecting our crops?"、"from February to October"。
       h2: '第一個問題，|來自迦納的農民',
-      p: '氣候的逆境，真的在傷害作物嗎？2026 年的題目 ReLEAF 從這裡開始。下面五步是這一年真正發生的事。',
+      p: '氣候的逆境，真的在傷害作物嗎？2026 年的題目 ReLEAF 從這裡開始。',
       photo: { slug: 'seedling-rack', alt: '藍色育苗架上一排排阿拉伯芥幼苗，從上往下拍' },
       labels: { did: '他們做的', turn: '遇到什麼', got: '結果' },
       steps: [
@@ -45,7 +45,7 @@ export default {
           span: '四月到十月',
           did: '他們改造枯草桿菌，讓它分泌三種保護蛋白，用綠光當開關；蛋白要到得了植物身邊，菌又不能跑出去，所以菌養在中空纖維膜的後面。同時種阿拉伯芥、跑電泳、送定序、連續量菌的生長。',
           turn: '四月，陳教授直接說不要把改造過的菌放進土裡。整套設計從「把菌灑到田裡」改成「菌留在容器裡，保護劑流出去」。',
-          got: '他們在運轉之前先寫下對生長速率的預測，後來真的量到的值落在自己寫的區間裡。另一次運轉十小時就中斷，這一次沒有算進去。',
+          got: '他們在運轉之前先寫下對生長速率的預測，後來量到的值落在自己寫的區間裡。另一次運轉十小時就中斷，這一次沒有算進去。',
           photos: [
             { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗，旁邊排著量測用的幼苗' },
             { slug: 'membrane-tray', alt: '從上方看戴手套的雙手在紅色托盤裡處理轉漬膜' },
@@ -121,7 +121,7 @@ export default {
     story: {
       kicker: 'One project, 2026',
       h2: 'The first question came from farmers in Ghana',
-      p: 'Are climate stresses really hurting our crops? That is where ReLEAF, the 2026 project, began. The five steps below are what actually happened that year.',
+      p: 'Are climate stresses really hurting our crops? That is where ReLEAF, the 2026 project, began.',
       photo: { slug: 'seedling-rack', alt: 'Rows of Arabidopsis seedlings in a blue rack, seen from above' },
       labels: { did: 'What they did', turn: 'What they ran into', got: 'Result' },
       steps: [

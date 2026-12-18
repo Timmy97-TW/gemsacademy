@@ -30,7 +30,7 @@ const groups = {
         { k: '有人一起', v: '對同一科著迷的同學彼此講解，講到清楚為止。' },
         { k: '上場', v: '到國際學科競賽比一次，收穫留在成長檔案裡。' },
       ],
-      p2: '適合哪一個比賽，看孩子的學科、年級和程度，見面時一起看。學生在生物、物理、化學與經濟拿過的獎，列在升學與競賽成果頁。',
+      p2: '學生在生物、物理、化學與經濟拿過的獎，列在升學與競賽成果頁。',
       link: '看學科競賽的獎項', photo: 'board-pair-backs', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
@@ -43,7 +43,6 @@ const groups = {
         { k: '照時程排', v: '哪一項先考、哪一項晚一點，照申請時程排。' },
         { k: '放在一起', v: '研究、課內與考試在同一個地方，哪一科吃力，不必等成績單才發現。' },
       ],
-      p2: '要上哪幾科、一週幾次，見面時依孩子的情況一起排。',
       link: '看常見問題', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影',
     },
   ],
@@ -72,7 +71,7 @@ const groups = {
         { k: 'Companions', v: 'Students who love the same subject explain it to each other until it is clear.' },
         { k: 'The stage', v: 'One international competition; what they bring back goes into their portfolio.' },
       ],
-      p2: 'Which competition suits a student depends on the subject, their year and their level; we work that out when we meet. Awards students have won in biology, physics, chemistry and economics are listed on the admissions and competitions page.',
+      p2: 'Awards students have won in biology, physics, chemistry and economics are listed on the admissions and competitions page.',
       link: 'Awards in subject competitions', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
@@ -85,7 +84,6 @@ const groups = {
         { k: 'In order', v: 'What to sit first and what can wait follows the application timeline.' },
         { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a slipping subject shows up before the report card does.' },
       ],
-      p2: 'When we meet, we’ll arrange which subjects and how many sessions a week.',
       link: 'Read the FAQ', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind',
     },
   ],

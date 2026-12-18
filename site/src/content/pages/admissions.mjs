@@ -85,7 +85,7 @@ export default {
     },
     kicker: '升學與競賽成果',
     h1: '學生錄取的學校，|和拿過的獎',
-    lead: '只放學校與獎項，|不列學生姓名。',
+    lead: '', // 第五十九批：原為「只放學校與獎項，不列學生姓名。」
     jump: '這一頁的段落',
     adm: {
       id: 'schools', nav: '錄取學校',
@@ -116,7 +116,7 @@ export default {
     },
     kicker: 'Admissions & competition results',
     h1: 'Where students were admitted, and what they won',
-    lead: 'Schools and awards only. No student is named.',
+    lead: '',
     jump: 'On this page',
     adm: {
       id: 'schools', nav: 'University admissions',

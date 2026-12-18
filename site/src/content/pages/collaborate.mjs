@@ -38,7 +38,7 @@ export default {
     },
     kicker: '合作與交流・2021–2026',
     h1: '走出教室，\n走進|真實的世界', // 第四十一批：原為「走出教室，|走進真實|的世界」。manager 定的「走出教室，|走進真實的世界」在 1440 會斷成「走進真實的世／界」（七個字放不進一行），所以逗號後強制換行、「走進」後再留一個斷點：手機兩行，桌機三行
-    lead: '大學的研究室、企業與田間、制定規則的機關，都是這裡的課堂。外部的學術與實務經驗一起投入教學，學生在真實的問題裡找到熱情，也看見更遠的方向。',
+    lead: '大學的研究室、企業與田間、制定規則的機關，都是這裡的課堂。',
     // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
     // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
     shots: [
@@ -100,7 +100,7 @@ export default {
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
-    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here. Academic and practical experience from outside goes into the teaching, and in real problems the students find what they care about, and see further ahead.',
+    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here.',
     shots: [
       { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'A visit to an indoor vertical farm' },
       { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University gave the team the Bacillus subtilis strain its reactor ran on' },

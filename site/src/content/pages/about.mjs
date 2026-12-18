@@ -85,7 +85,7 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: '先讓孩子找到自己真的想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
+        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
         { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
         { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
@@ -115,7 +115,7 @@ export default {
     days: {
       kicker: '在這裡的日子',
       h2: '實驗室裡的|小事',
-      p: '這裡是學生|平常的樣子。',
+      p: '', // 第五十九批：原為「這裡是學生平常的樣子。」
       items: [
         { at: 'a', slug: 'lab-stretch', alt: '一位學生趴在實驗桌邊，另一位在後面繼續操作' },
         { at: 'b', slug: 'about-hallway-alone', alt: '昏暗的走廊盡頭，一個人戴著耳機坐在椅子上看手機' },
@@ -142,9 +142,9 @@ export default {
       helpers: null,
       kicker: '研究團隊',
       h1: '帶研究的人，|和每天|在這裡的人',
-      lead: '孩子在 GEMS 遇到的，就是這些人。',
+      lead: '', // 第五十九批：業主 12-18「這句完全不需要」，原為「孩子在 GEMS 遇到的，就是這些人。」
       alt: '牆上掛著一排實驗衣',
-      caption: '牆上掛著大家的實驗衣。',
+      caption: '',
       groups: [
         { h2: '經營與規劃', p: '決定 GEMS 往哪裡走，和每一年的研究怎麼排。', people: [
           { name: 'Jason', role: '創辦人' },
@@ -227,7 +227,7 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: 'First, help a student find the question they really want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
+        { k: 'Passion', v: 'First, help a student find the question they want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
         { k: 'Vision', v: 'Go out: to the fields, to research institutes and government offices, and onto an international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
         { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
       ],
@@ -252,7 +252,7 @@ export default {
     days: {
       kicker: 'Days at GEMS',
       h2: 'Small things in the lab',
-      p: 'This is what an ordinary day here looks like.',
+      p: '',
       items: [
         { at: 'a', slug: 'lab-stretch', alt: 'A student slumped over the edge of a lab bench while another keeps working behind' },
         { at: 'b', slug: 'about-hallway-alone', alt: 'At the end of a dim corridor, someone in headphones sits on a chair looking at a phone' },
@@ -274,9 +274,9 @@ export default {
       helpers: null,
       kicker: 'Research team',
       h1: 'The people who lead research, and the people here every day',
-      lead: 'These are the people your child meets at GEMS.',
+      lead: '',
       alt: 'A row of lab coats hanging on a wall',
-      caption: 'Everyone’s lab coat, on the wall.',
+      caption: '',
       groups: [
         { h2: 'Direction and planning', p: 'Where GEMS is going, and how each year of research is planned.', people: [
           { name: 'Jason', role: 'Founder' },
