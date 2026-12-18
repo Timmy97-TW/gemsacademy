@@ -133,17 +133,17 @@ export default {
     team: {
       meta: {
         title: '研究團隊：帶學生做研究的老師與同仁｜GEMS Academy',
-        description: 'GEMS Academy 的團隊：創辦人、專案總監、指導教授、研究員，與每天在這裡的行政同仁。',
+        description: 'GEMS Academy 的團隊：創辦人、專案總監、指導教授與研究員。',
       },
       // 方案 A（ops/about/團隊頁-需要的資料.md）的欄位，業主給資料前一律留空：空的就不會出現在頁面上。
       // intro：整體介紹兩三句。photo／photoAlt：教職員合照（照原比例，不裁切；沒有就維持牆上實驗衣那張）。
       // 每個人的 bg：背景一行（例如「○○大學博士，在 GEMS 第 N 年」）。line：本人的一句話。
       // helpers：歷年協助的老師與單位，一行字加往 collaborate/ 的連結。
-      // 三組的順序（研究指導要不要移到第一組）也待業主決定，現在維持原順序。
+      // 第八十三批：業主「行政團隊整欄拿掉」，剩兩組。
       intro: '', photo: '', photoAlt: '',
       helpers: null,
       kicker: '研究團隊',
-      h1: '帶研究的人，|和每天|在這裡的人',
+      h1: '每天在 GEMS 的人',
       lead: '', // 第五十九批：業主 12-18「這句完全不需要」，原為「孩子在 GEMS 遇到的，就是這些人。」
       alt: '牆上掛著一排實驗衣',
       caption: '',
@@ -158,13 +158,6 @@ export default {
           { name: 'Chars', role: '研究員' },
           { name: 'Gabriel', role: '研究員' },
           { name: 'Gina', role: '研究員' },
-        ] },
-        { h2: '行政團隊', p: '排課、聯絡與日常事務，也回覆電話與 LINE。', people: [
-          { name: 'Akie', role: '行政人員' },
-          { name: 'Vivian', role: '行政人員' },
-          { name: 'Mona', role: '行政人員' },
-          { name: 'Winnie', role: '行政人員' },
-          { name: 'Elyeen', role: '行政人員' },
         ] },
       ],
       // 第三十七批：表單網址（form.endpoint）還沒接上時，結尾這句改用 pNoForm（只拿掉「填表單」），接上後自動用 p
@@ -270,12 +263,12 @@ export default {
     team: {
       meta: {
         title: 'Research team: the teachers and staff behind the research | GEMS Academy',
-        description: 'The GEMS Academy team: founder, programme director, advising professor, researchers, and the staff who are here every day.',
+        description: 'The GEMS Academy team: founder, programme director, advising professor and researchers.',
       },
       intro: '', photo: '', photoAlt: '',
       helpers: null,
       kicker: 'Research team',
-      h1: 'The people who lead research, and the people here every day',
+      h1: 'The people at GEMS every day',
       lead: '',
       alt: 'A row of lab coats hanging on a wall',
       caption: '',
@@ -290,13 +283,6 @@ export default {
           { name: 'Chars', role: 'Researcher' },
           { name: 'Gabriel', role: 'Researcher' },
           { name: 'Gina', role: 'Researcher' },
-        ] },
-        { h2: 'Administration', p: 'They handle scheduling and daily operations, and reply to calls and LINE messages.', people: [
-          { name: 'Akie', role: 'Administration' },
-          { name: 'Vivian', role: 'Administration' },
-          { name: 'Mona', role: 'Administration' },
-          { name: 'Winnie', role: 'Administration' },
-          { name: 'Elyeen', role: 'Administration' },
         ] },
       ],
       // 第三十七批: pNoForm is used while the form has no address (form.endpoint); only "The form" is dropped, and "all" becomes "both" for two

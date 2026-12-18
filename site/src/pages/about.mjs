@@ -270,7 +270,7 @@ export function renderTeam(ctx) {
   ${t.groups.map((g, i) => `<section class="section section--flow team${i === 1 ? ' plate plate--mist' : ''}" aria-labelledby="team-${i}-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-4"><div class="section-head team__head"><span class="prog__tile" aria-hidden="true">${icon(['compass', 'lab', 'phone'][i])}</span><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
+        <div class="span-4"><div class="section-head team__head"><span class="prog__tile" aria-hidden="true">${icon(['compass', 'lab'][i])}</span><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
         <ul class="team__list span-7 start-6">
           ${g.people.map(person).join('\n          ')}
         </ul>
