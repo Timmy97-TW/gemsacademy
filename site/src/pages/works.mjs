@@ -25,15 +25,16 @@ const YEARS = ['2021', '2022', '2023', '2024', '2025', '2026'];
 // #wiki 的 wk-wiki25、#ask 的 igem25-booth 評 🔴，只在段落裡換掉）。
 const PLAN = {
   // 2026-12-16 業主：2025 卡片改回 wiki 首頁截圖。wk-wiki25 已重截（等拼貼字母停好再截，第四十九批），不再用 wk-v25talk 代替
-  wiki: { kind: 'sites' },
+  // 第六十五批：noN 表示大標已經寫了數字（六個、九十五個），上面就不再放「6 個」「95 個」
+  wiki: { kind: 'sites', noN: true },
   // 2026-12-16 業主（第五十一批）：第一排只放生物反應器，左邊是設計（3D 渲染 wk-biz26），右邊是做出來的實體
   // （reactor-booth-cabinet，Grand Jamboree 攤位上那台）。vs 是「同一件成品的兩張圖並排」，標題與說明只出現一次；
   // 其餘圖卡照原本順序兩張一排（光度計＋光照板、光譜儀＋甜菜根皮），不留空格。
   // 第五十一批之二（業主：裁切更 balance）：兩張改成同樣的 4:5 黑底框，機器各自貼邊裁（reactor-design-vs、reactor-booth-cabinet），
   // 在框裡同高、置中、底部對齊；設計圖原圖同 wk-biz26（#ask 那張照舊用 wk-biz26）。
-  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], vs: ['reactor-design-vs', 'reactor-booth-cabinet'] },
+  hardware: { kind: 'mosaic', tiles: [0, 1, 2, 5, 7], fold: true, vs: ['reactor-design-vs', 'reactor-booth-cabinet'] },
   model: { kind: 'plates', tiles: [0, 1, 3, 7], fold: true, band: 'mist' },
-  parts: { kind: 'numbers' },
+  parts: { kind: 'numbers', noN: true },
   bench: { kind: 'side', tiles: [0, 1] },
   // 2026-12-12 業主：2023 暑期營（wk-camp23，臉太清楚）拿掉，換 2023 繪本；暑期營留在清單裡、不放圖
   teach: { kind: 'mosaic', tiles: [3, 12, 2, 9, 17], fold: true, flip: true, band: 'sage' },
@@ -78,6 +79,8 @@ const newTab = (t, i) => live(i) ? `<span class="wk-sr">${esc(t.ui.newTab)}</spa
 // 圖卡：圖、年份、名稱、一句話。圖名尾端的星號表示畫面或圖表，完整放在底色上不裁切。
 // 2026-12-11（巡檢第 1 條）：照片的框就是照片自己的比例（--ar），不再把直幅放進橫框、16:9 放進方框。
 // 畫面與圖表（星號）照舊放在固定比例的白底框裡完整顯示（contain），本來就沒有裁切。
+// --mar：一組照片裡最寬的比例。手機橫排時所有照片同高，高度照最寬那張算，才不會超出右邊界
+const marOf = (ctx, g, ks) => Math.max(...ks.map(k => arOf(ctx, g.im[k]) || 4 / 3));
 const arOf = (ctx, raw) => raw && !raw.endsWith('*') ? shape(ctx, raw).ar : null;
 function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}) {
   const t = ctx.t.works;
@@ -95,6 +98,23 @@ function tile(ctx, g, k, { sizes, slug, cls = '', eager = false, pos = '' } = {}
             </span>${newTab(t, i)}${linkClose(i)}</li>`;
 }
 
+// 第六十五批：同類合併（資料裡標了同一個 m 的幾件）。標題只寫一次（g.merge[m]），下面一年一格；
+// 每一格照舊是一件成品，有自己的錨點、data-y、data-aw 與連結，所以件數、總表、年份篩選都不變。
+// 外層 data-many 由頁面最後那段 script 管：裡面的年份全被篩掉，整列就收起來。
+const yearsOf = (ctx, g, m) => `<ul class="wk-ys">${g.items.filter(i => i.m === m).map(i => {
+  const t = ctx.t.works;
+  return `<li class="wk-ys__i"${markOf(g, i)}>${linkOpen(i, 'wk-ys__a')}<span class="wk-y">${esc(i.y)}</span>${i.note ? `<span class="wk-ys__n">${esc(i.note)}</span>` : ''}${tagOf(t, i)}${kindOf(t, i)}${extOf(i)}${newTab(t, i)}${linkClose(i)}</li>`;
+}).join('')}</ul>`;
+const rowMany = (ctx, g, m) => `<li class="wk-row wk-row--many" data-many><div class="wk-row__a">
+            <div class="wk-row__b"><h3 class="wk-row__h">${esc(g.merge[m])}</h3>${yearsOf(ctx, g, m)}</div></div></li>`;
+// 挑出來當圖卡的那一件如果屬於某個合併組，整組都寫在圖的下面；圖只屬於那一件（data-pic），篩到別年就不顯示
+function tileMany(ctx, g, k, { sizes, slug }) {
+  const i = g.items[k], raw = slug || g.im[k], shot = raw.endsWith('*'), ar = shape(ctx, raw.replace('*', '')).ar; // 圖表也照自己的比例，圖和下面的字之間不留一截空白
+  return `<li class="wk-tile${shot ? ' wk-tile--shot' : ''} wk-tile--many" data-many style="--ar:${ar}"><div class="wk-tile__a">
+            <span class="wk-tile__pic" data-pic="${anchorOf(g, i)}">${img(ctx, raw.replace('*', ''), { alt: '', sizes, lqip: !shot })}</span>
+            <div class="wk-tile__cap"><h3 class="wk-tile__h">${esc(g.merge[i.m])}</h3>${yearsOf(ctx, g, i.m)}</div></div></li>`;
+}
+
 // 清單裡的一行：同一個單位，沒有圖。
 function row(ctx, g, i) {
   const t = ctx.t.works;
@@ -104,14 +124,16 @@ function row(ctx, g, i) {
             <span class="wk-row__go">${kindOf(t, i)}${extOf(i)}</span>${newTab(t, i)}${linkClose(i)}</li>`;
 }
 
-function rows(ctx, g, picked, { fold = false, cols = 2 } = {}) {
-  const rest = g.items.filter((_, k) => !picked.includes(k));
+// fold 預設收合；phone 只在手機上收（639 以下，頁面最後那段 script 關起來），其他寬度照常攤開、不顯示按鈕
+function rows(ctx, g, picked, { fold = false, phone = false, cols = 2 } = {}) {
+  const taken = picked.map(k => g.items[k].m).filter(Boolean);
+  const rest = g.items.filter((i, k) => !picked.includes(k) && !taken.includes(i.m));
   if (!rest.length) return '';
   const list = `<ul class="wk-rows wk-rows--${cols}">
-          ${rest.map(i => row(ctx, g, i)).join('\n          ')}
+          ${rest.map((i, n) => !i.m ? row(ctx, g, i) : rest.findIndex(x => x.m === i.m) === n ? rowMany(ctx, g, i.m) : '').filter(Boolean).join('\n          ')}
         </ul>`;
-  return fold
-    ? `<details class="wk-fold"><summary><span>${esc(ctx.t.works.ui.more(rest.length, g.unit))}</span></summary>${list}</details>`
+  return fold || phone
+    ? `<details class="wk-fold${phone ? ' wk-fold--phone" open' : '"'}><summary><span>${esc(ctx.t.works.ui.more(rest.length, g.unit))}</span></summary>${list}</details>`
     : list;
 }
 
@@ -161,7 +183,7 @@ function mosaicRows(ctx, g, p, list, per) {
   const ar = x => arOf(ctx, x.slug || g.im[x.k]) || 4 / 3;
   const rowsOf = [];
   for (let n = 0; n < list.length; n += per) rowsOf.push(list.slice(n, n + per));
-  return `<div class="wk-mosaic">
+  return `<div class="wk-mosaic" style="--mar:${marOf(ctx, g, list.map(x => x.k))}">
         ${rowsOf.map(r => {
           const sum = r.reduce((s, x) => s + ar(x), 0);
           return `<ul class="wk-mrow">
@@ -185,7 +207,7 @@ const BODY = {
     const list = p.tiles.map((k, n) => ({ k, slug: n === 0 ? p.lead : null, lead: n === 0 }));
     const rowsOf = [p.flip ? [list[1], list[0]] : [list[0], list[1]], list.slice(2)];
     const ar = x => arOf(ctx, x.slug || g.im[x.k]) || 4 / 3;
-    return `<div class="wk-mosaic${p.flip ? ' wk-mosaic--flip' : ''}">
+    return `<div class="wk-mosaic${p.flip ? ' wk-mosaic--flip' : ''}" style="--mar:${marOf(ctx, g, p.tiles)}">
         ${rowsOf.map(r => {
           const sum = r.reduce((s, x) => s + ar(x), 0);
           return `<ul class="wk-mrow">
@@ -220,16 +242,16 @@ const BODY = {
   list: (ctx, g) => rows(ctx, g, [], { cols: 2 }),
 
   // 照片在左、清單在右
-  side: (ctx, g, p) => `<div class="wk-side wk-side--${p.tiles.length}">
+  side: (ctx, g, p) => `<div class="wk-side wk-side--${p.tiles.length}" style="--mar:${marOf(ctx, g, p.tiles)}">
         <ul class="wk-side__tiles">
           ${p.tiles.map(k => {
-            if (p.tiles.length === 1) return tile(ctx, g, k, { sizes: SIZES.side1, pos: p.pos, slug: p.show?.[k] });
+            if (p.tiles.length === 1) return (g.items[k].m ? tileMany : tile)(ctx, g, k, { sizes: SIZES.side1, pos: p.pos, slug: p.show?.[k] });
             // 兩張的那一節（bench）同高並排、寬度照比例分；手機上一張一張疊著
             const ars = p.tiles.map(j => arOf(ctx, g.im[j]) || 4 / 3), share = (arOf(ctx, g.im[k]) || 4 / 3) / ars.reduce((a, b) => a + b, 0);
             return tile(ctx, g, k, { sizes: `(min-width: 1024px) ${Math.round(46 * share)}vw, (min-width: 640px) ${Math.round(92 * share)}vw, 92vw`, pos: p.pos });
           }).join('\n          ')}
         </ul>
-        ${rows(ctx, g, p.tiles, { cols: p.tiles.length === 1 ? 2 : 1 })}
+        ${rows(ctx, g, p.tiles, { phone: true, cols: p.tiles.length === 1 ? 2 : 1 })}
       </div>`,
 
   // 影片：橫向一排，可以左右捲；沒有畫面的兩件接在下面
@@ -250,7 +272,7 @@ function section(ctx, g) {
   return `<section class="wk-sec wk-sec--${p.kind}${p.band ? ` wk-sec--band wk-sec--${p.band}` : ''}" id="${g.id}" aria-labelledby="${g.id}-h">
     <div class="wrap">
       <header class="wk-head">
-        <p class="wk-head__n">${n} ${esc(g.unit)}</p>
+        ${p.noN ? '' : `<p class="wk-head__n">${n} ${esc(g.unit)}</p>`}
         <h2 id="${g.id}-h">${ph(g.h2)}</h2>
         ${g.p ? `<p class="wk-head__p">${esc(g.p)}</p>` : ''}
       </header>
@@ -312,7 +334,7 @@ function map(ctx, groups, count) {
             </tr>`).join('\n            ')}
           </tbody>
         </table>
-        <p class="wk-map__cap"><span class="wk-map__key"><i></i>${esc(t.ui.dot)}</span><span class="wk-map__hint">${esc(t.ui.hint)}</span><button type="button" class="wk-aw" aria-pressed="false" hidden>${esc(t.ui.aw)}</button></p>`;
+        <p class="wk-map__cap"><span class="wk-map__key"><i></i>${esc(t.ui.dot)}</span><button type="button" class="wk-aw" aria-pressed="false" hidden>${esc(t.ui.aw)}</button></p>`;
 }
 
 export function render(ctx) {
@@ -353,6 +375,17 @@ export function render(ctx) {
   var bar = root.querySelector('.wk-filter');
   var awb = root.querySelector('.wk-aw');
   var yl = root.querySelector('.wk-filter__y');
+  var many = [].slice.call(root.querySelectorAll('[data-many]'));
+  /* 手機才收的清單：639 以下關起來，轉成寬螢幕再攤開；篩選中先不動，只記下篩完要回到的樣子 */
+  var phone = window.matchMedia('(max-width: 639px)');
+  function side() {
+    folds.forEach(function (d) {
+      if (!d.classList.contains('wk-fold--phone')) return;
+      if (d.hasAttribute('data-was')) d.setAttribute('data-was', phone.matches ? '0' : '1'); else d.open = !phone.matches;
+    });
+  }
+  side();
+  if (phone.addEventListener) phone.addEventListener('change', side);
   if (!heads.length || !bar) return;
   var years = heads.map(function (th) { return th.dataset.year; });
   var cur = null, awOn = false, btns = [];
@@ -388,6 +421,11 @@ export function render(ctx) {
     items.forEach(function (el) {
       var on = (!y || el.dataset.y === y) && (!awOn || el.dataset.aw === '1');
       el.hidden = !on; if (on) n++;
+    });
+    many.forEach(function (m) {
+      m.hidden = ![].slice.call(m.querySelectorAll('[data-y]')).some(function (el) { return !el.hidden; });
+      var pic = m.querySelector('[data-pic]');
+      if (pic) pic.hidden = document.getElementById(pic.getAttribute('data-pic')).hidden;
     });
     cells.forEach(function (c) { c.classList.toggle('is-dim', !!y && c.dataset.year !== y); });
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === y)); });
@@ -426,7 +464,7 @@ export function render(ctx) {
     if (el) {
       var fold = el.closest('details.wk-fold');
       if (fold) fold.open = true;
-      if (el.hidden) { el.hidden = false; var sec = el.closest('.wk-sec'); if (sec) sec.hidden = false; }
+      if (el.hidden) { el.hidden = false; var mn = el.closest('[data-many]'); if (mn) mn.hidden = false; var sec = el.closest('.wk-sec'); if (sec) sec.hidden = false; }
       el.scrollIntoView({ block: 'center' });
     }
   }
