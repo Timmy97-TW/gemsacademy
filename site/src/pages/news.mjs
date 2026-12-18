@@ -54,7 +54,7 @@ export function render(ctx) {
       <header class="page-head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="news-h">${ph(t.h1)}</h1>
-        <p class="t-lead">${ph(t.lead)}</p>
+        ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
       </header>
       ${byYear(t.items).map(([year, list]) => `<section class="news__group" aria-labelledby="y${year}">
         <h2 class="news__year" id="y${year}">${year}</h2>

@@ -197,7 +197,7 @@ function days(ctx) {
     <div class="wrap">
       <div class="ab-album__head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-        <div class="section-head"><h2 id="days-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
+        <div class="section-head"><h2 id="days-h">${ph(t.h2)}</h2>${t.p ? `<p>${ph(t.p)}</p>` : ''}</div>
       </div>
       ${/* 2026-12-14（front）：直幅那張（about-hallway-alone）實際只有橫幅的三分之二寬：1440×900 是 307px、1024 寬 207px、390 寬 132px，
            sizes 照 40vw 會下載 1200w；直幅另給自己的 sizes。橫幅四張不變。 */ ''}
@@ -260,7 +260,7 @@ export function renderTeam(ctx) {
         <header class="page-head span-6">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h1 id="hero-h">${ph(t.h1)}</h1>
-          <p class="t-lead">${ph(t.lead)}</p>
+          ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
           ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}
         </header>
         <figure class="span-4 start-9 ab-teamhead__shot">

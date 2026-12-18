@@ -25,7 +25,7 @@ function hero(ctx) {
       <header class="page-head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="adm-h">${ph(t.h1)}</h1>
-        <p class="t-lead">${ph(t.lead)}</p>
+        ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
         <nav class="qa-jump" aria-label="${esc(t.jump)}">
           ${[t.adm, t.comp].map(s => `<a href="#${s.id}">${esc(s.nav)}</a>`).join('')}
         </nav>

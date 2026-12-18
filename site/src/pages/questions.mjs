@@ -35,7 +35,7 @@ export function render(ctx) {
         <header class="page-head span-6">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
           <h1 id="qa-h">${ph(t.h1)}</h1>
-          <p class="t-lead">${ph(t.lead)}</p>
+          ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
         </header>
         <figure class="qa-hero__shot span-5 start-8" style="aspect-ratio:${shape(ctx, 'window-two-backs').ar}">
           <picture><source media="(max-width: 639px)" srcset="${BLANK}">${img(ctx, 'window-two-backs', { alt: t.alt, sizes: '(min-width:1440px) 520px, (min-width:1024px) 40vw, 100vw', eager: true })}</picture>
