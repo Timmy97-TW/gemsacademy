@@ -168,6 +168,27 @@ export default {
       'igem21-meet': '2021 年隊員在線上對學生上課的畫面',
       'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
     },
+    // 第七十九批（2026-12-18，業主）：2021 之後加 Advisor 一段。內容取自業主的「GEMS-Taiwan 2027 iGEM Advisor 參與同意書」第一、二、四節；
+    // 時數、考核門檻、strike、費用、保密與升學的敘述是內部條款，不寫上來。照片用業主指定的那位 Advisor，圖說不寫名字。
+    advisor: {
+      kicker: 'Student Advisor',
+      h2: '走完一年，|回來帶下一隊',
+      p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，和新隊員使用同樣的資源，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
+      photos: [
+        { slug: 'advisor-demo', alt: '實驗桌前，Advisor 拿著微量吸管示範操作，隊員圍著看' },
+        { slug: 'advisor-lesson', alt: '兩位 Advisor 站在實驗桌前講解，隊員坐著聽，背對鏡頭' },
+      ],
+      cap: '2026 年 4 月，Advisor 在實驗室帶隊員練習。',
+      h3: '五個階段，五種角色',
+      steps: [
+        { when: '12–1 月', name: '探路者', d: '研究候選題目，查證文獻與歷年專案，和老師一起評估方向。' },
+        { when: '2–3 月', name: '制度建立者', d: '把經驗寫成指南、主持工作坊，讓隊員照著文件就能獨立操作。' },
+        { when: '4–6 月', name: '助教', d: '主導一項任務，參與設計討論，提出能改進做法的意見。' },
+        { when: '7–8 月', name: '工作線負責人', d: '暑期集訓期間帶一條工作線，做到成果被隊伍採用。' },
+        { when: '8–11 月', name: '把關者', d: '和全隊一起完成 wiki 與影片，陪隊員準備評審。' },
+      ],
+      foot: '每個階段都有具名的產出，由老師依品質驗收。',
+    },
     close: {
       h2: '想了解|研究課程？',
       p: '先說說孩子|現在的年級和興趣。',
@@ -268,6 +289,25 @@ export default {
       'igem22-prize': 'Two masked team members holding the 2022 trophy in the audience',
       'igem21-meet': 'The 2021 team teaching students online',
       'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
+    },
+    advisor: {
+      kicker: 'Student advisors',
+      h2: 'A year in, back to guide the next team',
+      p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.'],
+      photos: [
+        { slug: 'advisor-demo', alt: 'At the bench, an advisor demonstrates with a micropipette while team members watch' },
+        { slug: 'advisor-lesson', alt: 'Two advisors teaching at the bench, team members seated with their backs to the camera' },
+      ],
+      cap: 'April 2026: advisors training team members in the lab.',
+      h3: 'Five stages, five roles',
+      steps: [
+        { when: 'Dec–Jan', name: 'Scout', d: 'Researches candidate topics, checks the literature and past projects, and weighs the options with the mentors.' },
+        { when: 'Feb–Mar', name: 'System builder', d: 'Turns experience into guides and workshops, so team members can work from the document on their own.' },
+        { when: 'Apr–Jun', name: 'Teaching assistant', d: 'Leads one task, joins the design discussions, and suggests changes that improve the work.' },
+        { when: 'Jul–Aug', name: 'Workstream lead', d: 'Runs one workstream through the summer intensive until the team adopts the result.' },
+        { when: 'Aug–Nov', name: 'Gatekeeper', d: 'Finishes the wiki and the video with the whole team, and helps members prepare for judging.' },
+      ],
+      foot: 'Every stage has a named piece of work, reviewed by the mentors for quality.',
     },
     close: {
       h2: 'Interested in the research programme?',

@@ -38,11 +38,14 @@ function entry(ctx, e, i) {
           <div class="news__body">
             <p class="news__when">${month(ctx, e.date) ? `<time datetime="${iso(e.date)}">${esc(month(ctx, e.date))}</time>` : ''}<span class="news__tag">${esc(e.tag)}</span></p>
             <h3>${ph(e.title)}</h3>
-            <p>${esc(e.p)}</p>
+            ${e.p ? `<p>${esc(e.p)}</p>` : ''}
             ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+            ${credit(e.photo) ? '<p class="news__credit" lang="en">Photo © iGEM Foundation</p>' : ''}
+            ${e.stats ? `<dl class="news__stats">${e.stats.map(([n, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>` : ''}
+            ${e.links ? `<p class="news__more news__more--out">${e.links.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr-only">${ctx.lang.code === 'zh' ? '（另開分頁）' : ' (opens in a new tab)'}</span>${arrow}</a>`).join(' ')}</p>` : ''}
             ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}${e.hash ? '#' + e.hash : ''}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)' })}${credit(e.photo)}</figure>`) : ''}
+          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px' })}${credit(e.photo)}</figure>`) : ''}
         </li>`;
 }
 
@@ -62,7 +65,6 @@ export function render(ctx) {
         ${list.map(([e, i]) => entry(ctx, e, i)).join('\n        ')}
         </ol>
       </section>`).join('\n      ')}
-      <p class="news__all">${t.archive.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</p>
     </div>
   </section>
 </main>`;

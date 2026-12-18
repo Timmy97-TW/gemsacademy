@@ -103,7 +103,6 @@ export default {
       p: '', // 第六十一批：原為「學生在生物、物理、化學與經濟的國際學科競賽得獎。」
       p2: `這裡是其中 ${CERTS.length} 項，2024 到 2026 年。`,
       groups: awards('zh'),
-      links: [{ href: 'works', label: '看研究成果' }],
     },
     close: { h2: '想知道|孩子適合|從哪裡開始？', p: '先說說孩子|現在的年級和興趣。' },
   },
@@ -133,7 +132,6 @@ export default {
       p: '',
       p2: `Here are ${CERTS.length} of them, from 2024 to 2026.`,
       groups: awards('en'),
-      links: [{ href: 'works', label: 'See the research' }],
     },
     close: { h2: 'Wondering where your child should start?', p: 'Tell us your child’s grade and what they enjoy.' },
   },

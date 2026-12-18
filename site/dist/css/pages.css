@@ -32,7 +32,6 @@ html:lang(zh) .news__body h2 { line-height: 1.4; }
   .page-head { margin-bottom: var(--s-7); }
 }
 
-.news__all { margin: var(--s-8) 0 0; }
 
 /* ------------------------------------------------------------------ blog: the list, the empty state, a post */
 .post-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-9) var(--gutter); }
@@ -58,23 +57,64 @@ html:lang(zh) .news__body h2 { line-height: 1.4; }
 
 /* ------------------------------------------------------------------ programs: four groups, each offering with its grades */
 .prog-hero .page-head { margin-bottom: var(--s-7); }
-/* 2026-12-11（回看第七輪）：四類在頁首只留一行跳轉（同 faq/ 頂端的做法），一句話的說明留給下面各段 */
-.prog-jump { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
-.prog-jump > a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: 999px; color: inherit; text-decoration: none; font-size: var(--t-small); line-height: 1.4; }
-@media (hover: hover) and (pointer: fine) { .prog-jump > a:hover { color: var(--action); } }
-.prog-hero__foot { margin: var(--s-7) 0 0; max-width: 40em; }
+/* 第七十九批：課程 × 年級圖。左欄課程名，右邊八格 G5–G12；手機課程名在色條上面。 */
+.prog-map { --cols: repeat(8, minmax(0, 1fr)); display: grid; gap: 10px; }
+.prog-map__head, .prog-map__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gutter); align-items: center; }
+.prog-map__head > div { grid-column: 2; display: grid; grid-template-columns: var(--cols); text-align: center; }
+.prog-map__stages { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.prog-map__nums { margin-top: 4px; font: 500 15px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); font-variant-numeric: tabular-nums; }
+.prog-map__row { color: inherit; text-decoration: none; border-radius: 12px; }
+.prog-map__k { font: var(--display-weight) var(--t-card, 20px)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+.prog-map__t { display: grid; grid-template-columns: var(--cols); border-radius: 12px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.prog-map__bar { display: flex; align-items: center; min-height: 52px; padding-inline: 18px; border-radius: 12px; background: #11808a; color: #fff; font: 500 15px/1 var(--font-mono, ui-monospace, Menlo, monospace); transition: filter .2s; }
+.prog-map__row:nth-of-type(2) .prog-map__bar { background: #12303c; }
+.prog-map__row:nth-of-type(3) .prog-map__bar { background: #86c5cc; color: #0e2c3a; }
+.prog-map__row:nth-of-type(4) .prog-map__bar { background: #d9c08a; color: #3b2f14; }
+@media (hover: hover) and (pointer: fine) { .prog-map__row:hover .prog-map__k { color: var(--action); } .prog-map__row:hover .prog-map__bar { filter: brightness(1.08); } }
+@media (max-width: 719px) {
+  .prog-map { gap: 14px; }
+  .prog-map__head, .prog-map__row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .prog-map__head { row-gap: 0; margin-bottom: -6px; }
+  .prog-map__head > div { grid-column: 1; }
+  .prog-map__bar { min-height: 40px; padding-inline: 14px; }
+}
+.c-ic { display: block; flex: none; width: 28px; height: 28px; color: #0f7680; }
+.prog-map__k { display: flex; align-items: center; gap: 12px; }
+.prog__tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(155deg, #fff 0%, rgb(255 255 255 / .7) 46%, rgb(214 236 238 / .8) 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), inset 0 -6px 12px rgb(17 128 138 / .1), 0 10px 24px -12px rgb(14 44 58 / .35), 0 1px 3px rgb(14 44 58 / .1); }
+.prog__tile .c-ic { width: 38px; height: 38px; }
+.prog-st { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.prog-st > li { position: relative; display: grid; justify-items: center; gap: 6px; font-size: var(--t-small); line-height: 1.4; text-align: center; }
+.prog-st .c-ic { width: 34px; height: 34px; }
+.prog-st--flow > li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 9px); top: 13px; width: 7px; height: 7px; border: solid color-mix(in oklab, var(--ink) 35%, transparent); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+.prog__grid > .prog-pics { grid-column: 7 / -1; margin: 0; background: none; border-radius: 0; overflow: visible; aspect-ratio: auto; display: grid; gap: 12px; align-self: start; }
+.prog--flip .prog__grid > .prog__side { grid-column: 8 / -1; grid-row: 1; }
+.prog--flip .prog__grid > .prog-pics { grid-column: 1 / span 6; grid-row: 1; }
+.prog-pics span:has(> img) { display: block; aspect-ratio: var(--ar); border-radius: var(--r-md); overflow: hidden; min-width: 0; }
+.prog-pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prog-pics__row { display: flex; gap: 12px; }
+.prog-pics__row > span { flex: var(--ar) 1 0; }
+.prog-pics figcaption { font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+.prog__grid > .prog-pics--sub { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: stretch; }
+.prog-sub { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.prog-sub > li { display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: var(--r-md); background: #e8f1f3; color: #0d5f6b; font: var(--display-weight) 20px/1.3 var(--font-display); }
+.prog-sub > li:nth-child(2) { background: #dfeaf0; } .prog-sub > li:nth-child(3) { background: #e6ecdd; } .prog-sub > li:nth-child(4) { background: #f3ead6; }
+.prog-sub svg { flex: none; width: 40px; height: 40px; }
+html:lang(en) .prog-sub > li { font-size: 17px; }
+@media (max-width: 1023px) {
+  .prog__grid > .prog-pics, .prog--flip .prog__grid > .prog-pics, .prog--flip .prog__grid > .prog__side { grid-column: 1 / -1; grid-row: auto; }
+  .prog__grid > .prog-pics { margin-top: var(--s-6); }
+}
+@media (max-width: 719px) {
+  .prog-pics, .prog-pics__row, .prog-sub { gap: 8px; }
+  .prog-st { gap: 12px 22px; }
+  .prog-sub > li { flex-direction: column; gap: 2px; font-size: 16px; }
+  html:lang(en) .prog-sub > li { font-size: 14px; }
+  .prog-sub svg { width: 32px; height: 32px; }
+}
 /* 第二十三批（gate 巡檢 5）：首段最後一行到 #research 標題原本空 160–224px（首段下內距 64–96＋#research 上內距 64–128）。
    首段下內距：1024 以上拿掉（只留 #research 的 128），以下收成 48。#research 以後各段不動。 */
 main.page--programs > .section.section--flow.prog-hero { padding-bottom: 0; }
 @media (max-width: 1023px) { main.page--programs > .section.section--flow.prog-hero { padding-bottom: 48px; } }
-/* 2026-12-11（G2）：依年級看從哪裡開始，三格；白底、無框 */
-.prog-stages { margin-top: var(--s-8); display: grid; gap: var(--s-5); }
-.prog-stages__h { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.3; letter-spacing: var(--display-tracking); }
-.prog-stages__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
-.prog-stages__list > li { display: grid; gap: var(--s-2); align-content: start; }
-.prog-stages__list p { margin: 0; max-width: 26em; line-height: 1.7; }
-.prog-stages__k { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h4, 1.25rem); line-height: 1.3; }
-@media (max-width: 719px) { .prog-stages__list { grid-template-columns: minmax(0, 1fr); } }
 main > .section.section--flow.prog { padding-block: var(--s-10, 96px); }
 .prog__side { display: grid; gap: var(--s-5); align-content: start; }
 main > .section .prog__side .section-head { margin-bottom: 0; }
@@ -190,25 +230,13 @@ html:lang(zh) .news__body h3 { line-height: 1.4; }
 .prog-gr__scale > li::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 5px; margin-left: -.5px; background: var(--line-strong); }
 .prog-gr__scale > li.is-on { color: var(--ink); }
 .prog-gr__scale > li.is-on::before { background: var(--p-accent); }
-.prog__media { margin: 0; align-self: start; border-radius: var(--r-md); overflow: hidden; aspect-ratio: var(--ar); max-height: 520px; }
-.prog__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* 2026-12-18 第六十九批：兩張一組（實驗課程：畫菌的手、發光的四葉幸運草），等高並排，寬度依各自比例分，照片不裁切 */
-.prog__grid > .prog__pair { margin: 0; align-self: start; background: none; border-radius: 0; overflow: visible; }
-.prog__pair > div { display: flex; gap: 12px; }
-.prog__pair span { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); border-radius: var(--r-md); overflow: hidden; }
-.prog__pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.prog__pair figcaption { margin-top: 12px; font-size: var(--t-small); line-height: 1.7; color: var(--muted); text-wrap: balance; }
-@media (max-width: 719px) { .prog__grid > .prog__pair { grid-column: 1 / -1; margin-top: var(--s-6); } }
 @media (max-width: 1023px) {
-  .prog__media { grid-column: 1 / -1; max-height: 360px; }
-  .prog__grid > .prog__media { margin-top: var(--s-6); } /* 第六十三批（w2）：原本寫在上一行，被 site.css 給首頁的 .prog figure { margin: 0 } 蓋掉 */
 }
 /* 2026-12-11（複查第二批）：720–1023 也是文字左、照片右兩欄（原本 1024 才兩欄，768 單欄時四張照片寬度不一、全部靠左）。
    照片的 sizes 在 pages/programs.mjs（HALF），兩處一起改 */
 @media (min-width: 720px) and (max-width: 1023px) {
   .prog__grid > .prog__side { grid-column: 1 / span 6; }
-  .prog__grid > .prog__media { grid-column: 7 / -1; margin-top: 0; max-height: 440px; }
-  .prog__grid > .prog__pair { grid-column: 7 / -1; }
 }
 
 /* ------------------------------------------------------------------ 2026-12-10 — 研究（/research/）：一個題目五個步驟。
@@ -335,7 +363,7 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 .news__group + .news__group { margin-top: var(--s-9); }
 .news__year, .page-head + .news__year { grid-column: 1 / span 2; margin: 0; padding: 0; position: sticky; top: calc(var(--nav, 72px) + var(--s-5)); font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .news__group > .news__list { grid-column: 3 / -1; }
-.news__item { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: var(--s-5); padding-block: var(--s-7); }
+.news__item { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: var(--s-5); padding-block: var(--s-6); }
 .news__item:first-child { border-top: 0; padding-top: 0; }
 .news__item:last-child { padding-bottom: 0; }
 .news__body { grid-column: 1 / span 6; gap: var(--s-3); }
@@ -346,7 +374,11 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 .news__tag::before { content: "·"; margin-right: var(--s-3); }
 /* 2026-12-11：只有年份的消息不寫日期，類別在第一個，前面不放點；結尾兩個連結並排，換行時各自成行 */
 .news__when > .news__tag:first-child::before { content: none; }
-.news__all { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+.news__stats { margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+.news__stats > div { display: grid; }
+.news__stats dt { order: 2; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.news__stats dd { margin: 0; font: var(--display-weight) 34px/1.15 var(--font-display); letter-spacing: var(--display-tracking); color: #0d5f6b; font-variant-numeric: lining-nums; }
+.news__credit { display: none; font-size: 12px; color: var(--muted); }
 .news__body h3 { font-size: var(--t-card); line-height: 1.35; }
 .news__item.is-lead .news__body h3 { font-size: var(--t-h3); line-height: 1.3; }
 .news__body > p { max-width: 36em; }
@@ -356,6 +388,7 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 .news__awards > li.is-gold::before { content: ""; align-self: center; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e3c36a; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .14); }
 .news__gloss { font-size: 13px; }
 .news__more { margin-top: var(--s-2); }
+.news__more--out { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 /* 2026-12-11：縮圖照原比例（aspect-ratio 寫在 figure 的 style 上），同寬、不裁成方形 */
 .news__shot { grid-column: 8 / -1; background: var(--surface); }
 .news__item.is-lead .news__body { grid-column: 1 / span 5; }
@@ -379,6 +412,16 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 }
 /* 第二十四批（manager 裁示）：≤639px 每一則先標題和文字、後照片（原本 order: -1 把照片放最前，第一則標題被擠到第一屏底下）；640 以上不變 */
 @media (max-width: 639px) { .news__item .news__shot { order: 0; } }
+/* 第七十九批：手機上除了第一則，照片縮成右邊 104px 的小圖（自己的比例、不裁切），和標題、說明並排；獎項與連結在下面佔整寬 */
+@media (max-width: 639px) {
+  .news__item.has-shot:not(.is-lead) { grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: var(--s-2); }
+  .news__item.has-shot:not(.is-lead) > .news__body { display: contents; }
+  .news__item.has-shot:not(.is-lead) > .news__body > * { grid-column: 1; }
+  .news__item.has-shot:not(.is-lead) > .news__body > :is(.news__awards, .news__more, .news__stats) { grid-column: 1 / -1; }
+  .news__item.has-shot:not(.is-lead) > .news__shot { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .news__item.has-shot:not(.is-lead) .ph-credit { display: none; }
+  .news__credit { display: block; }
+}
 /* 第二十八批：第一則照片兩份（pages/news.mjs 的 lead）：≥640 顯示桌機那份，≤639 顯示 lazy 的手機那份 */
 .news__shot > picture, .news__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .news__shot--phone { display: none; }
@@ -868,15 +911,28 @@ main.page--co .section-head { margin-bottom: 0; }
 .co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
 /* 2026-12-18 第七十二批：請教後的設計調整、學校課程與公開活動。對照靠字的深淺（請教前灰、請教後黑），列與列靠留白分開。 */
 main.page--co > .section.section--flow:is(.co-chg, .co-ev) { min-height: 0; padding-block: var(--s-8); }
-.co-chg__t { width: 100%; margin-top: var(--s-7); border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 16px; line-height: 1.7; }
-.co-chg__t :is(th, td) { padding: 0 var(--gutter) var(--s-5) 0; vertical-align: top; font-weight: 400; }
-.co-chg__t thead th { padding-bottom: var(--s-4); font-size: 14px; color: var(--muted); }
-.co-chg__t th:nth-child(1) { width: 12%; } .co-chg__t th:nth-child(2) { width: 25%; } .co-chg__t th:nth-child(3) { width: 27%; }
-.co-chg__d, .co-chg__was { color: var(--muted); }
-.co-chg__t tbody th { font: var(--display-weight) 19px/1.45 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
-.co-chg__now { font-weight: 500 !important; }
-.co-chg__t td { text-wrap: pretty; }
 .co-chg .co-wall__note { margin-top: var(--s-3); font-size: 14px; }
+.co-chg__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-7) var(--gutter); }
+.co-chg__list > li { margin: 0; }
+.co-chg__pic { position: relative; aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; display: grid; place-items: center; background: #e6ecdd; }
+.co-chg__pic > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.co-chg__pic > .c-ic * { stroke-width: .55; }
+.co-chg__pic > .c-ic { width: 46%; height: auto; max-width: 170px; color: #4c6b3c; }
+.co-chg__pic--france { background: linear-gradient(90deg, #dbe6f4 0 33.33%, #fff 33.33% 66.66%, #f6dedd 66.66%); box-shadow: inset 0 0 0 1px rgb(14 44 58 / .08); }
+.co-chg__pic--france > .c-ic { color: #24507f; }
+.co-chg__list h3 { margin: var(--s-4) 0 0; font: var(--display-weight) 21px/1.4 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+.co-chg__list .co-chg__d { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.co-chg__list dl { margin: var(--s-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.co-chg__list dl > div { position: relative; padding: 12px 14px 14px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.co-chg__list dl > div + div { background: #e2f0f1; }
+.co-chg__list dl > div + div::before { content: ""; position: absolute; left: -21px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid #0f7680; border-width: 2px 2px 0 0; rotate: 45deg; }
+.co-chg__list dt { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.co-chg__list dd { margin: 4px 0 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; text-wrap: balance; }
+.co-chg__list dd .c-ic { width: 40px; height: 40px; }
+.co-chg__list dl > div:first-child .c-ic { color: color-mix(in oklab, var(--ink) 55%, var(--bg)); }
+.co-chg__list dl > div + div dd { font-weight: 500; }
+@media (min-width: 640px) { .co-chg__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .co-chg__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .co-ev__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
 .co-ev__list > li { margin: 0; }
 .co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; }
@@ -892,14 +948,6 @@ main.page--co > .section.section--flow:is(.co-chg, .co-ev) { min-height: 0; padd
 @media (min-width: 640px) { .co-ev__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .co-ev__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
-  .co-chg__t, .co-chg__t tbody, .co-chg__t tr, .co-chg__t :is(th, td) { display: block; width: auto !important; padding: 0; }
-  .co-chg__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .co-chg__t tr + tr { margin-top: var(--s-6); }
-  .co-chg__d { font-size: 14px; }
-  .co-chg__t tbody th { margin: 2px 0 var(--s-3); }
-  .co-chg__t td[data-k] { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); font-size: 15px; }
-  .co-chg__t td[data-k]::before { content: attr(data-k); color: var(--muted); font-weight: 400; font-size: 14px; line-height: 1.82; }
-  .co-chg__now { margin-top: 4px; }
 }
 
 /* 交流的次數與地方 */
@@ -993,17 +1041,12 @@ html:lang(zh) .co-cluster h3 > span:first-child { word-break: keep-all; }
 /* ─────────────────────────────────────────────────────────────── 2026-12-10 全站架構調整
    課程併頁（/programs/ 的四段各自帶進原本 /clubs/、/courses/ 的原則層級內容），
    走出實驗室改成按對象分段（數字移到頁首、各年 wiki 連結集中在頁尾）。 */
-.prog__facts { margin: 0; }
 .prog__note { margin: 0; max-width: 34em; color: var(--muted); }
 /* 2026-12-13（pages-c）：三格說明的行距收緊（原本每格上下各 --s-4 再加 grid gap，三格之間空一大塊）；
    段落與三格的最後一行不剩一個字 */
 /* site.css 留給舊 /courses/ 的 main > #tests（一屏高）也套到這裡的 #tests：字變少後 1440×900 最後一行下面空 281px */
 main.page--programs > .section.section--flow.prog, main.page--programs > #tests { min-height: 0; }
-.prog__facts { gap: 0; }
-.prog__facts > div { padding-block: var(--s-3); }
-.prog__facts > div:first-child { padding-top: 0; }
-.prog__side p, .prog-stages__list p, .prog-hero .t-lead { text-wrap: pretty; }
-.prog__facts :is(dt, dd) { text-wrap: balance; }  /* 欄窄（1024 英文約 196px），兩行的說明用 pretty 仍會剩一個字 */
+.prog__side p { text-wrap: pretty; }
 .out-counts--hero { margin-top: var(--s-5); gap: var(--s-4) var(--s-6); }
 .out-counts--hero dt { font-size: var(--t-h3, var(--t-card)); }
 .out-wikis { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
@@ -1189,7 +1232,6 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
   .ig-yr h3 { margin-bottom: 4px; font-size: 18px; }
   .ig-yr__d { font-size: 14px; line-height: 1.65; padding-right: 0; }
 }
-}
 .ig-what .ig-what__text h2 { color: inherit; }
 /* 數字的 dt 直接指定淺色：外層 div 會被套件規則染成深色，inherit 會拿到深色（第二十批發現，2004／430+／350+ 原本在深底上幾乎看不見） */
 .ig-what .ig-what__facts dt { color: #f3f5f6; }
@@ -1322,13 +1364,46 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
 
 /* ── 每一年：同一套版型。左欄年份與成績（桌機上黏著），右欄題目、描述、照片 ── */
 main.page--igem > .section.section--flow.ig-year { padding-block: clamp(56px, 7vw, 112px) 0; }
-main.page--igem > .section.section--flow.ig-year:last-of-type { padding-bottom: clamp(72px, 8vw, 128px); }
+/* 第七十九批：Advisor（2021 之後）。五個階段的色條由薄荷綠到深青 */
+main.page--igem > .section.section--flow.ig-adv { min-height: 0; padding-block: clamp(88px, 10vw, 160px) clamp(72px, 8vw, 128px); }
+.ig-adv__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.ig-adv__top > header { grid-column: 1 / span 5; }
+.ig-adv h2 { margin: var(--s-3) 0 0; font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .ig-adv h2 { line-height: 1.3; }
+.ig-adv__top > header > p:not(.hero__kicker) { margin: var(--s-5) 0 0; max-width: 27em; line-height: 1.8; }
+.ig-adv__top > header > p:not(.hero__kicker) + p { margin-top: var(--s-3); color: var(--muted); }
+html:lang(en) .ig-adv__top > header > p { line-height: 1.6; }
+.ig-adv__pics { grid-column: 6 / -1; margin: 0; }
+.ig-adv__pics > div { display: flex; gap: 12px; }
+.ig-adv__pics span { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-lg, 20px); background: var(--surface, #eee); }
+.ig-adv__pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ig-adv__pics figcaption { margin-top: 10px; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+.ig-adv__h { margin: var(--s-8) 0 var(--s-5); font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+.ig-adv__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ig-adv__bar { display: block; height: 8px; border-radius: 8px; background: color-mix(in oklab, #0d5f6b calc(var(--i) * 25%), #8fe0cd); }
+.ig-adv__when { margin: 14px 0 0; font-size: var(--t-small); line-height: 1.5; color: #0f7680; font-variant-numeric: tabular-nums; }
+.ig-adv h4 { margin: 2px 0 0; font: var(--display-weight) 20px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+.ig-adv__steps li > p:last-child { margin: 6px 12px 0 0; font-size: var(--t-small); line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+.ig-adv__foot { margin: var(--s-6) 0 0; }
+@media (max-width: 1023px) {
+  .ig-adv__top > header, .ig-adv__pics { grid-column: 1 / -1; }
+  .ig-adv__pics { margin-top: var(--s-6); }
+}
+@media (max-width: 767px) {
+  .ig-adv__pics > div { gap: 8px; }
+  .ig-adv__pics span { border-radius: var(--r-md, 14px); }
+  .ig-adv__h { margin-top: var(--s-7); }
+  .ig-adv__steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ig-adv__steps li { position: relative; padding: 2px 0 8px 22px; }
+  .ig-adv__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; height: auto; }
+  .ig-adv__when { margin-top: 0; }
+}
 .ig-year__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(32px, 4vw, 72px); align-items: start; }
 .ig-year__side { position: sticky; top: calc(var(--nav) + 28px); }
 .ig-year__no { margin: 0 0 22px; font: 600 clamp(56px, 5.4vw, 88px)/.86 var(--ig-font); letter-spacing: -.03em; color: var(--ink); }
 .ig-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.ig-res li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-.ig-res__ico { grid-row: span 2; width: 28px; height: 28px; }
+.ig-res li { display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
+.ig-res__ico { grid-row: span 2; width: 28px; height: 28px; margin-top: 3px; }
 .ig-res__ico--text { display: grid; place-items: center; font: 700 11px/1 var(--ig-font); color: var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .ig-res__en { font: 600 14px/1.3 var(--ig-font); color: var(--ink); }
 .ig-res li.is-gp .ig-res__en { color: var(--ig-teal); }

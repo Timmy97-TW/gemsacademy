@@ -9,42 +9,38 @@ const groups = {
       id: 'research', href: 'research', title: '研究與專題', grades: { from: 7, to: 11, label: '國一到高二' },
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
-      p: '從一個問題出發：學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
+      p: '從一個問題出發，做完一個完整的研究。',
+      steps: [['ask', '提問'], ['lab', '實驗'], ['data', '分析'], ['present', '發表']], flow: true,
       link: '看研究怎麼做', photo: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗',
+      more: [['class-board-talk', '小教室裡，老師站在白板前講解，學生圍著桌子聽'], ['bench-live-data', '實驗桌上的筆電顯示即時數據，旁邊是接好的儀器'], ['poster-practice', '學生站在海報前練習講解，其他人坐著聽']],
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: { from: 5, to: 12, label: '小五到高三' },
       line: '進實驗室，先把手上的功夫練穩。',
       h2: '實驗課程',
       p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
-      link: '先和我們談一次', linkTo: 'enquire', photo: 'lab-plate-draw', alt: '戴著手套的手用玻璃棒在培養皿上塗開菌液',
-      // 2026-12-18 第六十九批：OP 分享的上課照片。兩張一組：先畫，長出來會發光
-      photo2: 'lab-plate-clover', alt2: '培養皿上長出一片發著綠光的四葉幸運草', cap: '用會發螢光的菌，在培養皿上畫一片四葉幸運草。',
+      steps: [['hand', '操作'], ['look', '觀察'], ['note', '記錄']],
+      link: '先和我們談一次', linkTo: 'enquire', photo: 'lab-wide-work', alt: '實驗室裡，穿實驗衣的人在實驗桌旁各自操作',
+      more: [['lab-plate-draw', '戴著手套的手用玻璃棒在培養皿上塗開菌液'], ['lab-plate-clover', '培養皿上長出一片發著綠光的四葉幸運草'], ['lab-plate-colors', '培養皿上綠色、黃色與橘色的螢光線條']],
+      cap: '用會發螢光的菌在培養皿上作畫。',
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
       id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: { from: 7, to: 12, label: '國一到高三' },
       line: 'GEMS Clubs（學科競賽社團）：在一個學科裡走深。',
       h2: '學科競賽',
-      p: 'GEMS Clubs 給對一個學科特別著迷的學生。',
-      facts: [
-        { k: '走深', v: '讀原文、做難題，往課本後面走。' },
-        { k: '有人一起', v: '對同一科著迷的同學彼此講解，講到清楚為止。' },
-        { k: '上場', v: '到國際學科競賽比一次，收穫留在成長檔案裡。' },
-      ],
+      p: 'GEMS Clubs：讀原文、解難題、互相講解，參加國際競賽。',
+      subjects: [['bio', '生物'], ['phy', '物理'], ['chem', '化學'], ['econ', '經濟']],
       link: '看學科競賽的獎項', photo: 'board-pair-backs', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
       line: '申請要過的考試，和學校的課內。',
       h2: '升學考試與學科',
-      p: '國際課程的學科內容，和申請要用的測驗，一對一或小班。',
-      facts: [
-        { k: '為了申請', v: '每一項考試，都對著孩子要送出的申請準備。' },
-        { k: '照時程排', v: '哪一項先考、哪一項晚一點，照申請時程排。' },
-        { k: '放在一起', v: '研究、課內與考試在同一個地方，哪一科吃力，不必等成績單才發現。' },
-      ],
-      link: '看常見問題', photo: 'small-class-table', alt: '小教室裡，五位學生圍著一張木桌上課，前方是白板和螢幕',
+      p: '依申請需要與時程，安排學科與考試的順序。',
+      steps: [['book', '國際課程學科'], ['check', '申請測驗'], ['group', '一對一或小班']],
+      photo: 'small-class-table', alt: '小教室裡，五位學生圍著一張木桌上課，前方是白板和螢幕',
+      more: [['class-long-table', '教室裡，學生沿著長桌讀書，老師坐在前面']],
     },
   ],
   en: [
@@ -52,40 +48,37 @@ const groups = {
       id: 'research', href: 'research', title: 'Research & projects', grades: { from: 7, to: 11, label: 'Grades 7 to 11' },
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
-      p: 'Start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
+      p: 'Start from a question and complete a full research project.',
+      steps: [['ask', 'Ask'], ['lab', 'Experiment'], ['data', 'Analyse'], ['present', 'Present']], flow: true,
       link: 'See how research is done', photo: 'plantlets-hand', alt: 'A hand holding a culture dish with newly sprouted seedlings',
+      more: [['class-board-talk', 'A teacher explaining at a whiteboard, students listening around the table'], ['bench-live-data', 'A laptop showing live data on a bench beside connected instruments'], ['poster-practice', 'A student practising a poster talk while others sit and listen']],
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: { from: 5, to: 12, label: 'Grades 5 to 12' },
       line: 'Into the lab, starting with steady hands and sound basics.',
       h2: 'Lab courses',
       p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
-      link: 'Talk with us first', linkTo: 'enquire', photo: 'lab-plate-draw', alt: 'Gloved hands spreading a culture over a dish with a glass rod',
-      photo2: 'lab-plate-clover', alt2: 'A four-leaf clover glowing green on a culture dish', cap: 'A four-leaf clover, drawn on a culture dish with bacteria that glow.',
+      steps: [['hand', 'Handle'], ['look', 'Observe'], ['note', 'Record']],
+      link: 'Talk with us first', linkTo: 'enquire', photo: 'lab-wide-work', alt: 'People in lab coats working along a lab bench',
+      more: [['lab-plate-draw', 'Gloved hands spreading a culture over a dish with a glass rod'], ['lab-plate-clover', 'A four-leaf clover glowing green on a culture dish'], ['lab-plate-colors', 'Green, yellow and orange fluorescent lines on a culture dish']],
+      cap: 'Drawings on culture dishes, made with bacteria that glow.',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
       line: 'GEMS Clubs: going deep in one subject.',
       h2: 'Academic competitions',
-      p: 'GEMS Clubs are for students captivated by one subject.',
-      facts: [
-        { k: 'Depth', v: 'Hard problems, past the textbook.' },
-        { k: 'Companions', v: 'Students who love the same subject explain it to each other until it is clear.' },
-        { k: 'The stage', v: 'One international competition; what they bring back goes into their portfolio.' },
-      ],
+      p: 'GEMS Clubs: original texts, hard problems, explaining to each other, and international competitions.',
+      subjects: [['bio', 'Biology'], ['phy', 'Physics'], ['chem', 'Chemistry'], ['econ', 'Economics']],
       link: 'Awards in subject competitions', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
       line: 'The tests university applications require, and school subjects.',
       h2: 'Tests & school subjects',
-      p: 'The subjects of the international curricula, and the tests university applications require, one-to-one or in small groups.',
-      facts: [
-        { k: 'For applying', v: 'Preparation for each test is aimed at the applications the student will send.' },
-        { k: 'In order', v: 'What to sit first and what can wait follows the application timeline.' },
-        { k: 'In one place', v: 'With research, schoolwork and tests under one roof, a slipping subject shows up before the report card does.' },
-      ],
-      link: 'Read the FAQ', photo: 'small-class-table', alt: 'Five students around a wooden table in a small classroom, a whiteboard and a screen at the front',
+      p: 'Subjects and tests, ordered around each student’s applications and timeline.',
+      steps: [['book', 'International curricula'], ['check', 'Application tests'], ['group', 'One-to-one or small group']],
+      photo: 'small-class-table', alt: 'Five students around a wooden table in a small classroom, a whiteboard and a screen at the front',
+      more: [['class-long-table', 'Students reading along a long classroom table, the teacher seated at the front']],
     },
   ],
 };
@@ -100,20 +93,11 @@ export default {
       kicker: '培訓課程・G5–G12',
       // 2026-12-16（第四十批，對齊 Lika WEB-005 第 6 點）：四類份量平均；原為「四類課程，|研究放在中間」「研究與專題是重心。…」
       h1: '四類課程，|依孩子的年級|和方向選',
-      lead: '研究與專題從問題做到報告，|實驗課把手練穩，|學科競賽讓一科走深，|升學考試與學科顧好申請考試和課內。',
-      foot: '從哪裡開始，諮詢時依孩子的情況一起看。',
     },
     // 2026-12-11（升學機構的好做法 G2）：三格只由上面四類的年級範圍推出（研究與專題 G7–G11、實驗課程 G5–G12、
     // 學科競賽 G7–G12、升學考試與學科 G6–G12），加上 faq/ 已寫的「每年組隊參加 iGEM 高中組」。不寫越早越好、來不及。
-    stages: {
-      h2: '孩子現在幾年級，可以從哪裡開始',
-      items: [
-        { k: '小五、小六', v: '從實驗課程開始，在實驗室把基本功練穩。小六起，也可以上升學考試與學科。', to: 'lab', link: '看實驗課程' },
-        { k: '國中', v: '四類都可以：研究與專題、實驗課程、學科競賽，以及升學考試與學科。', to: 'research', link: '看研究與專題' },
-        // 2026-12-11（polish iGEM 用法第 2 條）：高中生的起點帶到學科競賽和考試，不用 iGEM 回答
-        { k: '高中', v: '四類都可以，研究與專題到高二。也可以在學科競賽裡專攻一科，或準備申請要用的考試。', to: 'clubs', link: '看學科競賽' },
-      ],
-    },
+    // 第七十九批（2026-12-18）：頁首的四行說明、四顆跳轉鈕、依年級的三段文字講同一件事，合成一張「課程 × 年級」圖
+    map: { label: '各年級可以選的課程', stages: [['國小', 2], ['國中', 3], ['高中', 3]] },
     gradesLabel: '適合年級',
     gradesTo: '到', gradesSep: '，', // 第四十八批：螢幕閱讀器讀「適合年級 G7 到 G12，國一到高三」
     close: {
@@ -131,17 +115,8 @@ export default {
       kicker: 'Programmes · Grades 5–12',
       // 2026-12-16 (batch 40, Lika's WEB-005 item 6): the four weigh the same; was '…, with research at the centre' / 'Research and projects are the centre. …'
       h1: 'Four kinds of programme, chosen by grade and interests',
-      lead: 'Research and projects take a question through to a presentation. Lab courses build steady hands, competitions go deep in one subject, and tests and school subjects cover application tests and schoolwork.',
-      foot: 'We’ll work out with you where to begin.',
     },
-    stages: {
-      h2: 'Where to start, by the grade your child is in',
-      items: [
-        { k: 'Grades 5–6', v: 'Lab courses come first, to build sound basics in the lab. From Grade 6, tests and school subjects too.', to: 'lab', link: 'Lab courses' },
-        { k: 'Grades 7–9', v: 'All four: research and projects, lab courses, academic competitions, and tests and school subjects.', to: 'research', link: 'Research & projects' },
-        { k: 'Grades 10–12', v: 'All four, with research and projects running to Grade 11. A student can also specialise in one subject through academic competitions, or prepare for the tests applications require.', to: 'clubs', link: 'Academic competitions' },
-      ],
-    },
+    map: { label: 'Programmes by grade', stages: [['Primary', 2], ['Junior high', 3], ['Senior high', 3]] },
     gradesLabel: '',
     close: {
       // 第四十一批：h2 最寬約 9.5em（1440 時 484px），「Not sure which programme」放不進一行，改成用不斷行空格讓「to start with?」不拆開、不會剩「with?」一個字

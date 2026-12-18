@@ -25,8 +25,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2C-.0123456789%3A%3FABCDEFGHIJLMNOPQRSTUVWabcdefghijklmnopqrstuvwxyz%7C%C2%A0%C2%A9%C2%B7%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%C3%A7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2C-.0123456789%3A%3FABCDEFGHIJKLMNOPQRSTUVWY_abcdefghijklmnopqrstuvwxyz%7C%C2%A0%C2%A9%C2%B7%C3%A7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -137,35 +137,112 @@
             <h3>iGEM Grand Jamboree, Paris: Gold Medal, Top 10 and three awards</h3>
             <p>The project, ReLEAF, takes on heat and salt stress in crops. The team came from eight schools, and was also nominated for Best Presentation, Best Wiki and Best Village Project.</p>
             <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li><li><span lang="en">Best Measurement</span></li><li><span lang="en">Best Hardware</span></li><li><span lang="en">Best Integrated Human Practices</span></li></ul>
+            
+            
+            
             <p class="news__more"><a class="link" href="../../en/igem/#ig-2026">See the 2026 results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
           <figure class="news__shot news__shot--wide" style="aspect-ratio:1.7066"><picture><source media="(max-width: 639px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../../img/trophies-close-1200.jpg" srcset="../../img/trophies-close-480.webp 480w, ../../img/trophies-close-800.webp 800w, ../../img/trophies-close-1200.webp 1200w" sizes="(min-width:1440px) 520px, (min-width:1024px) 36vw, 40vw" alt="A close view of three iGEM 2026 trophies" width="1495" height="876" fetchpriority="high" decoding="sync" data-source="client" data-subject="三座 iGEM 2026 獎座的近照，第一座刻著 Best Measurement, High School（橫幅裁切）" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAAwAPwFsrE6rJiQiMAgBYCAJZACdMoAC+/uk/EJvI5tzCAD+cp3hNBNUCoBc+8kR2IKF3qr4w80SNh25DlGM3AQorICkL3AAAA==) center/cover no-repeat"></picture></figure><figure class="news__shot news__shot--phone" style="aspect-ratio:1.7066"><picture><source media="(min-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../../img/trophies-close-1200.jpg" srcset="../../img/trophies-close-480.webp 480w, ../../img/trophies-close-800.webp 800w, ../../img/trophies-close-1200.webp 1200w" sizes="calc(100vw - 48px)" alt="A close view of three iGEM 2026 trophies" width="1495" height="876" loading="lazy" decoding="async" data-source="client" data-subject="三座 iGEM 2026 獎座的近照，第一座刻著 Best Measurement, High School（橫幅裁切）" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAAwAPwFsrE6rJiQiMAgBYCAJZACdMoAC+/uk/EJvI5tzCAD+cp3hNBNUCoBc+8kR2IKF3qr4w80SNh25DlGM3AQorICkL3AAAA==) center/cover no-repeat"></picture></figure>
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2026-10">October</time><span class="news__tag">Outreach</span></p>
+            <h3>Bureau français de Taipei: advice on the European market</h3>
+            <p>20 October. On their advice, the team chose France as its first European market.</p>
+            
+            
+            
+            
+            
+          </div>
+          
+        </li>
+        <li class="news__item has-shot">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2026-09">September</time><span class="news__tag">Publication</span></p>
+            <h3>Student research published in Frontiers in Systems Biology</h3>
+            <p>A follow-up to the 2025 project: engineered enzymes that recycle PET from cotton-blended textiles. Students and mentors added nearly six months of experiments and went through two rounds of review. Published on 8 September.</p>
+            
+            
+            <dl class="news__stats"><div><dt>views by 26 Nov 2026</dt><dd>1,601</dd></div><div><dt>continents with readers</dt><dd>6</dd></div><div><dt>days from submission to acceptance</dt><dd>48</dd></div></dl>
+            <p class="news__more news__more--out"><a class="link" href="https://doi.org/10.3389/fsysb.2026.1914536" target="_blank" rel="noopener">Read the paper<span class="sr-only"> (opens in a new tab)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+            
+          </div>
+          <figure class="news__shot" style="aspect-ratio:1.5"><img src="../../img/textile-visit-800.jpg" srcset="../../img/textile-visit-480.webp 480w, ../../img/textile-visit-800.webp 800w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="The 2025 team visiting a textile recycler, members in team shirts seen from behind" width="1062" height="707" loading="lazy" decoding="async" data-source="client" data-subject="2025 年隊伍拜訪舊衣回收業者，穿 Textile Fighters 隊服的隊員背對鏡頭坐著聽（業主 12-18 提供）"></figure>
         </li>
         <li class="news__item has-shot">
           <div class="news__body">
             <p class="news__when"><time datetime="2026-09">September</time><span class="news__tag">Symposium</span></p>
             <h3>A symposium at National Chung Hsing University: research posters, presented to professors</h3>
-            <p>Students turned their research into a poster and presented it to professors at the Living Systems Design Research symposium at National Chung Hsing University.</p>
+            <p>11 September, the Living Systems Design Research symposium.</p>
             
-            <p class="news__more"><a class="link" href="../../en/research/">See how research is done<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+            
+            
+            
+            
           </div>
-          <figure class="news__shot" style="aspect-ratio:0.9332"><img src="../../img/poster-professor-2-1200.jpg" srcset="../../img/poster-professor-2-480.webp 480w, ../../img/poster-professor-2-800.webp 800w, ../../img/poster-professor-2-1200.webp 1200w, ../../img/poster-professor-2-1600.webp 1600w, ../../img/poster-professor-2-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)" alt="At the symposium, a professor reading a student research poster, seen from behind" width="3998" height="4284" loading="lazy" decoding="async" data-source="client" data-subject="教授托腮細讀學生的研究海報（橫幅）" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoUABUAPwFurlCrJiQiqA1RYCAJQBOgAhcgMCBc5RQhadqdspQb68VoAADeWOTnU2ciFz4elIaJq+hEKcb+TqPdvT9ZnzcJIAcF/s3EybGF4TPp+MKVj4ILxsE4j7g7YgTdc7fwAAA=) center/cover no-repeat"></figure>
+          <figure class="news__shot" style="aspect-ratio:0.9332"><img src="../../img/poster-professor-2-1200.jpg" srcset="../../img/poster-professor-2-480.webp 480w, ../../img/poster-professor-2-800.webp 800w, ../../img/poster-professor-2-1200.webp 1200w, ../../img/poster-professor-2-1600.webp 1600w, ../../img/poster-professor-2-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="At the symposium, a professor reading a student research poster, seen from behind" width="3998" height="4284" loading="lazy" decoding="async" data-source="client" data-subject="教授托腮細讀學生的研究海報（橫幅）" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoUABUAPwFurlCrJiQiqA1RYCAJQBOgAhcgMCBc5RQhadqdspQb68VoAADeWOTnU2ciFz4elIaJq+hEKcb+TqPdvT9ZnzcJIAcF/s3EybGF4TPp+MKVj4ILxsE4j7g7YgTdc7fwAAA=) center/cover no-repeat"></figure>
         </li>
         <li class="news__item has-shot">
           <div class="news__body">
             <p class="news__when"><time datetime="2026-09">September</time><span class="news__tag">Forum</span></p>
             <h3>Co-hosted with Green Media: a public forum</h3>
-            <p>On 5 September the team and Green Media co-hosted a public forum, “Field Dialogue: Agricultural Solutions to Climate Change”, at the Taipei Water Garden Organic Farmers’ Market. More than fifty people took part.</p>
+            <p>5 September, Taipei Water Garden Organic Farmers’ Market. The topic was “Field Dialogue: Agricultural Solutions to Climate Change”, and more than fifty people took part.</p>
             
-            <p class="news__more"><a class="link" href="../../en/igem/#ig-2026">See the 2026 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+            
+            
+            
+            
           </div>
-          <figure class="news__shot" style="aspect-ratio:1.7778"><img src="../../img/forum-hall-1200.jpg" srcset="../../img/forum-hall-480.webp 480w, ../../img/forum-hall-800.webp 800w, ../../img/forum-hall-1200.webp 1200w, ../../img/forum-hall-1600.webp 1600w, ../../img/forum-hall-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)" alt="A lecture hall from the back rows, students presenting at the front" width="2730" height="1536" loading="lazy" decoding="async" data-source="client" data-subject="論壇講廳：聽眾的背影，台上是 ReLEAF 的投影（橫幅）" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAAsAPwFusFArJqSisAgBYCAJZwC/OAp+CBrTIADz5Qc1u1R9HwlcRzMttBI+Z84sky7dQ1Wc64TyuDr8pMgA) center/cover no-repeat"></figure>
+          <figure class="news__shot" style="aspect-ratio:1.7778"><img src="../../img/forum-hall-1200.jpg" srcset="../../img/forum-hall-480.webp 480w, ../../img/forum-hall-800.webp 800w, ../../img/forum-hall-1200.webp 1200w, ../../img/forum-hall-1600.webp 1600w, ../../img/forum-hall-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="A lecture hall from the back rows, students presenting at the front" width="2730" height="1536" loading="lazy" decoding="async" data-source="client" data-subject="論壇講廳：聽眾的背影，台上是 ReLEAF 的投影（橫幅）" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAAsAPwFusFArJqSisAgBYCAJZwC/OAp+CBrTIADz5Qc1u1R9HwlcRzMttBI+Z84sky7dQ1Wc64TyuDr8pMgA) center/cover no-repeat"></figure>
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2026-09">September</time><span class="news__tag">Trade show</span></p>
+            <h3>Taiwan Smart Agriweek: showing the research to farmers and industry</h3>
+            <p>9 September. Young farmers showed the most interest.</p>
+            
+            
+            
+            
+            
+          </div>
+          
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2026-07">July</time><span class="news__tag">Outreach</span></p>
+            <h3>A day of work on a natural-farming farm in Tamsui</h3>
+            <p>21 July. Team members helped with the harvest and asked the farmer about the design.</p>
+            
+            
+            
+            
+            
+          </div>
+          
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2026-07">July</time><span class="news__tag">Trade show</span></p>
+            <h3>BIO Asia–Taiwan: advice from industry</h3>
+            <p>18 July. On industry advice, an oxygen sensor became a priority for the bioreactor.</p>
+            
+            
+            
+            
+            
+          </div>
+          
         </li>
         <li class="news__item">
           <div class="news__body">
             <p class="news__when"><span class="news__tag">Outreach</span></p>
             <h3>Lessons in five schools: three primary, one junior high, one high school</h3>
-            <p>From June to September the team taught in five schools, 140 students in all. After each session the next one was revised from the students’ questions, the surveys and the teachers’ feedback.</p>
+            <p>June to September, 140 students in all. Each session was revised from the questions, surveys and teachers’ feedback on the one before.</p>
+            
+            
+            
             
             
           </div>
@@ -175,7 +252,10 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2026-05">May</time><span class="news__tag">Outreach</span></p>
             <h3>Taipei Expo Farmers Market: asking more than thirty organic smallholders</h3>
-            <p>The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team took them into account as well.</p>
+            <p>Pests and disease came up most often, so the team added them to the research targets.</p>
+            
+            
+            
             
             
           </div>
@@ -185,7 +265,10 @@
           <div class="news__body">
             <p class="news__when"><span class="news__tag">Subject competitions</span></p>
             <h3>International subject competitions: biology, physics and chemistry</h3>
-            <p>Students won awards in international biology, physics and chemistry competitions. In economics, students also won awards in 2024 and 2025.</p>
+            <p>Students won awards in all three subjects. In economics, students also won awards in 2024 and 2025.</p>
+            
+            
+            
             
             <p class="news__more"><a class="link" href="../../en/admissions/#awards">Awards in subject competitions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
@@ -202,9 +285,25 @@
             <h3>iGEM 2025: Gold Medal, Top 10 and five nominations</h3>
             <p>The fifth gold medal in a row and the third year in a row in the High School Top 10. The team was also nominated for Best Model, Best Measurement, Best Education, Best Wiki and Best Village Project.</p>
             <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li></ul>
+            
+            
+            
             <p class="news__more"><a class="link" href="../../en/igem/#ig-2025">See the 2025 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
-          <figure class="news__shot" style="aspect-ratio:0.75"><img src="../../img/igem25-clothes-1200.jpg" srcset="../../img/igem25-clothes-480.webp 480w, ../../img/igem25-clothes-800.webp 800w, ../../img/igem25-clothes-1200.webp 1200w, ../../img/igem25-clothes-1600.webp 1600w, ../../img/igem25-clothes-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)" alt="A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant" width="3024" height="4032" loading="lazy" decoding="async" data-source="client" data-subject="2025 隊員穿隊服的背影，面對回收廠堆成山的舊衣（直幅，業主指定）" style="background:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBQCdASoUABsAPvFaqE6ppKQiN/qoATAeCWUAtOgev3FGHaK0bRDFyABfYXfpnsOZ2GAA/r9JLHxIVE9GAmb2yghJZCIxZxiyj/S0DFKQQUkKsYBshtcamnDT1/XDK4AAAA==) center/cover no-repeat"></figure>
+          <figure class="news__shot" style="aspect-ratio:0.75"><img src="../../img/igem25-clothes-1200.jpg" srcset="../../img/igem25-clothes-480.webp 480w, ../../img/igem25-clothes-800.webp 800w, ../../img/igem25-clothes-1200.webp 1200w, ../../img/igem25-clothes-1600.webp 1600w, ../../img/igem25-clothes-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant" width="3024" height="4032" loading="lazy" decoding="async" data-source="client" data-subject="2025 隊員穿隊服的背影，面對回收廠堆成山的舊衣（直幅，業主指定）" style="background:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBQCdASoUABsAPvFaqE6ppKQiN/qoATAeCWUAtOgev3FGHaK0bRDFyABfYXfpnsOZ2GAA/r9JLHxIVE9GAmb2yghJZCIxZxiyj/S0DFKQQUkKsYBshtcamnDT1/XDK4AAAA==) center/cover no-repeat"></figure>
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><span class="news__tag">Teaching materials</span></p>
+            <h3>An audiobook in three languages</h3>
+            <p>Released in Traditional Chinese, English and Japanese through a Taiwanese audiobook association, for students who have difficulty reading print.</p>
+            
+            
+            
+            
+            
+          </div>
+          
         </li>
         </ol>
       </section>
@@ -215,17 +314,36 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2024-10">October</time><span class="news__tag">iGEM</span></p>
             <h3>iGEM 2024: the High School Grand Prize</h3>
-            <p>GEMS-Taiwan reached the final two in October and went on to win the High School Grand Prize at iGEM 2024. The team was also nominated for Best Model, Best Education and Best Presentation.</p>
+            <p>The overall winner of the High School division. The team was also nominated for Best Model, Best Education and Best Presentation.</p>
             <ul class="news__awards"><li class="is-gold"><span lang="en">Grand Prize Winner</span></li><li><span lang="en">Top 10</span></li><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Best Wiki</span></li><li><span lang="en">Best Project Promotion Video</span></li><li><span lang="en">Best New Basic Part</span></li></ul>
+            <p class="news__credit" lang="en">Photo © iGEM Foundation</p>
+            
+            
             <p class="news__more"><a class="link" href="../../en/igem/#ig-2024">See the 2024 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
-          <figure class="news__shot" style="aspect-ratio:1.5"><img src="../../img/good-igem24-stage-1200.jpg" srcset="../../img/good-igem24-stage-480.webp 480w, ../../img/good-igem24-stage-800.webp 800w, ../../img/good-igem24-stage-1200.webp 1200w, ../../img/good-igem24-stage-1600.webp 1600w, ../../img/good-igem24-stage-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)" alt="The 2024 Grand Jamboree stage, the team presenting in front of the large screen" width="2048" height="1365" loading="lazy" decoding="async" data-source="client" data-subject="2024 Grand Jamboree 的舞台，隊伍在大螢幕前報告（橫幅；業主 12-18 提供；依尺寸與場次判斷為 iGEM 官方照片）"><small class="ph-credit" lang="en">© iGEM Foundation</small></figure>
+          <figure class="news__shot" style="aspect-ratio:1.5"><img src="../../img/good-igem24-stage-1200.jpg" srcset="../../img/good-igem24-stage-480.webp 480w, ../../img/good-igem24-stage-800.webp 800w, ../../img/good-igem24-stage-1200.webp 1200w, ../../img/good-igem24-stage-1600.webp 1600w, ../../img/good-igem24-stage-2000.webp 2000w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="The 2024 Grand Jamboree stage, the team presenting in front of the large screen" width="2048" height="1365" loading="lazy" decoding="async" data-source="client" data-subject="2024 Grand Jamboree 的舞台，隊伍在大螢幕前報告（橫幅；業主 12-18 提供；依尺寸與場次判斷為 iGEM 官方照片）"><small class="ph-credit" lang="en">© iGEM Foundation</small></figure>
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><span class="news__tag">Outreach</span></p>
+            <h3>Dengue Day: a public science event</h3>
+            <p>Booths and games about dengue fever.</p>
+            
+            
+            
+            
+            
+          </div>
+          
         </li>
         <li class="news__item">
           <div class="news__body">
             <p class="news__when"><span class="news__tag">Sustainability</span></p>
             <h3>The Earth Prize 2024: team EcoFruitFlow named a Scholar team</h3>
-            <p>Team EcoFruitFlow from GEMS was named a Scholar team in The Earth Prize 2024.</p>
+            
+            
+            
+            
             
             
           </div>
@@ -240,9 +358,25 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2023-11">November</time><span class="news__tag">iGEM</span></p>
             <h3>iGEM 2023: Gold Medal, Top 10 and the iGEMers Prize</h3>
-            <p>At the Grand Jamboree on 5 November, GEMS-Taiwan won a gold medal, a place in the High School Top 10 and the iGEMers Prize. That year’s team came from six schools.</p>
+            <p>The team came from six schools.</p>
             <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li><li><span lang="en">iGEMers Prize</span></li></ul>
+            
+            
+            
             <p class="news__more"><a class="link" href="../../en/igem/#ig-2023">See the 2023 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+          </div>
+          
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><time datetime="2023-11">November</time><span class="news__tag">In the press</span></p>
+            <h3>Central News Agency and Commercial Times on the coral probiotics project</h3>
+            <p>Both covered the GEMS team’s research and its results in Paris.</p>
+            
+            
+            
+            <p class="news__more news__more--out"><a class="link" href="https://www.cna.com.tw/news/ait/202311100017.aspx" target="_blank" rel="noopener">Central News Agency<span class="sr-only"> (opens in a new tab)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a> <a class="link" href="https://www.ctee.com.tw/news/20231114701914-431204" target="_blank" rel="noopener">Commercial Times<span class="sr-only"> (opens in a new tab)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+            
           </div>
           
         </li>
@@ -255,17 +389,36 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2022-10">October</time><span class="news__tag">iGEM</span></p>
             <h3>iGEM 2022: Gold Medal and two High School awards</h3>
-            <p>At the Grand Jamboree in Paris in October 2022, GEMS-Taiwan won a gold medal and the High School awards for Best Supporting Entrepreneurship and Best Model.</p>
+            
             <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Best Supporting Entrepreneurship</span></li><li><span lang="en">Best Model</span></li></ul>
+            
+            
+            
             <p class="news__more"><a class="link" href="../../en/igem/#ig-2022">See the 2022 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
-          <figure class="news__shot" style="aspect-ratio:0.9619"><img src="../../img/fb-igem22-trophy-800.jpg" srcset="../../img/fb-igem22-trophy-480.webp 480w, ../../img/fb-igem22-trophy-800.webp 800w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)" alt="The glass trophy from the 2022 Grand Jamboree, engraved Best Supporting Entrepreneurship, High School" width="960" height="998" loading="lazy" decoding="async" data-source="client" data-subject="2022 Grand Jamboree 的玻璃獎座，刻著 Best Supporting Entrepreneurship, High School（來源：粉專 2023-02-04 貼文）" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUABUAPwFysVIrJqSiqAqpYCAJYwCdAA9NTmKupm0Rn4gwv4TIMgAA/jCw6F2uNzfcidjgtY0wMw/8gapK9t21LtbnulUJXxorHXXYsw2h67DKOAA=) center/cover no-repeat"></figure>
+          <figure class="news__shot" style="aspect-ratio:0.9619"><img src="../../img/fb-igem22-trophy-800.jpg" srcset="../../img/fb-igem22-trophy-480.webp 480w, ../../img/fb-igem22-trophy-800.webp 800w" sizes="(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, 104px" alt="The glass trophy from the 2022 Grand Jamboree, engraved Best Supporting Entrepreneurship, High School" width="960" height="998" loading="lazy" decoding="async" data-source="client" data-subject="2022 Grand Jamboree 的玻璃獎座，刻著 Best Supporting Entrepreneurship, High School（來源：粉專 2023-02-04 貼文）" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUABUAPwFysVIrJqSiqAqpYCAJYwCdAA9NTmKupm0Rn4gwv4TIMgAA/jCw6F2uNzfcidjgtY0wMw/8gapK9t21LtbnulUJXxorHXXYsw2h67DKOAA=) center/cover no-repeat"></figure>
         </li>
         <li class="news__item">
           <div class="news__body">
             <p class="news__when"><time datetime="2022-03">March</time><span class="news__tag">Sustainability</span></p>
             <h3>The Earth Prize 2022: team Big GEMS among the runners-up</h3>
-            <p>In March 2022, team Big GEMS was named a runner-up in The Earth Prize.</p>
+            
+            
+            
+            
+            
+            
+          </div>
+          
+        </li>
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><span class="news__tag">Outreach</span></p>
+            <h3>An online infographic exhibition, held by eight teams</h3>
+            <p>The teams came from Taiwan, Germany, Thailand and Norway.</p>
+            
+            
+            
             
             
           </div>
@@ -273,7 +426,24 @@
         </li>
         </ol>
       </section>
-      <p class="news__all"><a class="link" href="../../en/igem/">See six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="../../en/admissions/">Admissions and competition results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+      <section class="news__group" aria-labelledby="y2021">
+        <h2 class="news__year" id="y2021">2021</h2>
+        <ol class="news__list">
+        <li class="news__item">
+          <div class="news__body">
+            <p class="news__when"><span class="news__tag">iGEM</span></p>
+            <h3>iGEM 2021: a gold medal the first time</h3>
+            <p>The team, KCIS_NewTaipei, worked on the absorption of vitamin D.</p>
+            <ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li></ul>
+            
+            
+            
+            <p class="news__more"><a class="link" href="../../en/igem/#ig-2021">See the 2021 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+          </div>
+          
+        </li>
+        </ol>
+      </section>
     </div>
   </section>
 </main>

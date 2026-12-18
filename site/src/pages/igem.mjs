@@ -148,6 +148,32 @@ function year(ctx, y) {
   </section>`;
 }
 
+// 第七十九批（業主）：2021 之後的 Advisor 一段。左邊一句話與說明、右邊兩張等高照片，下面五個階段的時間軸（和「iGEM 的一年」同一種畫法，白底）
+function advisor(ctx) {
+  const a = ctx.t.igem.advisor, ars = a.photos.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((x, y) => x + y, 0);
+  const sz = k => `(min-width:1440px) ${Math.round(740 * ars[k] / sum)}px, (min-width:1024px) ${Math.round(53 * ars[k] / sum)}vw, ${Math.round(100 * ars[k] / sum)}vw`;
+  return `<section class="section section--flow ig-adv" id="advisor" aria-labelledby="advisor-h">
+    <div class="wrap">
+      <div class="ig-adv__top">
+        <header>
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(a.kicker)}</p>
+          <h2 id="advisor-h">${ph(a.h2)}</h2>
+          ${a.p.map(x => `<p>${esc(x)}</p>`).join('')}
+        </header>
+        <figure class="ig-adv__pics">
+          <div>${a.photos.map((p, k) => `<span style="--ar:${ars[k]}">${img(ctx, p.slug, { alt: p.alt, sizes: sz(k) })}</span>`).join('')}</div>
+          <figcaption>${esc(a.cap)}</figcaption>
+        </figure>
+      </div>
+      <h3 class="ig-adv__h">${esc(a.h3)}</h3>
+      <ol class="ig-adv__steps">
+        ${a.steps.map((x, i) => `<li style="--i:${i}"><span class="ig-adv__bar" aria-hidden="true"></span><p class="ig-adv__when">${esc(x.when)}</p><h4>${esc(x.name)}</h4><p>${esc(x.d)}</p></li>`).join('\n        ')}
+      </ol>
+      <p class="ig-adv__foot">${esc(a.foot)}</p>
+    </div>
+  </section>`;
+}
+
 const SCRIPT = `<script>
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -203,6 +229,8 @@ export function render(ctx) {
 
   <h2 class="ig-sr">${esc(t.yearsH)}</h2>
   ${t.years.map(y => year(ctx, y)).join('\n\n  ')}
+
+  ${advisor(ctx)}
 </main>
 ${SCRIPT}`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });

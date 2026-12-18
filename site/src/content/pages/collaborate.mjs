@@ -74,15 +74,16 @@ export default {
     //   ｜法國在台協會 10/20（直接進歐洲 → 先以法國為目標）。只寫單位，不寫受訪者姓名。
     changes: {
       h2: '請教後的|設計調整',
-      p: '以 2026 年的題目 ReLEAF 為例，列出六次請教前後的設計。',
-      head: ['日期', '請教對象', '請教前', '請教後'],
-      rows: [
-        ['3 月 27 日', '國立臺灣大學', '研究四種逆境，以水耕驗證', '移除滲透壓一項，改為從培養皿到土壤的驗證方式'],
-        ['4 月 18 日', '史丹佛大學', '以基因自毀開關防止細菌外流', '以物理隔離為主，加入半透膜，把細菌留在反應器內'],
-        ['5 月 16 日', '花博農民市集，三十多位有機小農', '只處理高溫、鹽分等非生物逆境', '將病蟲害等生物逆境列入目標'],
-        ['7 月 9 日', '正瀚生技', '以開發反應器為主', '比較根部澆灌、葉面噴灑與無人機噴灑，並估算單位面積成本'],
-        ['10 月 12 日', '苗栗區農業改良場', '以水稻為目標作物', '改以小番茄與草莓為目標作物'],
-        ['10 月 20 日', '法國在台協會', '直接進入歐洲市場', '先以法國為目標'],
+      p: '2026 年的題目 ReLEAF，六次請教前後的設計。',
+      was: '請教前', now: '請教後',
+      // 第七十九批（業主：「想辦法用圖示、照片體現 impact」）：表格改成六張圖卡。沒有現場照片的三次（史丹佛線上、苗栗用 LINE、法國在台協會）放成品照或圖示
+      items: [
+        { date: '3 月 27 日', who: '國立臺灣大學', slug: 'chg-ntu', alt: '教授拿著培養皿說明，學生圍著看', a: ['stress4', '研究四種逆境'], b: ['stress3', '移除滲透壓'] },
+        { date: '4 月 18 日', who: '史丹佛大學', slug: 'reactor-fiber-membrane', alt: '反應器裡的中空纖維膜與培養瓶', a: ['dna', '基因自毀開關'], b: ['membrane', '改用半透膜隔離'] },
+        { date: '5 月 16 日', who: '花博農民市集', slug: 'chg-market', alt: '市集攤位上，農民指著學生手上的資料說明', a: ['thermo', '只看高溫與鹽分'], b: ['bug', '加入病蟲害'] },
+        { date: '7 月 9 日', who: '正瀚生技', slug: 'chg-chbio', alt: '研究員在研究牆前說明，隊員背對鏡頭聽', a: ['reactor', '只開發反應器'], b: ['spray', '比較三種|施用方式'] },
+        { date: '10 月 12 日', who: '苗栗區農業改良場', art: 'fruit', a: ['rice', '以水稻為目標'], b: ['fruit', '改為小番茄|與草莓'] },
+        { date: '10 月 20 日', who: '法國在台協會', art: 'france', a: ['globe', '直接進入歐洲'], b: ['pin', '先以法國為目標'] },
       ],
       note: '出處：2026 年隊伍公開 wiki 的 human-practices 頁。',
     },
@@ -94,7 +95,7 @@ export default {
       items: [
         { slug: 'out26-school-photosynthesis', alt: '國小自然教室裡，隊員在台前講光合作用，學生背對鏡頭坐在實驗桌旁', date: '6 月至 9 月', k: '學校課程', v: '三所國小、一所國中、一所高中，共 140 位學生。' },
         { slug: 'out26-forum-stage', alt: '公開論壇的台上，四位隊員輪流說明研究，前排是觀眾的背影', date: '9 月 5 日', k: '公開論壇', v: '與綠媒體合辦「田野對話：氣候變遷的農業解方」，五十多人參加。' },
-        { slug: 'out26-booth-kids', alt: '兩個小朋友背對鏡頭，看攤位上發出綠光的生物反應器', date: '9 月 5 日', k: '農夫市集展示', v: '水花園有機農夫市集，六個互動攤位，一百六十多位訪客。' },
+        { slug: 'out26-sound-kid', alt: '攤位上，小朋友戴著耳機聽缺水植物的聲音，背對鏡頭', date: '9 月 5 日', k: '農夫市集展示', v: '水花園有機農夫市集，六個互動攤位，一百六十多位訪客。' },
         { slug: 'out26-symposium-night', alt: '研討會的海報區，幾位學生背對鏡頭，聽講者說明海報', date: '9 月 11 日', k: '國際研討會', v: '中興大學第二屆生命系統設計研究國際研討會，海報發表。' },
       ],
     },
@@ -159,14 +160,14 @@ export default {
     changes: {
       h2: 'What changed after consultation',
       p: 'Six consultations from the 2026 project, ReLEAF, with the design before and after each.',
-      head: ['Date', 'Consulted', 'Before', 'After'],
-      rows: [
-        ['27 March', 'National Taiwan University', 'Four stresses studied, tested in hydroponics', 'Osmotic stress dropped; testing moved from culture plates to soil'],
-        ['18 April', 'Stanford University', 'A genetic kill switch to stop bacteria escaping', 'Physical containment first, with a semi-permeable membrane that keeps bacteria in the reactor'],
-        ['16 May', 'Taipei Expo Farmers Market, over thirty organic smallholders', 'Abiotic stresses only, such as heat and salinity', 'Biotic stresses such as pests and disease added as a target'],
-        ['9 July', 'CH Biotech', 'Focus on building the reactor', 'Root irrigation, foliar spray and drone spray compared; cost per area estimated'],
-        ['12 October', 'Miaoli District Agricultural Research and Extension Station', 'Rice as the target crop', 'Cherry tomato and strawberry as the target crops'],
-        ['20 October', 'Bureau français de Taipei', 'Enter the European market directly', 'France as the first target'],
+      was: 'Before', now: 'After',
+      items: [
+        { date: '27 March', who: 'National Taiwan University', slug: 'chg-ntu', alt: 'A professor explaining with a culture plate in hand, students gathered round', a: ['stress4', 'Four stresses'], b: ['stress3', 'Osmotic stress dropped'] },
+        { date: '18 April', who: 'Stanford University', slug: 'reactor-fiber-membrane', alt: 'The hollow-fibre membrane and culture bottle inside the reactor', a: ['dna', 'Genetic kill switch'], b: ['membrane', 'Semi-permeable membrane'] },
+        { date: '16 May', who: 'Taipei Expo Farmers Market', slug: 'chg-market', alt: 'At a market stall, a farmer points at the notes a student is holding', a: ['thermo', 'Heat and salinity only'], b: ['bug', 'Pests and disease added'] },
+        { date: '9 July', who: 'CH Biotech', slug: 'chg-chbio', alt: 'A researcher explaining in front of a wall of research, team members seen from behind', a: ['reactor', 'Reactor only'], b: ['spray', 'Three delivery methods compared'] },
+        { date: '12 October', who: 'Miaoli District Agricultural Research and Extension Station', art: 'fruit', a: ['rice', 'Rice'], b: ['fruit', 'Cherry tomato and strawberry'] },
+        { date: '20 October', who: 'Bureau français de Taipei', art: 'france', a: ['globe', 'All of Europe'], b: ['pin', 'France first'] },
       ],
       note: 'Source: the human-practices page of the 2026 team’s public wiki.',
     },
@@ -176,7 +177,7 @@ export default {
       items: [
         { slug: 'out26-school-photosynthesis', alt: 'In a primary-school science room, team members present photosynthesis while pupils sit at lab tables, seen from behind', date: 'June to September', k: 'School lessons', v: 'Three primary schools, one junior high and one senior high; 140 students in total.' },
         { slug: 'out26-forum-stage', alt: 'On stage at a public forum, four team members take turns presenting, the audience seen from behind', date: '5 September', k: 'Public forum', v: '“Field Dialogue: Agricultural Solutions to Climate Change”, co-hosted with Green Media; over fifty people attended.' },
-        { slug: 'out26-booth-kids', alt: 'Two small children, seen from behind, looking at a bioreactor glowing green on a stall', date: '5 September', k: 'Farmers’ market display', v: 'Water Garden Organic Farmers’ Market; six interactive booths, over 160 visitors.' },
+        { slug: 'out26-sound-kid', alt: 'At the stall, a small child seen from behind wears headphones to hear the sound of a drought-stressed plant', date: '5 September', k: 'Farmers’ market display', v: 'Water Garden Organic Farmers’ Market; six interactive booths, over 160 visitors.' },
         { slug: 'out26-symposium-night', alt: 'In the poster area of a symposium, students seen from behind listen to a presenter', date: '11 September', k: 'International symposium', v: '2nd International Symposium on Living Systems Design Research, NCHU; poster presentation.' },
       ],
     },

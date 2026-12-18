@@ -10,6 +10,7 @@
 // 規則：不寫人名；這些單位沒有為 GEMS 背書（牆下一句話說明標誌只用來標示）。
 import { esc, ph, img, shape, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { icon } from '../lib/course-icons.mjs';
 import atlas from '../content/pages/collab-atlas.mjs';
 
 const ORDER = ['uni', 'biz', 'gov', 'school', 'ngo', 'igem'];
@@ -131,12 +132,13 @@ function changes(ctx) {
   return `<section class="section section--flow co-chg" id="changes" aria-labelledby="chg-h">
     <div class="wrap">
       <div class="co-ex__head"><h2 id="chg-h">${ph(t.h2)}</h2><p>${esc(t.p)}</p></div>
-      <table class="co-chg__t">
-        <thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>
-          ${t.rows.map(([d, who, was, now]) => `<tr><td class="co-chg__d">${esc(d)}</td><th scope="row">${esc(who)}</th><td class="co-chg__was" data-k="${esc(t.head[2])}">${esc(was)}</td><td class="co-chg__now" data-k="${esc(t.head[3])}">${esc(now)}</td></tr>`).join('\n          ')}
-        </tbody>
-      </table>
+      <ul class="co-chg__list">
+        ${t.items.map(x => `<li>
+          <div class="co-chg__pic${x.art ? ` co-chg__pic--${x.art}` : ''}"${x.slug === 'reactor-fiber-membrane' ? ' style="--pos:50% 55%"' : ''}>${x.slug ? img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1440px) 410px, (min-width:1024px) 30vw, (min-width:640px) 45vw, calc(100vw - 48px)' }) : icon(x.b[0])}</div>
+          <h3>${esc(x.who)}</h3><p class="co-chg__d">${esc(x.date)}</p>
+          <dl><div><dt>${esc(t.was)}</dt><dd>${icon(x.a[0])}<span>${esc(x.a[1])}</span></dd></div><div><dt>${esc(t.now)}</dt><dd>${icon(x.b[0])}<span>${ph(x.b[1])}</span></dd></div></dl>
+        </li>`).join('\n        ')}
+      </ul>
       <p class="co-wall__note">${esc(t.note)}</p>
     </div>
   </section>`;

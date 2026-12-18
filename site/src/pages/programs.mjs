@@ -4,10 +4,28 @@
 // grounds: white page; the second and fourth groups are plates (mist, sage), so two never touch
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { icon } from '../lib/course-icons.mjs';
+import { SUBJECT_ICON } from './admissions.mjs';
 
 // the photograph's column as measured (2026-12-11): 413px at 1024, 541 at 1280, 621–628 from 1440; on a phone and a
 // tablet the page's width less its gutters
 const HALF = '(min-width:1440px) 640px, (min-width:720px) 44vw, calc(100vw - 48px)';
+
+// 第七十九批：課程 × 年級。一列一類課程，色條蓋住適合的年級，整列可以點到下面那一段；螢幕閱讀器讀名稱加年級那一句。
+function map(ctx) {
+  const t = ctx.t.programs;
+  return `<nav class="prog-map" aria-label="${esc(t.map.label)}">
+        <div class="prog-map__head" aria-hidden="true">
+          <div class="prog-map__stages">${t.map.stages.map(([k, n]) => `<span style="grid-column:span ${n}">${esc(k)}</span>`).join('')}</div>
+          <div class="prog-map__nums">${SCALE.map(n => `<span>${n}</span>`).join('')}</div>
+        </div>
+        ${t.groups.map(g => `<a class="prog-map__row" href="#${g.id}">
+          <span class="prog-map__k">${icon(g.id)}${esc(g.title)}</span>
+          <span class="prog-map__t" aria-hidden="true"><span class="prog-map__bar" style="grid-column:${SCALE.indexOf(g.grades.from) + 1} / ${SCALE.indexOf(g.grades.to) + 2}">G${g.grades.from}–G${g.grades.to}</span></span>
+          <span class="sr-only">${esc(g.grades.label)}</span>
+        </a>`).join('\n        ')}
+      </nav>`;
+}
 
 function hero(ctx) {
   const t = ctx.t.programs;
@@ -16,18 +34,8 @@ function hero(ctx) {
       <header class="page-head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.hero.kicker)}</p>
         <h1 id="hero-h">${ph(t.hero.h1)}</h1>
-        <p class="t-lead">${ph(t.hero.lead)}</p>
       </header>
-      <nav class="prog-jump" aria-label="${esc(t.hero.kicker)}">
-        ${t.groups.map(g => `<a href="#${g.id}">${esc(g.title)}</a>`).join('\n        ')}
-      </nav>
-      ${t.stages ? `<div class="prog-stages">
-        <h2 class="prog-stages__h">${esc(t.stages.h2)}</h2>
-        <ul class="prog-stages__list">
-          ${t.stages.items.map(s => `<li><p class="prog-stages__k">${esc(s.k)}</p><p>${esc(s.v)}</p><p><a class="link" href="#${s.to}">${esc(s.link)}${arrow}</a></p></li>`).join('\n          ')}
-        </ul>
-      </div>` : ''}
-      <p class="prog-hero__foot t-small muted">${esc(t.hero.foot)}</p>
+      ${map(ctx)}
     </div>
   </section>`;
 }
@@ -46,27 +54,36 @@ function grades(t, gr) {
           </div>`;
 }
 
-// one group: its name, one sentence at the level of the group, the grades it is for and a photograph.
-// The individual offerings are not listed (2026-12-10, the owner: nothing a peer could copy line by line).
+// 第七十九批（業主：「做的更豐富有趣一些，多一些圖示，照片」）：每一類＝圖示方塊＋標題、一句話、一排小圖示、年級尺；
+// 旁邊一張主照片加一排小照片（同高、自己的比例、不裁切）。第二、四類左右對調。學科競賽的照片旁邊是四個學科圖示。
+function shots(ctx, g) {
+  const fig = ([slug, alt], cls, sizes) => `<span class="${cls}" style="--ar:${ratio(ctx, slug).ar}">${img(ctx, slug, { alt, sizes })}</span>`;
+  const main = [g.photo, g.alt], more = g.more || [];
+  if (g.subjects) return `<div class="prog-pics prog-pics--sub">${fig(main, 'prog-pics__one', '(min-width:1440px) 380px, (min-width:1024px) 27vw, 58vw')}
+          <ul class="prog-sub">${g.subjects.map(([k, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg><span>${esc(t)}</span></li>`).join('')}</ul></div>`;
+  const pair = more.length === 1, row = pair ? [main, ...more] : more;
+  const sum = row.reduce((a, [x]) => a + ratio(ctx, x).ar, 0);
+  const sz = x => { const r = ratio(ctx, x).ar / sum; return `(min-width:1440px) ${Math.round(630 * r)}px, (min-width:1024px) ${Math.round(45 * r)}vw, ${Math.round(94 * r)}vw`; };
+  return `<figure class="prog-pics">
+          ${pair ? '' : fig(main, 'prog-pics__main', HALF)}
+          <div class="prog-pics__row">${row.map(x => fig(x, '', sz(x[0]))).join('')}</div>
+          ${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ''}
+        </figure>`;
+}
 function group(ctx, g, i) {
   const t = ctx.t.programs;
   const plate = i === 1 ? ' plate plate--mist' : i === 3 ? ' plate plate--sage' : '';
   const to = g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '');
-  return `<section class="section section--flow prog${plate}" id="${g.id}" aria-labelledby="${g.id}-h">
+  return `<section class="section section--flow prog${plate}${i % 2 ? ' prog--flip' : ''}" id="${g.id}" aria-labelledby="${g.id}-h">
     <div class="wrap">
       <div class="grid grid--top prog__grid">
         <div class="span-5 prog__side">
-          <div class="section-head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
-          ${g.facts ? `<dl class="facts prog__facts">${g.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>` : ''}
-          ${g.p2 ? `<p class="prog__note">${esc(g.p2)}</p>` : ''}
+          <div class="section-head"><span class="prog__tile" aria-hidden="true">${icon(g.id)}</span><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
+          ${g.steps ? `<ul class="prog-st${g.flow ? ' prog-st--flow' : ''}">${g.steps.map(([k, x]) => `<li>${icon(k)}<span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
           ${grades(t, g.grades)}
-          <p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>
-          ${g.more ? `<p><a class="link" href="${ctx.href(g.more.href)}">${esc(g.more.label)}${arrow}</a></p>` : ''}
+          ${g.link ? `<p><a class="link" href="${to}">${esc(g.link)}${arrow}</a></p>` : ''}
         </div>
-        ${g.photo2 ? `<figure class="prog__pair span-6 start-7">
-          <div>${[[g.photo, g.alt], [g.photo2, g.alt2]].map(([s, alt]) => `<span style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt, sizes: '(min-width:1440px) 340px, (min-width:1024px) 24vw, 50vw' })}</span>`).join('')}</div>
-          <figcaption>${esc(g.cap)}</figcaption>
-        </figure>` : `<figure class="prog__media span-6 start-7" style="--ar:${ratio(ctx, g.photo).ar}">${img(ctx, g.photo, { alt: g.alt, sizes: HALF })}</figure>`}
+        ${shots(ctx, g)}
       </div>
     </div>
   </section>`;

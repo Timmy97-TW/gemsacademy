@@ -63,7 +63,7 @@ function schools(ctx) {
 // 純裝飾：學科名稱就在旁邊，所以 aria-hidden，不給替代文字。照 12-11 業主指示，獎項本身仍然不畫獎牌與緞帶。
 const LINE = 'fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"';
 const FACE = 'fill="currentColor" fill-opacity=".14" stroke="none"';
-const SUBJECT_ICON = {
+export const SUBJECT_ICON = {
   // 生物：DNA 雙股螺旋，兩股交叉處中間那一段填淡色，四條鹼基對
   bio: `<path ${FACE} d="M12 7.5C14.5 8.5 17 9.5 17 12C17 14.5 14.5 15.5 12 16.5C9.5 15.5 7 14.5 7 12C7 9.5 9.5 8.5 12 7.5Z"/>`
     + `<path ${LINE} d="M7 3C7 5.5 9.5 6.5 12 7.5C14.5 8.5 17 9.5 17 12C17 14.5 14.5 15.5 12 16.5C9.5 17.5 7 18.5 7 21M17 3C17 5.5 14.5 6.5 12 7.5C9.5 8.5 7 9.5 7 12C7 14.5 9.5 15.5 12 16.5C14.5 17.5 17 18.5 17 21M8.6 5.8h6.8M8.6 9.2h6.8M8.6 14.8h6.8M8.6 18.2h6.8"/>`,
@@ -95,7 +95,6 @@ function awards(ctx) {
           </ul>
         </div>`).join('\n        ')}
       </div>
-      <div class="btn-row adm-links">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
     </div>
   </section>`;
 }

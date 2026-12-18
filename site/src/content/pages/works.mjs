@@ -65,7 +65,7 @@ export default {
           { link: true, y: '2024', h3: 'Dengue\u00a0Beeters：|登革熱的病媒蚊', p: '隊員自己從零學寫程式，把 wiki 做成一個單頁網站。', url: W24, tag: 'win', tagText: '最佳 wiki' },
           { link: true, y: '2023', h3: 'Cure\u2011All\u00a0Reef：|珊瑚礁的益生菌', url: W(2023) },
           { link: true, y: '2022', h3: 'Fusarium\u00a0Won’t：|香蕉的黃葉病', url: W(2022), tag: 'nom', tagText: '提名最佳 wiki' },
-          { link: true, y: '2021', h3: 'D\u2011licious：|維生素\u00a0D 的吸收', p: '隊名 KCIS_NewTaipei。沒有用現成的框架，從頭自己寫。這個舊網域有時會擋連線。', url: O21() },
+          { link: true, y: '2021', h3: 'D\u2011licious：|維生素\u00a0D 的吸收', p: '隊名 KCIS_NewTaipei。', url: O21() },
         ],
       },
       {
@@ -270,7 +270,7 @@ export default {
           { link: true, y: '2024', h3: 'Dengue\u00a0Beeters: the mosquitoes that carry dengue', p: 'The team taught themselves to code and built the wiki as a single-page site.', url: W24, tag: 'win', tagText: 'Best Wiki' },
           { link: true, y: '2023', h3: 'Cure\u2011All\u00a0Reef: probiotics for coral reefs', url: W(2023) },
           { link: true, y: '2022', h3: 'Fusarium\u00a0Won’t: Fusarium wilt of banana', url: W(2022), tag: 'nom', tagText: 'Nominated for Best Wiki' },
-          { link: true, y: '2021', h3: 'D\u2011licious: absorbing vitamin\u00a0D', p: 'Team name KCIS_NewTaipei. Built from scratch with no framework. This older domain sometimes refuses connections.', url: O21() },
+          { link: true, y: '2021', h3: 'D\u2011licious: absorbing vitamin\u00a0D', p: 'Team name KCIS_NewTaipei.', url: O21() },
         ],
       },
       {
