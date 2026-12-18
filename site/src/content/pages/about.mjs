@@ -96,22 +96,20 @@ export default {
     // 標題與導言第一句、第 3、4 條出自業主 12-11 的話；第 1、2 條沿用隱藏段 inquiry 的兩行（2026 wiki）；
     // 第 3 條（打卡、貢獻紀錄）沒有公開資料，只寫到業主說的程度，待補的細節在 ops/about/成績段-待業主確認.md。
     // 業主 12-11 裁示刪掉「題目，學生自己挑」與「被問倒了，就改」兩條，剩四條。
-    // 2026-12-18 第六十八批（業主：「找一些圖做好的 story telling，排版也要高級」）：四條做法改成照一年的順序走的四個畫面，
-    // 最後一張是台下看著舞台的背影，壓上六屆的成績。文字沿用 12-11 業主核可的四條；數字提出來放大，說明裡不再重複。
-    // n／unit：放大的數字（都出自 2026 年隊伍的公開 wiki，見 note）。照片都是背影或手，來源記在 ops/about/照片變更紀錄.md。
+    // 2026-12-18 第七十一批（業主：「不用把 iGEM 寫得那麼 specific，這段是介紹 GEMS 做研究的價值觀，整合在比較 compact 的區域，1.5 個 screen 講完」）：
+    // 上排標題配 2024 年頒獎照（業主指名），下排四個做法各一張小圖一句話。數字（31、684、六屆金牌）都拿掉，成績在 igem 頁。
+    // 照片都是背影或手，來源記在 ops/about/照片變更紀錄.md。
     results: {
-      kicker: 'iGEM 的六年',
+      kicker: '我們怎麼做研究',
       h2: '想做研究，|在這裡找得到|自己的舞台',
-      p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。\n2021 年起，|他們每年組隊參加 iGEM。',
-      scenes: [
-        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', n: '31', unit: '組受訪者', k: '自己走出去問', v: '農民、業界、學者與公部門都有，|聽到的話帶回實驗室。' },
-        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '來了打卡，|做了什麼都記下來', v: '每個人來實驗室都打卡，|每個人做了什麼，都有具體的紀錄。' },
-        { slug: 'res-notebook-hands', alt: '一雙手在木桌上，往方格的實驗記錄本寫字', n: '684', unit: '筆實驗紀錄', k: '每一次實驗|都寫下來', v: '寫了七個月，|做失敗的也在裡面。' },
-        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向巴黎會場的大門', k: '一起拼，|但不代做', v: '老師陪到做完；|動手和做決定的，是學生自己。' },
+      p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。',
+      stage: { slug: 'res-grand-prize', alt: '2024 年 Grand Jamboree 的舞台，螢幕寫著高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合照', cap: '2024 年，iGEM 高中組總冠軍', credit: '照片：iGEM Foundation' }, // 業主 12-18 指名；CC BY 2.0，要標出處
+      values: [
+        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', k: '自己走出去問', v: '農民、業界、學者都去請教，聽到的話帶回實驗室。' },
+        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '做了什麼，都記下來', v: '來了打卡，每個人做了什麼，都有具體的紀錄。' },
+        { slug: 'res-notebook-hands', alt: '一雙手在木桌上，往方格的實驗記錄本寫字', k: '失敗的也寫下來', v: '每一次實驗，都寫進記錄本。' },
+        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向會場的大門', k: '一起拼，但不代做', v: '老師陪到做完；動手和做決定的，是學生自己。' },
       ],
-      finale: { slug: 'res-grand-prize', alt: '2024 年 Grand Jamboree 的舞台，螢幕寫著高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合照', credit: '照片：iGEM Foundation' }, // 業主 12-18 指名；CC BY 2.0，要標出處
-      note: '31 組與 684 筆出自 2026 年隊伍的公開 wiki。',
-      record: '六屆都拿到金牌，|2024 年是 Grand\u00a0Prize\u00a0Winner|（高中組總冠軍）。', // 第三十五批：譯名照 content/pages/igem.mjs 的 ['Grand Prize Winner', '高中組總冠軍']；| 是斷行處，「高中組總冠軍」不從中間斷
       links: [{ href: 'igem', label: '看 iGEM 的六年' }],
     },
     days: {
@@ -239,18 +237,16 @@ export default {
       alt: 'A lecture hall from the back rows, students presenting at the front',
     },
     results: {
-      kicker: 'Six years of iGEM',
+      kicker: 'How we do research',
       h2: 'Students who want to do research find their own stage here',
-      p: 'Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works. Since 2021 they have entered iGEM as a team every year.',
-      scenes: [
-        { slug: 'res-ask-farmer', alt: 'Beside a rice field, a farmer with a basket is speaking while three team members listen', n: '31', unit: 'people and organisations', k: 'They go out and ask', v: 'Farmers, industry, academics and the public sector. What they heard came back to the lab.' },
-        { slug: 'res-record-laptop', alt: 'A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench', k: 'They check in, and what they do is written down', v: 'Everyone checks in at the lab, and what each person did is written down in detail.' },
-        { slug: 'res-notebook-hands', alt: 'Two hands on a wooden table, writing in a squared lab notebook', n: '684', unit: 'notebook entries', k: 'Every experiment is written down', v: 'Seven months of work, the failures included.' },
-        { slug: 'res-push-reactor', alt: 'Three people, seen from behind, pushing a large black case towards the Paris venue', k: 'We work hard alongside them, but never do it for them', v: 'Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.' },
+      p: 'Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works.',
+      stage: { slug: 'res-grand-prize', alt: 'The 2024 Grand Jamboree stage: the screen names GEMS-Taiwan winner of the High School Grand Prize, the whole team below it', cap: '2024: iGEM High School Grand Prize', credit: 'Photo: iGEM Foundation' },
+      values: [
+        { slug: 'res-ask-farmer', alt: 'Beside a rice field, a farmer with a basket is speaking while three team members listen', k: 'Go out and ask', v: 'Farmers, industry, academics: what students hear comes back to the lab.' },
+        { slug: 'res-record-laptop', alt: 'A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench', k: 'Keep a record', v: 'Everyone checks in, and what each person did is written down.' },
+        { slug: 'res-notebook-hands', alt: 'Two hands on a wooden table, writing in a squared lab notebook', k: 'Write down the failures too', v: 'Every experiment goes into the notebook.' },
+        { slug: 'res-push-reactor', alt: 'Three people, seen from behind, pushing a large black case towards a venue', k: 'Work alongside, never do it for them', v: 'Teachers stay until it is finished; the work and the decisions are the students’ own.' },
       ],
-      finale: { slug: 'res-grand-prize', alt: 'The 2024 Grand Jamboree stage: the screen names GEMS-Taiwan winner of the High School Grand Prize, the whole team below it', credit: 'Photo: iGEM Foundation' },
-      note: 'The 31 and the 684 come from the 2026 team’s public wiki.',
-      record: 'A gold medal in all six years;|Grand\u00a0Prize\u00a0Winner in 2024.',
       links: [{ href: 'igem', label: 'Six years of iGEM' }],
     },
     days: {

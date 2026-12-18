@@ -1404,50 +1404,32 @@ main.page--team > .section.section--flow.team:last-child { min-height: 0; paddin
    team 頁原本就有 165px）。選擇器只抓緊接在 team 頁 main 後面的頁尾，別頁不受影響。 */
 main.page--team + footer.closing { min-height: 0; }
 
-/* 2026-12-18 第六十八批 about/#results「iGEM 的六年」：四個畫面左右錯開，最後一張照片壓上成績。
-   桌機 12 欄：1、3 在左（1–6），2、4 在右（8–12），右欄整欄往下錯；手機一欄照順序。照片用自己的比例，不裁切。 */
-.ab-results .ab-st__head { display: grid; gap: var(--s-5); margin: 0 0 var(--s-8); }
-.ab-results .ab-st__head .hero__kicker { margin: 0 0 var(--s-4); }
-.ab-results .ab-st__head h2 { margin: 0; font-size: clamp(36px, 3.2vw + 24px, 76px); line-height: 1.18; }
-.ab-results .ab-st__lead { margin: 0; font-size: 17px; line-height: 1.9; }
-.ab-results .ab-st { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
-.ab-results .ab-st__scene { margin: 0; }
-.ab-results .ab-st__shot { margin: 0; aspect-ratio: var(--ar); border-radius: var(--r-lg, 16px); overflow: hidden; }
-.ab-results .ab-st__shot img, .ab-results .ab-st__stage img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ab-results .ab-st__text { margin-top: var(--s-5); }
-.ab-results .ab-st__n { display: flex; align-items: baseline; gap: 10px; margin: 0 0 var(--s-3); color: var(--muted); font-size: 15px; line-height: 1; }
-.ab-results .ab-st__n b { font: var(--display-weight) clamp(60px, 4vw + 30px, 96px)/.9 var(--font-display); font-variant-numeric: lining-nums; letter-spacing: -.02em; color: var(--ink, #1b1b1b); }
-.ab-results .ab-st__text h3 { margin: 0; font: var(--display-weight) clamp(22px, .7vw + 18px, 30px)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
-.ab-results .ab-st__v { margin: var(--s-2) 0 0; font-size: 16px; line-height: 1.85; color: var(--muted); max-width: 26em; text-wrap: pretty; }
-.ab-results .ab-st__note p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
-.ab-results .ab-st__end { position: relative; margin-top: var(--s-8); border-radius: var(--r-lg, 16px); overflow: hidden; background: #05070f; color: #fff; }
-.ab-results .ab-st__stage { margin: 0; aspect-ratio: var(--ar); }
-.ab-results .ab-st__record { padding: var(--s-5) var(--s-5) var(--s-6); }
-.ab-results .ab-st__record p { margin: 0 0 var(--s-4); font: var(--display-weight) clamp(22px, 1.7vw + 12px, 38px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: #fff; }
-.ab-results .ab-st__record p > span { display: block; }
-.ab-results .ab-st__record p > wbr { display: none; }
-.ab-results .ab-st__record > div { display: grid; gap: 2px; }
-.ab-results .ab-st__record small { font-size: 12px; line-height: 1.6; color: rgb(255 255 255 / .62); }
-.ab-results .ab-st__record .link { color: #fff; min-height: 44px; display: inline-flex; align-items: center; background-image: none !important; text-decoration: none; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .ab-results .ab-st__scene--4 .ab-st__shot { width: 60%; }
+/* 2026-12-18 第七十一批 about/#results「我們怎麼做研究」：上排標題＋舞台照，下排四個做法。整段約一個畫面，照片都不大。 */
+.ab-results .ab-val__top { display: grid; gap: var(--s-6); }
+.ab-results .ab-val__head { display: grid; justify-items: start; align-content: center; }
+.ab-results .ab-val__head .hero__kicker { margin: 0 0 var(--s-4); }
+.ab-results .ab-val__head h2 { margin: 0; }
+.ab-results .ab-val__lead { margin: var(--s-5) 0 var(--s-4); font-size: 17px; line-height: 1.85; }
+.ab-results .ab-val__head .link { display: inline-flex; align-items: center; min-height: 44px; background-image: none !important; text-decoration: none; }
+.ab-results .ab-val__stage { margin: 0; }
+.ab-results .ab-val__stage > div { aspect-ratio: var(--ar); border-radius: var(--r-md, 12px); overflow: hidden; }
+.ab-results :is(.ab-val__stage, .ab-val__shot) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-results .ab-val__stage figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-4); margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.ab-results .ab-val__stage small { font-size: 12px; line-height: 1.85; }
+.ab-results .ab-val { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-5); }
+.ab-results .ab-val > li { margin: 0; display: grid; grid-template-columns: 36% minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+.ab-results .ab-val__shot { aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; }
+.ab-results .ab-val h3 { margin: 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+.ab-results .ab-val p { margin: 6px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+@media (min-width: 640px) {
+  .ab-results .ab-val { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+  .ab-results .ab-val > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); align-content: start; }
 }
 @media (min-width: 1024px) {
-  .ab-results .ab-st__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-9, 96px); }
-  .ab-results .ab-st__head > div { grid-column: 1 / span 7; }
-  .ab-results .ab-st__lead { grid-column: 9 / -1; }
-  .ab-results .ab-st { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-items: start; }
-  .ab-results .ab-st__scene--1 { grid-column: 1 / span 6; grid-row: 1; }
-  .ab-results .ab-st__scene--2 { grid-column: 8 / -1; grid-row: 1; margin-top: 168px; }
-  .ab-results .ab-st__scene--3 { grid-column: 1 / span 6; grid-row: 2; margin-top: var(--s-8); }
-  .ab-results .ab-st__scene--4 { grid-column: 8 / -1; grid-row: 2; margin-top: calc(var(--s-8) + 64px); }
-  .ab-results .ab-st__note { grid-column: 1 / span 6; grid-row: 2; align-self: end; }
-  .ab-results .ab-st__end::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(3 5 10 / .9) 62%); pointer-events: none; }
-  .ab-results .ab-st__record { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: var(--gutter); padding: 0 var(--s-6) var(--s-5); }
-  .ab-results .ab-st__record p { margin: 0; font-size: clamp(22px, 1.1vw + 14px, 32px); }
-  .ab-results .ab-st__record p > span { display: inline; }
-  .ab-results .ab-st__record p > span:first-child { display: block; }
-  .ab-results .ab-st__record > div { flex: none; justify-items: end; }
+  .ab-results .ab-val__top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .ab-results .ab-val__head { grid-column: 1 / span 5; }
+  .ab-results .ab-val__stage { grid-column: 7 / -1; }
+  .ab-results .ab-val { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 /* 第六十三批（w2）：about 這幾段的小標放在 .section-head 外面，吃不到它的 gap，原本和大標之間是 0；補成同一個距離 */
 main.page--about .hero__kicker + .section-head { margin-top: var(--s-4); }

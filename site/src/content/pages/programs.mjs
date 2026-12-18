@@ -10,7 +10,7 @@ const groups = {
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: '從一個問題出發：學方法、進實驗室、分析數據，最後把結果寫出來、講出來。',
-      link: '看研究怎麼做', photo: 'seedling-phone', alt: '一位學生戴著手套，用手機拍桌上一排種著小苗的罐子',
+      link: '看研究怎麼做', photo: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: { from: 5, to: 12, label: '小五到高三' },
@@ -53,7 +53,7 @@ const groups = {
       line: 'From reading papers and bench work to writing up the results and presenting them.',
       h2: 'Research & projects',
       p: 'Start from a question, learn the methods, work in the lab, analyse the data, then write it up and present it.',
-      link: 'See how research is done', photo: 'seedling-phone', alt: 'A student in gloves photographing a row of seedling jars with a phone',
+      link: 'See how research is done', photo: 'plantlets-hand', alt: 'A hand holding a culture dish with newly sprouted seedlings',
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: { from: 5, to: 12, label: 'Grades 5 to 12' },
