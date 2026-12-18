@@ -34,25 +34,27 @@ export default {
     navLabel: '合作紀錄',
     meta: {
       title: '合作紀錄｜GEMS Academy',
-      description: '2021 到 2026 年，GEMS 的學生隊伍請教過、到訪過、一起做過事的單位：大學與研究機構、企業與產業現場、政府單位，以及各國的 iGEM 隊伍。每一個都附年份，出處是各年隊伍自己公開的 wiki。',
+      description: '2021 到 2026 年，GEMS 學生隊伍請教、參訪與合作的單位，請教後的設計調整，以及學校課程與公開活動。資料出自各年隊伍公開的 wiki。',
     },
     kicker: '合作與交流・2021–2026',
     h1: '走出教室，\n走進|真實的世界', // 第四十一批：原為「走出教室，|走進真實|的世界」。manager 定的「走出教室，|走進真實的世界」在 1440 會斷成「走進真實的世／界」（七個字放不進一行），所以逗號後強制換行、「走進」後再留一個斷點：手機兩行，桌機三行
-    lead: '大學的研究室、企業與田間、制定規則的機關，都是這裡的課堂。',
+    // 2026-12-18 第七十二批（業主：「caption 的語氣我都不喜歡」「把這一頁做的客觀一些」「再多做 2 段」）：全頁改成只寫誰、何時、做了什麼、結果是什麼；
+    //   新增 changes（請教後的設計調整）與 events（學校課程與公開活動）。h1 是業主 12-11 定的，不動。
+    lead: '2021 到 2026 年，GEMS 學生隊伍|在研究過程中請教、參訪|與合作的單位。',
     // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
     // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
     shots: [
-      { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪一座室內垂直農場' },
-      { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學給了隊伍一株枯草桿菌，那一年的反應器就用它' },
-      { slug: 'out-nchu-poster', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明', y: '2026', cap: '受邀在中興大學的國際研討會發表海報' },
-      { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '在台灣香蕉研究所待了一天' },
+      { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪室內垂直農場' },
+      { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學，提供研究用的枯草桿菌菌株' },
+      { slug: 'out-nchu-poster', alt: '研討會上，一位學生的背影指著海報，向兩位教授說明', y: '2026', cap: '中興大學國際研討會，海報發表' },
+      { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '參訪台灣香蕉研究所' },
     ],
     wall: {
-      h2: '走過的|單位',
-      p: '2021 到 2026 年，隊伍請教過、拜訪過、一起做過事的單位。',
+      h2: '交流|單位',
+      p: '依單位性質分為六類。',
       // 標誌與清單由 collab-atlas.mjs 產生（出自業主整理的 GEMS_Stakeholder，見 ops/research/collab/atlas.mjs）；
       // 下面 extra 是那份資料沒有、但原本這一頁已經查證過的單位（出處見 ops/research/collab/合作單位.md）。
-      groups: { uni: '大學與研究機構', biz: '企業與產業', gov: '公部門、醫院與國際組織', school: '中小學與教育單位', ngo: '協會、基金會與媒體', igem: '一起做過事的 iGEM 隊伍' },
+      groups: { uni: '大學與研究機構', biz: '企業與產業', gov: '公部門、醫院與國際組織', school: '中小學與教育單位', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍' },
       extra: [
         { g: 'uni', name: '東海大學', yrs: ['2026'], cc: 'TW' },
         { g: 'uni', name: '加州大學柏克萊分校', yrs: ['2021'], cc: 'US', logo: 'crests/berkeley.webp' },
@@ -66,51 +68,81 @@ export default {
       count: (n, c) => `${n} 個單位，分布在 ${c} 個國家與地區`,
       note: '標誌只用來標示單位。',
     },
+    // 每一列的「請教前／請教後」＝2026 wiki human-practices 頁各次訪談的 Before／After，2026-12-18 逐條對過原文：
+    //   台大 3/27（移除滲透壓；不以水耕為主，改培養皿到土壤）｜史丹佛 4/18（kill switch → 物理圍堵為主、半透膜）
+    //   ｜花博 5/16（把生物逆境列為目標）｜正瀚 7/9（比較三種施用方式、單位面積成本）｜苗栗場 10/12（水稻 → 小番茄與草莓）
+    //   ｜法國在台協會 10/20（直接進歐洲 → 先以法國為目標）。只寫單位，不寫受訪者姓名。
+    changes: {
+      h2: '請教後的|設計調整',
+      p: '以 2026 年的題目 ReLEAF 為例，列出六次請教前後的設計。',
+      head: ['日期', '請教對象', '請教前', '請教後'],
+      rows: [
+        ['3 月 27 日', '國立臺灣大學', '研究四種逆境，以水耕驗證', '移除滲透壓一項，改為從培養皿到土壤的驗證方式'],
+        ['4 月 18 日', '史丹佛大學', '以基因自毀開關防止細菌外流', '以物理隔離為主，加入半透膜，把細菌留在反應器內'],
+        ['5 月 16 日', '花博農民市集，三十多位有機小農', '只處理高溫、鹽分等非生物逆境', '將病蟲害等生物逆境列入目標'],
+        ['7 月 9 日', '正瀚生技', '以開發反應器為主', '比較根部澆灌、葉面噴灑與無人機噴灑，並估算單位面積成本'],
+        ['10 月 12 日', '苗栗區農業改良場', '以水稻為目標作物', '改以小番茄與草莓為目標作物'],
+        ['10 月 20 日', '法國在台協會', '直接進入歐洲市場', '先以法國為目標'],
+      ],
+      note: '出處：2026 年隊伍公開 wiki 的 human-practices 頁。',
+    },
+    // 出處：學校課程＝2026 wiki education（五所學校、140 位學生）；論壇與攤位＝2026 wiki human-practices（over 50 participants、over 160 visitors）；
+    //   研討會＝2026 wiki human-practices、milestones（9/11，2nd International Symposium on Living Systems Design Research，中興大學）。
+    events: {
+      h2: '學校課程與|公開活動',
+      p: '2026 年，隊伍對外授課、展示與發表的場次。',
+      items: [
+        { slug: 'out26-school-photosynthesis', alt: '國小自然教室裡，隊員在台前講光合作用，學生背對鏡頭坐在實驗桌旁', date: '6 月至 9 月', k: '學校課程', v: '三所國小、一所國中、一所高中，共 140 位學生。' },
+        { slug: 'out26-forum-stage', alt: '公開論壇的台上，四位隊員輪流說明研究，前排是觀眾的背影', date: '9 月 5 日', k: '公開論壇', v: '與綠媒體合辦「田野對話：氣候變遷的農業解方」，五十多人參加。' },
+        { slug: 'out26-booth-kids', alt: '兩個小朋友背對鏡頭，看攤位上發出綠光的生物反應器', date: '9 月 5 日', k: '農夫市集展示', v: '水花園有機農夫市集，六個互動攤位，一百六十多位訪客。' },
+        { slug: 'out26-symposium-night', alt: '研討會的海報區，幾位學生背對鏡頭，聽講者說明海報', date: '9 月 11 日', k: '國際研討會', v: '中興大學第二屆生命系統設計研究國際研討會，海報發表。' },
+      ],
+    },
     exchange: {
-      h2: '交流的|次數與地方',
-      p: n => `2022 到 2026 年，各年隊伍在 wiki 上逐筆記下的 ${n} 次交流。`,
-      years: '每年交流數',
-      cats: '我們和誰交流',
-      map: '交流對象在哪裡',
+      h2: '交流次數|與地區',
+      p: n => `2022 到 2026 年，各年隊伍公開 wiki 上的 ${n} 筆交流紀錄。`,
+      years: '每年交流次數',
+      cats: '交流對象類別',
+      map: '交流對象所在地區',
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
       unit: '次', who: '個',
       // 2026-12-14 第二十三批：原本寫「同一個人或單位跨年只算一個交流對象」，但 collab-atlas 的長條圖與地圖都是筆數（例：台灣大學四個年份各算一次，大學 37＝各年加總）；
       //   一個單位只算一次的是上面的標誌牆（95 個單位）。
-      note: n26 => `兩張長條圖和地圖算的都是交流的次數：同一個單位在不同年份各交流一次，就算兩次；上面的標誌牆才是一個單位算一個。個人不列名字。長條圖只算逐筆整理得出來的紀錄，所以 2026 年是 ${n26} 筆，和那一年 wiki 自己印的 31 組受訪者不同。地圖另外含 2021 年交流過的單位；那一年的交流沒有逐筆整理，不在兩張長條圖裡。`,
+      note: n26 => `以次數計算，同一單位在不同年份分別計入。2021 年沒有逐筆紀錄，只列入地圖。2026 年的 ${n26} 筆與該年 wiki 所列的 31 組受訪者，計算方式不同。`,
     },
     contact: {
       h2: '聯絡',
-      p: '想談談，或想讓學生到您的研究室看一次，打電話或留 LINE 都可以。',
+      p: '學術合作、產業合作與參訪，請以電話或 LINE 聯絡。',
       facts: [
-        { k: '電話', kind: 'tel', v: '02-8792-4755', note: '請說明是學術或產業合作，會轉給負責的老師。' },
+        { k: '電話', kind: 'tel', v: '02-8792-4755', note: '來電請說明合作性質，由負責的老師回覆。' },
         { k: 'LINE', kind: 'line', v: 'ID 0931050195', note: '' },
-        { k: '地點', v: '台北市內湖區成功路三段174巷15號2樓之1', note: '歡迎安排時間到實驗室看一次。' },
-        { k: '語言', v: '中文或英文都可以', note: '' },
+        { k: '地點', v: '台北市內湖區成功路三段174巷15號2樓之1', note: '可預約參訪實驗室。' },
+        { k: '語言', v: '中文、英文', note: '' },
       ],
       link: '用表單留下聯絡方式',
     },
-    close: { h2: '每一次談話，|都寫進了|公開紀錄', p: '談了什麼、因此改了什麼，|都在各年的 wiki 上，|六年都還在線上。' },
+    close: { h2: '想了解|合作方式？', p: '學術、產業與學校的來訪，|都可以先和我們聯絡。' },
   },
 
   en: {
     navLabel: 'Collaborations',
     meta: {
       title: 'Collaborations | GEMS Academy',
-      description: 'From 2021 to 2026, the organisations GEMS student teams have consulted, visited and worked with: universities and research institutes, companies and industrial sites, government bodies, and iGEM teams around the world. Each entry carries a year, and the source is each year’s own public wiki.',
+      description: 'The organisations GEMS student teams consulted, visited and worked with from 2021 to 2026, how the designs changed afterwards, and the lessons and public events the teams ran. Sources: each year’s public wiki.',
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
-    lead: 'University labs, companies, farms and the offices that write the rules are all classrooms here.',
+    lead: 'Organisations that GEMS student teams consulted, visited and worked with during their research, 2021 to 2026.',
     shots: [
-      { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'A visit to an indoor vertical farm' },
-      { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University gave the team the Bacillus subtilis strain its reactor ran on' },
-      { slug: 'out-nchu-poster', alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors', y: '2026', cap: 'A poster at an international symposium at NCHU, by invitation' },
-      { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'A day at the Taiwan Banana Research Institute' },
+      { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
+      { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University, which supplied the Bacillus subtilis strain' },
+      { slug: 'out-nchu-poster', alt: 'At a symposium, a student seen from behind points at a poster and explains it to two professors', y: '2026', cap: 'Poster presentation, international symposium at NCHU' },
+      { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'Visit to the Taiwan Banana Research Institute' },
     ],
     wall: {
-      h2: 'Where the teams went',
-      p: 'The organisations the teams consulted, visited or worked with, 2021 to 2026.',
-      groups: { uni: 'Universities and research institutes', biz: 'Companies and industry', gov: 'Government, hospitals and international bodies', school: 'Schools', ngo: 'Associations, foundations and media', igem: 'iGEM teams we worked with' },
+      h2: 'Organisations',
+      p: 'Grouped by type.',
+      groups: { uni: 'Universities and research institutes', biz: 'Companies and industry', gov: 'Government, hospitals and international bodies', school: 'Schools', ngo: 'Associations, foundations and media', igem: 'iGEM teams' },
       extra: [
         { g: 'uni', name: 'Tunghai University', yrs: ['2026'], cc: 'TW' },
         { g: 'uni', name: 'University of California, Berkeley', yrs: ['2021'], cc: 'US', logo: 'crests/berkeley.webp' },
@@ -124,27 +156,51 @@ export default {
       count: (n, c) => `${n} organisations in ${c} countries and regions`,
       note: 'Logos identify the organisations only.',
     },
+    changes: {
+      h2: 'What changed after consultation',
+      p: 'Six consultations from the 2026 project, ReLEAF, with the design before and after each.',
+      head: ['Date', 'Consulted', 'Before', 'After'],
+      rows: [
+        ['27 March', 'National Taiwan University', 'Four stresses studied, tested in hydroponics', 'Osmotic stress dropped; testing moved from culture plates to soil'],
+        ['18 April', 'Stanford University', 'A genetic kill switch to stop bacteria escaping', 'Physical containment first, with a semi-permeable membrane that keeps bacteria in the reactor'],
+        ['16 May', 'Taipei Expo Farmers Market, over thirty organic smallholders', 'Abiotic stresses only, such as heat and salinity', 'Biotic stresses such as pests and disease added as a target'],
+        ['9 July', 'CH Biotech', 'Focus on building the reactor', 'Root irrigation, foliar spray and drone spray compared; cost per area estimated'],
+        ['12 October', 'Miaoli District Agricultural Research and Extension Station', 'Rice as the target crop', 'Cherry tomato and strawberry as the target crops'],
+        ['20 October', 'Bureau français de Taipei', 'Enter the European market directly', 'France as the first target'],
+      ],
+      note: 'Source: the human-practices page of the 2026 team’s public wiki.',
+    },
+    events: {
+      h2: 'School lessons and public events',
+      p: 'Lessons, displays and presentations given by the 2026 team.',
+      items: [
+        { slug: 'out26-school-photosynthesis', alt: 'In a primary-school science room, team members present photosynthesis while pupils sit at lab tables, seen from behind', date: 'June to September', k: 'School lessons', v: 'Three primary schools, one junior high and one senior high; 140 students in total.' },
+        { slug: 'out26-forum-stage', alt: 'On stage at a public forum, four team members take turns presenting, the audience seen from behind', date: '5 September', k: 'Public forum', v: '“Field Dialogue: Agricultural Solutions to Climate Change”, co-hosted with Green Media; over fifty people attended.' },
+        { slug: 'out26-booth-kids', alt: 'Two small children, seen from behind, looking at a bioreactor glowing green on a stall', date: '5 September', k: 'Farmers’ market display', v: 'Water Garden Organic Farmers’ Market; six interactive booths, over 160 visitors.' },
+        { slug: 'out26-symposium-night', alt: 'In the poster area of a symposium, students seen from behind listen to a presenter', date: '11 September', k: 'International symposium', v: '2nd International Symposium on Living Systems Design Research, NCHU; poster presentation.' },
+      ],
+    },
     exchange: {
-      h2: 'How often, and where',
-      p: n => `The ${n} exchanges the teams recorded one by one on their wikis, 2022 to 2026.`,
+      h2: 'Exchanges by year and region',
+      p: n => `${n} exchanges recorded on the teams’ public wikis, 2022 to 2026.`,
       years: 'Exchanges per year',
-      cats: 'Who we talked with',
-      map: 'Where they are',
+      cats: 'Exchanges by type',
+      map: 'Exchanges by region',
       labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
       unit: '', who: '',
-      note: n26 => `The two bar charts and the map count exchanges: an organisation met in two different years counts twice; only the logo wall above counts each organisation once. No individual is named. The bars count only exchanges that could be recorded one by one, so 2026 shows ${n26}, not the 31 people and organisations that year’s wiki prints. The map also includes the organisations met in 2021; that year’s exchanges were not recorded one by one, so it is not in the two bar charts.`,
+      note: n26 => `Counted by exchange: an organisation met in two years counts twice. 2021 has no itemised record and appears on the map only. The ${n26} exchanges for 2026 and the 31 people and organisations on that year’s wiki are counted differently.`,
     },
     contact: {
       h2: 'Contact',
-      p: 'If you would like to talk, or to have the students visit your lab, the phone and LINE below both reach us.',
+      p: 'For academic or industry collaboration and visits, please phone or use LINE.',
       facts: [
-        { k: 'Phone', kind: 'tel', v: '+886 2 8792 4755', note: 'Say it is about academic or industry collaboration and you will be put through to the teacher responsible.' },
+        { k: 'Phone', kind: 'tel', v: '+886 2 8792 4755', note: 'Please state the nature of the collaboration; the teacher responsible will reply.' },
         { k: 'LINE', kind: 'line', v: 'ID 0931050195', note: '' },
-        { k: 'Address', v: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei', note: 'You are welcome to arrange a visit to the lab.' },
+        { k: 'Address', v: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei', note: 'Lab visits by appointment.' },
         { k: 'Language', v: 'Chinese or English', note: '' },
       ],
       link: 'Leave your details on the form',
     },
-    close: { h2: 'Every conversation went into the public record', p: 'What was said, and what changed because of it, is on each year’s wiki. All six are still online.' },
+    close: { h2: 'Interested in working together?', p: 'Universities, companies and schools are welcome to contact us.' },
   },
 };

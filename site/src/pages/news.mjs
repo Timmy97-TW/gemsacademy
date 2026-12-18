@@ -4,7 +4,7 @@
 // competitions page (2026-12-11: the
 // earlier-years section repeated the yearly iGEM entries above, so it went). Nothing here is written that the owner has not given
 // (src/content/pages/news.mjs). The page runs at its natural height: it is a list, and it will grow.
-import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
+import { esc, ph, img, shape, arrow, credit } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const iso = d => d.replace(/\./g, '-');
@@ -42,7 +42,7 @@ function entry(ctx, e, i) {
             ${e.awards ? `<ul class="news__awards">${e.awards.map(([a, gloss]) => `<li${GOLD.test(a) ? ' class="is-gold"' : ''}><span lang="en">${esc(a)}</span>${gloss ? `<span class="news__gloss">${esc(gloss)}</span>` : ''}</li>`).join('')}</ul>` : ''}
             ${e.href ? `<p class="news__more"><a class="link" href="${ctx.href(e.href)}${e.hash ? '#' + e.hash : ''}">${esc(e.link)}${arrow}</a></p>` : ''}
           </div>
-          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)' })}</figure>`) : ''}
+          ${e.photo ? (i === 0 ? lead(ctx, e) : `<figure class="news__shot" style="aspect-ratio:${shape(ctx, e.photo).ar}">${img(ctx, e.photo, { alt: e.alt, sizes: '(min-width:1440px) 304px, (min-width:1024px) 21vw, (min-width:640px) 40vw, calc(100vw - 48px)' })}${credit(e.photo)}</figure>`) : ''}
         </li>`;
 }
 

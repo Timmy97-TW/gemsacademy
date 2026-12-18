@@ -919,6 +919,41 @@ main.page--co .section-head { margin-bottom: 0; }
 @media (hover: hover) and (pointer: fine) { :is(.co-logo, .co-spot)[data-tip]:hover::after { display: block; } }
 .co-wall__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
 .co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
+/* 2026-12-18 第七十二批：請教後的設計調整、學校課程與公開活動。對照靠字的深淺（請教前灰、請教後黑），列與列靠留白分開。 */
+main.page--co > .section.section--flow:is(.co-chg, .co-ev) { min-height: 0; padding-block: var(--s-8); }
+.co-chg__t { width: 100%; margin-top: var(--s-7); border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 16px; line-height: 1.7; }
+.co-chg__t :is(th, td) { padding: 0 var(--gutter) var(--s-5) 0; vertical-align: top; font-weight: 400; }
+.co-chg__t thead th { padding-bottom: var(--s-4); font-size: 14px; color: var(--muted); }
+.co-chg__t th:nth-child(1) { width: 12%; } .co-chg__t th:nth-child(2) { width: 25%; } .co-chg__t th:nth-child(3) { width: 27%; }
+.co-chg__d, .co-chg__was { color: var(--muted); }
+.co-chg__t tbody th { font: var(--display-weight) 19px/1.45 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+.co-chg__now { font-weight: 500 !important; }
+.co-chg__t td { text-wrap: pretty; }
+.co-chg .co-wall__note { margin-top: var(--s-3); font-size: 14px; }
+.co-ev__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
+.co-ev__list > li { margin: 0; }
+.co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; }
+.co-ev__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.co-ev__list p { margin: 6px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+.co-ev__list .co-ev__d { margin-top: var(--s-4); font-size: 14px; line-height: 1.5; }
+.co-ev__list h3 { margin: 2px 0 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); }
+@media (max-width: 639px) {
+  .co-ev__list > li { display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
+  .co-ev__shot { grid-row: 1 / span 4; align-self: start; border-radius: 10px; }
+  .co-ev__list .co-ev__d { margin-top: 0; }
+}
+@media (min-width: 640px) { .co-ev__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .co-ev__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .co-chg__t, .co-chg__t tbody, .co-chg__t tr, .co-chg__t :is(th, td) { display: block; width: auto !important; padding: 0; }
+  .co-chg__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .co-chg__t tr + tr { margin-top: var(--s-6); }
+  .co-chg__d { font-size: 14px; }
+  .co-chg__t tbody th { margin: 2px 0 var(--s-3); }
+  .co-chg__t td[data-k] { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); font-size: 15px; }
+  .co-chg__t td[data-k]::before { content: attr(data-k); color: var(--muted); font-weight: 400; font-size: 14px; line-height: 1.82; }
+  .co-chg__now { margin-top: 4px; }
+}
 
 /* 交流的次數與地方 */
 .co-c--uni { --c: #12808a; } .co-c--biz { --c: #0e2c3a; } .co-c--school { --c: #7fc3c8; } .co-c--ngo { --c: #c8a76a; }
@@ -1361,6 +1396,9 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 .ig-row:first-child .ig-row__k { margin-top: 0; }
 .ig-row__pics { display: flex; gap: 14px; align-items: flex-start; }
 .ig-row__pics figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
+/* 2026-12-18 第七十二批：iGEM 官方照片的出處，圖上右下角一行小字（lib/h.mjs 的 credit()） */
+:is(.ig-what__photo, .ig-row__pics figure, .news__shot, .ig-stage, .ig-hero) { position: relative; }
+.ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 11px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: rgb(255 255 255 / .82); text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; }
 .ig-row__pics img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
 /* 一列只有一張時不撐滿整欄，高度封頂 460px（寬度跟著自己的比例） */
 .ig-row__pics figure:only-child { flex: none; width: min(100%, calc(var(--ar) * 460px)); }

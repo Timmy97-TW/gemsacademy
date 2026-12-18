@@ -3,7 +3,7 @@
 //
 // 2026-12-11 第三輪（業主）：首屏改成「走出教室」的標題，右邊四張現場照片（原本的「三件具體的事」併進來）；
 // 拿掉段落導覽與「這六年」三個數字；「走過的單位」改成一屏看得完的標誌集合；新增每年交流數、交流對象分類與世界地圖。
-// 段落：首屏 → 走過的單位 → 交流的次數與地方 → 聯絡。（「一年的樣子」12-12 業主評 🔴，刪掉）
+// 段落（第七十二批起）：首屏 → 交流單位 → 請教後的設計調整 → 交流次數與地區 → 學校課程與公開活動 → 聯絡。（「一年的樣子」12-12 業主評 🔴，刪掉）
 //
 // 標誌：src/static/partners/<org_id>.webp。大小看面積不看高度（size()），方的校徽和橫長的字標看起來一樣重。
 // 沒有標誌的單位用小字排在同一組的最後。標誌不是連結；名字放在替代文字，滑鼠移上去也看得到。
@@ -125,6 +125,36 @@ function contact(ctx) {
         </dl>`;
 }
 
+// 2026-12-18 第七十二批：請教後的設計調整（表格：日期、對象、請教前、請教後；手機每列疊成一塊）
+function changes(ctx) {
+  const t = ctx.t.collaborate.changes;
+  return `<section class="section section--flow co-chg" id="changes" aria-labelledby="chg-h">
+    <div class="wrap">
+      <div class="co-ex__head"><h2 id="chg-h">${ph(t.h2)}</h2><p>${esc(t.p)}</p></div>
+      <table class="co-chg__t">
+        <thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${t.rows.map(([d, who, was, now]) => `<tr><td class="co-chg__d">${esc(d)}</td><th scope="row">${esc(who)}</th><td class="co-chg__was" data-k="${esc(t.head[2])}">${esc(was)}</td><td class="co-chg__now" data-k="${esc(t.head[3])}">${esc(now)}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+      <p class="co-wall__note">${esc(t.note)}</p>
+    </div>
+  </section>`;
+}
+
+// 學校課程與公開活動：四場，照片 3:2 一列，日期、名稱、一句事實
+function events(ctx) {
+  const t = ctx.t.collaborate.events;
+  return `<section class="section section--flow co-ev" id="events" aria-labelledby="ev-h">
+    <div class="wrap">
+      <div class="co-ex__head"><h2 id="ev-h">${ph(t.h2)}</h2><p>${esc(t.p)}</p></div>
+      <ul class="co-ev__list">
+        ${t.items.map(e => `<li><div class="co-ev__shot">${img(ctx, e.slug, { alt: e.alt, sizes: '(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, calc(100vw - 48px)' })}</div><p class="co-ev__d">${esc(e.date)}</p><h3>${esc(e.k)}</h3><p>${esc(e.v)}</p></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </section>`;
+}
+
 export function render(ctx) {
   const t = ctx.t.collaborate;
   // 第三十七批：表單網址（form.endpoint）還沒接上時，enquire 只有 LINE 與電話，連結字改用頁首既有的「聯絡我們」／“Contact us”（t.nav.contact）；
@@ -173,6 +203,8 @@ export function render(ctx) {
     </div>
   </section>
 
+  ${changes(ctx)}
+
   <section class="section section--flow plate plate--mist co-ex" id="exchange" aria-labelledby="ex-h">
     <div class="wrap">
       <div class="co-ex__head">
@@ -188,6 +220,8 @@ export function render(ctx) {
       </div>
     </div>
   </section>
+
+  ${events(ctx)}
 
   <section class="section section--flow co-reach-sec" id="reach" aria-labelledby="reach-h">
     <div class="wrap">

@@ -17,7 +17,7 @@
 //   Winner 的漸層光掃過一次（1.0–2.2 秒）；三個數字從 0 滾到位（0.7–1.6 秒，JS）；底部漸層線由左畫到右（1.0–2.4 秒），
 //   九個獎隨線依序亮起（1.05–2.75 秒）。全部是 transform、opacity 與顏色，不改版面（CLS 0）；數字的格子寬度固定。
 // 首屏照片是滿版背景，會依視窗比例裁到邊：這是參考頁做法本身的性質，業主指定要學（規則 5 的例外，見方案2.md）。
-import { esc, ph, img, shape } from '../lib/h.mjs';
+import { esc, ph, img, shape, credit } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 // iGEM 官方的獎項圖示、標誌與字體（Hubot Sans）在 src/brand/igem，2026-12-10 業主同意從 static.igem.org 下載（來源.md）。
@@ -50,7 +50,7 @@ const softRes = s => s.includes('Measurement') ? `<span class="ig-res__hy">${s.r
 function hero(ctx) {
   const h = ctx.t.igem.hero;
   return `<section class="section section--flow ig-hero" data-ig-dark aria-labelledby="ig-h">
-    <div class="ig-hero__photo">${img(ctx, 'igem-venue', { alt: h.alt, sizes: '(min-width:768px) 70vw, 100vw', eager: true, cls: 'ig-hero__img', lqip: false })}</div>
+    <div class="ig-hero__photo">${img(ctx, 'igem-venue', { alt: h.alt, sizes: '(min-width:768px) 70vw, 100vw', eager: true, cls: 'ig-hero__img', lqip: false })}</div>${credit('igem-venue')}
     <div class="wrap ig-hero__wrap">
       <div class="ig-hero__in">
         <h1 id="ig-h" class="ig-h1"><span class="ig-h1__a" lang="en">Grand Prize</span><span class="ig-h1__b ig-gt" lang="en">Winner</span><span class="ig-h1__zh">${esc(h.gp)}</span></h1>
@@ -75,7 +75,7 @@ function what(ctx) {
       ${/* 第二十批（manager 12-12）：三個數字搬到照片下面，左欄「照片＋數字」對右欄文字，兩欄高度接近，不再上下各空一大塊。
            1279 以下改成一欄，順序是照片、文字、數字（.ig-what__side 在那裡是 display: contents）。sizes 跟著：1280 以上半欄，以下整寬。 */''}
       <div class="ig-what__side">
-        <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1280px) 44vw, calc(100vw - 48px)' })}</figure>
+        <figure class="ig-what__photo">${img(ctx, w.photo, { alt: w.alt, sizes: '(min-width:1440px) 600px, (min-width:1280px) 44vw, calc(100vw - 48px)' })}${credit(w.photo)}</figure>
         <dl class="ig-what__facts">${w.facts.map(([k, v]) => `<div><dt lang="en">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
       <div class="ig-what__text">
@@ -105,7 +105,7 @@ function stage(ctx) {
   const ars = s.shots.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((a, b) => a + b, 0);
   return `<section class="section section--flow ig-stage" data-ig-dark id="stage" aria-labelledby="stage-h">
     <figure class="ig-stage__frame">
-      ${img(ctx, 'igem-final-stage', { alt: s.alt, sizes: '100vw', cls: 'ig-stage__img' })}
+      ${img(ctx, 'igem-final-stage', { alt: s.alt, sizes: '100vw', cls: 'ig-stage__img' })}${credit('igem-final-stage')}
       <figcaption class="ig-stage__copy"><h2 id="stage-h">${esc(s.h2)}</h2><p>${esc(s.p)}</p></figcaption>
     </figure>
     <div class="wrap">
@@ -124,7 +124,7 @@ function year(ctx, y) {
     const ars = r.shots.map(s => shape(ctx, s).ar), sum = ars.reduce((a, b) => a + b, 0);
     // 右欄寬：1440 以上約 940px，1024–1439 約 66vw，以下整寬；一張的寬度＝欄寬 × 自己那一份
     const sz = k => `(min-width:1440px) ${Math.round(940 * ars[k] / sum)}px, (min-width:1024px) ${Math.round(66 * ars[k] / sum)}vw, calc(${Math.round(100 * ars[k] / sum)}vw - ${Math.round(48 * ars[k] / sum)}px)`;
-    return `<div class="ig-row">${r.label ? `<p class="ig-row__k">${esc(r.label)}</p>` : ''}<div class="ig-row__pics">${r.shots.map((s, k) => `<figure style="--ar:${ars[k]}">${img(ctx, s, { alt: t.alts[s] || '', sizes: sz(k) })}</figure>`).join('')}</div></div>`;
+    return `<div class="ig-row">${r.label ? `<p class="ig-row__k">${esc(r.label)}</p>` : ''}<div class="ig-row__pics">${r.shots.map((s, k) => `<figure style="--ar:${ars[k]}">${img(ctx, s, { alt: t.alts[s] || '', sizes: sz(k) })}${credit(s)}</figure>`).join('')}</div></div>`;
   }).join('\n          ');
   const n = ctx.t.works.groups.reduce((s, g) => s + g.items.filter(i => i.y === y.year).length, 0);
   return `<section class="section section--flow ig-year" id="ig-${y.year}" aria-labelledby="ig-${y.year}-h">

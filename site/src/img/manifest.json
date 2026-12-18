@@ -1939,8 +1939,7 @@
   ],
   "fallback": 1200,
   "desc": "2023 隊員與老師看桌上的珊瑚模型與編織珊瑚礁（橫幅，業主指定）",
-  "color": "rgb(232,232,232)",
-  "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAA8APwFqrU8rJiQiMAgBYCAJZAC06CHYl53tvMXoFbRgAP7GYjDvhpmsMhXDaCoo4XUltNSjxUtfREW/F6Jnm2uWn+r2NRLCqA/EMoMBswwAAAA="
+  "color": "rgb(232,232,232)"
  },
  "igem22-stage": {
   "w": 1125,
@@ -4208,5 +4207,61 @@
   "fallback": 1200,
   "desc": "學生坐在實驗桌前用筆電記錄，手邊攤著記錄本，老師在對面（橫幅；關於頁 #results）",
   "color": "rgb(216,216,216)"
+ },
+ "out26-school-photosynthesis": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "國小自然教室，隊員在台前講光合作用，學生背對鏡頭坐在實驗桌旁（橫幅；合作紀錄頁）",
+  "color": "rgb(216,216,216)"
+ },
+ "out26-booth-kids": {
+  "w": 3294,
+  "h": 1905,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "兩個小朋友背對鏡頭，看攤位上發綠光的生物反應器（橫幅 3:2，取中段；合作紀錄頁）",
+  "color": "rgb(8,8,8)"
+ },
+ "out26-symposium-night": {
+  "w": 5712,
+  "h": 4284,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "國際研討會的海報區，學生背對鏡頭聽講者說明海報（橫幅；合作紀錄頁）",
+  "color": "rgb(8,8,8)"
+ },
+ "out26-forum-stage": {
+  "w": 4000,
+  "h": 2667,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "公開論壇台上，四位隊員輪流說明研究，前排是觀眾的後腦勺（橫幅；合作紀錄頁）",
+  "color": "rgb(248,248,248)"
  }
 }

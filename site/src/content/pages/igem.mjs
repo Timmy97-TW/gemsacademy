@@ -109,7 +109,7 @@ export default {
       p: '2026 年，五千人聚到巴黎的 Grand Jamboree。2024 年，GEMS 的隊伍在巴黎拿下高中組總冠軍。',
       alt: '巴黎 Grand Jamboree 的主會場，坐滿觀眾的大廳，遠處是舞台與大螢幕',
       shots: [
-        { slug: 'igem24-grand-prize', y: '2024', cap: '高中組總冠軍，全隊站上頒獎台', alt: '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影' },
+        { slug: 'igem24-grand-prize', y: '2024', cap: '高中組總冠軍，全隊站上頒獎台（照片：iGEM Foundation）', alt: '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影' },
         // 第四十六批（業主）：原為 jam-stage-talk（2026，在 Grand Jamboree 的舞台上報告）。新照片是 iGEM 官方 Flickr 的 2024 Grand Jamboree 第四天相簿，
         // CC BY 2.0，頁面要求標註 iGEM Foundation，所以圖說後面帶出處；來源細節在 src/brand/igem/來源.md。捧獎座的人不知道是誰，圖說只寫畫面。
         { slug: 'igem-grand-prize-brick', y: '2024', cap: '積木拼成的獎座，銘牌刻著歷屆得主（照片：iGEM Foundation）', alt: '一隻手捧著綠色積木拼成的 iGEM 高中組總冠軍獎座，側面貼著 iGEM 標誌，兩旁的銘牌刻著 2011 到 2016 年歷屆得主的年份與隊名' },
@@ -213,7 +213,7 @@ export default {
       p: 'In 2026, five thousand people came to the Grand Jamboree in Paris. In 2024, a GEMS team won the High School Grand Prize there.',
       alt: 'The main hall of the Grand Jamboree in Paris, full of people, the stage and giant screens far ahead',
       shots: [
-        { slug: 'igem24-grand-prize', y: '2024', cap: 'High School Grand Prize, the whole team on stage', alt: 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage' },
+        { slug: 'igem24-grand-prize', y: '2024', cap: 'High School Grand Prize, the whole team on stage (photo: iGEM Foundation)', alt: 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage' },
         // batch 46 (owner): was jam-stage-talk. iGEM Foundation photo from its Flickr, CC BY 2.0; source in src/brand/igem/來源.md
         { slug: 'igem-grand-prize-brick', y: '2024', cap: 'The brick trophy, its plaques naming past winners (photo: iGEM Foundation)', alt: 'A hand holding the green brick trophy of the iGEM High School Grand Prize, an iGEM sticker on its side and plaques with the years and names of past winners from 2011 to 2016' },
       ],
