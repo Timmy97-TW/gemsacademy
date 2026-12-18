@@ -164,26 +164,35 @@ function motto(ctx) {
 // 2026-12-11：Attributions 連結列（about 的 Mission 下面、team 最後一組下面）業主嫌連結太多，拿掉了。
 // 網址記在 content/pages/about.mjs 開頭的註解，要改回再加一個函式即可。
 
-// results（2026-12-11 改寫）：用 iGEM 的六年寫 GEMS 的做法。左欄標題與導言，右欄六條（小標＋一兩行），
-// 底下一行註、一行成績、一個連結。照片可有可無：content 的 results.shot 有值才出現（原比例，不裁切）。
+// results（2026-12-18 第六十八批重做）：標題一列，下面四個畫面左右錯開往下走（走出去問 → 來實驗室 → 寫下來 → 一起推進會場），
+// 收在一張滿版心的照片上：台下的背影望著舞台，成績與連結壓在右下暗處（手機放在照片下面的深色塊）。照片都照原比例，不裁切。
 function results(ctx) {
   const t = ctx.t.about.results;
-  const s = t.shot && ctx.manifest[t.shot] ? t.shot : '';
+  const f = t.finale;
+  const size = ['(min-width:1440px) 628px, (min-width:1024px) 44vw, calc(100vw - 48px)', '(min-width:1440px) 520px, (min-width:1024px) 36vw, calc(100vw - 48px)',
+    '(min-width:1440px) 628px, (min-width:1024px) 44vw, calc(100vw - 48px)', '(min-width:1440px) 412px, (min-width:1024px) 29vw, (min-width:640px) 60vw, calc(100vw - 48px)'];
   return `<section class="section section--flow ab-results" id="results" aria-labelledby="results-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-4 ab-res__head">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
-          <div class="section-head"><h2 id="results-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
-          ${s ? `<figure class="ab-res__shot"><div style="--ar:${ratio(ctx, s).ar}">${img(ctx, s, { alt: t.alt, sizes: '(min-width:1440px) 400px, (min-width:1024px) 30vw, calc(100vw - 48px)' })}</div></figure>` : ''}
-        </div>
-        <div class="span-7 start-6 ab-res__body">
-          <ul class="ab-nots ab-res__rows">
-            ${t.rows.map(r => `<li><p class="ab-nots__k">${esc(r.k)}</p><p class="ab-nots__v">${esc(r.v)}</p></li>`).join('\n            ')}
-          </ul>
-          ${t.note ? `<p class="ab-res__note">${esc(t.note)}</p>` : ''}
-          <p class="ab-res__record">${ph(t.record)}</p>
-          <div class="btn-row">${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}</div>
+      <header class="ab-st__head">
+        <div><p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p><h2 id="results-h">${ph(t.h2)}</h2></div>
+        <p class="ab-st__lead">${ph(t.p)}</p>
+      </header>
+      <ol class="ab-st">
+        ${t.scenes.map((s, i) => `<li class="ab-st__scene ab-st__scene--${i + 1}">
+          <figure class="ab-st__shot" style="--ar:${ratio(ctx, s.slug).ar}">${img(ctx, s.slug, { alt: s.alt, sizes: size[i] })}</figure>
+          <div class="ab-st__text">
+            ${s.n ? `<p class="ab-st__n"><b>${esc(s.n)}</b> <span>${esc(s.unit)}</span></p>` : ''}
+            <h3>${ph(s.k)}</h3>
+            <p class="ab-st__v">${ph(s.v)}</p>
+          </div>
+        </li>`).join('\n        ')}
+        <li class="ab-st__note"><p>${esc(t.note)}</p></li>
+      </ol>
+      <div class="ab-st__end">
+        <figure class="ab-st__stage" style="--ar:${ratio(ctx, f.slug).ar}">${img(ctx, f.slug, { alt: f.alt, sizes: '(min-width:1440px) 1280px, (min-width:1024px) calc(100vw - 160px), calc(100vw - 48px)' })}</figure>
+        <div class="ab-st__record">
+          <p>${ph(t.record)}</p>
+          ${t.links.map(l => `<a class="link" href="${ctx.href(l.href)}">${esc(l.label)}${arrow}</a>`).join('')}
         </div>
       </div>
     </div>

@@ -25,8 +25,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2C-.0123456789%3A%3B%3FABCDEFGHIJLMNOPQRSTVWabcdefghijklmnopqrstuvwxyz%7C%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2C-.0123456789%3A%3B%3FABCDEFGHIJLMNPQRSTVWabcdefghijklmnopqrstuvwxyz%7C%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -176,22 +176,50 @@
 
   <section class="section section--flow ab-results" id="results" aria-labelledby="results-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-4 ab-res__head">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Six years of iGEM</p>
-          <div class="section-head"><h2 id="results-h">Students who want to do research find their own stage here</h2><p>Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works. Since 2021 they have entered iGEM as a team every year.</p></div>
-          
-        </div>
-        <div class="span-7 start-6 ab-res__body">
-          <ul class="ab-nots ab-res__rows">
-            <li><p class="ab-nots__k">They go out and ask</p><p class="ab-nots__v">31 interviewees: farmers, industry, academics and the public sector. What they heard came back to the lab.</p></li>
-            <li><p class="ab-nots__k">Every experiment is written down</p><p class="ab-nots__v">Over seven months the lab notebook reached 684 entries, the failures included.</p></li>
-            <li><p class="ab-nots__k">They check in, and what they do is written down</p><p class="ab-nots__v">Everyone checks in at the lab, and what each person did is written down in detail.</p></li>
-            <li><p class="ab-nots__k">We work hard alongside them, but never do it for them</p><p class="ab-nots__v">Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.</p></li>
-          </ul>
-          <p class="ab-res__note">The first two are from the 2026 team, as written in their public wiki.</p>
-          <p class="ab-res__record">A gold medal in all six years; Grand Prize Winner in 2024.</p>
-          <div class="btn-row"><a class="link" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <header class="ab-st__head">
+        <div><p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Six years of iGEM</p><h2 id="results-h">Students who want to do research find their own stage here</h2></div>
+        <p class="ab-st__lead">Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works. Since 2021 they have entered iGEM as a team every year.</p>
+      </header>
+      <ol class="ab-st">
+        <li class="ab-st__scene ab-st__scene--1">
+          <figure class="ab-st__shot" style="--ar:1.5"><img src="../../img/res-ask-farmer-1200.jpg" srcset="../../img/res-ask-farmer-480.webp 480w, ../../img/res-ask-farmer-800.webp 800w, ../../img/res-ask-farmer-1200.webp 1200w, ../../img/res-ask-farmer-1600.webp 1600w, ../../img/res-ask-farmer-2000.webp 2000w" sizes="(min-width:1440px) 628px, (min-width:1024px) 44vw, calc(100vw - 48px)" alt="Beside a rice field, a farmer with a basket is speaking while three team members listen" width="2736" height="1824" loading="lazy" decoding="async" data-source="client" data-subject="稻田邊，一位提著竹籃的農友在說話，三位隊員在旁邊聽（橫幅；關於頁 #results）"></figure>
+          <div class="ab-st__text">
+            <p class="ab-st__n"><b>31</b> <span>people and organisations</span></p>
+            <h3>They go out and ask</h3>
+            <p class="ab-st__v">Farmers, industry, academics and the public sector. What they heard came back to the lab.</p>
+          </div>
+        </li>
+        <li class="ab-st__scene ab-st__scene--2">
+          <figure class="ab-st__shot" style="--ar:1.3333"><img src="../../img/about-shoe-cabinet-1200.jpg" srcset="../../img/about-shoe-cabinet-480.webp 480w, ../../img/about-shoe-cabinet-800.webp 800w, ../../img/about-shoe-cabinet-1200.webp 1200w, ../../img/about-shoe-cabinet-1600.webp 1600w, ../../img/about-shoe-cabinet-2000.webp 2000w" sizes="(min-width:1440px) 520px, (min-width:1024px) 36vw, calc(100vw - 48px)" alt="A student at the shoe cabinet by the lab door, using a laptop, seen from behind" width="5712" height="4284" loading="lazy" decoding="async" data-source="client" data-subject="學生的背影站在實驗室鞋櫃前，筆電放在鞋櫃上（橫幅；關於頁）" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAA8APwFqr0+rJiQiMAgBYCAJZwAAWi5hc5HSgg0AAPkXUESQ8yDnHp+Z7Cnx8PwfUlwU71PCi/pAR/BlKUAA) center/cover no-repeat"></figure>
+          <div class="ab-st__text">
+            
+            <h3>They check in, and what they do is written down</h3>
+            <p class="ab-st__v">Everyone checks in at the lab, and what each person did is written down in detail.</p>
+          </div>
+        </li>
+        <li class="ab-st__scene ab-st__scene--3">
+          <figure class="ab-st__shot" style="--ar:1.6131"><img src="../../img/res-notebook-hands-1200.jpg" srcset="../../img/res-notebook-hands-480.webp 480w, ../../img/res-notebook-hands-800.webp 800w, ../../img/res-notebook-hands-1200.webp 1200w" sizes="(min-width:1440px) 628px, (min-width:1024px) 44vw, calc(100vw - 48px)" alt="Two hands on a wooden table, writing in a squared lab notebook" width="2160" height="1339" loading="lazy" decoding="async" data-source="client" data-subject="一雙手在木桌上的實驗記錄本寫字（橫幅，取原圖下半；關於頁 #results）"></figure>
+          <div class="ab-st__text">
+            <p class="ab-st__n"><b>684</b> <span>notebook entries</span></p>
+            <h3>Every experiment is written down</h3>
+            <p class="ab-st__v">Seven months of work, the failures included.</p>
+          </div>
+        </li>
+        <li class="ab-st__scene ab-st__scene--4">
+          <figure class="ab-st__shot" style="--ar:0.8658"><img src="../../img/res-push-reactor-1200.jpg" srcset="../../img/res-push-reactor-480.webp 480w, ../../img/res-push-reactor-800.webp 800w, ../../img/res-push-reactor-1200.webp 1200w, ../../img/res-push-reactor-1600.webp 1600w" sizes="(min-width:1440px) 412px, (min-width:1024px) 29vw, (min-width:640px) 60vw, calc(100vw - 48px)" alt="Three people, seen from behind, pushing a large black case towards the Paris venue" width="6336" height="7318" loading="lazy" decoding="async" data-source="client" data-subject="三個人的背影推著黑色大箱子走向巴黎會場（直幅，裁掉上方空白的天空；關於頁 #results）"></figure>
+          <div class="ab-st__text">
+            
+            <h3>We work hard alongside them, but never do it for them</h3>
+            <p class="ab-st__v">Teachers stay with it until it is finished; the hands-on work and the decisions are the students’ own.</p>
+          </div>
+        </li>
+        <li class="ab-st__note"><p>The 31 and the 684 come from the 2026 team’s public wiki.</p></li>
+      </ol>
+      <div class="ab-st__end">
+        <figure class="ab-st__stage" style="--ar:1.5"><img src="../../img/jam-audience-blue-1200.jpg" srcset="../../img/jam-audience-blue-480.webp 480w, ../../img/jam-audience-blue-800.webp 800w, ../../img/jam-audience-blue-1200.webp 1200w, ../../img/jam-audience-blue-1600.webp 1600w, ../../img/jam-audience-blue-2000.webp 2000w" sizes="(min-width:1440px) 1280px, (min-width:1024px) calc(100vw - 160px), calc(100vw - 48px)" alt="The audience at the Grand Jamboree in Paris: team members, seen from behind, look towards a stage lit in blue" width="9504" height="6336" loading="lazy" decoding="async" data-source="client" data-subject="Grand Jamboree 觀眾席的背影，藍色舞台光（橫幅）"></figure>
+        <div class="ab-st__record">
+          <p><span class="ph">A gold medal in all six years;</span><wbr><span class="ph">Grand Prize Winner in 2024.</span></p>
+          <a class="link" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
       </div>
     </div>

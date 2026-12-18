@@ -1371,8 +1371,7 @@
   ],
   "fallback": 1200,
   "desc": "Grand Jamboree 觀眾席的背影，藍色舞台光（橫幅）",
-  "color": "rgb(8,8,8)",
-  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoUAA0APwFqrU8rJiQiMAgBYCAJQAAJ26bIgmqdWgAA8qG9+dlIGCNbdi8JAzav62mDptrkkexF0rKtNZ4AAA=="
+  "color": "rgb(8,8,8)"
  },
  "jam-stage-talk": {
   "w": 4752,
@@ -3914,5 +3913,44 @@
   "desc": "2026 年反應器的產品外觀圖（3D 渲染），貼著機器裁、上下留白和實體照一致（第五十一批之二，研究成果頁硬體段「設計 vs 實體」的設計；原圖同 wk-biz26）",
   "color": "rgb(8,8,8)",
   "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASoUABgAPulmpk6pJiOiN/qoASAdCWkA0FQhTImJlF+wsKrOPtAQwAD+8zTXFRzxK+jnCbpxzW0sLS8AFgD1450vg05oYwK+UUbnVMsei4FQ8yltAAA="
+ },
+ "res-ask-farmer": {
+  "w": 2736,
+  "h": 1824,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "desc": "稻田邊，一位提著竹籃的農友在說話，三位隊員在旁邊聽（橫幅；關於頁 #results）",
+  "color": "rgb(8,8,8)"
+ },
+ "res-notebook-hands": {
+  "w": 2160,
+  "h": 1339,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "desc": "一雙手在木桌上的實驗記錄本寫字（橫幅，取原圖下半；關於頁 #results）",
+  "color": "rgb(200,152,120)"
+ },
+ "res-push-reactor": {
+  "w": 6336,
+  "h": 7318,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "desc": "三個人的背影推著黑色大箱子走向巴黎會場（直幅，裁掉上方空白的天空；關於頁 #results）",
+  "color": "rgb(8,8,8)"
  }
 }
