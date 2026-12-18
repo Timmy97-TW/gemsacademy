@@ -45,6 +45,7 @@ export default {
       { slug: 'cabinet-over-shoulder', alt: 'Over a student’s shoulder: gloved hands handling a culture plate with tweezers' },
       { slug: 'plate-seedlings-hand', alt: 'A hand holding a round plate covered in green seedlings' },
       { slug: 'field-woods-backs', alt: 'Students in team shirts walking in a line down a path into the trees, seen from behind' },
+      { slug: 'lab-demo-point', alt: 'In the lab, one person stands pointing at a whiteboard while others in lab coats look on around the bench' },
       { slug: 'jam-cheer-fists', alt: 'In the audience at the awards ceremony in Paris, students in team shirts on their feet, fists raised, seen from behind' },
       { slug: 'pipette-hands', alt: 'Gloved hands holding a micropipette, spotting a sample onto a test strip' },
       { slug: 'seedling-roots', alt: 'A gloved hand lifting a seedling with long roots with tweezers' },
