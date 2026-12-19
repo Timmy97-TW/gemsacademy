@@ -17,8 +17,8 @@ export default {
     items: [
       { href: 'about', label: 'About', cols: [
         { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and how research is done.' },
-        { id: 'team', href: 'about/team', title: 'Research team', line: 'The teachers who lead research, and the staff here every day.' },
         { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'Where students were admitted, and their subject competition results.' },
+        { id: 'team', href: 'about/team', title: 'GEMS team', line: 'The teachers who lead research, and the staff here every day.' },
       ] },
       { href: 'research', label: 'Research', cols: [
         { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six problems and six gold medals, 2021 to 2026.' },

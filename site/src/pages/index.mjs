@@ -17,7 +17,7 @@ import { redirect } from './redirect.mjs';
 // `nav` is the menu item a page belongs to, where that is not its own id: it is matched against the menu
 // item's `href`, so a page under 研究 carries nav: 'research' and the FAQ carries nav: 'faq'.
 // 2026-12-10 架構調整（管理 session 轉達的全站架構）：網站收成三根柱子。
-//   我們是誰＝關於／研究團隊；我們做的研究＝iGEM、研究歷程、研究成果、合作紀錄（走出實驗室 12-12 先拿掉）；怎麼開始＝課程、常見問題、預約諮詢。
+//   我們是誰＝關於／GEMS 團隊；我們做的研究＝iGEM、研究歷程、研究成果、合作紀錄（走出實驗室 12-12 先拿掉）；怎麼開始＝課程、常見問題、預約諮詢。
 //   /clubs/ 與 /courses/ 併進 /programs/ 的對應段落，舊網址留成轉址頁（redirect.mjs），不留 404。
 //   /blog/ 整頁刪除（從未有內容，也沒有連結進去）。
 export const pages = [

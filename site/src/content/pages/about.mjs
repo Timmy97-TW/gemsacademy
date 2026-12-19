@@ -132,7 +132,7 @@ export default {
     },
     team: {
       meta: {
-        title: '研究團隊：帶學生做研究的老師與同仁｜GEMS Academy',
+        title: 'GEMS 團隊：帶學生做研究的老師與同仁｜GEMS Academy',
         description: 'GEMS Academy 的團隊：創辦人、專案總監、指導教授與研究員。',
       },
       // 方案 A（ops/about/團隊頁-需要的資料.md）的欄位，業主給資料前一律留空：空的就不會出現在頁面上。
@@ -142,7 +142,7 @@ export default {
       // 第八十三批：業主「行政團隊整欄拿掉」，剩兩組。
       intro: '', photo: '', photoAlt: '',
       helpers: null,
-      kicker: '研究團隊',
+      kicker: 'GEMS 團隊',
       h1: '每天在 GEMS 的人',
       lead: '', // 第五十九批：業主 12-18「這句完全不需要」，原為「孩子在 GEMS 遇到的，就是這些人。」
       alt: '牆上掛著一排實驗衣',
@@ -261,12 +261,12 @@ export default {
     },
     team: {
       meta: {
-        title: 'Research team: the teachers and staff behind the research | GEMS Academy',
+        title: 'GEMS team: the teachers and staff behind the research | GEMS Academy',
         description: 'The GEMS Academy team: founder, programme director, advising professor and researchers.',
       },
       intro: '', photo: '', photoAlt: '',
       helpers: null,
-      kicker: 'Research team',
+      kicker: 'GEMS team',
       h1: 'The people at GEMS every day',
       lead: '',
       alt: 'A row of lab coats hanging on a wall',

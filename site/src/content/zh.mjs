@@ -18,8 +18,8 @@ export default {
     items: [
       { href: 'about', label: '關於', cols: [
         { id: 'about', href: 'about', title: 'GEMS', line: '我們相信什麼，怎麼做研究。' },
-        { id: 'team', href: 'about/team', title: '研究團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
         { id: 'admissions', href: 'admissions', title: '升學與競賽成果', line: '學生錄取的學校，和各學科的競賽成績。' },
+        { id: 'team', href: 'about/team', title: 'GEMS 團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
       ] },
       { href: 'research', label: '研究', cols: [
         { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
