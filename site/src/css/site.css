@@ -1321,7 +1321,7 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 .paths__item > img { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--at, 50% 50%); }
 .paths__item--igem { --at: 62% 50%; }
 .paths__item--works { --at: 46% 0; }
-.paths__item--collaborate { --at: 70% 30%; }
+.paths__item--collaborate { --at: 58% 20%; }
 .paths__item::after { content: ""; position: absolute; z-index: -1; inset: 34% 0 0; background: linear-gradient(transparent, rgb(var(--deep) / .5) 34%, rgb(var(--deep) / .9) 68%, rgb(var(--deep))); }
 .paths__text { display: block; padding: clamp(20px, 2vw, 30px); }
 .paths__name { display: flex; align-items: center; gap: .4em; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 1.3vw + 12px, 32px); line-height: 1.4; }
@@ -1329,11 +1329,12 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 .paths__line { display: block; margin-top: var(--s-1); color: rgb(255 255 255 / .84); line-height: 1.7; text-wrap: pretty; }
 .paths__item:active { opacity: .85; }
 @media (hover: hover) and (pointer: fine) { .paths__item > img { transition: transform 700ms cubic-bezier(.2, .7, .2, 1); } .paths__item:hover > img { transform: scale(1.035); } .paths__item:hover .paths__name > svg { transform: translateX(4px); } }
+@media (min-width: 768px) and (max-width: 1100px) { .paths__item--collaborate { --at: 30% 20%; } }
 @media (max-width: 767px) {
   main > #paths.section { padding-block: var(--s-8); }
   .paths__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .paths__item { height: 210px; border-radius: var(--r-md, 14px); }
-  .paths__item--igem { --at: 60% 42%; } .paths__item--works { --at: 50% 16%; } .paths__item--collaborate { --at: 50% 30%; }
+  .paths__item--igem { --at: 60% 42%; } .paths__item--works { --at: 50% 16%; } .paths__item--collaborate { --at: 50% 34%; }
   .paths__item::after { inset: 20% 0 0; }
   .paths__text { padding: 16px 18px; }
   .paths__name { font-size: 22px; line-height: 1.35; }
