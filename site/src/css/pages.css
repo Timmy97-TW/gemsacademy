@@ -9,26 +9,7 @@ main > .section.section--flow.plate { min-height: 0; padding-top: var(--s-9); }
 main > .section.section--flow:not(:last-child) { min-height: 0; }
 
 
-/* ------------------------------------------------------------------ news: a dated record, newest first */
-.news__list { list-style: none; margin: 0; padding: 0; }
-.news__item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); align-items: start; padding-block: var(--s-8); }
-.news__when { grid-column: span 2; display: grid; gap: var(--s-2); justify-items: start; }
-.news__when time { font: 500 var(--t-small)/1.4 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.news__tag { font-size: var(--t-small); color: var(--muted); }
-.news__body { grid-column: span 5; display: grid; gap: var(--s-4); align-content: start; }
-.news__body h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; letter-spacing: var(--display-tracking); }
-html:lang(zh) .news__body h2 { line-height: 1.4; }
-.news__body > p { max-width: 34em; }
-.news__awards { list-style: none; margin: 0; padding: 0; display: grid; }
-.news__awards > li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-2); font-family: var(--font-display); }
-.news__gloss { font-family: var(--font-text); font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
-.news__shot { grid-column: 8 / -1; margin: 0; border-radius: var(--r-md); overflow: hidden; }
-.news__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {
-  .news__item { padding-block: var(--s-7); }
-  .news__when { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: var(--s-4); align-items: baseline; }
-  .news__body, .news__shot { grid-column: 1 / -1; }
-  .news__shot { order: -1; }
   .page-head { margin-bottom: var(--s-7); }
 }
 
@@ -329,11 +310,6 @@ html .jn-reach > div { grid-template-columns: 4.6em minmax(0, 1fr); }
 
 
 
-/* GEMS 消息（/news/）2026-12-10：條目按年份分組。年份是 h2，條目標題降為 h3（樣式同原本的 .news__body h2）；沒有照片的條目只有文字欄 */
-.news__year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; margin-top: var(--s-9); padding-bottom: var(--s-5); }
-.page-head + .news__year { margin-top: 0; }
-.news__body h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; letter-spacing: var(--display-tracking); }
-html:lang(zh) .news__body h3 { line-height: 1.4; }
 
 /* 2026-12-10 — Programs: four groups only (ops/qa-1210/設備與課程稽核.md T1). Each group is its words and grades
    beside one photograph; the list of offerings and the Data Science feature are gone. */
@@ -454,101 +430,133 @@ html:lang(zh) .qa__item h2 { line-height: 1.45; }
 }
 @media (max-width: 639px) { .qa__shot { max-width: none; } .qa__item h2 { font-size: 20px; } }
 
-/* ------------------------------------------------------------------ GEMS 消息（/news/）2026-12-10（美編）：一年一組的版面
-   年份站在左欄（字級同 iGEM 頁的 .year__no），該年的條目排在右邊；條目是「日期・類別／標題／說明／獎項／連結」
-   一欄，照片在右，全部裁成同一個 3:2 框，所以有圖、無圖的條目左緣與行距都一樣。獎項由整寬表格改成一排小標籤，
-   金牌與 Grand Prize 前面有首頁 #proof 用的金色圓點。全頁第一則是主角：照片大一級、標題大一級。 */
-.page--news .page-head { margin-bottom: var(--s-8); }
-.news__group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--s-6); }
-.news__group + .news__group { margin-top: var(--s-9); }
-.news__year, .page-head + .news__year { grid-column: 1 / span 2; margin: 0; padding: 0; position: sticky; top: calc(var(--nav, 72px) + var(--s-5)); font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+/* ------------------------------------------------------------------ GEMS 消息（/news/）2026-12-19：一年一組，三種大小
+   年份站在左欄。每年先是一張大照片配文字（is-lead），或兩三張並排（is-card），其餘一則一列細列（is-row），只有文字。
+   照片都用同一個 3:2 框；獎座照自己的比例（is-own）。年與年之間留白，細列之間一條細線。 */
+.news__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gutter); }
+.news__group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.news__group + .news__group { margin-top: clamp(72px, 7vw, 112px); }
 .news__group > .news__list { grid-column: 3 / -1; }
-.news__item { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: var(--s-5); padding-block: var(--s-6); }
-.news__item:first-child { border-top: 0; padding-top: 0; }
-.news__item:last-child { padding-bottom: 0; }
-.news__body { grid-column: 1 / span 6; gap: var(--s-3); }
-.news__item:not(.has-shot) .news__body { grid-column: 1 / span 7; }
-.news__when { grid-column: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3); margin: 0; }
-.news__when time, .news__tag { font: 400 13px/1.6 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.news__when time { color: var(--ink); }
+.news__year { grid-column: 1 / span 2; margin: 0; padding: 0; position: sticky; top: calc(var(--nav, 72px) + var(--s-5)); font: var(--display-weight) clamp(28px, 1.6vw + 20px, 44px)/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+
+.news__item { grid-column: 1 / -1; min-width: 0; }
+.news__item h3 { margin: 0; font: var(--display-weight) var(--t-card)/1.35 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+html:lang(zh) .news__item h3 { line-height: 1.4; }
+.news__body { display: grid; gap: var(--s-3); align-content: start; }
+.news__p { margin: 0; max-width: 36em; color: var(--muted); }
+.news__foot { display: grid; gap: var(--s-4); }
+.news__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3); margin: 0; }
+.news__when time, .news__date, .news__tag { font: 400 13px/1.6 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.news__when time, .news__date { color: var(--ink); }
+.news__item :is(time, .news__date, .news__tag) { font-family: var(--font-text); letter-spacing: .02em; }
+.news__tag { color: var(--muted); }
 .news__tag::before { content: "·"; margin-right: var(--s-3); }
-/* 2026-12-11：只有年份的消息不寫日期，類別在第一個，前面不放點；結尾兩個連結並排，換行時各自成行 */
 .news__when > .news__tag:first-child::before { content: none; }
-.news__stats { margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
-.news__stats > div { display: grid; }
+.news__awards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.news__awards > li { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 4px 12px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: 999px; font: 400 15px/1.5 var(--font-display); white-space: nowrap; }
+.news__awards > li.is-gold::before { content: ""; align-self: center; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e3c36a; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .14); }
+.news__gloss { font-family: var(--font-text); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.news__stats { margin: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: var(--s-4); }
+.news__stats > div { display: grid; align-content: start; }
 .news__stats dt { order: 2; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .news__stats dd { margin: 0; font: var(--display-weight) 34px/1.15 var(--font-display); letter-spacing: var(--display-tracking); color: #0d5f6b; font-variant-numeric: lining-nums; }
-/* 第八十批之二：照片最高 240（直幅不再拖長整頁）；沒有照片的消息放一塊圖示 */
-.news__item .news__shot { width: min(100%, calc(240px * var(--ar, 1.5))); }
-.news__ic { grid-column: 8 / -1; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 28px; background: #e6f0f1; }
-.news__ic > .c-ic { width: 50px; height: 50px; }
-.news__item:nth-child(even) .news__ic { background: #f3ead6; } .news__item:nth-child(even) .news__ic > .c-ic { color: #8a6a1f; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .news__item.has-ic { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gutter); }
-  .news__item.has-ic:not(.has-shot) .news__body { grid-column: 1; } .news__item.has-ic .news__ic { grid-column: 2; grid-row: 1; }
+.news__more { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: 0; }
+.news__item .news__more { margin-block: -10px; }
+.news__item .news__more > .link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding-block: 0; }
+.news__shot { margin: 0; aspect-ratio: var(--ar, 1.5); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.news__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 大照片：文字在左，照片在右；標題靠上、成績與連結貼齊照片下緣 */
+.news__item.is-lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; gap: var(--s-4) var(--gutter); }
+.is-lead > .news__body { grid-column: 1; grid-row: 1; padding-right: var(--s-4); }
+.is-lead > .news__foot { grid-column: 1; grid-row: 2; align-self: end; padding-right: var(--s-4); }
+.is-lead > .news__shot { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.is-lead > .news__shot.is-own { width: min(100%, calc(var(--h) * var(--ar))); }
+.is-lead h3 { font-size: clamp(22px, 1.1vw + 11px, 28px); }
+.is-lead + .is-card { margin-top: var(--s-7); }
+
+.news__item.is-card { grid-column: auto; display: grid; align-content: start; gap: var(--s-4); }
+.is-lead ~ .is-card { margin-top: var(--s-7); }
+
+/* 細列：日期與類別、標題、一句說明 */
+.news__item.is-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 4fr); column-gap: var(--gutter); align-items: baseline; padding-block: 13px; position: relative; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+:is(.is-lead, .is-card) + .is-row { margin-top: var(--s-7); }
+.news__item.is-row:last-child { border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+.is-row .news__when { gap: 0 var(--s-2); }
+.is-row .news__tag::before { margin-right: var(--s-2); }
+.news__item.is-row h3 { font-size: 18px; }
+.is-row > * { grid-row: 1; }
+.is-row > .news__when { grid-column: 1; }
+.is-row > h3 { grid-column: 2; }
+.is-row > h3:has(+ .news__when:last-child) { grid-column: 2 / -1; }
+.news__go { color: inherit; text-decoration: none; }
+.news__go::after { content: ""; position: absolute; inset: 0; }
+.news__go .m-arrow { display: inline-block; margin-left: 8px; vertical-align: 0; }
+@media (hover: hover) and (pointer: fine) { .news__go:hover { color: var(--action); } }
+.news__note { color: var(--muted); font-size: var(--t-small); line-height: 1.6; }
+.news__note p { margin: 0; }
+.news__note .news__more { color: var(--ink); }
+
+@media (max-width: 1023px) {
+  .news__group { display: block; }
+  .news__year { position: static; margin-bottom: var(--s-5); font-size: 32px; }
+  .news__awards > li { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-inline: 8px; font-size: 13px; border-radius: 18px; }
+  .news__awards > li > .news__gloss { font-size: 12px; letter-spacing: 0; white-space: nowrap; }
 }
+/* 文字欄窄的時候：三個數字改成一行一個，細列的類別移到日期下面 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .news__stats { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .news__stats > div { grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; }
+  .news__stats dd { font-size: 26px; }
+  .is-row .news__when { display: grid; }
+  .is-row .news__tag::before { content: none; }
+}
+/* 手機：大照片滿寬、放在文字上面；次要的（is-small）縮成右邊小圖，獎項排在標題下面；細列是標題一行、日期和說明一行 */
 @media (max-width: 639px) {
-  .news__item.has-ic { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 16px; }
-  .news__item.has-ic:not(.has-shot) > .news__body { grid-column: 1; }
-  .news__ic { grid-column: 2; grid-row: 1; justify-self: end; width: 72px; height: 72px; border-radius: 20px; }
-  .news__ic > .c-ic { width: 38px; height: 38px; }
+  main > .section.section--flow.news { padding-top: calc(var(--tr-h) * (1 - var(--tr-cut)) + 32px); padding-bottom: 48px; }
+  .news__group + .news__group { margin-top: 26px; }
+  .news__year { margin-bottom: 12px; font-size: 26px; }
+  .news__list { display: block; }
+  .news__body { gap: 6px; }
+  .news__foot { gap: var(--s-3); }
+  .news__item h3, .is-lead h3 { font-size: 18px; }
+  .news__item.is-small h3 { font-size: 17px; }
+  .news__p { font-size: 14px; line-height: 1.6; }
+  .news__stats { grid-template-columns: min-content minmax(0, .85fr) minmax(0, 1.2fr); column-gap: 12px; }
+  .news__stats > div:first-child .ph { white-space: nowrap; }
+  .news__stats dt { font-size: 12.5px; }
+  .news__stats dd { font-size: 28px; }
+  .news__item.is-lead, .news__item.is-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 10px; }
+  .news__item > :is(.news__body, .news__foot, .news__shot) { grid-column: 1; grid-row: auto; padding-right: 0; }
+  .is-lead:not(.is-small) > .news__shot { aspect-ratio: 16 / 9; }
+  .is-card:not(.is-small) > .news__shot { aspect-ratio: 21 / 9; }
+  .news__list .news__awards > li { padding: 3px 6px; font-size: 12.5px; }
+  .news__list .news__awards { gap: 6px 4px; }
+  .news__list > .is-card, .news__list > .is-lead ~ .is-card { margin-top: 18px; }
+  .news__list > .is-card:first-child { margin-top: 0; }
+  .news__item.is-small { grid-template-columns: minmax(0, 1fr) 100px; grid-template-rows: auto auto 1fr; gap: 4px 14px; }
+  .is-small > :is(.news__body, .news__foot) { display: contents; }
+  .is-small > * > * { grid-column: 1; }
+  .is-small > .news__shot, .is-small > .news__shot.is-own { grid-column: 2; grid-row: 1 / span 3; width: 100%; aspect-ratio: 1; }
+  .is-small .news__awards { order: 1; align-self: start; margin-top: 4px; }
+  .is-small.has-awards .news__p { order: 2; grid-column: 1 / -1; margin-top: 4px; }
+  .is-small .news__more { order: 3; grid-column: 1 / -1; }
+  .is-small .ph-credit { display: none; }
+  :is(.is-lead, .is-card) + .is-row { margin-top: 16px; }
+  .news__item.is-row { display: block; padding-block: 9px; font-size: 14px; line-height: 1.5; }
+  .news__item.is-row h3 { font-size: 17px; }
+  .is-row :is(.news__when, .news__note, .news__note > p:not(.news__more)) { display: inline; font-size: 14px; line-height: 1.5; }
+  .is-row .news__when { margin-right: 4px; }
+  .is-row .news__when > * + .news__tag, .news__item.is-row > .news__when.is-said { display: none; }
+  .news__note .news__more { display: inline-flex; margin-block: -12px; vertical-align: middle; }
 }
+@media (max-width: 359px) { .news__item.is-small { grid-template-columns: minmax(0, 1fr) 80px; gap: 4px 12px; } }
 .team__head .prog__tile { margin-bottom: var(--s-4); }
 .person__av { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; background: #dcecee; color: #0d5f6b; font: var(--display-weight) 26px/1 var(--font-display); }
 .person:nth-child(3n + 2) .person__av { background: #f3ead6; color: #7a5c18; } .person:nth-child(3n) .person__av { background: #e2e9d8; color: #48653a; }
 .plate .person__av { background: #fff; }
 .wk-map .c-ic { display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -6px; }
 @media (max-width: 767px) { .wk-map .c-ic { display: none; } }
-.news__credit { display: none; font-size: 12px; color: var(--muted); }
-.news__body h3 { font-size: var(--t-card); line-height: 1.35; }
-.news__body > p { max-width: 36em; }
-.news__body > p:not(.news__when):not(.news__more) { color: var(--muted); }
-.news__awards { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
-.news__awards > li { display: inline-flex; align-items: baseline; gap: var(--s-2); padding: 4px 12px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: 999px; font: 400 15px/1.5 var(--font-display); white-space: nowrap; }
-.news__awards > li.is-gold::before { content: ""; align-self: center; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e3c36a; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .14); }
-.news__gloss { font-size: 13px; }
-.news__more { margin-top: var(--s-2); }
-.news__more--out { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
-/* 2026-12-11：縮圖照原比例（aspect-ratio 寫在 figure 的 style 上），同寬、不裁成方形 */
-.news__shot { grid-column: 8 / -1; background: var(--surface); }
-@media (max-width: 1023px) {
-  .news__group { display: block; padding-top: var(--s-5); }
-  .news__group + .news__group { margin-top: var(--s-8); }
-  .news__year, .page-head + .news__year { position: static; margin-bottom: var(--s-6); font-size: 32px; }
-  .news__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); padding-block: var(--s-6); }
-  .news__item .news__body, .news__item:not(.has-shot) .news__body,
-  .news__item .news__shot { grid-column: 1 / -1; }
-  .news__when { grid-auto-flow: row; }
-  /* 2026-12-11（複查第四批 #4）：最長那顆在 375／390 也放得進一行；放不下時中文整段換到下一行、靠左 */
-  .news__awards > li { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-inline: 8px; font-size: 13px; border-radius: 18px; }
-  .news__awards > li > .news__gloss { font-size: 12px; letter-spacing: 0; white-space: nowrap; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .news__item.has-shot { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gutter); }
-  .news__item.has-shot .news__body { grid-column: 1; }
-  .news__item.has-shot .news__shot { grid-column: 2; order: 0; }
-}
-/* 第二十四批（manager 裁示）：≤639px 每一則先標題和文字、後照片（原本 order: -1 把照片放最前，第一則標題被擠到第一屏底下）；640 以上不變 */
-@media (max-width: 639px) { .news__item .news__shot { order: 0; } }
-/* 第七十九批：手機上除了第一則，照片縮成右邊 104px 的小圖（自己的比例、不裁切），和標題、說明並排；獎項與連結在下面佔整寬 */
-@media (max-width: 639px) {
-  .news__item.has-shot { grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: var(--s-2); }
-  .news__item.has-shot > .news__body { display: contents; }
-  .news__item.has-shot > .news__body > * { grid-column: 1; }
-  .news__item.has-shot > .news__body > :is(.news__awards, .news__more, .news__stats) { grid-column: 1 / -1; }
-  .news__item.has-shot > .news__shot { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
-  .news__item.has-shot .ph-credit { display: none; }
-  .news__credit { display: block; }
-}
-/* 第二十八批：第一則照片兩份（pages/news.mjs 的 lead）：≥640 顯示桌機那份，≤639 顯示 lazy 的手機那份 */
-.news__shot > picture, .news__shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* 2026-12-15（第三十三批，放大 200%）：195／240 寬時整頁寬到 246。獎名的膠囊不換行（「Best Integrated Human Practice」
-   「Best Supporting Entrepreneurship」約 204–214px），英文標題「Competitions,」在 38px 時一個字就 219px，都比 163 寬的欄寬。
-   300 以下：膠囊裡的字可以換行；英文 h1 改 28px（一個字放得下）。320 以上不受影響。 */
-@media (max-width: 300px) {
-  .news__awards > li { white-space: normal; }
-  html:lang(en) main.page--news .page-head h1 { font-size: 28px; }
-}
 
 /* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }

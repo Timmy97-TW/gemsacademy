@@ -4281,5 +4281,16 @@
   ],
   "fallback": 1200,
   "color": "rgb(88,72,56)"
+ },
+ "expo-market-backs": {
+  "w": 1400,
+  "h": 933,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,24)"
  }
 }
