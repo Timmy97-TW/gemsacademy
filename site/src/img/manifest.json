@@ -4232,5 +4232,54 @@
   ],
   "fallback": 800,
   "color": "rgb(40,40,40)"
+ },
+ "prog-seedling-roots": {
+  "w": 1620,
+  "h": 1215,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(40,40,40)"
+ },
+ "prog-class-hero": {
+  "w": 2269,
+  "h": 1469,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(120,120,120)"
+ },
+ "prog-class-listen": {
+  "w": 1555,
+  "h": 1166,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(168,168,152)"
+ },
+ "prog-dusk-classroom": {
+  "w": 4284,
+  "h": 4398,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(88,72,56)"
  }
 }
