@@ -4346,5 +4346,203 @@
   ],
   "fallback": 1200,
   "color": "rgb(40,40,40)"
+ },
+ "join-together-wiring": {
+  "w": 4284,
+  "h": 4741,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(40,40,40)"
+ },
+ "join-together-result": {
+  "w": 1108,
+  "h": 1285,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "color": "rgb(216,216,216)"
+ },
+ "join-together-rehearse": {
+  "w": 5584,
+  "h": 3141,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(184,200,200)"
+ },
+ "join-out-paddy": {
+  "w": 3744,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,24)"
+ },
+ "join-out-vertical-farm": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,40)"
+ },
+ "join-out-professor": {
+  "w": 4741,
+  "h": 3277,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "join-team-street": {
+  "w": 1108,
+  "h": 1477,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "color": "rgb(104,72,88)"
+ },
+ "join-team-reveal": {
+  "w": 5612,
+  "h": 3741,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,24)"
+ },
+ "join-team-cake": {
+  "w": 4080,
+  "h": 3072,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(168,168,168)"
+ },
+ "join-depth-notebook": {
+  "w": 1577,
+  "h": 1728,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "join-lab-redlight": {
+  "w": 3454,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "join-lab-wide": {
+  "w": 2304,
+  "h": 1447,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(120,120,120)"
+ },
+ "join-lab-incubator": {
+  "w": 2160,
+  "h": 2016,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(200,200,200)"
+ },
+ "join-together-bench": {
+  "w": 5712,
+  "h": 3941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(216,216,216)"
+ },
+ "join-team-evening": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(200,200,200)"
+ },
+ "join-human-class": {
+  "w": 2140,
+  "h": 2117,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(184,184,184)"
  }
 }

@@ -1,6 +1,6 @@
-// 加入我們（/join/，2026-12-19）。四段：首屏（老師站在學生身後的照片）、四種角色、
-// 學生與老師各做什麼、LINE 訊息與聯絡方式。樣式在 css/pages.css 的 jn- 那一段；訊息的程式是 js/join.js，寫進頁面裡。
-import { esc, ph, img, arrow } from '../lib/h.mjs';
+// 加入我們（/join/，2026-12-19）。首屏、四種角色，接著五段照片（一起動手、走出去、同甘共苦、科學與人、實驗室），
+// 最後是 LINE 訊息與聯絡方式。樣式在 css/pages.css 的 jn- 那一段；訊息的程式是 js/join.js，寫進頁面裡。
+import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
 import fs from 'node:fs';
@@ -38,23 +38,43 @@ function roles(ctx, t) {
   </section>`;
 }
 
-function work(ctx, t) {
-  return `<section class="section section--flow jn-work" aria-labelledby="jn-work-h">
-    <div class="jn-work__pic">${img(ctx, t.photo.slug, { alt: t.photo.alt, sizes: '(min-width:1024px) 42vw, 100vw' })}</div>
-    <div class="wrap jn-work__grid">
-      <div class="jn-work__main">
-        <h2 id="jn-work-h">${ph(t.h2)}</h2>
-        <p class="jn-work__lead">${ph(t.lead)}</p>
-        <table class="jn-steps">
-          <thead><tr><td></td><th scope="col" class="jn-steps__s">${esc(t.student)}</th><th scope="col" class="jn-steps__t">${esc(t.teacher)}</th></tr></thead>
-          <tbody>${t.steps.map(s => `
-            <tr><th scope="row">${icon(s.icon, 'jn-ic')}<span>${esc(s.name)}</span></th><td class="jn-steps__s">${ph(s.student)}</td><td class="jn-steps__t">${ph(s.teacher)}</td></tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
+const fig = (ctx, i, cls, sizes) => `<figure class="${cls}"${i.at ? ` style="--at:${i.at}"` : ''}>${img(ctx, i.slug, { alt: i.alt, sizes })}${i.cap ? `<figcaption>${esc(i.cap)}</figcaption>` : ''}</figure>`;
+const section = (id, inner) => `<section class="section section--flow jn-s jn-${id}" aria-labelledby="jn-${id}-h">
+    ${inner}
   </section>`;
-}
+
+// 一起動手：四張照片拼成一塊，標題佔左上角那一格
+const together = (ctx, t) => section('together', `<div class="wrap jn-together__grid">
+      <div class="jn-together__text"><h2 id="jn-together-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p></div>
+      ${t.items.map(i => fig(ctx, i, `jn-pic jn-pic--${i.id}`, i.id === 'bench' ? '(min-width:1024px) 58vw, 100vw' : '(min-width:1024px) 34vw, (min-width:640px) 48vw, 92vw')).join('\n      ')}
+    </div>`);
+
+// 走出去：滿版的稻田上下淡進底色，兩張小照片壓在右邊
+const outside = (ctx, t) => section('outside', `<div class="wrap jn-outside__head"><h2 id="jn-outside-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p></div>
+    <div class="jn-outside__stage">
+      <div class="jn-outside__main">${img(ctx, t.main.slug, { alt: t.main.alt, sizes: '100vw' })}</div>
+      <div class="wrap jn-outside__side">${t.items.map(i => fig(ctx, i, 'jn-pic', '(min-width:1024px) 24vw, 46vw')).join('')}</div>
+    </div>`);
+
+// 同甘共苦：一條貫穿左右的照片帶
+const team = (ctx, t) => section('team', `<div class="wrap jn-team__head"><h2 id="jn-team-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p></div>
+    <div class="jn-team__strip">${t.items.map(i => `<figure class="jn-pic" style="--ar:${shape(ctx, i.slug).ar}${i.at ? `;--at:${i.at}` : ''}">${img(ctx, i.slug, { alt: i.alt, sizes: '(min-width:1024px) 36vw, 50vw' })}</figure>`).join('')}</div>`);
+
+// 科學與人：一大一小兩張疊在一起
+const growth = (ctx, t) => section('growth', `<div class="wrap jn-growth__grid">
+      <div class="jn-growth__text"><h2 id="jn-growth-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p><p class="jn-growth__end">${ph(t.end)}</p></div>
+      ${fig(ctx, t.main, 'jn-pic jn-growth__main', '(min-width:1024px) 56vw, 100vw')}
+      ${fig(ctx, t.small, 'jn-pic jn-growth__small', '(min-width:1024px) 24vw, 44vw')}
+    </div>`);
+
+// 實驗室：標題壓在大照片裡，下面三件做過的事
+const lab = (ctx, t) => section('lab', `<div class="wrap">
+      <div class="jn-lab__grid">
+        <div class="jn-lab__main">${img(ctx, t.main.slug, { alt: t.main.alt, sizes: '(min-width:1024px) 62vw, 100vw' })}<div class="jn-lab__text"><h2 id="jn-lab-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p></div></div>
+        ${t.items.map(i => fig(ctx, i, 'jn-pic', '(min-width:1024px) 30vw, 48vw')).join('')}
+      </div>
+      <dl class="jn-facts">${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${ph(f.v)}</dd></div>`).join('')}</dl>
+    </div>`);
 
 function hello(ctx, t) {
   const { config, lang } = ctx; const f = ctx.t.form; const o = f.off; const c = config.contact; const where = c.address?.[lang.code];
@@ -93,7 +113,11 @@ export function render(ctx) {
   const main = `<main id="top" class="page page--join">
   ${hero(ctx, t.hero)}
   ${roles(ctx, t.roles)}
-  ${work(ctx, t.work)}
+  ${together(ctx, t.together)}
+  ${outside(ctx, t.outside)}
+  ${team(ctx, t.team)}
+  ${growth(ctx, t.growth)}
+  ${lab(ctx, t.lab)}
   ${hello(ctx, t.hello)}
 </main>
 <script type="application/json" id="join-i18n">${JSON.stringify(i18n).replace(/</g, '\\u003c')}</script>

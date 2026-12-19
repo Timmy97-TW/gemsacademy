@@ -20,16 +20,56 @@ export default {
         { id: 'admin', photo: 'join-admissions-handshake', icon: 'tests', like: '喜歡把下一步|安排好', name: '行政與升學輔導', line: '安排課程與活動，|陪學生規劃升學。', alt: '兩隻手隔著木桌相握，桌上是筆電和文件。' },
       ],
     },
-    work: {
-      h2: '動手的是學生，|老師陪在旁邊',
-      lead: '學生在大學等級的科研實驗室裡，|做自己的題目。',
-      photo: { slug: 'join-whiteboard-back', alt: '學生在白板前畫圖的背影。' },
-      student: '學生', teacher: '老師',
-      steps: [
-        { icon: 'ask', name: '提問', student: '找一個|想知道的問題', teacher: '一起讀文獻，|把題目縮到|做得完' },
-        { icon: 'lab', name: '實驗', student: '穿上實驗衣，|自己動手', teacher: '示範步驟，|顧好安全' },
-        { icon: 'data', name: '分析', student: '整理數據，|失敗也寫下來', teacher: '一起看結果，|討論下一步' },
-        { icon: 'present', name: '發表', student: '寫成報告，|上台講給|別人聽', teacher: '陪著練習，|聽完給建議' },
+    together: {
+      h2: '老師和學生，|一起動手',
+      lead: '我們堅持實作。|接線路、做實驗、|看懂結果、上台報告，|每一樣都要真的會。',
+      items: [
+        { id: 'bench', slug: 'join-together-bench', cap: '做實驗', alt: '老師背對鏡頭坐在實驗桌旁，學生舉手調整玻璃管柱，後面兩位學生正在移液。' },
+        { id: 'rehearse', slug: 'join-together-rehearse', cap: '練報告', alt: '三位學生背對鏡頭看著螢幕練習答題，老師在旁邊彎腰操作電腦。' },
+        { id: 'wiring', slug: 'join-together-wiring', cap: '接線路', alt: '幾雙手圍著木桌接線路，中間的人戴著手套。' },
+        { id: 'result', slug: 'join-together-result', cap: '看結果', alt: '老師坐著操作儀器，兩位學生站在身後一起看螢幕。' },
+      ],
+    },
+    // 95 個單位＝合作紀錄頁的標誌牆（collaborate.mjs），那邊改了這裡要跟著改
+    outside: {
+      h2: '帶著問題，|走出實驗室',
+      lead: '到田裡問農民，|去研討會請教教授，|也看公司怎麼做。|2021 到 2026 年，|請教與合作過 95 個單位。',
+      main: { slug: 'join-out-paddy', alt: '稻田邊，農民提著竹籃向兩位學生說明。' },
+      items: [
+        { slug: 'join-out-vertical-farm', cap: '植物工廠', alt: '學生和老師站在植物工廠的走道上，看著整面種菜的層架。' },
+        { slug: 'join-out-professor', cap: '國際研討會', alt: '研究海報前，一位教授背對鏡頭聽兩位學生說明。' },
+      ],
+    },
+    team: {
+      h2: '一個研究團隊，|同甘共苦',
+      lead: '晚上趕實驗，|出國推器材，|等結果時一起緊張，|休息時一起切蛋糕。',
+      items: [
+        { slug: 'join-team-evening', alt: '晚上的實驗室，學生坐在實驗櫃前操作的背影。' },
+        { slug: 'join-team-street', alt: '三位學生的背影，在巴黎街上推著裝器材的黑色箱子。' },
+        { slug: 'join-team-reveal', at: '16% 50%', alt: '頒獎典禮的觀眾席上，一位學生高舉雙手，隊友跟著站起來。' },
+        { slug: 'join-team-cake', at: '78% 50%', alt: '幾位學生端著點了蠟燭的蛋糕走進教室。' },
+      ],
+    },
+    growth: {
+      h2: '把數據問到底，|也把人放在心上',
+      lead: '實驗記錄一筆一筆寫，|數據要經得起追問。|學生也走進國小教室，|教小朋友認識 DNA。',
+      end: '我們做的是教育，|最想看到的是|學生長大。',
+      main: { slug: 'join-human-class', alt: '國小教室裡，螢幕上是 DNA 的圖，一位小朋友背對鏡頭舉起手。' },
+      small: { slug: 'join-depth-notebook', alt: '一隻戴手套的手，在厚厚的實驗記錄本上寫字。' },
+    },
+    // 刊登＝iGEM 頁 #publication；研討會與論壇＝合作紀錄頁、最新消息；反應器與光度計＝2025、2026 年 wiki 的 hardware
+    lab: {
+      h2: '大學等級的實驗室，|有人一起做研究',
+      lead: '2025 年的題目，|已經做到發表。',
+      main: { slug: 'join-lab-redlight', alt: '紅光下的實驗台，兩位穿實驗衣的人正在移液。' },
+      items: [
+        { slug: 'join-lab-wide', alt: '大實驗桌旁，老師伸手拿架上的東西，幾位學生正在做實驗。' },
+        { slug: 'join-lab-incubator', at: '50% 14%', alt: '老師的背影，正在培養箱前調整裡面的反應器。' },
+      ],
+      facts: [
+        { k: '寫成論文', v: '2025 年的題目，|學生與老師|補做近半年的實驗，|刊登於國際期刊\u00a0|Frontiers in Systems\u00a0Biology。' },
+        { k: '和同行交流', v: '在中興大學的|國際研討會發表海報，|也和綠媒體|合辦公開論壇。' },
+        { k: '自己做儀器', v: '實驗要用的|生物反應器和光度計，|團隊自己設計、組裝。' },
       ],
     },
     hello: {
@@ -68,16 +108,54 @@ export default {
         { id: 'admin', photo: 'join-admissions-handshake', icon: 'tests', like: 'You like planning the next step', name: 'Admin & admissions', line: 'Arrange courses and events, and help plan admissions.', alt: 'Two people shake hands across a wooden table with laptops and papers on it.' },
       ],
     },
-    work: {
-      h2: 'Students do the work,\nwith a teacher close by',
-      lead: 'They work on their own topics in a university-level research laboratory.',
-      photo: { slug: 'join-whiteboard-back', alt: 'A student draws on a whiteboard, seen from behind.' },
-      student: 'Students', teacher: 'Teachers',
-      steps: [
-        { icon: 'ask', name: 'Ask', student: 'Find a question to answer', teacher: 'Read papers with them and narrow the topic' },
-        { icon: 'lab', name: 'Experiment', student: 'Run the experiment themselves', teacher: 'Show the steps and keep everyone safe' },
-        { icon: 'data', name: 'Analyse', student: 'Organise the data, failures included', teacher: 'Discuss the results and what to try next' },
-        { icon: 'present', name: 'Present', student: 'Write a report and present it', teacher: 'Listen to rehearsals and advise' },
+    together: {
+      h2: 'Teachers and students, hands on together',
+      lead: 'We insist on practical work. Wiring, experiments, reading results, presenting: students learn to do each one properly.',
+      items: [
+        { id: 'bench', slug: 'join-together-bench', cap: 'Experimenting', alt: 'A teacher, seen from behind, sits at the bench while a student adjusts a glass column and two others pipette.' },
+        { id: 'rehearse', slug: 'join-together-rehearse', cap: 'Rehearsing', alt: 'Three students, seen from behind, practise answering questions in front of a screen while a teacher works the laptop.' },
+        { id: 'wiring', slug: 'join-together-wiring', cap: 'Wiring', alt: 'Several pairs of hands wire up a circuit on a wooden table.' },
+        { id: 'result', slug: 'join-together-result', cap: 'Reading results', alt: 'A teacher operates an instrument while two students stand behind and watch the screen.' },
+      ],
+    },
+    outside: {
+      h2: 'Taking questions outside the lab',
+      lead: 'We ask farmers in their fields, professors at symposia and companies at their sites. From 2021 to 2026 we consulted or worked with 95 organisations.',
+      main: { slug: 'join-out-paddy', alt: 'Beside a rice field, a farmer with a basket talks to two students.' },
+      items: [
+        { slug: 'join-out-vertical-farm', cap: 'A vertical farm', alt: 'Students and teachers look up at a wall of growing shelves in a vertical farm.' },
+        { slug: 'join-out-professor', cap: 'An international symposium', alt: 'A professor, seen from behind, listens to two students in front of their research poster.' },
+      ],
+    },
+    team: {
+      h2: 'One research team, through all of it',
+      lead: 'We finish experiments in the evening, push equipment through a foreign city, wait for results together and share cake in the break.',
+      items: [
+        { slug: 'join-team-evening', alt: 'A student, seen from behind, works at a laboratory cabinet in the evening.' },
+        { slug: 'join-team-street', alt: 'Three students, seen from behind, push a black equipment case along a street in Paris.' },
+        { slug: 'join-team-reveal', at: '16% 50%', alt: 'In the audience at an awards ceremony, a student raises both arms and teammates stand up.' },
+        { slug: 'join-team-cake', at: '78% 50%', alt: 'Students carry a cake with lit candles into the classroom.' },
+      ],
+    },
+    growth: {
+      h2: 'Question the data, and keep people in mind',
+      lead: 'Lab notes are written line by line, and data has to stand up to questions. Students also go into primary schools to teach children about DNA.',
+      end: 'Education is what we do. What we most want to see is students growing up.',
+      main: { slug: 'join-human-class', alt: 'In a primary school classroom, a child seen from behind raises a hand. The screen shows a drawing of DNA.' },
+      small: { slug: 'join-depth-notebook', alt: 'A gloved hand writes in a thick laboratory notebook.' },
+    },
+    lab: {
+      h2: 'A university-level lab, and people to do research with',
+      lead: 'Our 2025 project has already been published.',
+      main: { slug: 'join-lab-redlight', alt: 'Two people in lab coats pipette at a bench under red light.' },
+      items: [
+        { slug: 'join-lab-wide', alt: 'Around a large bench, a teacher reaches for a shelf while students run experiments.' },
+        { slug: 'join-lab-incubator', at: '50% 14%', alt: 'A teacher, seen from behind, adjusts a reactor inside an incubator.' },
+      ],
+      facts: [
+        { k: 'Publishing', v: 'Students and teachers added nearly six months of experiments to the 2025 project, published in Frontiers in Systems\u00a0Biology.' },
+        { k: 'Meeting other researchers', v: 'We presented a poster at an international symposium at National Chung Hsing University and co-hosted a public forum with Green Media.' },
+        { k: 'Building instruments', v: 'The team designs and assembles the bioreactors and photometers its experiments need.' },
       ],
     },
     hello: {
