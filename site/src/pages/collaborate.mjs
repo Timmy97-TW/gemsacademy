@@ -3,14 +3,13 @@
 //
 // 2026-12-11 第三輪（業主）：首屏改成「走出教室」的標題，右邊四張現場照片（原本的「三件具體的事」併進來）；
 // 拿掉段落導覽與「這六年」三個數字；「走過的單位」改成一屏看得完的標誌集合；新增每年交流數、交流對象分類與世界地圖。
-// 段落（第七十二批起）：首屏 → 交流單位 → 請教後的設計調整 → 交流次數與地區 → 學校課程與公開活動 → 聯絡。（「一年的樣子」12-12 業主評 🔴，刪掉）
+// 段落：首屏 → 交流單位 → 交流次數與地區 → 學校課程與公開活動 → 聯絡。（「一年的樣子」12-12 業主評 🔴，刪掉）
 //
 // 標誌：src/static/partners/<org_id>.webp。大小看面積不看高度（size()），方的校徽和橫長的字標看起來一樣重。
 // 沒有標誌的單位用小字排在同一組的最後。標誌不是連結；名字放在替代文字，滑鼠移上去也看得到。
 // 規則：不寫人名；這些單位沒有為 GEMS 背書（牆下一句話說明標誌只用來標示）。
 import { esc, ph, img, shape, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
-import { icon } from '../lib/course-icons.mjs';
 import atlas from '../content/pages/collab-atlas.mjs';
 
 const ORDER = ['uni', 'biz', 'gov', 'school', 'ngo', 'igem'];
@@ -126,24 +125,6 @@ function contact(ctx) {
         </dl>`;
 }
 
-// 2026-12-18 第七十二批：請教後的設計調整（表格：日期、對象、請教前、請教後；手機每列疊成一塊）
-function changes(ctx) {
-  const t = ctx.t.collaborate.changes;
-  return `<section class="section section--flow co-chg" id="changes" aria-labelledby="chg-h">
-    <div class="wrap">
-      <div class="co-ex__head"><h2 id="chg-h">${ph(t.h2)}</h2><p>${esc(t.p)}</p></div>
-      <ul class="co-chg__list">
-        ${t.items.map(x => `<li>
-          <div class="co-chg__pic${x.art ? ` co-chg__pic--${x.art}` : ''}"${x.slug === 'reactor-fiber-membrane' ? ' style="--pos:50% 55%"' : ''}>${x.slug ? img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1440px) 410px, (min-width:1024px) 30vw, (min-width:640px) 45vw, calc(100vw - 48px)' }) : icon(x.b[0])}</div>
-          <h3>${esc(x.who)}</h3><p class="co-chg__d">${esc(x.date)}</p>
-          <dl><div><dt>${esc(t.was)}</dt><dd>${icon(x.a[0])}<span>${esc(x.a[1])}</span></dd></div><div><dt>${esc(t.now)}</dt><dd>${icon(x.b[0])}<span>${ph(x.b[1])}</span></dd></div></dl>
-        </li>`).join('\n        ')}
-      </ul>
-      <p class="co-wall__note">${esc(t.note)}</p>
-    </div>
-  </section>`;
-}
-
 // 學校課程與公開活動：四場，照片 3:2 一列，日期、名稱、一句事實
 function events(ctx) {
   const t = ctx.t.collaborate.events;
@@ -204,8 +185,6 @@ export function render(ctx) {
       <p class="co-wall__note">${esc(t.wall.note)}${t.wall.link ? `<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a>` : ''}</p>
     </div>
   </section>
-
-  ${changes(ctx)}
 
   <section class="section section--flow plate plate--mist co-ex" id="exchange" aria-labelledby="ex-h">
     <div class="wrap">

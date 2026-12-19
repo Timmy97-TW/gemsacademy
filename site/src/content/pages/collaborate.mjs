@@ -34,12 +34,12 @@ export default {
     navLabel: '合作紀錄',
     meta: {
       title: '合作紀錄｜GEMS Academy',
-      description: '2021 到 2026 年，GEMS 學生隊伍請教、參訪與合作的單位，請教後的設計調整，以及學校課程與公開活動。資料出自各年隊伍公開的 wiki。',
+      description: '2021 到 2026 年，GEMS 學生隊伍請教、參訪與合作的單位，以及學校課程與公開活動。資料出自各年隊伍公開的 wiki。',
     },
     kicker: '合作與交流・2021–2026',
     h1: '走出教室，\n走進|真實的世界', // 第四十一批：原為「走出教室，|走進真實|的世界」。manager 定的「走出教室，|走進真實的世界」在 1440 會斷成「走進真實的世／界」（七個字放不進一行），所以逗號後強制換行、「走進」後再留一個斷點：手機兩行，桌機三行
     // 2026-12-18 第七十二批（業主：「caption 的語氣我都不喜歡」「把這一頁做的客觀一些」「再多做 2 段」）：全頁改成只寫誰、何時、做了什麼、結果是什麼；
-    //   新增 changes（請教後的設計調整）與 events（學校課程與公開活動）。h1 是業主 12-11 定的，不動。
+    //   新增 events（學校課程與公開活動）。h1 是業主 12-11 定的，不動。
     lead: '2021 到 2026 年，GEMS 學生隊伍|在研究過程中請教、參訪|與合作的單位。',
     // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
     // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
@@ -67,25 +67,6 @@ export default {
       ],
       count: (n, c) => `${n} 個單位，分布在 ${c} 個國家與地區`,
       note: '標誌只用來標示單位。',
-    },
-    // 每一列的「請教前／請教後」＝2026 wiki human-practices 頁各次訪談的 Before／After，2026-12-18 逐條對過原文：
-    //   台大 3/27（移除滲透壓；不以水耕為主，改培養皿到土壤）｜史丹佛 4/18（kill switch → 物理圍堵為主、半透膜）
-    //   ｜花博 5/16（把生物逆境列為目標）｜正瀚 7/9（比較三種施用方式、單位面積成本）｜苗栗場 10/12（水稻 → 小番茄與草莓）
-    //   ｜法國在台協會 10/20（直接進歐洲 → 先以法國為目標）。只寫單位，不寫受訪者姓名。
-    changes: {
-      h2: '請教後的|設計調整',
-      p: '2026 年的題目 ReLEAF，六次請教前後的設計。',
-      was: '請教前', now: '請教後',
-      // 第七十九批（業主：「想辦法用圖示、照片體現 impact」）：表格改成六張圖卡。沒有現場照片的三次（史丹佛線上、苗栗用 LINE、法國在台協會）放成品照或圖示
-      items: [
-        { date: '3 月 27 日', who: '國立臺灣大學', slug: 'chg-ntu', alt: '教授拿著培養皿說明，學生圍著看', a: ['stress4', '研究四種逆境'], b: ['stress3', '移除滲透壓'] },
-        { date: '4 月 18 日', who: '史丹佛大學', slug: 'reactor-fiber-membrane', alt: '反應器裡的中空纖維膜與培養瓶', a: ['dna', '基因自毀開關'], b: ['membrane', '改用半透膜隔離'] },
-        { date: '5 月 16 日', who: '花博農民市集', slug: 'chg-market', alt: '市集攤位上，農民指著學生手上的資料說明', a: ['thermo', '只看高溫與鹽分'], b: ['bug', '加入病蟲害'] },
-        { date: '7 月 9 日', who: '正瀚生技', slug: 'chg-chbio', alt: '研究員在研究牆前說明，隊員背對鏡頭聽', a: ['reactor', '只開發反應器'], b: ['spray', '比較三種|施用方式'] },
-        { date: '10 月 12 日', who: '苗栗區農業改良場', art: 'fruit', a: ['rice', '以水稻為目標'], b: ['fruit', '改為小番茄|與草莓'] },
-        { date: '10 月 20 日', who: '法國在台協會', art: 'france', a: ['globe', '直接進入歐洲'], b: ['pin', '先以法國為目標'] },
-      ],
-      note: '出處：2026 年隊伍公開 wiki 的 human-practices 頁。',
     },
     // 出處：學校課程＝2026 wiki education（五所學校、140 位學生）；論壇與攤位＝2026 wiki human-practices（over 50 participants、over 160 visitors）；
     //   研討會＝2026 wiki human-practices、milestones（9/11，2nd International Symposium on Living Systems Design Research，中興大學）。
@@ -129,7 +110,7 @@ export default {
     navLabel: 'Collaborations',
     meta: {
       title: 'Collaborations | GEMS Academy',
-      description: 'The organisations GEMS student teams consulted, visited and worked with from 2021 to 2026, how the designs changed afterwards, and the lessons and public events the teams ran. Sources: each year’s public wiki.',
+      description: 'The organisations GEMS student teams consulted, visited and worked with from 2021 to 2026, and the lessons and public events the teams ran. Sources: each year’s public wiki.',
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
@@ -156,20 +137,6 @@ export default {
       ],
       count: (n, c) => `${n} organisations in ${c} countries and regions`,
       note: 'Logos identify the organisations only.',
-    },
-    changes: {
-      h2: 'What changed after consultation',
-      p: 'Six consultations from the 2026 project, ReLEAF, with the design before and after each.',
-      was: 'Before', now: 'After',
-      items: [
-        { date: '27 March', who: 'National Taiwan University', slug: 'chg-ntu', alt: 'A professor explaining with a culture plate in hand, students gathered round', a: ['stress4', 'Four stresses'], b: ['stress3', 'Osmotic stress dropped'] },
-        { date: '18 April', who: 'Stanford University', slug: 'reactor-fiber-membrane', alt: 'The hollow-fibre membrane and culture bottle inside the reactor', a: ['dna', 'Genetic kill switch'], b: ['membrane', 'Semi-permeable membrane'] },
-        { date: '16 May', who: 'Taipei Expo Farmers Market', slug: 'chg-market', alt: 'At a market stall, a farmer points at the notes a student is holding', a: ['thermo', 'Heat and salinity only'], b: ['bug', 'Pests and disease added'] },
-        { date: '9 July', who: 'CH Biotech', slug: 'chg-chbio', alt: 'A researcher explaining in front of a wall of research, team members seen from behind', a: ['reactor', 'Reactor only'], b: ['spray', 'Three delivery methods compared'] },
-        { date: '12 October', who: 'Miaoli District Agricultural Research and Extension Station', art: 'fruit', a: ['rice', 'Rice'], b: ['fruit', 'Cherry tomato and strawberry'] },
-        { date: '20 October', who: 'Bureau français de Taipei', art: 'france', a: ['globe', 'All of Europe'], b: ['pin', 'France first'] },
-      ],
-      note: 'Source: the human-practices page of the 2026 team’s public wiki.',
     },
     events: {
       h2: 'School lessons and public events',

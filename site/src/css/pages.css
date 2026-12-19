@@ -980,30 +980,8 @@ main.page--co .section-head { margin-bottom: 0; }
 @media (hover: hover) and (pointer: fine) { :is(.co-logo, .co-spot)[data-tip]:hover::after { display: block; } }
 .co-wall__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
 .co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
-/* 2026-12-18 第七十二批：請教後的設計調整、學校課程與公開活動。對照靠字的深淺（請教前灰、請教後黑），列與列靠留白分開。 */
-main.page--co > .section.section--flow:is(.co-chg, .co-ev) { min-height: 0; padding-block: var(--s-8); }
-.co-chg .co-wall__note { margin-top: var(--s-3); font-size: 14px; }
-.co-chg__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-7) var(--gutter); }
-.co-chg__list > li { margin: 0; }
-.co-chg__pic { position: relative; aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; display: grid; place-items: center; background: #e6ecdd; }
-.co-chg__pic > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.co-chg__pic > .c-ic * { stroke-width: .55; }
-.co-chg__pic > .c-ic { width: 46%; height: auto; max-width: 170px; color: #4c6b3c; }
-.co-chg__pic--france { background: linear-gradient(90deg, #dbe6f4 0 33.33%, #fff 33.33% 66.66%, #f6dedd 66.66%); box-shadow: inset 0 0 0 1px rgb(14 44 58 / .08); }
-.co-chg__pic--france > .c-ic { color: #24507f; }
-.co-chg__list h3 { margin: var(--s-4) 0 0; font: var(--display-weight) 21px/1.4 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
-.co-chg__list .co-chg__d { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.co-chg__list dl { margin: var(--s-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.co-chg__list dl > div { position: relative; padding: 12px 14px 14px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 4%, transparent); }
-.co-chg__list dl > div + div { background: #e2f0f1; }
-.co-chg__list dl > div + div::before { content: ""; position: absolute; left: -21px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid #0f7680; border-width: 2px 2px 0 0; rotate: 45deg; }
-.co-chg__list dt { font-size: 12px; line-height: 1.5; color: var(--muted); }
-.co-chg__list dd { margin: 4px 0 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; text-wrap: balance; }
-.co-chg__list dd .c-ic { width: 40px; height: 40px; }
-.co-chg__list dl > div:first-child .c-ic { color: color-mix(in oklab, var(--ink) 55%, var(--bg)); }
-.co-chg__list dl > div + div dd { font-weight: 500; }
-@media (min-width: 640px) { .co-chg__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .co-chg__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 2026-12-18 第七十二批：學校課程與公開活動。列與列靠留白分開。 */
+main.page--co > .section.section--flow.co-ev { min-height: 0; padding-block: var(--s-8); }
 .co-ev__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
 .co-ev__list > li { margin: 0; }
 .co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; }
