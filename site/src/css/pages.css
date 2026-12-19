@@ -1795,55 +1795,51 @@ main > .section.section--flow.adm--awards { padding-top: calc(var(--nav) + var(-
    改成高度跟著內容走：上面是首屏原本的上內距，照片下面接段落自己的下內距。文案、照片、兩欄結構都不動，
    照片大小不變，所以 about.mjs 的 sizes 不用改。直立平板那一條（上面 max-aspect-ratio 1/1）照舊。 */
 
-/* 怎麼到 GEMS（/faq/#way）。第九十一批：簡約版，地圖沒有外框與底色，邊緣淡出，直接畫在頁面上。圖在 lib/way-map.mjs */
-main > .section.section--flow.way { min-height: 0; padding-block: clamp(56px, 6vw, 96px) clamp(64px, 7vw, 104px); scroll-margin-top: var(--nav, 72px); }
-.way__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-.way__l { grid-column: 1 / span 5; }
-.way__r { grid-column: 6 / -1; }
-.way__head { padding-top: var(--s-6); border-top: 1px solid var(--line); }
-.way__head h2 { margin: 0; font-size: var(--t-h2); line-height: 1.25; }
-.way__head p { margin: var(--s-3) 0 0; max-width: 24em; line-height: 1.8; color: var(--muted); }
-.way__list { margin-top: var(--s-6); }
-.way__map { margin: -8px calc(-1 * var(--gutter)) 0 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 88%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
-.way-svg { display: block; width: 100%; height: auto; font-family: var(--font-text); }
-.way-svg text { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
-.wm-l { font-size: 21px; font-weight: 600; fill: #1f3a40; }
-.wm-t { font-size: 18px; font-weight: 500; fill: #0d5f6b; }
-.wm-s { font-size: 16px; fill: #7f9092; letter-spacing: .04em; }
-.wm-s--gold { fill: #a5854a; }
-.wm-g { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 44px; letter-spacing: .01em; fill: #0d5f6b; }
-.wm-a { font-size: 19px; font-weight: 600; fill: #0d5f6b; }
-.way-svg .wm-p { font-size: 13px; font-weight: 700; fill: #4d6468; stroke: none; }
-.wm-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) { .wm-pulse { animation: wm-pulse 3.2s ease-out infinite; } }
-@keyframes wm-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3.4); opacity: 0; } }
-.way__list > section { padding-block: var(--s-5); border-top: 1px solid var(--line); }
-.way__list h3, .way__in h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: var(--display-weight) 21px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
-.way__list h3 .c-ic { flex: none; width: 24px; height: 24px; color: #0d5f6b; }
-.way__list dl { margin: var(--s-3) 0 0; display: grid; gap: var(--s-3); }
-.way__list dt { font-weight: 600; line-height: 1.6; }
-.way__list dd { margin: 0; color: var(--muted); line-height: 1.7; }
-.way__in { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); margin: 0 0 0 9%; padding: var(--s-5) 0 0; border-top: 1px solid var(--line); max-width: 420px; }
-.way__in p { margin: var(--s-2) 0 0; color: var(--muted); line-height: 1.7; }
-.way-floors { flex: none; width: 84px; height: auto; font-family: var(--font-text); }
-.wf-b { font-size: 14px; font-weight: 700; fill: #0d5f6b; }
-.wf-s { font-size: 12px; fill: #7f9092; }
-.way__foot { padding-top: var(--s-4); border-top: 1px solid var(--line); }
-.way__help { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+/* 怎麼到 GEMS（/faq/#way）。第九十二批：一個畫面內。左邊小表、右邊細線地圖，沒有外框與底色，地圖邊緣淡出。圖在 lib/way-map.mjs */
+main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.4svh, 56px) clamp(40px, 5svh, 64px); scroll-margin-top: var(--nav, 72px); }
+.way__grid { --map-h: clamp(420px, calc(100svh - var(--nav, 72px) - 130px), 620px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter); align-items: start; }
+.way__head { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-top: var(--s-4); }
+.way__head h2 { margin: 0; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.25; }
+.way__walk { margin: 0; font-size: 13px; color: var(--muted); }
+.way__list { grid-column: 1; margin: var(--s-4) 0 0; }
+.way__list > div { padding-block: clamp(10px, 1.5svh, 16px); border-top: 1px solid var(--line); }
+.way__list dt { display: flex; align-items: center; gap: 9px; font: var(--display-weight) 20px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+.way__list dt .c-ic { flex: none; width: 24px; height: 24px; color: #0d5f6b; }
+.way__list dd { margin: 4px 0 0; padding-left: 33px; }
+.way__list dd p { display: flex; justify-content: space-between; gap: 16px; margin: 0; line-height: 1.75; }
+.way__list b { flex: none; font-weight: 600; color: #0d5f6b; font-variant-numeric: tabular-nums; }
+.way__foot { grid-column: 1; margin: 0; padding-top: 6px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; }
 .way__tel { display: inline-flex; align-items: center; min-height: 44px; color: #0d5f6b; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .way__tel:hover { text-decoration: underline; }
-.way__note { margin: var(--s-2) 0 0; font-size: 12.500px; line-height: 1.6; color: var(--muted); }
-@media (min-width: 1024px) and (max-width: 1279px) { .wm-s { font-size: 20px; } .wm-l { font-size: 26px; } .wm-t { font-size: 22px; } .wm-a { font-size: 23px; } .wm-g { font-size: 50px; } }
+.way__map { grid-column: 2; grid-row: 1 / span 3; position: relative; height: var(--map-h); margin-right: calc(-1 * var(--gutter)); }
+.way-svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--font-text);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 89%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 89%, transparent); mask-composite: intersect; }
+.way__note { position: absolute; right: var(--gutter); bottom: 0; margin: 0; font-size: 11px; line-height: 1.5; color: #839395; }
+.way-svg text { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.wm-l { font-size: 22px; font-weight: 600; fill: #1f3a40; }
+.wm-t { font-size: 20px; font-weight: 600; fill: #0d5f6b; }
+.wm-s { font-size: 16px; fill: #7f9092; letter-spacing: .04em; }
+.wm-s--gold { fill: #a5854a; }
+.wm-pl { font-size: 21px; font-weight: 600; fill: #2f6f9f; }
+.wm-g { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 46px; letter-spacing: .01em; fill: #0d5f6b; }
+.wm-a { font-size: 20px; font-weight: 600; fill: #0d5f6b; }
+.wm-sh { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .wm-gem { animation: wm-bob 2.8s ease-in-out infinite alternate; }
+  .wm-sh { animation: wm-sh 2.8s ease-in-out infinite alternate; }
+}
+@keyframes wm-bob { from { transform: translateY(-1px); } to { transform: translateY(-11px); } }
+@keyframes wm-sh { from { transform: scale(1); } to { transform: scale(.68); } }
+@media (min-width: 1024px) and (max-width: 1279px) { .wm-s { font-size: 19px; } .wm-l, .wm-pl { font-size: 25px; } .wm-t, .wm-a { font-size: 23px; } .wm-g { font-size: 52px; } }
 @media (max-width: 1023px) {
   .way__grid { display: flex; flex-direction: column; align-items: stretch; }
-  .way__l, .way__r { display: contents; }
-  .way__head { order: 1; } .way__map { order: 2; } .way__list { order: 3; margin-top: var(--s-2); } .way__in { order: 4; margin: 0; padding-block: var(--s-5); max-width: none; } .way__foot { order: 5; }
-  .way__map { margin: var(--s-4) calc(-1 * var(--gut, 24px)) 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
-  .way__map .way-svg { width: 124%; max-width: none; margin: -5% 0 -6% -10%; }
-  .wm-up { transform: translateY(-10px); } .wm-dn { transform: translateY(8px); } .wm-dn2 { transform: translateY(18px); }
-  .wm-s, .wm-scale, .wm-pk { display: none; }
-  .wm-l { font-size: 30px; } .wm-t { font-size: 27px; } .wm-a { font-size: 27px; } .wm-g { font-size: 56px; }
+  .way__head { order: 1; padding-top: 0; } .way__walk { display: none; } .way__map { order: 2; } .way__list { order: 3; margin-top: 0; } .way__foot { order: 4; }
+  .way__map { height: auto; margin: 0 calc(-1 * var(--gut, 24px)); overflow: hidden; }
+  .way-svg { width: 122%; height: auto; max-width: none; margin: -7% 0 -8% -9%; -webkit-mask-image: linear-gradient(transparent 4%, #000 14%, #000 88%, transparent 97%); mask-image: linear-gradient(transparent 4%, #000 14%, #000 88%, transparent 97%); }
+  .way__note { right: var(--gut, 24px); }
+  .wm-s, .wm-scale { display: none; }
+  .wm-l, .wm-pl { font-size: 31px; } .wm-t, .wm-a { font-size: 29px; } .wm-g { font-size: 58px; }
+  .wm-pk { scale: 1.35; }
   .way-svg text { stroke-width: 9px; }
 }

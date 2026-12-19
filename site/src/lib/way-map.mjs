@@ -6,7 +6,10 @@ import { GEO as G } from './way-geo.mjs';
 
 const T = (x, y, t, cls, a = 'start') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
 const stop = ([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="#fff" stroke="#4d6468" stroke-width="1.600"/>`;
-const pk = ([x, y]) => `<g class="wm-pk" transform="translate(${x} ${y})"><circle r="11" fill="#fff" stroke="#4d6468" stroke-width="1.300"/><text class="wm-p" y="5" text-anchor="middle">P</text></g>`;
+const pk = ([x, y]) => `<g class="wm-pk" transform="translate(${x} ${y})"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="#2f6f9f" stroke="#fff" stroke-width="3"/><path d="M-5 10V-10H2.500a6.200 6.200 0 0 1 0 12.400H-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+// GEMS 的地標：品牌的寶石愛心（和首頁 logo 同一條描線），尖端指著門口，輕輕上下浮
+const GEM = 'M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168';
+const gem = ([x, y]) => `<g transform="translate(${x} ${y})"><ellipse class="wm-sh" rx="17" ry="5" fill="#0d5f6b" opacity=".2"/><g class="wm-gem"><g transform="translate(-57.400 -99) scale(.425)"><path d="M135 232L8 97L54 41H216L262 97Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><path d="M135 226L12 97L56 45H214L258 97Z" fill="#e3f5f3"/><path d="M134 184L88 138C74 122 82 88 108 88C121 88 130 95 134 103C139 95 148 88 161 88C186 88 194 120 178 138Z" fill="#fff"/><path d="${GEM}" fill="none" stroke="#2aa3ab" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/></g></g></g>`;
 const exit = ([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#b0915a" stroke-width="2.400"/>`;
 
 export function wayMap(t) {
@@ -16,25 +19,12 @@ export function wayMap(t) {
   <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${G.minor}" stroke="#e9eeee" stroke-width="3"/><path d="${G.main}" stroke="#dde5e5" stroke-width="9"/>
   <path d="${G.rail}" stroke="#c9ad76" stroke-width="2.200"/>
   <path class="wm-route" d="${G.a}" stroke="#0d5f6b" stroke-width="3.600" stroke-dasharray=".1 9"/><path class="wm-route" d="${G.b}" stroke="#0d5f6b" stroke-width="3.600" stroke-dasharray=".1 9"/></g>
-  ${T(62, 356, l.lake, 'wm-s')}${T(330, 286, l.rd1, 'wm-s')}${T(478, 590, l.rd2, 'wm-s')}${T(742, 512, l.rd3, 'wm-s')}${T(688, 262, l.rd4, 'wm-s wm-s--gold')}
-  ${stop(p.bus1)}${T(p.bus1[0] - 12, p.bus1[1] - 8, l.bus1, 'wm-s', 'end')}${stop(p.bus2)}${T(p.bus2[0] + 14, p.bus2[1] + 26, l.bus2, 'wm-s')}
-  ${pk(p.p1)}${T(p.p1[0] - 18, p.p1[1] + 6, 'CITYLINK', 'wm-s', 'end')}${pk(p.p2)}${T(p.p2[0] - 18, p.p2[1] + 6, l.park2, 'wm-s', 'end')}
+  ${T(62, 356, l.lake, 'wm-s')}${T(300, 400, l.rd1, 'wm-s')}${T(478, 590, l.rd2, 'wm-s')}${T(742, 512, l.rd3, 'wm-s')}${T(640, 300, l.rd4, 'wm-s wm-s--gold')}
+  ${stop(p.bus1)}${stop(p.bus2)}${T(p.bus2[0] + 14, p.bus2[1] + 26, l.bus2, 'wm-s')}
+  ${pk(p.p1)}${T(p.p1[0] - 30, p.p1[1] - 2, 'CITYLINK', 'wm-pl', 'end')}${pk(p.p2)}${T(p.p2[0] - 30, p.p2[1] + 7, l.park2, 'wm-pl', 'end')}
   ${exit(p.neihu)}${T(p.neihu[0] - 20, p.neihu[1] - 30, l.neihu, 'wm-l wm-up', 'end')}${T(p.neihu[0] - 20, p.neihu[1] - 4, l.walk1, 'wm-t', 'end')}
   ${exit(p.wende)}${T(p.wende[0] - 62, p.wende[1] + 50, l.wende, 'wm-l wm-dn')}${T(p.wende[0] - 62, p.wende[1] + 76, l.walk2, 'wm-t wm-dn2')}
-  <g transform="translate(${p.gems[0]} ${p.gems[1]})"><circle class="wm-pulse" r="11" fill="none" stroke="#0d5f6b" stroke-width="1.500"/><circle r="11" fill="#0d5f6b" stroke="#fff" stroke-width="3"/></g>
-  ${T(p.gems[0] - 26, p.gems[1] - 6, 'GEMS', 'wm-g', 'end')}${T(p.gems[0] - 26, p.gems[1] + 20, l.no, 'wm-a', 'end')}
+  ${gem(p.gems)}${T(p.gems[0] - 68, p.gems[1] - 40, 'GEMS', 'wm-g', 'end')}${T(p.gems[0] - 68, p.gems[1] - 14, l.no, 'wm-a', 'end')}
   <g class="wm-scale"><path d="M792 742v-7h161v7" fill="none" stroke="#8a9a9c" stroke-width="1.300"/>${T(872, 728, '200 m', 'wm-s', 'middle')}</g>
-</svg>`;
-}
-
-// 進門之後：一條細線九格，2 樓與 9 樓是實心點，1 樓是入口。總樓層不寫，線往上淡出。
-export function wayFloors(t) {
-  const l = t.lift, y = f => 150 - (f - 1) * 15;
-  return `<svg class="way-floors" viewBox="0 0 96 172" role="img" aria-label="${esc(l.alt)}">
-  <defs><linearGradient id="wf" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="4"><stop offset=".86" stop-color="#b7c5c6"/><stop offset="1" stop-color="#b7c5c6" stop-opacity="0"/></linearGradient></defs>
-  <path d="M14 150V4" stroke="url(#wf)" stroke-width="1.300"/>
-  ${[3, 4, 5, 6, 7, 8].map(f => `<path d="M10 ${y(f)}h8" stroke="#b7c5c6" stroke-width="1.300"/>`).join('')}
-  <circle cx="14" cy="${y(1)}" r="4.500" fill="#fff" stroke="#4d6468" stroke-width="1.500"/><text class="wf-s" x="30" y="${y(1) + 4.500}">${esc(l.f1)}</text>
-  ${[[2, l.f2], [9, l.f9]].map(([f, s]) => `<circle cx="14" cy="${y(f)}" r="5.500" fill="#0d5f6b"/><text class="wf-b" x="30" y="${y(f) + 5}">${esc(s)}</text>`).join('')}
 </svg>`;
 }
