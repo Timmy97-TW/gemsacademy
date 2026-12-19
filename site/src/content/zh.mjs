@@ -204,6 +204,7 @@ export default {
     off: {
       description: '預約 GEMS Academy（台北內湖）的諮詢：傳 LINE 或打電話。不用準備成績單。',
       lead: '傳 LINE 或打電話都可以。',
+      way: '怎麼到 GEMS', alt: '教室木桌上一個印著 GEMS 的紙杯',
       msgLabel: 'LINE 訊息', copyMsg: '複製訊息', copyId: '複製', copyIdLabel: '複製 LINE ID', copied: '已複製', copyFailed: '沒有複製成功，請直接選取文字。',
       msg: { hello: '您好，', grade: '孩子 G{g}，', want: '想了解{list}。', join: '、', advise: '還不確定方向，想先聊聊。', none: '想預約諮詢。' },
     },

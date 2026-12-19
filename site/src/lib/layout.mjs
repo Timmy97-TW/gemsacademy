@@ -197,27 +197,42 @@ function footerLinks(ctx) {
 // 2026-12-14（front）：1024 以上的直立螢幕（高不大於寬）也滿版。
 // 2026-12-11 晚業主要「做回 blend、大一些」，從 28vw 的小框改回淡入版。
 // 2026-12-16（業主）：首頁頁尾那行大的 Passion · Vision · Mission（12-12 加的）拿掉，首頁和其他頁一樣在最下面一行放小字。
+// 內頁結尾（2026-12-19）：上一段的底色漸變進深色，右半邊一張淡進深色的照片，每頁一張、全站不重複。
+// 對照表以頁 id 對應；沒有列到的頁沒有照片，只有漸變和文字。pos 是電腦版的取景，posM 是手機版；hM 是手機版照片高度，light 是亮度。
+const CLOSE_PHOTO = {
+  about: { slug: 'window-monstera', pos: '50% 46%', zh: '教室窗邊的龜背芋，窗外是城市的樓房', en: 'A monstera by the classroom window, with the city outside' },
+  team: { slug: 'notes-bigscreen', pos: '50% 62%', zh: '學生與老師的背影，一起看螢幕上的手寫筆記', en: 'A student and a teacher, from behind, reading handwritten notes on a screen' },
+  admissions: { slug: 'paris-street-backs', pos: '50% 9%', posM: '40% 12%', light: 1.2, zh: '背著書包的隊員走在巴黎灑滿陽光的街上，都是背影', en: 'Team members with backpacks, from behind, walking down a sunlit street in Paris' },
+  collaborate: { slug: 'chbio-greenhouse-backs', pos: '50% 74%', zh: '兩位學生背對鏡頭，走在合作單位的溫室裡', en: 'Two students, from behind, walking through a partner’s greenhouse' },
+  questions: { slug: 'hallway-gems-board', pos: '0% 50%', posM: '30% 50%', hM: '140px', zh: '走廊的玻璃白板上手寫著 GEMS Academy 與勤思國際', en: 'The glass board in the hallway, with GEMS Academy written on it by hand' },
+  igem: { slug: 'jam-audience-blue', pos: '50% 30%', light: 1.35, zh: '巴黎 iGEM Grand Jamboree 的觀眾席，舞台打著藍光', en: 'The audience at the iGEM Grand Jamboree in Paris, the stage lit in blue' },
+  news: { slug: 'jam-walk-in-backs', pos: '50% 62%', zh: '隊員走進巴黎 Grand Jamboree 會場的背影', en: 'Team members, from behind, walking into the Grand Jamboree in Paris' },
+  programs: { slug: 'microscope-hair', pos: '50% 50%', zh: '學生彎腰看顯微鏡', en: 'A student bending over a microscope' },
+  research: { slug: 'field-okra-light', pos: '50% 70%', posM: '78% 50%', light: 1.35, zh: '陽光斜照的田邊，學生彎腰看植物的葉子', en: 'A student bending to look at the leaves of a plant, in slanting sunlight' },
+  works: { slug: 'bench-rig-laptop', pos: '50% 46%', zh: '木桌上學生自製的線路，筆電顯示量測數據', en: 'Wiring built by students on a wooden table, with readings on a laptop' },
+};
+
 export function closing(ctx, { cta = true, blend = null } = {}) {
-  const { t } = ctx;
-  return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  const { t } = ctx; const bg = blend ? null : CLOSE_PHOTO[ctx.page.id];
+  return `<footer class="footer closing footer--dark ground-inverse${blend ? '' : ' footer--soft closing--soft'}" id="contact" aria-labelledby="close-h">
+  ${bg ? `<figure class="closing__bg" style="--cb-pos:${bg.pos};--cb-pos-m:${bg.posM || bg.pos}${bg.hM ? `;--cb-hm:${bg.hM}` : ''}${bg.light ? `;--cb-light:${bg.light}` : ''}">${img(ctx, bg.slug, { alt: bg[ctx.lang.code], sizes: '(min-width:1024px) 62vw, 100vw', lqip: false })}</figure>` : ''}
   <div class="wrap">
-    <div class="closing__cta close--type${t.close.photo ? ' closing__cta--photo' : ''}${blend ? ' closing__cta--blend' : ''}">
+    <div class="closing__cta${blend ? ' close--type closing__cta--blend' : ''}">
       <div class="section-head">
         <h2 id="close-h">${ph(t.close.h2)}</h2>
         <p>${ph(t.close.p)}</p>
       </div>
-      ${cta ? `<a class="btn btn--primary btn--xl" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
+      ${cta ? `<a class="btn btn--primary" href="${ctx.href('enquire')}">${esc(t.talk || t.cta)}${arrow}</a>` : ''}
       ${blend ? `<figure class="closing__blend">${img(ctx, blend.slug, { alt: blend.alt, sizes: '(min-width:1024px) and (max-aspect-ratio:1/1) 100vw, (min-width:1648px) 1120px, (min-width:1024px) 68vw, 100vw' })}</figure>` : ''}
-      ${''/* 2026-12-11（polish 巡檢第 6 條）：框照照片自己的比例（class-lesson 是 4:3，原本 3:2 的框裁掉 11%）；寬度不變，sizes 照實際寬度：
-             1440 以上 628px，1024–1439 約 41–43vw，640–1023 是內容寬（100vw − 96），手機 100vw − 48 */}${t.close.photo ? `<figure class="closing__photo" style="aspect-ratio:${shape(ctx, t.close.photo.slug).ar}">${img(ctx, t.close.photo.slug, { alt: t.close.photo.alt, sizes: '(min-width:1440px) 628px, (min-width:1024px) 43vw, (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>` : ''}
     </div>
     ${footerLinks(ctx)}
   </div>
 </footer>`;
 }
 
+// /join/ 自己有一段從淺到深的漸層，頁尾不再加一次。
 export function footer(ctx) {
-  return `<footer class="footer footer--dark footer--plain ground-inverse" id="contact">
+  return `<footer class="footer footer--dark footer--plain footer--soft${ctx.page.id === 'join' ? ' footer--joined' : ''} ground-inverse" id="contact">
   <div class="wrap">
     ${footerLinks(ctx)}
   </div>

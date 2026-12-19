@@ -4292,5 +4292,59 @@
   ],
   "fallback": 1200,
   "color": "rgb(24,24,24)"
+ },
+ "chbio-greenhouse-backs": {
+  "w": 2736,
+  "h": 1824,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,8)",
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZQC7ACFMMd7vZ/+r26MAAP7jAkfFuJlMnV8Sr1Q7AbAjt9J1EtaaV/bSR1IADDqq9cAA"
+ },
+ "enquire-cup": {
+  "w": 3199,
+  "h": 3941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwBACdASoUABkAPvVmqU6qpaQiN/VYAVAeiWUAvzgMm+KM59qFxU5IdTjrRQ/AAM4uE+Zn1Xf3stmUO9aobCAzrMaERB7grc7m2dElb5AQqQvtmWK3vaNhnWn7Hsc0L+VWthA7FEXMAAAA"
+ },
+ "field-okra-light": {
+  "w": 3455,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(40,56,40)"
+ },
+ "paris-street-backs": {
+  "w": 7603,
+  "h": 6336,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(40,40,40)"
  }
 }

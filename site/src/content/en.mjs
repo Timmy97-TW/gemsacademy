@@ -197,6 +197,7 @@ export default {
     off: {
       description: 'Book a consultation with GEMS Academy in Neihu, Taipei: message us on LINE, or call. No school reports needed.',
       lead: 'Message us on LINE, or call.',
+      way: 'Getting to GEMS', alt: 'A paper cup with the GEMS logo on a wooden classroom table',
       msgLabel: 'LINE message', copyMsg: 'Copy message', copyId: 'Copy', copyIdLabel: 'Copy LINE ID', copied: 'Copied', copyFailed: 'Could not copy. Please select the text instead.',
       msg: { hello: 'Hello. ', grade: 'My child is in G{g}. ', want: 'We would like to know about {list}.', join: ', ', lower: true, advise: 'We are not sure of a direction yet and would like to talk first.', none: 'We would like to book a consultation.' },
     },

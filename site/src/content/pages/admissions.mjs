@@ -85,22 +85,17 @@ export default {
     },
     kicker: '升學與競賽成果',
     h1: '學生錄取的學校，|和拿過的獎',
-    lead: '', // 第五十九批：原為「只放學校與獎項，不列學生姓名。」
-    jump: '這一頁的段落',
     adm: {
-      id: 'schools', nav: '錄取學校',
-      h2: '錄取學校',
-      p: `GEMS 學生歷年錄取的大學，這裡列出 ${total} 所，另有其他學校。`,
+      id: 'schools',
+      p: `GEMS 學生歷年錄取的大學，|這裡列出 ${total} 所，|另有其他學校。`,
       groups: [
-        { h3: '美國', count: `${US.length} 所`, items: schools(US, 'zh') },
-        { h3: '英國', count: `${UK.length} 所`, items: schools(UK, 'zh') },
+        { key: 'us', h3: '美國', count: `${US.length} 所`, items: schools(US, 'zh') },
+        { key: 'uk', h3: '英國', count: `${UK.length} 所`, items: schools(UK, 'zh') },
       ],
     },
     comp: {
-      id: 'awards', nav: '獎項',
+      id: 'awards',
       h2: '國際學科競賽的|獎項',
-      // 2026-12-11（ops/polish/iGEM-用法-1211.md 第 6 條）：不拿 iGEM 當開頭的參照，直接講學科競賽；連結只留一個。
-      p: '', // 第六十一批：原為「學生在生物、物理、化學與經濟的國際學科競賽得獎。」
       p2: `這裡是其中 ${CERTS.length} 項，2024 到 2026 年。`,
       groups: awards('zh'),
     },
@@ -115,21 +110,17 @@ export default {
     },
     kicker: 'Admissions & competition results',
     h1: 'Where students were admitted, and what they won',
-    lead: '',
-    jump: 'On this page',
     adm: {
-      id: 'schools', nav: 'University admissions',
-      h2: 'University admissions',
+      id: 'schools',
       p: `Universities that have admitted GEMS students over the years. ${total} are shown here; there are others.`,
       groups: [
-        { h3: 'United States', count: String(US.length), items: schools(US, 'en') },
-        { h3: 'United Kingdom', count: String(UK.length), items: schools(UK, 'en') },
+        { key: 'us', h3: 'United States', count: String(US.length), items: schools(US, 'en') },
+        { key: 'uk', h3: 'United Kingdom', count: String(UK.length), items: schools(UK, 'en') },
       ],
     },
     comp: {
-      id: 'awards', nav: 'Awards',
+      id: 'awards',
       h2: 'Awards from international subject competitions',
-      p: '',
       p2: `Here are ${CERTS.length} of them, from 2024 to 2026.`,
       groups: awards('en'),
     },

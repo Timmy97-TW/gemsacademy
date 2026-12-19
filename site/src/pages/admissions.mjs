@@ -1,12 +1,10 @@
 // 升學與競賽成果（/admissions/）：一面校徽牆（錄取學校），和按學科分組的獎項清單（國際學科競賽）。字很少。
 // 文案與規則在 src/content/pages/admissions.mjs：競賽只寫學科、獎項等級與年份，不寫比賽名稱與比例。
 // 校徽：src/static/crests/<slug>.svg|png|webp 有檔案就用，沒有就畫一面盾牌放縮寫。
-// 2026-12-11 業主指示：獎項不再畫成獎狀卡片（假獎狀不好看），改成一張「學科 × 獎項」的字表：四列學科，
-// 每列右邊一個獎一行，英文原名在前、中文在後、年份靠右成一欄。白底、沒有卡片、沒有底色、沒有橫線，也不畫獎牌與緞帶。
-// 第六十三批（w2）：640 以上改成兩欄兩列，年份緊跟在獎名後面（pages.css 的 .adm-aws）；手機照舊。
+// 獎項不畫獎狀、獎牌與緞帶（2026-12-11 業主指示）。
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { esc, ph, arrow } from '../lib/h.mjs';
+import { esc, ph } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 const CRESTS = fileURLToPath(new URL('../static/crests/', import.meta.url));
@@ -19,48 +17,31 @@ export function crest(ctx, s) {
   return `<svg class="adm-crest" viewBox="0 0 72 80" aria-hidden="true"><path class="adm-crest__f" d="${SHIELD}"/><path class="adm-crest__l" d="M11 9h50v29c0 17-11 27-25 32C22 65 11 55 11 38z"/><text x="36" y="${38 + size / 3}" text-anchor="middle" font-size="${size}">${esc(s.abbr)}</text></svg>`;
 }
 
-function hero(ctx) {
-  const t = ctx.t.admissions;
-  return `<section class="section section--flow adm-hero" aria-labelledby="adm-h">
+// 首屏就是校徽牆（2026-12-19）：標題置中，下面 9 × 3 一面牆，23 所美國接 4 所英國剛好排滿三排。
+// 兩組的標題各是一條細線中間放字；電腦版英國那一條壓在第三排右邊四所的上方（pages.css 的 .adm-wall）。
+function schools(ctx) {
+  const t = ctx.t.admissions; const a = t.adm;
+  const item = s => `<li>${crest(ctx, s)}<span class="adm-school__n" lang="en">${esc(s.name)}</span>${s.sub ? `<span class="adm-school__s">${esc(s.sub).replace(/^加州大學(?=.)/, '$&<wbr>').replace(/(?<=.{6})大學$/, '<wbr>$&')}</span>` : ''}</li>`;
+  return `<section class="section section--flow adm-first" id="${a.id}" aria-labelledby="adm-h">
     <div class="wrap">
-      <header class="page-head">
+      <header class="adm-first__head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="adm-h">${ph(t.h1)}</h1>
-        ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
-        <nav class="qa-jump" aria-label="${esc(t.jump)}">
-          ${[t.adm, t.comp].map(s => `<a href="#${s.id}">${esc(s.nav)}</a>`).join('')}
-        </nav>
+        <p class="t-lead">${ph(a.p)}</p>
       </header>
+      <div class="adm-wall">
+        ${a.groups.map(g => `<div class="adm-group adm-group--${g.key}">
+          <h2 class="adm-group__h"><span>${esc(g.h3)}<small>${esc(g.count)}</small></span></h2>
+          <ul>
+            ${g.items.map(item).join('\n            ')}
+          </ul>
+        </div>`).join('\n        ')}
+      </div>
     </div>
   </section>`;
 }
 
-const head = t => `<header class="adm-head">
-        <h2 id="${t.id}-h">${ph(t.h2)}</h2>
-        <div>${t.p ? `<p>${esc(t.p)}</p>` : ''}${t.p2 ? `<p class="adm-note">${esc(t.p2)}</p>` : ''}</div>
-      </header>`;
-
-function schools(ctx) {
-  const t = ctx.t.admissions.adm;
-  const item = s => `<li>${crest(ctx, s)}<span class="adm-school__n" lang="en">${esc(s.name)}</span>${s.sub ? `<span class="adm-school__s">${esc(s.sub)}</span>` : ''}</li>`;
-  return `<section class="section section--flow adm" id="${t.id}" aria-labelledby="${t.id}-h">
-    <div class="wrap">
-      ${head(t)}
-      ${t.groups.map(g => `<div class="adm-group">
-        <h3>${esc(g.h3)}<span>${esc(g.count)}</span></h3>
-        <ul class="adm-wall">
-          ${g.items.map(item).join('\n          ')}
-        </ul>
-      </div>`).join('\n      ')}
-    </div>
-  </section>`;
-}
-
-// 第四十四批（w3，2026-12-16）：四個學科各一個小圖示，放在左欄學科名稱前，一眼分出哪一列是哪一科。
-// 自己畫的，沒有用任何圖示集，不需要另外標授權。畫法照原本頁尾寶石 SVG（第四十三批前的 layout.mjs GEM）：
-// 24 格的 viewBox、細線、圓角接點、一塊 14% 的淡色面，顏色跟著 currentColor（樣式在 pages.css 的 .adm-aw__ic）。
-// 第四十四批（w3-2）：放大到桌機 34px、手機 28px，線用 non-scaling-stroke 固定 1.25px，放大後仍是細線。
-// 純裝飾：學科名稱就在旁邊，所以 aria-hidden，不給替代文字。照 12-11 業主指示，獎項本身仍然不畫獎牌與緞帶。
+// 四個學科的細線圖示。這一頁不用，課程頁（programs.mjs）還在引用。自己畫的，不需要標授權。
 const LINE = 'fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"';
 const FACE = 'fill="currentColor" fill-opacity=".14" stroke="none"';
 export const SUBJECT_ICON = {
@@ -79,18 +60,20 @@ export const SUBJECT_ICON = {
   econ: `<path ${FACE} d="M6.5 16.5L10.5 12L13.5 14.5L19.5 7.5V20.5H6.5Z"/>`
     + `<path ${LINE} d="M3.5 3.5v17h17M6.5 16.5l4-4.5 3 2.5 6-7M16.5 7.5h3v3"/>`,
 };
-// 2026-12-16 業主：icon 再大、再深，要有 liquid glass 的高級感：icon 墊在一塊玻璃方塊上（純 CSS，見 pages.css .adm-aw__tile）
-const subjectIcon = k => SUBJECT_ICON[k] ? `<span class="adm-aw__tile" aria-hidden="true"><svg class="adm-aw__ic" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg></span>` : '';
 
+// 獎項（2026-12-19）：四科四欄，每欄一條細線起頭，獎名在左、年份靠右。沒有圖示、卡片與底色。
 function awards(ctx) {
   const t = ctx.t.admissions.comp;
-  return `<section class="section section--flow adm adm--awards plate plate--mist" id="${t.id}" aria-labelledby="${t.id}-h">
+  return `<section class="section section--flow adm-awards" id="${t.id}" aria-labelledby="${t.id}-h">
     <div class="wrap">
-      ${head(t)}
+      <header class="adm-awards__head">
+        <h2 id="${t.id}-h">${ph(t.h2)}</h2>
+        <p>${esc(t.p2)}</p>
+      </header>
       <div class="adm-aws">
         ${t.groups.map(g => `<div class="adm-aw">
-          <h3 class="adm-aw__sub">${subjectIcon(g.key)}<span>${esc(g.h3)}</span></h3>
-          <ul class="adm-aw__list">
+          <h3>${esc(g.h3)}</h3>
+          <ul>
             ${g.items.map(a => `<li><span class="adm-aw__t"><span class="adm-aw__n" lang="en">${esc(a.name)}</span>${a.sub ? `<span class="adm-aw__s">${esc(a.sub)}</span>` : ''}</span><span class="adm-aw__y">${esc(a.year)}</span></li>`).join('\n            ')}
           </ul>
         </div>`).join('\n        ')}
@@ -102,8 +85,6 @@ function awards(ctx) {
 export function render(ctx) {
   const t = ctx.t.admissions;
   const main = `<main id="top" class="page page--adm">
-  ${hero(ctx)}
-
   ${schools(ctx)}
 
   ${awards(ctx)}

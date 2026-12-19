@@ -3,7 +3,7 @@
 // Works from the keyboard and a screen reader; nothing is sent until the visitor presses the last button, and a
 // success message is only ever shown after the endpoint has answered. Each step fits one screen at 375×812 and
 // 1440×900, from "Step N of 2" to its button.
-import { esc, ph, arrow, lineUrl } from '../lib/h.mjs';
+import { esc, ph, img, arrow, lineUrl } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import fs from 'node:fs';
 
@@ -45,7 +45,8 @@ function off(ctx) {
   const where = c.address?.[lang.code];
   const i18n = { msg: o.msg, labels: Object.fromEntries(f.interests.options), copied: o.copied, copyFailed: o.copyFailed };
   return `<main id="top" class="page page--enquire page--enquire-off">
-  <section class="section section--flow" aria-labelledby="enq-h">
+  <section class="section section--flow enqo-sec" aria-labelledby="enq-h">
+    <div class="enqo__pic">${img(ctx, 'enquire-cup', { alt: o.alt, sizes: '(min-width:1280px) 530px, (min-width:1024px) 430px, (min-width:640px) 330px, 230px', eager: true, lqip: false })}</div>
     <div class="wrap">
       <div class="enqo">
         <div class="enqo__head">
@@ -72,7 +73,7 @@ function off(ctx) {
           <dl class="reach">
             ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
             ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
-            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${esc(where).replace(/\d+巷\d+號/, m => `<span class="ph">${m}</span>`)}${c.mapUrl ? `<br><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(f.reach.map)}${arrow}</a>` : ''}</dd></div>` : ''}
+            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${lang.code === 'zh' ? ph(where.replace(/(區|段)(?=.)/g, '$1|')) : esc(where)}<br><a class="link" href="${ctx.href('faq')}#way">${esc(o.way)}${arrow}</a></dd></div>` : ''}
           </dl>
         </div>
         <p class="sr-only" role="status" data-copy-status></p>

@@ -1,6 +1,6 @@
 // About, as two separate pages (the owner, 2026-12-10: no tab bar between them; each has its own header and
 // links to the other at its foot). Plan, sources for every sentence, and the photographs considered: ops/about/方案.md.
-// /about/      hero · founder (second, as the owner asked) · motto · results · days (inquiry is written but not shown: waiting for the owner)
+// /about/      hero · founder (second, as the owner asked) · motto · results · days · way (2026-12-19, shared with /faq/, lib/way.mjs) (inquiry is written but not shown: waiting for the owner)
 // /about/team/ header with one photograph · three groups of name and role · back to About
 // grounds: white, then a plate, then white again (two plates never touch). The founder and the "days" album stand
 //   on the warm paper plate (--g-paper), the inquiry ledger on the lab's cool mist.
@@ -11,6 +11,7 @@
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
+import { way } from '../lib/way.mjs';
 import { NAV_SCRIPT } from './igem.mjs';
 
 const HALF = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
@@ -219,6 +220,8 @@ ${SHOW_INQUIRY ? `
   ${results(ctx)}
 
   ${days(ctx)}
+
+  ${way(ctx)}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, enter: true, styles: ['pages.css'] });
