@@ -4191,5 +4191,40 @@
   ],
   "fallback": 1200,
   "color": "rgb(8,8,8)"
+ },
+ "igem26-trophy-stage": {
+  "w": 7677,
+  "h": 5751,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "lpa-incubator-green": {
+  "w": 2621,
+  "h": 1944,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "greenhouse-one-back": {
+  "w": 1354,
+  "h": 1788,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,8)"
  }
 }

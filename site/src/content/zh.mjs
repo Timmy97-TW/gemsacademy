@@ -129,9 +129,9 @@ export default {
   paths: {
     h2: '學生的|研究',
     items: [
-      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'jam-walk-in-backs', alt: '2026 年 Grand Jamboree 會場，全隊往裡走的背影' },
-      { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'wk-spectro25', alt: '2025 年隊伍自製的光譜儀，放在實驗桌上' },
-      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。', photo: 'chbio-greenhouse-backs', alt: '兩位穿隊服的學生走在溫室的步道上，背對鏡頭' }, // 2026-12-11 晚業主：原為「走出實驗室」
+      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'igem26-trophy-stage', alt: '2026 年 Grand Jamboree 閉幕典禮，隊伍在舞台上舉起獎座，前方是觀眾的黑影' },
+      { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'lpa-incubator-green', alt: '2026 年隊伍自製的光照板放在培養箱裡，試管發出綠光' },
+      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過的大學、研究機構、企業與農民。', photo: 'greenhouse-one-back', alt: '穿隊服的學生走在溫室的步道上，背對鏡頭' }, // 2026-12-11 晚業主：原為「走出實驗室」
     ],
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從

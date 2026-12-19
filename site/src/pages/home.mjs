@@ -291,20 +291,19 @@ export function portfolio(ctx) {
   <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>`;
 }
 
-// 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：沒有框線，一個名稱加一句話，整塊可點。
-// 2026-12-11（業主）：每個入口在標題上面加一張照片，不要太大；整段（標題到最後一個項目）要在一個視窗內看完。
-// 照片不裁切：三張用同一個高度，寬度照各自的比例（--ar），最寬的那張剛好是一欄寬（--armax）。
-// 768px 以上三欄，照片在名稱上面；767px 以下直排，照片縮成左邊 128px 寬的小圖，名稱和那句話在右邊（規則在 site.css 的 #paths）。
-// sizes 照實際顯示寬度：一欄是 (wrap − 2 × gutter) / 3，wrap 在 1440 以上是 1280，以下是視窗減 160（桌機）／96（平板）。
+// 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：整塊可點。
+// 2026-12-19（第八十七批，業主：「看下有什麼進步空間，前兩張照片我想換掉」）：照片和文字原本分開，像一般的文章卡片；
+// 改成三塊直幅照片，名稱與一句話放進照片裡，底部淡進各自的深色。整段仍在一個視窗內。手機直排，一塊約 200px 高。
+// 照片是填滿的（object-fit: cover），取景位置在 site.css 的 .paths__item--igem／--works／--collaborate。
 function paths(ctx) {
   const t = ctx.t.paths;
-  const ars = t.items.map(i => shape(ctx, i.photo).ar), armax = Math.max(...ars);
-  const sizes = ar => { const k = ar / armax; return `(min-width:1440px) ${Math.ceil(1232 / 3 * k)}px, (min-width:1024px) calc((100vw - 208px) * ${(k / 3).toFixed(4)}), (min-width:768px) calc((100vw - 144px) * ${(k / 3).toFixed(4)}), ${Math.ceil(128 * k)}px`; };
+  // 一塊約 420×470，圖要填滿高度：寬度 = 高 × 照片比例
+  const sizes = ar => `(min-width:768px) ${Math.round(480 * Math.max(1, ar))}px, 100vw`;
   return `<section class="section paths" id="paths" aria-labelledby="paths-h">
     <div class="wrap">
       <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
-      <ul class="paths__list" style="--armax:${armax.toFixed(4)}">
-        ${t.items.map((i, n) => `<li><a class="paths__item m-nolift" href="${ctx.href(i.to)}"><figure class="paths__shot" style="--ar:${ars[n].toFixed(4)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(ars[n]) })}</figure><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></a></li>`).join('\n        ')}
+      <ul class="paths__list">
+        ${t.items.map(i => `<li><a class="paths__item paths__item--${i.to} m-nolift" href="${ctx.href(i.to)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(shape(ctx, i.photo).ar) })}<span class="paths__text"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></span></a></li>`).join('\n        ')}
       </ul>
     </div>
   </section>`;

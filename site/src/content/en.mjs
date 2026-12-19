@@ -126,9 +126,9 @@ export default {
   paths: {
     h2: 'Students’ research',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'jam-walk-in-backs', alt: 'The team walking into the 2026 Grand Jamboree venue, seen from behind' },
-      { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'wk-spectro25', alt: 'The spectrometer the 2025 team built, on a lab bench' },
-      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.', photo: 'chbio-greenhouse-backs', alt: 'Two students in team shirts on a path through a greenhouse, seen from behind' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'igem26-trophy-stage', alt: 'The 2026 Grand Jamboree closing ceremony: the team on stage raising a trophy, the audience in silhouette' },
+      { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
+      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'greenhouse-one-back', alt: 'A student in a team shirt on a path through a greenhouse, seen from behind' },
     ],
   },
   admit: {
