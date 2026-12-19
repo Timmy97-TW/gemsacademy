@@ -1818,7 +1818,7 @@ main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.
   .way__head { display: contents; }
   .way__head h2 { order: 1; } .way__map { order: 2; } .way__walk { order: 3; } .way__list { order: 4; } .way__foot { order: 5; }
   .way__map { width: 100%; max-width: 800px; height: auto; aspect-ratio: 1000 / 690; margin: 0 auto; overflow: hidden; }
-  .way-svg { --k: 1.12; position: absolute; left: 0; top: -8.7%; height: auto;
+  .way-svg { --k: 1.12; position: absolute; left: 0; top: -8.7%; height: 114.5%;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent 7.6%, #000 13%, #000 88%, transparent 94.5%);
     mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent 7.6%, #000 13%, #000 88%, transparent 94.5%); }
   .way__note { left: 0; right: auto; }
@@ -1828,8 +1828,9 @@ main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.
 }
 @media (max-width: 699px) {
   main > .section.section--flow.way { padding-block: 24px 28px; }
-  .way__map { width: auto; aspect-ratio: 812 / 668; margin: 4px calc(-1 * var(--gut, 24px)) 0; }
-  .way-svg { --k: 1.28; left: -16.5%; top: -10.5%; width: 123.2%; max-width: none; -webkit-mask-image: linear-gradient(transparent 8%, #000 14%, #000 87%, transparent 94%); mask-image: linear-gradient(transparent 8%, #000 14%, #000 87%, transparent 94%); }
+  /* 寬度要寫明：Safari 用負邊距撐開前的寬度換算 aspect-ratio，外框會變矮、切掉文德站 */
+  .way__map { width: calc(100% + 2 * var(--gut, 24px)); max-width: none; aspect-ratio: 812 / 668; margin: 4px calc(-1 * var(--gut, 24px)) 0; }
+  .way-svg { --k: 1.28; left: -16.5%; top: -10.5%; width: 123.2%; height: 118.3%; max-width: none; -webkit-mask-image: linear-gradient(transparent 8%, #000 14%, #000 87%, transparent 94%); mask-image: linear-gradient(transparent 8%, #000 14%, #000 87%, transparent 94%); }
   .way-svg .wm-s, .wm-t, .wm-bus { display: none; }
   .way__note { left: var(--gut, 24px); }
   .way__list { display: block; }
