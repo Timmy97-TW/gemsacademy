@@ -152,7 +152,7 @@ const navItem = (ctx, href) => ctx.t.nav.items.find(n => n.href === href);
 const sub = (ctx, href, id) => { const c = navItem(ctx, href)?.cols?.find(x => x.id === id); return c && [c.href, c.title, c.id]; };
 
 const whoLinks = ctx => links(ctx, [
-  ['about', ctx.t.footer.about, 'about'], sub(ctx, 'about', 'admissions'), sub(ctx, 'about', 'team'),
+  ['about', ctx.t.footer.about, 'about'], sub(ctx, 'about', 'admissions'), sub(ctx, 'about', 'team'), sub(ctx, 'about', 'join'),
   ['news', navItem(ctx, 'news')?.label || ctx.t.news?.navLabel, 'news'],
 ]);
 const whatLinks = ctx => links(ctx, [

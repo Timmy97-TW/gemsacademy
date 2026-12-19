@@ -20,6 +20,7 @@ export default {
         { id: 'about', href: 'about', title: 'GEMS', line: '我們相信什麼，怎麼做研究。' },
         { id: 'admissions', href: 'admissions', title: '升學與競賽成果', line: '學生錄取的學校，和各學科的競賽成績。' },
         { id: 'team', href: 'about/team', title: 'GEMS 團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
+        { id: 'join', href: 'join', title: '加入我們', line: '研究員、課程老師、競賽帶隊老師、行政與升學輔導。' },
       ] },
       { href: 'research', label: '研究', cols: [
         { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
@@ -129,9 +130,9 @@ export default {
   paths: {
     h2: '學生的|研究',
     items: [
-      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'igem26-trophy-stage', alt: '2026 年 Grand Jamboree 閉幕典禮，隊伍在舞台上舉起獎座，前方是觀眾的黑影' },
+      { to: 'igem', name: 'iGEM 六年', line: '每年一個題目，做滿一年，六年六面金牌。', photo: 'good-igem24-stage', alt: '2024 Grand Jamboree 的舞台，隊伍站在大螢幕前報告研究' },
       { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'lpa-incubator-green', alt: '2026 年隊伍自製的光照板放在培養箱裡，試管發出綠光' },
-      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過的大學、研究機構、企業與農民。', photo: 'chbio-greenhouse-backs', alt: '兩位穿隊服的學生走在溫室的步道上，背對鏡頭' }, // 2026-12-11 晚業主：原為「走出實驗室」
+      { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過的大學、研究機構、企業與農民。', photo: 'textile-visit', alt: '2025 年隊伍拜訪舊衣回收業者，穿隊服的隊員背對鏡頭坐著聽' }, // 2026-12-11 晚業主：原為「走出實驗室」
     ],
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
@@ -174,7 +175,6 @@ export default {
   redirect: { title: '這一頁搬家了｜GEMS Academy', line: '這一頁的內容已經併進「課程」那一頁。', link: '前往課程',
     teachers: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「合作紀錄」。', link: '前往合作紀錄' },
     outreach: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到「合作紀錄」。', link: '前往合作紀錄' },
-    join: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您到預約諮詢。', link: '前往預約諮詢' },
     safety: { title: '這一頁已經拿掉｜GEMS Academy', line: '這一頁已經拿掉，帶您回到首頁。', link: '前往首頁' },
   },
   footer: {

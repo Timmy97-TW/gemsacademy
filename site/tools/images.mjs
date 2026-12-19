@@ -42,13 +42,14 @@ async function softened(src, boxes, crop) {
   }
   return sharp(await sharp(up.data).composite(patches).toBuffer());
 }
-for (const [slug, { src, desc, soften, crop, max }] of Object.entries(list)) {
+for (const [slug, { src, desc, soften, crop, max, full }] of Object.entries(list)) {
   if (only.length && !only.includes(slug)) continue;
   const base = await softened(at(src), soften, crop);
   const meta = await base.clone().toBuffer({ resolveWithObject: true }).then(r => r.info);
   // "max": the widest file published (a page of handwriting is shown, not handed over to be read)
   const widths = WIDTHS.filter(w => w <= meta.width && (!max || w <= max));
-  if (!widths.length) widths.push(meta.width);
+  // "full": true adds the photograph's own width as the last step, for one that ends between two steps (1062px: 480, 800, 1062)
+  if (!widths.length || full && meta.width > widths.at(-1) && (!max || meta.width <= max)) widths.push(meta.width);
   for (const w of widths) {
     const r = base.clone().resize({ width: w, withoutEnlargement: true });
     await r.clone().webp({ quality: 78, effort: 5 }).toFile(path.join(out, `${slug}-${w}.webp`));

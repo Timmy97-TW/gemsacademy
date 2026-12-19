@@ -19,6 +19,7 @@ export default {
         { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and how research is done.' },
         { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'Where students were admitted, and their subject competition results.' },
         { id: 'team', href: 'about/team', title: 'GEMS team', line: 'The teachers who lead research, and the staff here every day.' },
+        { id: 'join', href: 'join', title: 'Join us', line: 'Researchers, teachers, competition coaches, administration and admissions guidance.' },
       ] },
       { href: 'research', label: 'Research', cols: [
         { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six problems and six gold medals, 2021 to 2026.' },
@@ -126,9 +127,9 @@ export default {
   paths: {
     h2: 'Students’ research',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'igem26-trophy-stage', alt: 'The 2026 Grand Jamboree closing ceremony: the team on stage raising a trophy, the audience in silhouette' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'good-igem24-stage', alt: 'The 2024 Grand Jamboree stage, the team presenting in front of the large screen' },
       { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
-      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'chbio-greenhouse-backs', alt: 'Two students in team shirts on a path through a greenhouse, seen from behind' },
+      { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'textile-visit', alt: 'The 2025 team visiting a textile recycler, members in team shirts seen from behind' },
     ],
   },
   admit: {
@@ -169,7 +170,6 @@ export default {
   redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes',
     teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
     outreach: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
-    join: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Book a consultation.', link: 'Go to Book a consultation' },
     safety: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to the home page.', link: 'Go to the home page' },
   },
   footer: {

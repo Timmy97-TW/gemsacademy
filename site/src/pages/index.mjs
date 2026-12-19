@@ -11,6 +11,7 @@ import { render as questions } from './questions.mjs';
 import { render as works } from './works.mjs';
 import { render as collaborate } from './collaborate.mjs';
 import { render as admissions } from './admissions.mjs';
+import { render as join } from './join.mjs';
 import { redirect } from './redirect.mjs';
 
 // path is the folder under the language root; '' is the home page.
@@ -26,6 +27,8 @@ export const pages = [
   { id: 'team', nav: 'about', path: 'about/team', render: team },
   // 2026-12-10：升學與競賽成果（0618 簡報），放在「我們是誰」這根柱子下
   { id: 'admissions', nav: 'about', path: 'admissions', render: admissions },
+  // 2026-12-19：加入我們（研究員、課程老師、競賽帶隊老師、行政）
+  { id: 'join', nav: 'about', path: 'join', render: join },
   { id: 'igem', nav: 'research', path: 'igem', render: igem },
   { id: 'research', path: 'research', render: research },
   { id: 'works', nav: 'research', path: 'works', render: works },
@@ -40,10 +43,9 @@ export const pages = [
   // 舊網址：內容已經在 /programs/ 的段落裡，這兩頁只把訪客帶過去
   { id: 'clubs', nav: 'programs', path: 'clubs', render: redirect('programs', 'clubs') },
   { id: 'courses', nav: 'programs', path: 'courses', render: redirect('programs', 'tests') },
-  // 2026-12-11（業主）：給學校老師、加入研究隊伍、實驗安全與研究倫理三頁刪除。舊網址各自轉到最接近的一頁，
-  // 轉址頁上的一句話在 zh.mjs／en.mjs 的 redirect.teachers／join／safety。safety 帶到首頁（faq 12-11 起沒有安全那一題）。
+  // 2026-12-11（業主）：給學校老師、加入研究隊伍、實驗安全與研究倫理三頁刪除（/join/ 12-19 起是新的「加入我們」，在上面）。舊網址各自轉到最接近的一頁，
+  // 轉址頁上的一句話在 zh.mjs／en.mjs 的 redirect.teachers／safety。safety 帶到首頁（faq 12-11 起沒有安全那一題）。
   { id: 'teachers', path: 'teachers', render: redirect('collaborate', null, 'teachers') },
-  { id: 'join', path: 'join', render: redirect('enquire', null, 'join') },
   { id: 'safety', path: 'safety', render: redirect('', null, 'safety') },
 ];
 

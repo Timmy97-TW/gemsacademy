@@ -7,7 +7,7 @@
 // order (2026-12-10): the six years of results stand straight under the first screen, then the lab, the field and the
 // portfolio; the list of courses comes after them, before the questions
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
-import { esc, ph, plain, img, shape, arrow } from '../lib/h.mjs';
+import { esc, ph, plain, img, shape, arrow, credit } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { crest } from './admissions.mjs';
 import { WALL } from '../content/pages/admissions.mjs';
@@ -295,6 +295,7 @@ export function portfolio(ctx) {
 // 2026-12-19（第八十七批，業主：「看下有什麼進步空間，前兩張照片我想換掉」）：照片和文字原本分開，像一般的文章卡片；
 // 改成三塊直幅照片，名稱與一句話放進照片裡，底部淡進各自的深色。整段仍在一個視窗內。手機直排，一塊約 200px 高。
 // 照片是填滿的（object-fit: cover），取景位置在 site.css 的 .paths__item--igem／--works／--collaborate。
+// 官方照片的出處（credit()）放在連結外面、疊在右上角，連結的名稱才不會多唸一句。
 function paths(ctx) {
   const t = ctx.t.paths;
   // 一塊約 420×470，圖要填滿高度：寬度 = 高 × 照片比例
@@ -303,7 +304,7 @@ function paths(ctx) {
     <div class="wrap">
       <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
       <ul class="paths__list">
-        ${t.items.map(i => `<li><a class="paths__item paths__item--${i.to} m-nolift" href="${ctx.href(i.to)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(shape(ctx, i.photo).ar) })}<span class="paths__text"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></span></a></li>`).join('\n        ')}
+        ${t.items.map(i => `<li><a class="paths__item paths__item--${i.to} m-nolift" href="${ctx.href(i.to)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(shape(ctx, i.photo).ar) })}<span class="paths__text"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></span></a>${credit(i.photo)}</li>`).join('\n        ')}
       </ul>
     </div>
   </section>`;
