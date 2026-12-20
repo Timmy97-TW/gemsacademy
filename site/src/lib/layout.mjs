@@ -207,8 +207,8 @@ const CLOSE_PHOTO = {
   questions: { slug: 'hallway-gems-board', pos: '0% 50%', posM: '30% 50%', hM: '140px', zh: '走廊的玻璃白板上手寫著 GEMS Academy 與勤思國際', en: 'The glass board in the hallway, with GEMS Academy written on it by hand' },
   igem: { slug: 'jam-audience-blue', pos: '50% 30%', light: 1.35, zh: '巴黎 iGEM Grand Jamboree 的觀眾席，舞台打著藍光', en: 'The audience at the iGEM Grand Jamboree in Paris, the stage lit in blue' },
   news: { slug: 'jam-walk-in-backs', pos: '50% 62%', zh: '隊員走進巴黎 Grand Jamboree 會場的背影', en: 'Team members, from behind, walking into the Grand Jamboree in Paris' },
-  programs: { slug: 'microscope-hair', pos: '50% 50%', zh: '學生彎腰看顯微鏡', en: 'A student bending over a microscope' },
-  research: { slug: 'field-okra-light', pos: '50% 70%', posM: '78% 50%', light: 1.35, zh: '陽光斜照的田邊，學生彎腰看植物的葉子', en: 'A student bending to look at the leaves of a plant, in slanting sunlight' },
+  programs: { slug: 'close-classroom', pos: '50% 50%', zh: '沒有人的教室，木桌、黑椅和白磚牆', en: 'An empty classroom with wooden tables, black chairs and a white brick wall' },
+  research: { slug: 'close-rice-field', pos: '50% 40%', zh: '晴天的稻田，後面是一整排樹', en: 'A rice field on a clear day, with a line of trees behind it' },
   works: { slug: 'bench-rig-laptop', pos: '50% 46%', zh: '木桌上學生自製的線路，筆電顯示量測數據', en: 'Wiring built by students on a wooden table, with readings on a laptop' },
 };
 

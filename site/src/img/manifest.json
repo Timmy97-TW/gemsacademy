@@ -4760,5 +4760,31 @@
   "fallback": 1200,
   "color": "rgb(8,8,8)",
   "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA4APwFsrU8rJiQiMAgBYCAJZwAAPC2z3xZvgO6UHgDxppE7Pd76NtaTpjsGX9MOZmT0rOCVFbwX1MXpbEaPxU/iqDwA"
+ },
+ "close-rice-field": {
+  "w": 2880,
+  "h": 2160,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(152,200,248)"
+ },
+ "close-classroom": {
+  "w": 5712,
+  "h": 2806,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
  }
 }
