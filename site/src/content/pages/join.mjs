@@ -44,7 +44,7 @@ export default {
       h2: '一個研究團隊，|同甘共苦',
       lead: '晚上趕實驗，|出國推器材，|等結果時一起緊張，|休息時一起切蛋糕。',
       items: [
-        { slug: 'join-team-evening', alt: '晚上的實驗室，學生坐在實驗櫃前操作的背影。' },
+        { slug: 'join-team-plants', alt: '兩位學生的背影，在培養櫃前替植物噴水。' },
         { slug: 'join-team-street', alt: '三位學生的背影，在巴黎街上推著裝器材的黑色箱子。' },
         { slug: 'join-team-reveal', at: '16% 50%', alt: '頒獎典禮的觀眾席上，一位學生高舉雙手，隊友跟著站起來。' },
         { slug: 'join-cake-hands', alt: '一雙手捧著點了蠟燭的蛋糕。' },
@@ -131,7 +131,7 @@ export default {
       h2: 'One research team, through thick and thin',
       lead: 'We work late on experiments, haul equipment abroad, wait nervously for results and share cake at breaks.',
       items: [
-        { slug: 'join-team-evening', alt: 'A student, seen from behind, works at a laboratory cabinet in the evening.' },
+        { slug: 'join-team-plants', alt: 'Two students, seen from behind, mist plants in a growth cabinet.' },
         { slug: 'join-team-street', alt: 'Three students, seen from behind, push a black equipment case along a street in Paris.' },
         { slug: 'join-team-reveal', at: '16% 50%', alt: 'In the audience at an awards ceremony, a student raises both arms and teammates stand up.' },
         { slug: 'join-cake-hands', alt: 'A pair of hands holding a cake with a lit candle.' },

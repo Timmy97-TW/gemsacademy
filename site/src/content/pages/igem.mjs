@@ -32,7 +32,7 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // 換掉 igem23-coral-model、igem23-professor（和消息頁重複）、igem26-booth-crowd、igem25-school-class。
 const ROWS = {
   2026: ['reactor-incubator', 'field-trellis-backs', 'jam-winners-screen'],
-  2025: ['igem25-clothes', 'igem25-game', 'igem25-sorter'],
+  2025: ['igem25-clothes', 'igem25-game', 'igem25-clothes-crate'],
   2024: ['igem24-beetroot', 'igem24-stage-cheer', 'igem24-stage-talk'],
   2023: ['igem23-whiteboard-drawing', 'igem23-coral-post'],
   2022: ['igem22-tbri-visit', 'igem22-stage', 'igem22-prize'],
@@ -150,7 +150,7 @@ export default {
       'igem25-recycler-team': '隊員在舊衣回收廠堆成小山的舊衣前合照',
       'igem25-clothes': '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
       'igem25-game': '隊伍做的桌遊 Genetic Match: Textile Fighters，盒子立在木盤上',
-      'igem25-sorter': '回收廠的分選機，螢幕顯示 PET 100%，輸送帶上放著一件衣服，後面堆滿裝舊衣的布袋',
+      'igem25-clothes-crate': '舊衣分類廠裡，黃色籃子裝滿回收來的衣服',
       'igem23-coral-post': '隊伍合作製作的珊瑚白化圖文封面：深藍底上一叢白色珊瑚，標題是 All About Coral Bleaching!',
       'igem24-beetroot': '窗邊木櫃上堆滿一桌甜菜根',
       'igem24-grand-prize': '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影',
@@ -181,7 +181,7 @@ export default {
       h2: '走完一年，|回來帶下一隊',
       p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
       photos: [
-        { slug: 'advisor-demo-hands', alt: 'Advisor 戴著手套，拿著一個小容器示範，隊員背對鏡頭看著' },
+        { slug: 'advisor-demo-full', alt: '實驗桌前，Advisor 戴著手套，拿著一個小容器示範，隊員圍著看' },
         { slug: 'lab-demo-point', alt: 'Advisor 站著指向白板講解，隊員圍著實驗桌看過去' },
       ],
       cap: '2026 年 4 月，Advisor 在實驗室帶隊員練習。',
@@ -282,7 +282,7 @@ export default {
       'igem25-recycler-team': 'The team in front of a mountain of used clothes at a recycling plant',
       'igem25-clothes': 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
       'igem25-game': 'The team’s board game, Genetic Match: Textile Fighters, standing on a wooden tray',
-      'igem25-sorter': 'A sorting machine at a recycling plant, its screen reading PET 100%, one garment on the belt and sacks of used clothes stacked behind',
+      'igem25-clothes-crate': 'A yellow crate full of collected clothes at a sorting plant',
       'igem23-coral-post': 'The cover of a coral bleaching post the team made with a partner: white coral on dark blue under the title All About Coral Bleaching!',
       'igem24-beetroot': 'A table by the window piled with beetroot',
       'igem24-grand-prize': 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage',
@@ -309,7 +309,7 @@ export default {
       h2: 'A year in, back to guide the next team',
       p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. In a lab and beside mentors they know, they practise teaching, building systems and leading.'],
       photos: [
-        { slug: 'advisor-demo-hands', alt: 'An advisor’s gloved hands holding up a small container, team members watching with their backs to the camera' },
+        { slug: 'advisor-demo-full', alt: 'At the bench, an advisor in gloves holds up a small container while team members watch' },
         { slug: 'lab-demo-point', alt: 'An advisor pointing at a whiteboard while team members look on around the bench' },
       ],
       cap: 'April 2026: an advisor training the team in the lab.',

@@ -205,7 +205,7 @@ const CLOSE_PHOTO = {
   admissions: { slug: 'close-medal-trophies', pos: '50% 55%', posM: '48% 50%', light: 1.2, zh: '木桌上的金牌和藍色獎座', en: 'A gold medal and blue trophies on a wooden table' },
   collaborate: { slug: 'close-sesame-field', pos: '50% 43%', light: 1.35, zh: '開著白花的田壟，後面是一片竹林', en: 'Rows of plants in white flower, with bamboo behind them' },
   questions: { slug: 'close-wildflower', pos: '50% 62%', zh: '草叢裡的白色野花', en: 'White wildflowers in the grass' },
-  igem: { slug: 'jam-audience-blue', pos: '50% 30%', light: 1.35, zh: '巴黎 iGEM Grand Jamboree 的觀眾席，舞台打著藍光', en: 'The audience at the iGEM Grand Jamboree in Paris, the stage lit in blue' },
+  igem: { slug: 'close-eiffel', pos: '50% 60%', zh: '多雲天空下的巴黎鐵塔', en: 'The Eiffel Tower in Paris under a cloudy sky' },
   news: { slug: 'jam-walk-in-backs', pos: '50% 62%', zh: '隊員走進巴黎 Grand Jamboree 會場的背影', en: 'Team members, from behind, walking into the Grand Jamboree in Paris' },
   programs: { slug: 'close-classroom', pos: '50% 50%', zh: '沒有人的教室，木桌、黑椅和白磚牆', en: 'An empty classroom with wooden tables, black chairs and a white brick wall' },
   research: { slug: 'close-rice-field', pos: '50% 40%', zh: '晴天的稻田，後面是一整排樹', en: 'A rice field on a clear day, with a line of trees behind it' },
