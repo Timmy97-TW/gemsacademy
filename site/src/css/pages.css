@@ -1086,8 +1086,7 @@ main.page--co > .section.section--flow.co-ev { padding-block: clamp(56px, 6vw, 8
 .co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-photo); overflow: hidden; }
 .co-ev__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .co-ev__list p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
-.co-ev__list .co-ev__d { margin-top: var(--s-4); font-size: 14px; line-height: 1.5; }
-.co-ev__list h3 { margin: 2px 0 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); }
+.co-ev__list h3 { margin: var(--s-4) 0 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); }
 
 /* 聯絡：一條，下面直接是共用結尾 */
 main.page--co > .section.section--flow.co-reach { padding-block: 0 clamp(24px, 3vw, 44px); background: #fff; scroll-margin-top: calc(var(--nav) + 24px); }
@@ -1159,9 +1158,9 @@ main.page--co > .section.co-reach > .wrap { display: grid; grid-template-columns
   .co-names > ul { margin-top: 4px; padding-left: 6px; gap: 0 16px; font-size: 14px; }
   .co-wall-sec .co-head b { display: block; margin: 0 0 2px; font-size: 19px; }
   .co-ev__list { gap: 20px; }
-  .co-ev__list > li { display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
-  .co-ev__shot { grid-row: 1 / span 4; align-self: start; border-radius: 10px; }
-  .co-ev__list .co-ev__d { margin-top: 0; font-size: 13px; }
+  .co-ev__list > li { display: grid; grid-template-columns: 34% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-4); align-content: start; }
+  .co-ev__shot { grid-row: 1 / span 2; align-self: start; border-radius: 10px; }
+  .co-ev__list h3 { margin-top: 0; }
   .co-ev__list p { margin-top: 2px; font-size: 14px; line-height: 1.6; }
   .co-reach__go { gap: 0 14px; font-size: 15px; }
   .co-reach__go > li { gap: 6px; }
@@ -1961,15 +1960,12 @@ main > .section .prog__head { display: grid; gap: var(--s-4); max-width: none; m
 
 /* 首屏 */
 main > .section.section--flow.bhero--prog { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + clamp(40px, 6svh, 64px)) 0; overflow: visible; background: #eaf0f0; }
-.bhero--prog .bhero__text h1 { max-width: 7.4em; }
-html:lang(en) .bhero--prog .bhero__text h1 { max-width: 9em; }
+.bhero--prog .bhero__text { max-width: none; }
+.bhero--prog .bhero__text h1 { max-width: 10.6em; }
+html:lang(en) .bhero--prog .bhero__text h1 { max-width: 13em; }
 @media (min-width: 1024px) {
-  .bhero--prog { --ph: clamp(340px, 28vw, 440px); }
-  main > .section.section--flow.bhero--prog > .wrap:not(.prog-map__wrap) { min-height: calc(var(--ph) - var(--nav, 72px) - clamp(40px, 6svh, 64px) + 40px); }
-  main > .section.bhero--prog > .prog-map__wrap { margin-top: 0; padding-bottom: 48px; }
-  .bhero--prog .bhero__pic { bottom: auto; width: 40vw; height: var(--ph); -webkit-mask-image: none; mask-image: none; }
+  main > .section.bhero--prog > .prog-map__wrap { margin-top: clamp(32px, 3.4vw, 52px); padding-bottom: 48px; }
 }
-.bhero--prog .bhero__pic img { object-position: 60% 40%; filter: brightness(1.1) saturate(.86); }
 
 /* 課程 × 年級：細線和節點 */
 .prog-map__wrap { position: relative; margin-top: clamp(72px, 13svh, 128px); padding-bottom: clamp(16px, 2vw, 28px); }
@@ -1999,7 +1995,6 @@ html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 6.5em; }
 /* 平板與手機 */
 @media (max-width: 1023px) {
   main > .section.section--flow.bhero--prog { padding-block: calc(var(--nav, 72px) + 28px) 0; }
-  .bhero--prog .bhero__pic { height: clamp(210px, 54vw, 420px); margin-top: 28px; -webkit-mask-image: none; mask-image: none; }
   .bhero--prog > .prog-map__wrap { order: 1; margin-top: 24px; padding-bottom: 32px; }
   .prog-map { --row: 14em minmax(0, 1fr) 5em; }
   html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 5em; }

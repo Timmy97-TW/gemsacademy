@@ -90,7 +90,6 @@ export default {
       kicker: '培訓課程・G5–G12',
       // 2026-12-16（第四十批，對齊 Lika WEB-005 第 6 點）：四類份量平均；原為「四類課程，|研究放在中間」「研究與專題是重心。…」
       h1: '四類課程，|依孩子的年級|和方向選',
-      alt: '大教室裡，學生坐在長桌前上課的背影，前方有人站在螢幕旁報告',
     },
     // 2026-12-11（升學機構的好做法 G2）：三格只由上面四類的年級範圍推出（研究與專題 G7–G11、實驗課程 G5–G12、
     // 學科競賽 G7–G12、升學考試與學科 G6–G12），加上 faq/ 已寫的「每年組隊參加 iGEM 高中組」。不寫越早越好、來不及。
@@ -111,7 +110,6 @@ export default {
       kicker: 'Programmes · Grades 5–12',
       // 2026-12-16 (batch 40, Lika's WEB-005 item 6): the four weigh the same; was '…, with research at the centre' / 'Research and projects are the centre. …'
       h1: 'Four kinds of programme, chosen by grade and interests',
-      alt: 'Students at long tables in a large classroom, seen from behind, while someone presents beside a screen',
     },
     map: { label: 'Programmes by grade', stages: [['Primary', 2], ['Junior high', 3], ['Senior high', 3]] },
     close: {

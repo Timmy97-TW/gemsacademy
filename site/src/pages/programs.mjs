@@ -26,11 +26,10 @@ function map(ctx) {
       </nav>`;
 }
 
-// 首屏：共用的 .bhero，照片在右上，約四成寬、直線邊；年級圖接在下面
+// 首屏：標題接年級圖，不放照片（業主 2026-12-20：「右邊直接拿掉圖片好了」）
 function hero(ctx) {
   const t = ctx.t.programs;
   return `<section class="section section--flow bhero bhero--prog" aria-labelledby="hero-h">
-    <div class="bhero__pic">${img(ctx, 'prog-class-backs', { alt: t.hero.alt, sizes: '(min-width:1024px) 40vw, 100vw', eager: true, lqip: false })}</div>
     <div class="wrap">
       <div class="bhero__text">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.hero.kicker)}</p>

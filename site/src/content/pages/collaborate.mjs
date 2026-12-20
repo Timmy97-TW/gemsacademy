@@ -73,10 +73,10 @@ export default {
       h2: '學校課程與|公開活動',
       p: '2026 年，隊伍對外授課、展示與發表的場次。',
       items: [
-        { slug: 'out26-school-photosynthesis', alt: '國小自然教室裡，隊員在台前講光合作用，學生背對鏡頭坐在實驗桌旁', date: '6 月至 9 月', k: '學校課程', v: '三所國小、一所國中、一所高中，共 140 位學生。' },
-        { slug: 'out26-forum-stage', alt: '公開論壇的台上，四位隊員輪流說明研究，前排是觀眾的背影', date: '9 月 5 日', k: '公開論壇', v: '與綠媒體合辦「田野對話：氣候變遷的農業解方」，五十多人參加。' },
-        { slug: 'out26-sound-kid', alt: '攤位上，小朋友戴著耳機聽缺水植物的聲音，背對鏡頭', date: '9 月 5 日', k: '農夫市集展示', v: '水花園有機農夫市集，六個互動攤位，一百六十多位訪客。' },
-        { slug: 'out26-symposium-night', alt: '研討會的海報區，幾位學生背對鏡頭，聽講者說明海報', date: '9 月 11 日', k: '國際研討會', v: '中興大學第二屆生命系統設計研究國際研討會，海報發表。' },
+        { slug: 'out26-school-photosynthesis', alt: '國小自然教室裡，隊員在台前講光合作用，學生背對鏡頭坐在實驗桌旁', k: '學校課程', v: '三所國小、一所國中、一所高中，共 140 位學生。' },
+        { slug: 'out26-forum-stage', alt: '公開論壇的台上，四位隊員輪流說明研究，前排是觀眾的背影', k: '公開論壇', v: '與綠媒體合辦「田野對話：氣候變遷的農業解方」，五十多人參加。' },
+        { slug: 'out26-sound-kid', alt: '攤位上，小朋友戴著耳機聽缺水植物的聲音，背對鏡頭', k: '農夫市集展示', v: '水花園有機農夫市集，六個互動攤位，一百六十多位訪客。' },
+        { slug: 'out26-symposium-night', alt: '研討會的海報區，幾位學生背對鏡頭，聽講者說明海報', k: '國際研討會', v: '中興大學第二屆生命系統設計研究國際研討會，海報發表。' },
       ],
     },
     exchange: {
@@ -138,10 +138,10 @@ export default {
       h2: 'School lessons and public events',
       p: 'Lessons, displays and presentations given by the 2026 team.',
       items: [
-        { slug: 'out26-school-photosynthesis', alt: 'In a primary-school science room, team members present photosynthesis while pupils sit at lab tables, seen from behind', date: 'June to September', k: 'School lessons', v: 'Three primary schools, one junior high and one senior high; 140 students in total.' },
-        { slug: 'out26-forum-stage', alt: 'On stage at a public forum, four team members take turns presenting, the audience seen from behind', date: '5 September', k: 'Public forum', v: '“Field Dialogue: Agricultural Solutions to Climate Change”, co-hosted with Green Media; over fifty people attended.' },
-        { slug: 'out26-sound-kid', alt: 'At the stall, a small child seen from behind wears headphones to hear the sound of a drought-stressed plant', date: '5 September', k: 'Farmers’ market display', v: 'Water Garden Organic Farmers’ Market; six interactive booths, over 160 visitors.' },
-        { slug: 'out26-symposium-night', alt: 'In the poster area of a symposium, students seen from behind listen to a presenter', date: '11 September', k: 'International symposium', v: '2nd International Symposium on Living Systems Design Research, NCHU; poster presentation.' },
+        { slug: 'out26-school-photosynthesis', alt: 'In a primary-school science room, team members present photosynthesis while pupils sit at lab tables, seen from behind', k: 'School lessons', v: 'Three primary schools, one junior high and one senior high; 140 students in total.' },
+        { slug: 'out26-forum-stage', alt: 'On stage at a public forum, four team members take turns presenting, the audience seen from behind', k: 'Public forum', v: '“Field Dialogue: Agricultural Solutions to Climate Change”, co-hosted with Green Media; over fifty people attended.' },
+        { slug: 'out26-sound-kid', alt: 'At the stall, a small child seen from behind wears headphones to hear the sound of a drought-stressed plant', k: 'Farmers’ market display', v: 'Water Garden Organic Farmers’ Market; six interactive booths, over 160 visitors.' },
+        { slug: 'out26-symposium-night', alt: 'In the poster area of a symposium, students seen from behind listen to a presenter', k: 'International symposium', v: '2nd International Symposium on Living Systems Design Research, NCHU; poster presentation.' },
       ],
     },
     exchange: {

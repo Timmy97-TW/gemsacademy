@@ -108,14 +108,14 @@ function contact(ctx) {
   </section>`;
 }
 
-// 學校課程與公開活動：四場，照片 3:2 一列，日期、名稱、一句事實
+// 學校課程與公開活動：四場，照片 3:2 一列，名稱、一句事實（月日依業主 12-20 拿掉）
 function events(ctx) {
   const t = ctx.t.collaborate.events;
   return `<section class="section section--flow co-ev" id="events" aria-labelledby="ev-h">
     <div class="wrap">
       <div class="co-head"><h2 id="ev-h">${ph(t.h2)}</h2><p>${esc(t.p)}</p></div>
       <ul class="co-ev__list">
-        ${t.items.map(e => `<li><div class="co-ev__shot">${img(ctx, e.slug, { alt: e.alt, sizes: '(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, calc(100vw - 48px)' })}</div><p class="co-ev__d">${esc(e.date)}</p><h3>${esc(e.k)}</h3><p>${esc(e.v)}</p></li>`).join('\n        ')}
+        ${t.items.map(e => `<li><div class="co-ev__shot">${img(ctx, e.slug, { alt: e.alt, sizes: '(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, calc(100vw - 48px)' })}</div><h3>${esc(e.k)}</h3><p>${esc(e.v)}</p></li>`).join('\n        ')}
       </ul>
     </div>
   </section>`;
