@@ -10,7 +10,6 @@
 // To move the founder back down, move the founder(ctx) line in render(); nothing else depends on its place.
 import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
-import { icon } from '../lib/course-icons.mjs';
 import { way } from '../lib/way.mjs';
 import { NAV_SCRIPT } from './igem.mjs';
 
@@ -264,17 +263,19 @@ export function renderTeam(ctx) {
     </div>
   </section>
 
-  ${t.groups.map((g, i) => `<section class="section section--flow team${i === 0 ? ' team--first' : ''}${i === 1 ? ' plate plate--mist' : ''}" aria-labelledby="team-${i}-h">
+  ${/* 2026-12-20 業主：「這一頁壞掉，幫我改好，不要花哨」。圖示拿掉，兩組名單同一種排法，放在同一塊白底上、實驗衣的左邊 */''}
+  <section class="section section--flow team" aria-label="${esc(t.kicker)}">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-4"><div class="section-head team__head"><span class="prog__tile" aria-hidden="true">${icon(['compass', 'lab'][i])}</span><h2 id="team-${i}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div></div>
-        <ul class="team__list span-7 start-6">
+      ${t.groups.map((g, i) => `<div class="team__group">
+        <h2 id="team-${i}-h">${ph(g.h2)}</h2>
+        <p>${ph(g.p)}</p>
+        <ul class="team__list" aria-labelledby="team-${i}-h">
           ${g.people.map(person).join('\n          ')}
         </ul>
-      </div>
-      ${i === t.groups.length - 1 ? helpers(t.helpers, ctx.href('collaborate')) : ''}
+      </div>`).join('\n      ')}
+      ${helpers(t.helpers, ctx.href('collaborate'))}
     </div>
-  </section>`).join('\n\n  ')}
+  </section>
 </main>
 ${NAV_SCRIPT}`;
   // 第三十七批：表單還沒有網址時（和 enquire 同一個判斷，見 pages/enquire.mjs），結尾那句不提表單

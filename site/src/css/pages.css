@@ -38,8 +38,6 @@ main > .section.section--flow:not(:last-child) { min-height: 0; }
 
 
 /* 2026-12-10 — About: founder, team list (the tab bar and the spirit list left with the two-page rewrite; see the end of this file) */
-.team__head { display: block; }
-.team__head p { margin-top: 16px; }
 .founder__grid { align-items: center; }
 .founder__shot { margin: 0; }
 .founder__img { aspect-ratio: var(--ar); border-radius: var(--radius-l, 16px); overflow: hidden; }
@@ -66,7 +64,7 @@ main > .section.section--flow:not(:last-child) { min-height: 0; }
    限寬 420px、靠左，原比例不裁切。改這裡要一起改 src/pages/about.mjs renderTeam 的 sizes（同一格寫 420px）。 */
 @media (min-width: 768px) and (max-width: 1023px) { .ab-teamhead__shot { max-width: 420px; } }
 /* 列印：一組的標題和名單印在同一頁（每組最多五人，一頁放得下），不讓標題單獨留在頁底 */
-@media print { main.page--team .section.team > .wrap > .grid { break-inside: avoid; } }
+@media print { .team__group { break-inside: avoid; } }
 /* 平板上直幅的創辦人照片本來佔掉八成螢幕（768 寬是 672×839），限寬置左（複查第二批第三節） */
 @media (min-width: 640px) and (max-width: 1023px) { .founder__shot { max-width: 420px; } }
 
@@ -157,16 +155,15 @@ html:lang(en) .team-hero__text { max-width: 10.6em; font-size: clamp(34px, 3.8vw
 @keyframes team-in { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
 @keyframes team-glow { from { opacity: 0; } to { opacity: 1; } }
 @media (min-width: 1024px) {
-  main > .section.section--flow.team--first { padding-block: 72px 96px; min-height: calc(var(--coat-h) * (1 - var(--coat-cut)) + 60px); }
-  .team--first > .wrap > .grid { display: block; max-width: 46%; }
-  .team--first .team__list { margin-top: 44px; }
+  main > .section.section--flow.team { padding-block: 72px 96px; min-height: calc(var(--coat-h) * (1 - var(--coat-cut)) + 60px); }
+  .team__group { max-width: 46%; }
 }
 @media (max-width: 1023px) {
   .page--team { --coat-w: min(88vw, 560px); --coat-cut: .56; }
   main > .section.section--flow.team-hero { align-items: flex-start; height: calc(var(--nav, 72px) + 150px + var(--coat-h) * var(--coat-cut)); padding-top: calc(var(--nav, 72px) + 36px); }
   html:lang(en) main > .section.section--flow.team-hero { height: calc(var(--nav, 72px) + 184px + var(--coat-h) * var(--coat-cut)); }
   .team-hero__coats { right: calc(50% - var(--coat-w) / 2); }
-  main > .section.section--flow.team--first { padding-top: calc(var(--coat-h) * (1 - var(--coat-cut)) + 28px); }
+  main > .section.section--flow.team { padding-top: calc(var(--coat-h) * (1 - var(--coat-cut)) + 28px); }
 }
 main .team-hero .page-head { margin-bottom: 0; }
 
@@ -604,10 +601,13 @@ html:lang(zh) .news__item h3 { line-height: 1.4; }
   .news__note .news__more { display: inline-flex; margin-block: -12px; vertical-align: middle; }
 }
 @media (max-width: 359px) { .news__item.is-small { grid-template-columns: minmax(0, 1fr) 80px; gap: 4px 12px; } }
-.team__head .prog__tile { margin-bottom: var(--s-4); }
 .person__av { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; background: #dcecee; color: #0d5f6b; font: var(--display-weight) 26px/1 var(--font-display); }
-.person:nth-child(3n + 2) .person__av { background: #f3ead6; color: #7a5c18; } .person:nth-child(3n) .person__av { background: #e2e9d8; color: #48653a; }
-.plate .person__av { background: #fff; }
+/* 2026-12-20：兩組名單同一種排法、同一個顏色 */
+.team__group > h2 { margin: 0; }
+.team__group > p { margin: 12px 0 0; color: var(--muted); }
+.team__group > .team__list { margin-top: 32px; }
+.team__group + .team__group { margin-top: 72px; }
+@media (min-width: 340px) and (max-width: 767px) { .team__group > .team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } .team__group .person__role { font-size: 14px; line-height: 1.45; } .team__group + .team__group { margin-top: 56px; } }
 .wk-map .c-ic { display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -6px; }
 @media (max-width: 767px) { .wk-map .c-ic { display: none; } }
 
@@ -1722,7 +1722,7 @@ main > .section.section--flow.ab-results { min-height: 0; padding-top: var(--s-6
   /* 第四十一批（w2）：觸控區 44px；上下 -4px 的 margin 抵掉多出來的高度，排版和原本的 36px 一樣 */
   .ab-results .btn-row .link, .founder__text .link { display: inline-flex; width: auto; min-height: 44px; padding-block: 0; margin-block: -4px; background-image: none !important; text-decoration: none; }
 }
-main.page--team > .section.section--flow.team:last-child { min-height: 0; padding-bottom: var(--s-8); }
+@media (max-width: 1023px) { main.page--team > .section.section--flow.team:last-child { min-height: 0; padding-bottom: var(--s-8); } }
 /* 2026-12-11：team 頁底部回到關於頁的出口（.ab-across）拿掉了，樣式一起刪。 */
 /* 同一天（gate 退回第八批）：team 頁的頁尾（聯絡）不撐滿一屏，照內容決定高度。site.css 給 footer.closing 的
    min-height: min(100svh, 900px) 讓 en/about/team 在 1440×900 下方空 232px（頁尾少了三個刪頁的連結，每頁都多約 67px，
