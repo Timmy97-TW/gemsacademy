@@ -4882,5 +4882,31 @@
   "fallback": 480,
   "color": "rgb(248,248,248)",
   "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAgAPwForE6rJaQiMAgBYCAJYwCdABjsadJpVQKBCAD+yMUy0yWbYCb1DDdkzDXYfdbtx67dxfmADRkXZQAA"
+ },
+ "prog-roots-mat": {
+  "w": 1361,
+  "h": 936,
+  "widths": [
+   480,
+   800,
+   1200,
+   1361
+  ],
+  "fallback": 1200,
+  "color": "rgb(40,40,40)"
+ },
+ "prog-cabinet-drops": {
+  "w": 2160,
+  "h": 1440,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2160
+  ],
+  "fallback": 1200,
+  "color": "rgb(216,216,232)"
  }
 }

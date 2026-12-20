@@ -45,15 +45,25 @@ function hero(ctx) {
 const go = (ctx, g) => g.link ? `<p class="prog__go"><a class="link" href="${g.linkTo?.startsWith('#') ? ctx.href('') + g.linkTo : g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '')}">${esc(g.link)}${arrow}</a></p>` : '';
 const mark = k => SUBJECT_ICON[k] ? `<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg>` : icon(k);
 
+// 四張照片的光線調成一組：偏冷的白光為準，藍塑膠、櫃內黃光和夕陽的橘色降一點飽和。只改色調，不改內容。
+const TONE = {
+  'prog-roots-mat': 'saturate(.82) brightness(1.06)',
+  'prog-cabinet-drops': 'saturate(.72) brightness(1.02)',
+  'board-pair-backs': 'saturate(.8)',
+  'prog-dusk-classroom': 'saturate(.62) brightness(1.18) contrast(.95)',
+};
+
 // 2026-12-20 業主：「現在有點亂，沒有一致性」。四段共用同一個版型：一張直線邊的照片貼齊視窗一側、左右交替；
 // 標題、說明、一排圖示、連結的順序、位置與尺寸都一樣。要改版型就改這裡，不要替某一段另外開樣式。
 const group = (ctx, g) => `<section class="section section--flow prog" id="${g.id}" aria-labelledby="${g.id}-h">
-    <div class="prog__photo" style="--at:${g.at || '50% 50%'}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 50vw, 100vw' })}</div>
+    <div class="prog__photo" style="--at:${g.at || '50% 50%'}${TONE[g.photo] ? `;--tone:${TONE[g.photo]}` : ''}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 50vw, 100vw' })}</div>
     <div class="wrap">
       <div class="prog__say">
         <div class="section-head prog__head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
-        <ul class="prog__way" style="--n:${g.list.length}">${g.list.map(([k, x]) => `<li>${mark(k)}<span>${ph(x)}</span></li>`).join('')}</ul>
-        ${go(ctx, g)}
+        <div class="prog__more">
+          <ul class="prog__way" style="--n:${g.list.length}">${g.list.map(([k, x]) => `<li>${mark(k)}<span>${ph(x)}</span></li>`).join('')}</ul>
+          ${go(ctx, g)}
+        </div>
       </div>
     </div>
   </section>`;

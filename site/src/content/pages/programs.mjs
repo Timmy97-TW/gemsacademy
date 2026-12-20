@@ -12,7 +12,7 @@ const groups = {
       h2: '研究與專題',
       p: '從一個問題開始，|做完一項研究。',
       list: [['ask', '提問'], ['lab', '實驗'], ['data', '分析'], ['present', '發表']],
-      photo: 'prog-seedling-roots', at: '50% 40%', alt: '戴手套的手用鑷子把小苗排在黑色墊子上，根系攤開',
+      photo: 'prog-roots-mat', at: '50% 12%', alt: '戴手套的手用鑷子把小苗排在黑色墊子上，根系攤開',
       link: '看研究怎麼做',
     },
     {
@@ -21,7 +21,7 @@ const groups = {
       h2: '實驗課程',
       p: '從基本功教起，|沒做過實驗也可以來。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
       list: [['hand', '操作'], ['look', '觀察'], ['note', '記錄']],
-      link: '看實驗室', linkTo: '#lab', photo: 'lab-wide-work', at: '24% 50%', alt: '實驗室裡，穿實驗衣的人在實驗桌旁各自操作',
+      link: '看實驗室', linkTo: '#lab', photo: 'prog-cabinet-drops', at: '50% 12%', alt: '從身後看，戴藍手套的學生在操作台裡用微量吸管，把液體加進小培養皿',
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
@@ -39,7 +39,7 @@ const groups = {
       p: '依申請需要與時程，|安排學科與考試的順序。',
       list: [['book', '國際課程|學科'], ['check', '申請測驗'], ['group', '一對一|或小班']],
       link: '看升學與競賽成果', linkTo: 'admissions',
-      photo: 'prog-dusk-classroom', at: '50% 60%', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
+      photo: 'prog-dusk-classroom', at: '50% 74%', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
     },
   ],
   en: [
@@ -49,7 +49,7 @@ const groups = {
       h2: 'Research & projects',
       p: 'Start with a question and see a research project through.',
       list: [['ask', 'Ask'], ['lab', 'Experiment'], ['data', 'Analyse'], ['present', 'Present']],
-      photo: 'prog-seedling-roots', at: '50% 40%', alt: 'A gloved hand laying out seedlings with tweezers on a black mat, their roots spread',
+      photo: 'prog-roots-mat', at: '50% 12%', alt: 'A gloved hand laying out seedlings with tweezers on a black mat, their roots spread',
       link: 'See how research is done',
     },
     {
@@ -58,7 +58,7 @@ const groups = {
       h2: 'Lab courses',
       p: 'Taught from the basics. No lab experience needed.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
       list: [['hand', 'Practise'], ['look', 'Observe'], ['note', 'Record']],
-      link: 'See the lab', linkTo: '#lab', photo: 'lab-wide-work', at: '24% 50%', alt: 'People in lab coats working along a lab bench',
+      link: 'See the lab', linkTo: '#lab', photo: 'prog-cabinet-drops', at: '50% 12%', alt: 'Seen from behind, a student in blue gloves pipettes liquid into small culture dishes inside a lab cabinet',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
@@ -75,7 +75,7 @@ const groups = {
       p: 'We plan the order of subjects and tests around each student’s applications and timeline.',
       list: [['book', 'International curricula'], ['check', 'Admissions tests'], ['group', 'One-to-one or small groups']],
       link: 'See admissions and competition results', linkTo: 'admissions',
-      photo: 'prog-dusk-classroom', at: '50% 60%', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
+      photo: 'prog-dusk-classroom', at: '50% 74%', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
     },
   ],
 };

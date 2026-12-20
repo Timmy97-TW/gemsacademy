@@ -364,38 +364,6 @@ html .jn-reach > div { grid-template-columns: 4.6em minmax(0, 1fr); }
 
 
 
-/* 2026-12-10 — Programs: four groups only (ops/qa-1210/設備與課程稽核.md T1). Each group is its words and grades
-   beside one photograph; the list of offerings and the Data Science feature are gone. */
-/* 2026-12-15（第三十三批，放大 200%）：195 寬時中文版「適合年級 G7–G11（國一到高二）」不換行（185px），
-   英文版標題的「programme,」在 38px 時 196px，都比 163 寬的欄寬，整頁寬到 201／213。300 以下：年級可以換行、英文 h1 改 28px。 */
-@media (max-width: 300px) {
-  html:lang(en) main.page--programs .page-head h1 { font-size: 28px; }
-}
-/* 第四十八批（w3）：年級範圍（src/pages/programs.mjs 的 grades()）。業主要「突出、有設計感」，原本是細框膠囊裡的等寬小字。
-   上面一行：G7–G12 用標題的襯線字放大，旁邊小字寫國一到高三（英文 Grades 7 to 12），基線對齊，放不下就換到下一行。
-   下面一條刻度尺：G5 到 G12 八格，一條 1px 的淡線和小刻度，這一類涵蓋的那段用 2px 的品牌青蓋上去，數字變深；其餘數字淡。
-   沒有底色、沒有框，跟網站的細線一致。刻度尺最寬 320px，手機跟欄寬一樣寬。 */
-.prog-gr { display: grid; gap: 14px; }
-.prog-gr__txt { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-.prog-gr__n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(32px, 1.4vw + 18px, 40px); line-height: 1.05; letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
-.prog-gr__dash { margin-inline: .08em; color: var(--p-accent); }
-.prog-gr__l { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
-.prog-gr__scale { --in: 6px; position: relative; list-style: none; margin: 0; padding: 0 var(--in); display: flex; justify-content: space-between; max-width: 320px; }
-/* 刻度從左邊第一格（G5）排到最右（G12），等距；兩端內縮 6px，數字置中在刻度下也不會超出欄。 */
-.prog-gr__scale::before, .prog-gr__scale::after { content: ""; position: absolute; top: 0; }
-.prog-gr__scale::before { left: var(--in); right: var(--in); height: 1px; background: var(--line-strong); }
-.prog-gr__scale::after { left: calc(var(--in) + (var(--from) - 1) * (100% - 2 * var(--in)) / (var(--n) - 1)); right: calc(var(--in) + (var(--n) - var(--to)) * (100% - 2 * var(--in)) / (var(--n) - 1)); top: -.5px; height: 2px; border-radius: 1px; background: var(--p-accent); }
-.prog-gr__scale > li { position: relative; width: 0; display: flex; justify-content: center; padding-top: 11px; white-space: nowrap; font: 400 11px/1 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--muted) 55%, transparent); }
-.prog-gr__scale > li::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 5px; margin-left: -.5px; background: var(--line-strong); }
-.prog-gr__scale > li.is-on { color: var(--ink); }
-.prog-gr__scale > li.is-on::before { background: var(--p-accent); }
-/* 2026-12-18 第六十九批：兩張一組（實驗課程：畫菌的手、發光的四葉幸運草），等高並排，寬度依各自比例分，照片不裁切 */
-/* 2026-12-11（複查第二批）：720–1023 也是文字左、照片右兩欄（原本 1024 才兩欄，768 單欄時四張照片寬度不一、全部靠左）。
-   照片的 sizes 在 pages/programs.mjs（HALF），兩處一起改 */
-@media (min-width: 720px) and (max-width: 1023px) {
-  .prog__grid > .prog__side { grid-column: 1 / span 6; }
-}
-
 /* ------------------------------------------------------------------ 2026-12-10 — 研究（/research/）：一個題目五個步驟。
    步驟編號很大、很淡，標題在它旁邊；左邊是「他們做的／遇到什麼」，右邊是結果；照片在下面成列。
    深淺底色交錯（第二步 mist、第四步 sage），結尾是連到 /igem/ 的深色帶。 */
@@ -1181,12 +1149,6 @@ main.page--co > .section.co-reach > .wrap { display: grid; grid-template-columns
 /* ─────────────────────────────────────────────────────────────── 2026-12-10 全站架構調整
    課程併頁（/programs/ 的四段各自帶進原本 /clubs/、/courses/ 的原則層級內容），
    走出實驗室改成按對象分段（數字移到頁首、各年 wiki 連結集中在頁尾）。 */
-.prog__note { margin: 0; max-width: 34em; color: var(--muted); }
-/* 2026-12-13（pages-c）：三格說明的行距收緊（原本每格上下各 --s-4 再加 grid gap，三格之間空一大塊）；
-   段落與三格的最後一行不剩一個字 */
-/* site.css 留給舊 /courses/ 的 main > #tests（一屏高）也套到這裡的 #tests：字變少後 1440×900 最後一行下面空 281px */
-main.page--programs > .section.section--flow.prog, main.page--programs > #tests { min-height: 0; }
-.prog__side p { text-wrap: pretty; }
 .out-counts--hero { margin-top: var(--s-5); gap: var(--s-4) var(--s-6); }
 .out-counts--hero dt { font-size: var(--t-h3, var(--t-card)); }
 .out-wikis { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
@@ -1938,33 +1900,52 @@ main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.
 @media (max-width: 374px) { .way__list > div { grid-template-columns: 84px minmax(0, 1fr); } .way__list dd, .way__list dd:lang(en) { font-size: 15px; } .way__list dd p { gap: 6px; } }
 
 /* ---------- 課程 /programs/（2026-12-19 重做，pages/programs.mjs）----------
-   2026-12-20：四段共用一個版型（.prog），照片是直線邊、一律貼齊視窗的一側，左右交替；不用漸層和淡出。首屏照片約四成寬，讓標題和年級圖當主角。 */
-.page--programs { --pg-teal: #0f6f7a; --pg-gold: #c9a45c; --pg-ph: clamp(330px, 30vw, 470px); background: #fff; }
-main.page--programs > .section.section--flow.prog { position: relative; isolation: isolate; display: flex; align-items: center; min-height: var(--pg-ph); padding-block: 32px; scroll-margin-top: 0; background: none; }
+   四段共用一個版型（.prog）：直線邊的照片貼齊視窗一側、左右交替，段落之間留白；文字欄佔格線五欄，左邊那兩段從第 1 欄、右邊那兩段從第 8 欄開始。
+   標題、說明貼齊照片上緣，圖示和連結貼齊照片下緣，四段的位置都一樣。照片的色調用 --tone 調成一組（pages/programs.mjs 的 TONE）。 */
+.page--programs { --pg-teal: #0f6f7a; --pg-gold: #c9a45c; --pg-ph: clamp(340px, 26.4vw, 440px); --pg-gap: clamp(44px, 3.9vw, 64px); --pg-col: calc((min(100vw - 2 * var(--gut), var(--container)) + var(--gutter)) / 12); background: #fff; }
+main.page--programs > .section.section--flow.prog { position: relative; isolation: isolate; display: block; min-height: 0; margin-top: var(--pg-gap); padding-block: 0; scroll-margin-top: calc(var(--nav, 72px) + 28px); background: none; }
+main.page--programs > .bhero--prog + .section.section--flow.prog { margin-top: 0; }
+main.page--programs > .section.section--flow.prog:last-child { margin-bottom: 32px; }
 .prog__say { display: grid; gap: var(--s-6); align-content: start; justify-items: start; }
 main > .section .prog__head { display: grid; gap: var(--s-4); max-width: none; margin: 0; }
-.prog__head > p { max-width: none; text-wrap: balance; }
-.prog__way { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
-.prog__way > li { display: grid; gap: 10px; align-content: start; font-size: 18px; line-height: 1.4; }
-.prog__way .c-ic { width: 34px; height: 34px; color: var(--pg-teal); }
+main > .section .prog__head > p { max-width: none; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.7; text-wrap: balance; }
+html:lang(en) main > .section .prog__head > p { font-size: clamp(18px, 1.35vw, 20px); line-height: 1.5; }
+.prog__more { display: grid; gap: var(--s-4); width: 100%; }
+.prog__way { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+.prog__way > li { display: grid; gap: 12px; align-content: start; font-size: 19px; line-height: 1.4; }
+html:lang(en) .prog__way > li { font-size: 18px; }
+.prog__way .c-ic { width: 42px; height: 42px; margin-left: -4px; color: var(--pg-teal); }
 .prog__go { margin: 0; }
 .prog__go > .link { display: inline-flex; align-items: center; min-height: 44px; }
-.prog__photo > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--at); }
+.prog__photo { overflow: hidden; }
+.prog__photo > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--at); filter: var(--tone, none); }
 @media (min-width: 1024px) {
-  .prog__photo { position: absolute; inset-block: 0; right: 0; width: 50%; }
-  main.page--programs > .section#tests.prog { min-height: var(--pg-ph); padding-block: 32px; flex-direction: row; } main.page--programs > .section#tests.prog > .wrap { flex: 0 1 auto; }
-  .prog__say { width: min(42%, 500px); }
-  main > .prog:nth-of-type(odd) > .prog__photo { right: auto; left: 0; }
-  main > .prog:nth-of-type(odd) .prog__say { margin-left: auto; }
+  main.page--programs > :is(.prog, #tests).section.section--flow { height: var(--pg-ph); min-height: 0; padding-block: 0; }
+  .prog__photo { position: absolute; inset-block: 0; right: 0; left: calc(50% + var(--gutter) / 2); }
+  .prog__say { width: calc(5 * var(--pg-col) - var(--gutter)); height: var(--pg-ph); align-content: space-between; }
+  .prog__head { margin-top: -.35em !important; }
+  .prog__more { margin-bottom: -10px; }
+  main > .prog:nth-of-type(odd) > .prog__photo { left: 0; right: calc(50% + var(--gutter) / 2); }
+  main > .prog:nth-of-type(odd) .prog__say { margin-left: calc(7 * var(--pg-col)); }
+}
+/* 有一段的標籤會折成兩行時，四段都留兩行的高度，圖示才會在同一條線上 */
+@media (min-width: 1024px) { html:lang(en) .prog__way > li { min-height: calc(54px + 2.8em); } }
+@media (min-width: 1024px) and (max-width: 1279px) { .prog__way > li { min-height: calc(54px + 2.8em); } }
+/* 窄的電腦畫面：英文字長，標題和標籤小一級，標題維持一行、標籤不相疊 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .page--programs { --pg-ph: 326px; --pg-gap: 40px; --pg-end: 56px; }
+  html:lang(en) main > .section .prog__head h2 { font-size: 34px; }
+  html:lang(en) .prog__way > li { font-size: 15px; }
+  html:lang(en) .prog__way[style="--n:4"] { grid-template-columns: repeat(4, auto); justify-content: space-between; }
 }
 
 /* 首屏 */
-main > .section.section--flow.bhero--prog { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + clamp(40px, 6svh, 64px)) 0; overflow: visible; background: #eaf0f0; }
+main > .section.section--flow.bhero--prog { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + clamp(40px, 6svh, 64px)) 0; overflow: visible; background: linear-gradient(#e6eef0 0, #e6eef0 42%, #fff 100%); }
 .bhero--prog .bhero__text { max-width: none; }
 .bhero--prog .bhero__text h1 { max-width: 10.6em; }
 html:lang(en) .bhero--prog .bhero__text h1 { max-width: 13em; }
 @media (min-width: 1024px) {
-  main > .section.bhero--prog > .prog-map__wrap { margin-top: clamp(32px, 3.4vw, 52px); padding-bottom: 48px; }
+  main > .section.bhero--prog > .prog-map__wrap { margin-top: clamp(32px, 2.8vw, 40px); padding-bottom: var(--pg-end, 68px); }
 }
 
 /* 課程 × 年級：細線和節點 */
@@ -1975,7 +1956,7 @@ html:lang(en) .bhero--prog .bhero__text h1 { max-width: 13em; }
 .prog-map__head > div { grid-column: 2; display: grid; grid-template-columns: var(--cols); text-align: center; }
 .prog-map__stages { font-size: var(--t-small); line-height: 1.5; color: #3d5560; }
 .prog-map__nums { margin-top: 2px; font: 500 15px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); font-variant-numeric: tabular-nums; }
-.prog-map__row { min-height: 60px; border-top: 1px solid rgb(14 44 58 / .13); color: inherit; text-decoration: none; }
+.prog-map__row { min-height: 58px; border-top: 1px solid rgb(14 44 58 / .13); color: inherit; text-decoration: none; }
 .prog-map__row:last-child { border-bottom: 1px solid rgb(14 44 58 / .13); }
 .prog-map__k { display: flex; align-items: center; gap: 12px; font: var(--display-weight) 21px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
 html:lang(en) .prog-map__k { font-size: 18px; }
@@ -1998,10 +1979,9 @@ html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 6.5em; }
   .bhero--prog > .prog-map__wrap { order: 1; margin-top: 24px; padding-bottom: 32px; }
   .prog-map { --row: 14em minmax(0, 1fr) 5em; }
   html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 5em; }
-  main.page--programs > .section.section--flow.prog { display: block; min-height: 0; padding-block: 0 56px; }
+  .page--programs { --pg-gap: 56px; }
   .prog__photo { aspect-ratio: 3 / 2; max-height: 480px; width: 100%; }
-  main.page--programs > .section.section--flow.prog:last-child { padding-bottom: 40px; }
-  .prog__say { gap: var(--s-5); margin-top: var(--s-6); }
+  .prog__say { gap: var(--s-5); margin-top: var(--s-5); }
   .prog__way { max-width: 560px; }
 }
 @media (max-width: 719px) {
@@ -2010,6 +1990,6 @@ html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 6.5em; }
   .prog-map__t { grid-column: 1 / -1; grid-row: 2; }
   .prog-map__row { padding-block: 10px 8px; }
   .prog-map__k { font-size: 19px; } .prog-map__g { font-size: 17px; }
-  .prog__way { display: flex; justify-content: space-between; gap: 12px; } .prog__way > li { font-size: 16px; gap: 8px; } .prog__way .c-ic { width: 30px; height: 30px; }
-  html:lang(en) .prog__way > li { font-size: 15px; }
+  .prog__way { gap: 12px; } .prog__way > li { font-size: 17px; gap: 8px; } .prog__way .c-ic { width: 36px; height: 36px; margin-left: -3px; }
+  html:lang(en) .prog__way > li { font-size: 15px; } html:lang(en) .prog__way[style="--n:4"] { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; }
 }
