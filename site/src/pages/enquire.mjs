@@ -3,7 +3,7 @@
 // Works from the keyboard and a screen reader; nothing is sent until the visitor presses the last button, and a
 // success message is only ever shown after the endpoint has answered. Each step fits one screen at 375×812 and
 // 1440×900, from "Step N of 2" to its button.
-import { esc, ph, img, arrow, lineUrl } from '../lib/h.mjs';
+import { esc, ph, img, arrow, lineUrl, phone, phoneHref } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import fs from 'node:fs';
 
@@ -72,7 +72,7 @@ function off(ctx) {
           <h2 class="t-label muted">${esc(f.reach.title)}</h2>
           <dl class="reach">
             ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
-            ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+            ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
             ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${lang.code === 'zh' ? ph(where.replace(/(區|段)(?=.)/g, '$1|')) : esc(where)}<br><a class="link" href="${ctx.href('faq')}#way">${esc(o.way)}${arrow}</a></dd></div>` : ''}
           </dl>
         </div>
@@ -106,7 +106,7 @@ export function render(ctx) {
             <h2 class="t-label muted">${esc(f.reach.title)}</h2>
             <dl class="reach">
               ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
-              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
             </dl>
           </div>` : '';
   if (!ready) return layout(ctx, { title: f.title, description: f.off.description, bodyClass: 'is-inner', foot: footer(ctx), main: off(ctx) });

@@ -72,7 +72,7 @@ function notdo(ctx) {
 function hero(ctx) {
   const t = ctx.t.about.hero;
   return `<section class="section section--flow bhero bhero--about" aria-labelledby="hero-h">
-    <div class="bhero__pic">${img(ctx, 'cabinet-hair-plates', { alt: t.alt, sizes: '(min-width:1024px) 82vw, 122vw', eager: true, lqip: false })}</div>
+    <div class="bhero__pic">${img(ctx, 'cabinet-pipette-back', { alt: t.alt, sizes: '(min-width:1024px) 82vw, 122vw', eager: true, lqip: false })}</div>
     <div class="wrap"><div class="bhero__text">
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
       <h1 id="hero-h">${ph(t.h1)}</h1>

@@ -1,6 +1,6 @@
 // The page shell: <head>, the fixed nav, and the footer (the closing screen on the home page, a plain
 // dark footer on inner pages). Built on the design kit in /assets: its classes, tokens and scripts.
-import { esc, ph, plain, img, shape, arrow, lineUrl } from './h.mjs';
+import { esc, ph, plain, img, shape, arrow, lineUrl, phone, phoneHref } from './h.mjs';
 
 // Palette: the owner asked for a white ground (2026-12-07), then for other colours between sections so the page
 // reads in layers. The page stays white; a light colour is a panel laid on it (--g-mist from the lab's cool
@@ -131,7 +131,7 @@ export function nav(ctx) {
 function contactItems(ctx) {
   const { config, lang } = ctx; const c = config.contact; const out = [];
   if (c.lineId) out.push(`<li><a href="${lineUrl(c.lineId)}" rel="noopener">LINE ID ${esc(c.lineId)}</a></li>`);
-  if (c.phone) out.push(`<li><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
+  if (c.phone) out.push(`<li><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></li>`);
   if (c.email) out.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
   const where = c.address?.[lang.code] || c.district[lang.code];
   // a Chinese address breaks only between its parts (市區・路段・巷號・樓), never inside 成功路三段

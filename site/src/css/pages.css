@@ -93,7 +93,7 @@ html:lang(en) .bhero__lead { line-height: 1.55; }
 .bhero .btn-row { margin-top: var(--s-6); }
 .bhero__pic { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(74vw, calc(50vw + 340px)); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); }
 .bhero__pic img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; }
-.bhero--about .bhero__pic img { object-position: 50% 42%; }
+.bhero--about .bhero__pic img { height: 118%; object-position: 0 100%; }
 main > .section.section--flow.bhero--research { --ground: #14241c; color: #f3f7f4; }
 .bhero--research .bhero__text h1 { color: #fff; }
 .bhero--research .hero__kicker { color: #b9d9a6; }
@@ -106,6 +106,7 @@ html:lang(zh) .bhero--about .bhero__text h1 { font-size: clamp(36px, 3.5vw, 52px
   .bhero__pic { position: relative; inset: auto; width: 100%; height: clamp(280px, 78vw, 560px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); }
   .bhero { display: flex !important; flex-direction: column; }
   .bhero > .wrap { order: -1; }
+  .bhero--about .bhero__pic img { height: 100%; object-position: 0 100%; }
 }
 
 /* 消息頁首屏（第八十六批）：獎座去背（1388×884），--tr-cut 是邊界線落在照片的哪個高度，底座在線下的白底上 */

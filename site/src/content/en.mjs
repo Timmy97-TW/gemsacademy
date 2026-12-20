@@ -2,7 +2,7 @@
 // except the award names themselves.
 export default {
   cta: 'Book a consultation',
-  talk: 'Talk with us first',
+  talk: 'Talk to us first',
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
     title: 'GEMS Academy: research, lab courses, competitions and school subjects for Grades 5 to 12 in Neihu, Taipei',
@@ -16,14 +16,14 @@ export default {
     contact: 'Contact us', contactShort: 'Contact', courses: 'Tests & subjects', home: 'Home',
     items: [
       { href: 'about', label: 'About', cols: [
-        { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe, and how research is done.' },
-        { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'Where students were admitted, and their subject competition results.' },
+        { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe and how we do research.' },
+        { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'University admissions and subject competition results.' },
         { id: 'team', href: 'about/team', title: 'GEMS team', line: 'The teachers who lead research, and the staff here every day.' },
-        { id: 'join', href: 'join', title: 'Join us', line: 'Researchers, teachers, competition coaches, administration and admissions guidance.' },
+        { id: 'join', href: 'join', title: 'Join us', line: 'Researchers, teachers, competition coaches, administrators and admissions advisers.' },
       ] },
       { href: 'research', label: 'Research', cols: [
-        { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six problems and six gold medals, 2021 to 2026.' },
-        { id: 'works', href: 'works', title: 'Research output', line: 'What six years of teams left behind, all of it public.' },
+        { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six projects and six gold medals, 2021 to 2026.' },
+        { id: 'works', href: 'works', title: 'Research output', line: 'Six years of papers, devices, software and teaching materials.' },
         { id: 'collaborate', href: 'collaborate', title: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.' },
       ] },
       { href: 'programs', label: 'Programmes' },
@@ -60,12 +60,12 @@ export default {
   programmes: {
     h2: 'Four kinds of programme',
     p: 'From research to tests and school subjects: start with what suits your child’s grade and interests.', // 2026-12-16 (Lika, WEB-005 item 6): the four weigh the same
-    link: 'See every programme and the grades it suits',
+    link: 'See all programmes and grades',
     rows: [
-      { key: 'research', name: 'Research & projects', line: 'From reading papers and bench work to writing up the results and presenting them.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
-      { key: 'lab', name: 'Lab courses', line: 'Into the lab, starting with steady hands and sound basics.', photo: 'pipette-hands', alt: 'A gloved hand holding a micropipette, spotting a sample onto a test strip' },
-      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: going deep in one subject.', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind' },
-      { key: 'tests', name: 'Tests & school subjects', line: 'The tests university applications require, and school subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
+      { key: 'research', name: 'Research & projects', line: 'Reading papers, running experiments, then writing up and presenting the results.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
+      { key: 'lab', name: 'Lab courses', line: 'Lab technique, observation and record-keeping.', photo: 'pipette-hands', alt: 'A gloved hand holding a micropipette, spotting a sample onto a test strip' },
+      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: biology, physics, chemistry and economics.', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind' },
+      { key: 'tests', name: 'Tests & school subjects', line: 'Tests for university applications, and school subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
     ],
   },
   lab: {
@@ -79,7 +79,7 @@ export default {
   },
   field: {
     h2: 'Outside the lab',
-    p2: 'After one full project, a student knows whether they like the bench, the code, or talking with farmers.',
+    p2: 'After one full project, students know whether they prefer lab work, coding or talking with farmers.',
     rows: [
       [
         { photo: 'field-farmer-kneel', where: 'In the field', alt: 'A farmer kneeling at the edge of a field, pointing at seedlings as two students crouch beside her' },
@@ -116,10 +116,10 @@ export default {
   },
   portfolio: {
     h2: 'One portfolio per student',
-    p: 'We record each student’s growth: first a point, then a line, then the whole picture.',
+    p: 'We record each student’s progress, from single points to the whole\u00a0picture.',
     steps: [
-      { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, written down that day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
-      { mark: 'Line', h3: 'One research study', p: 'Several results join up into one study, on a poster that explains it clearly.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
+      { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, the same day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
+      { mark: 'Line', h3: 'One research study', p: 'Several results come together as one study, explained clearly on a poster.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
       { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions, gathered into one portfolio.' },
     ],
   },
@@ -127,8 +127,8 @@ export default {
   paths: {
     h2: 'Students’ research',
     items: [
-      { to: 'igem', name: 'Six years of iGEM', line: 'One problem a year, worked on for the whole year. Six years, six gold medals.', photo: 'good-igem24-stage', alt: 'The 2024 Grand Jamboree stage, the team presenting in front of the large screen' },
-      { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching material made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
+      { to: 'igem', name: 'Six years of iGEM', line: 'One project a year, worked on all year. Six gold medals in six years.', photo: 'good-igem24-stage', alt: 'The 2024 Grand Jamboree stage, the team presenting in front of the large screen' },
+      { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching materials made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
       { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'textile-visit', alt: 'The 2025 team visiting a textile recycler, members in team shirts seen from behind' },
     ],
   },
@@ -156,7 +156,7 @@ export default {
     next: 'Continue',
     // 第六十二批: used while the form has no address (form.endpoint); nothing here mentions a form
     off: {
-      p: 'Tell us your child’s grade and what interests you, so we can get straight to it.',
+      p: 'Tell us your child’s grade and areas of interest, so we can get straight to the point when we talk.',
       steps: ['Message us on LINE, or call.', 'We prepare for your child’s grade and interests, then set a time.', 'We talk about your child, then you decide whether to start.'],
       next: 'Contact us',
     },
@@ -164,8 +164,8 @@ export default {
     alt: 'The glass board in the hallway, with GEMS Academy written on it by hand',
   },
   close: {
-    h2: 'Every child is a gem, polished layer by layer',
-    p: 'It is fine not to be sure yet. Start by telling us what your child likes now.',
+    h2: 'Every child is a gemstone, shaped one facet at a time',
+    p: 'It is fine not to be sure yet. Tell us what your child enjoys.',
   },
   redirect: { title: 'This page has moved | GEMS Academy', line: 'This page is now part of Programmes.', link: 'Go to Programmes',
     teachers: { title: 'This page has been removed | GEMS Academy', line: 'This page has been removed. Taking you to Collaborations.', link: 'Go to Collaborations' },
@@ -175,7 +175,7 @@ export default {
   footer: {
     lede: 'Research and school subjects for Grades 5 to 12 in Neihu, Taipei',
     who: 'Who we are', what: 'The research', start: 'Getting started', contact: 'Contact', privacy: 'Privacy',
-    about: 'GEMS', research: 'How research runs',
+    about: 'GEMS', research: 'Research process',
     share: 'Share on LINE', motto: 'Passion · Vision · Mission',
   },
 
@@ -199,7 +199,7 @@ export default {
       lead: 'Message us on LINE, or call.',
       way: 'Getting to GEMS', alt: 'A paper cup with the GEMS logo on a wooden classroom table',
       msgLabel: 'LINE message', copyMsg: 'Copy message', copyId: 'Copy', copyIdLabel: 'Copy LINE ID', copied: 'Copied', copyFailed: 'Could not copy. Please select the text instead.',
-      msg: { hello: 'Hello. ', grade: 'My child is in G{g}. ', want: 'We would like to know about {list}.', join: ', ', lower: true, advise: 'We are not sure of a direction yet and would like to talk first.', none: 'We would like to book a consultation.' },
+      msg: { hello: 'Hello. ', grade: 'My child is in G{g}. ', want: 'We would like to know more about {list}.', join: ', ', lower: true, advise: 'We are not sure which area to choose yet and would like to talk first.', none: 'We would like to book a consultation.' },
     },
     privacyLink: 'privacy notice',
     progress: 'Step {n} of 2',
@@ -216,7 +216,7 @@ export default {
     school: { label: 'School', error: 'Please write your child’s school.',
       suggest: ['TAS', 'TES', 'KCIS Xiugang', 'KCIS Linkou', 'KCIS Qingshan', 'AAIA', 'DIS', 'FHJH (Fuhsing)', 'WEGO', 'Tsai Hsing', 'Chingshin', 'Lih-Jen', 'Kuei Shan (KSS)', 'GCA', 'Morrison', 'Nanshan', 'KCIS Hsinchu', 'IBSH', 'NEHS', 'PAS', 'HIS', 'HCAS', 'Public junior / senior high', 'Homeschool'] },
     grade: { label: 'Your child’s current grade', error: 'Please choose a grade.' },
-    interests: { label: 'What interests you', error: 'Please choose at least one.',
+    interests: { label: 'Areas of interest', error: 'Please choose at least one.',
       options: [['research', 'Research & projects'], ['lab', 'Lab courses'], ['competition', 'Academic competitions'], ['tests', 'Tests & school subjects'], ['advise', 'Not sure yet']] },
     parentName: { label: 'What should we call you', error: 'Please write a name we can use.' },
     phone: { label: 'Mobile', error: 'Please enter a 10-digit number starting 09, or add a country code.' },

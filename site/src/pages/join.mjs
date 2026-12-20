@@ -1,6 +1,6 @@
 // 加入我們（/join/，2026-12-19）。首屏、四種角色，接著五段照片（一起動手、走出去、同甘共苦、科學與人、實驗室），
 // 最後是 LINE 訊息與聯絡方式。樣式在 css/pages.css 的 jn- 那一段；訊息的程式是 js/join.js，寫進頁面裡。
-import { esc, ph, img, shape, arrow } from '../lib/h.mjs';
+import { esc, ph, img, shape, arrow, phone, phoneHref } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
 import fs from 'node:fs';
@@ -70,7 +70,7 @@ const growth = (ctx, t) => section('growth', `<div class="wrap jn-growth__grid">
 // 實驗室：標題壓在大照片裡，下面三件做過的事
 const lab = (ctx, t) => section('lab', `<div class="wrap">
       <div class="jn-lab__grid">
-        <div class="jn-lab__main">${img(ctx, t.main.slug, { alt: t.main.alt, sizes: '(min-width:1024px) 62vw, 100vw' })}<div class="jn-lab__text"><h2 id="jn-lab-h">${ph(t.h2)}</h2><p class="jn-lead">${ph(t.lead)}</p></div></div>
+        <div class="jn-lab__main">${img(ctx, t.main.slug, { alt: t.main.alt, sizes: '(min-width:1024px) 62vw, 100vw' })}<div class="jn-lab__text"><h2 id="jn-lab-h">${ph(t.h2)}</h2>${t.lead ? `<p class="jn-lead">${ph(t.lead)}</p>` : ''}</div></div>
         ${t.items.map(i => fig(ctx, i, 'jn-pic', '(min-width:1024px) 30vw, 48vw')).join('')}
       </div>
       <dl class="jn-facts">${t.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${ph(f.v)}</dd></div>`).join('')}</dl>
@@ -99,7 +99,7 @@ function hello(ctx, t) {
       </div>
       <dl class="reach jn-reach">
         ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-jn-line>${esc(c.lineId)}</span> <button class="linklike jn-copyid" type="button" data-jn-copyid data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
-        ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></dd></div>` : ''}
+        ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
         ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${esc(where).replace(/\d+巷\d+號\d+樓之\d+/, m => `<span class="ph">${m}</span>`)}${c.mapUrl ? `<br><a class="link" href="${esc(c.mapUrl)}" rel="noopener">${esc(f.reach.map)}${arrow}</a>` : ''}</dd></div>` : ''}
       </dl>
       <p class="sr-only" role="status" data-jn-status></p>

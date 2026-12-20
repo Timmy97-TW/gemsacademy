@@ -42,8 +42,8 @@ export default {
       },
       {
         date: '2026.09.11', tag: '研討會',
-        title: '中興大學的國際研討會：|研究海報，向教授報告',
-        p: 'Living Systems Design Research。',
+        title: '中興大學國際研討會：|向教授報告研究海報',
+        p: '主題：Living Systems Design\u00a0Research。',
       },
       {
         date: '2026.09.09',
@@ -65,7 +65,7 @@ export default {
         tag: '校外交流',
         title: '淡水的自然農法農場：|跟著農友工作一天',
         photo: 'field-farmer-rows', alt: '農民蹲在田壟邊，伸手指著土裡剛長出來的苗',
-        p: '下田採收，請教對設計的看法。',
+        p: '下田採收，請教農友的看法。',
       },
       {
         date: '2026.07.18',
@@ -99,7 +99,7 @@ export default {
       {
         date: '2026', tag: '學科競賽', said: true,
         title: '國際學科競賽：|生物、物理與化學',
-        p: '都有學生得獎；2024、2025 年有經濟科。',
+        p: '三科都有學生得獎；2024、2025 年另有經濟科。',
         href: 'admissions', hash: 'awards', link: '看學科競賽的獎項',
       },
       {
@@ -132,7 +132,7 @@ export default {
         date: '2024',
         tag: '校外交流',
         title: 'Dengue Day：|登革熱科普活動',
-        p: '以攤位和遊戲介紹。',
+        p: '用攤位和遊戲介紹登革熱。',
       },
       {
         date: '2024', tag: '永續競賽',
@@ -217,7 +217,7 @@ export default {
         date: '2026.10.20',
         tag: 'Outreach',
         title: 'Bureau français de Taipei: advice on the European market',
-        p: 'On their advice, the team chose France as its first target market.',
+        p: 'On their advice, the team targeted France first.',
       },
       // 出處：業主 2026/2027 Post-iGEM 家長同意書「去年我們已經完整走過一次」；期刊、日期、第一單位 GEMS Academy 對過 Crossref（10.3389/fsysb.2026.1914536，2026-12-18 查）。
       // 48 天＝6/20 上傳第一稿到 8/7 通過審核；六大洲＝同一份文件裡 Frontiers 後台 11/26 的讀者分布圖（北美、南美、歐、非、亞、大洋洲都有）。
@@ -226,7 +226,7 @@ export default {
         date: '2026.09.08',
         tag: 'Publication',
         title: 'Student research published in Frontiers in Systems\u00a0Biology',
-        p: 'A follow-up to the 2025 project: engineered enzymes that recycle PET from cotton-blended textiles. Nearly six more months of experiments by students and mentors, and two rounds of review.',
+        p: 'A follow-up to the 2025 project: engineered enzymes that recover PET from cotton–polyester blends. Students and teachers ran nearly six more months of experiments, and the paper passed two\u00a0rounds\u00a0of\u00a0review.',
         stats: [['1,601', 'views |by 26\u00a0Nov\u00a02026'], ['6', 'continents |with readers'], ['48', 'days from submission |to acceptance']],
         photo: 'textile-visit',
         alt: 'The 2025 team visiting a textile recycler, members in team shirts seen from behind',
@@ -235,32 +235,32 @@ export default {
       {
         date: '2026.09.11', tag: 'Symposium',
         title: 'Research posters, presented at National\u00a0Chung\u00a0Hsing University',
-        p: 'To professors, at the Living Systems Design Research symposium.',
+        p: 'Students explained their work to professors at a symposium on Living Systems Design\u00a0Research.',
       },
       {
         date: '2026.09.09',
         tag: 'Trade show',
         title: 'Taiwan Smart Agriweek: showing the research to farmers and industry',
-        p: 'Young farmers showed the most interest.',
+        p: 'Young farmers were the\u00a0most\u00a0interested.',
       },
       {
         date: '2026.09.05', tag: 'Forum',
         title: 'A public forum with Green\u00a0Media',
-        p: '“Field Dialogue: Agricultural Solutions to Climate Change”, at Taipei Water Garden Organic Farmers’ Market. Over fifty people took part.',
+        p: '“Field Dialogue: Agricultural Solutions to Climate Change”, at Taipei Water Garden Organic Farmers’ Market. Over\u00a0fifty people took part.',
       },
       {
         size: 'card', small: true,
         date: '2026.07.21',
         tag: 'Outreach',
-        title: 'A day of work on a natural-farming farm in Tamsui',
+        title: 'A day’s work on a natural farm in Tamsui',
         photo: 'field-farmer-rows', alt: 'A farmer crouching by a furrow, pointing at new shoots',
-        p: 'Harvesting, and asking the farmer about the design.',
+        p: 'The team helped with the harvest and asked the farmer about their design.',
       },
       {
         date: '2026.07.18',
         tag: 'Trade show',
         title: 'BIO Asia–Taiwan: advice from industry',
-        p: 'On their advice, an oxygen sensor became a priority for the bioreactor.',
+        p: 'Dissolved-oxygen sensing was added to the reactor first, on\u00a0their\u00a0advice.',
       },
       {
         size: 'card', small: true,
@@ -275,20 +275,20 @@ export default {
         date: '2026.05', tag: 'Outreach',
         title: 'Taipei\u00a0Expo Farmers Market: asking more than thirty organic smallholders',
         photo: 'expo-market-backs', alt: 'Three team members seen from behind, asking a farmer at a market stall',
-        p: 'Pests and disease came up most and became a research target.',
+        p: 'Pests and disease came up most often, so the team added them to its research goals.',
       },
       {
         date: '2026', tag: 'Subject competitions', said: true,
         title: 'International subject competitions: biology, physics and chemistry',
-        p: 'Students won awards in all three, and in economics in 2024 and 2025.',
-        href: 'admissions', hash: 'awards', link: 'Awards in subject competitions',
+        p: 'Students won awards in all three, and in economics in 2024\u00a0and\u00a02025.',
+        href: 'admissions', hash: 'awards', link: 'See subject competition awards',
       },
       {
         // 第六十三批（w2）：官方公告 28–31 October, 2025（https://jamboree.igem.org/2025/home ，2026-12-18 查）
         size: 'lead', small: true,
         date: '2025.10', tag: 'iGEM',
         title: 'iGEM 2025: Gold\u00a0Medal, Top\u00a010 and five nominations',
-        p: 'A fifth gold medal and third High School Top 10 in a row. Nominated: Best Model, Measurement, Education, Wiki and Village Project.',
+        p: 'A fifth gold medal and third High School Top 10 in a row. Nominated for Best Model, Measurement, Education, Wiki and Village Project.',
         awards: [['Gold Medal'], ['Top 10']],
         photo: 'igem25-school-hands', ar: 4 / 3, alt: 'A 2025 team visit to a senior high school: two hands holding a lid of purple liquid above a green lab tray',
         href: 'igem', hash: 'ig-2025', link: 'See the 2025 project',
@@ -304,7 +304,7 @@ export default {
         size: 'lead',
         date: '2024.10', tag: 'iGEM',
         title: 'iGEM 2024: the High\u00a0School Grand\u00a0Prize',
-        p: 'High School overall winner. Nominated: Best Model, Education and Presentation.',
+        p: 'Also nominated for Best Model, Education and Presentation.',
         awards: [['Grand Prize Winner'], ['Top 10'], ['Gold Medal'], ['Best Wiki'], ['Best Project Promotion Video'], ['Best New Basic Part']],
         photo: 'good-igem24-stage', pos: '50% 60%', alt: 'The 2024 Grand Jamboree stage, the team presenting in front of the large screen',
         href: 'igem', hash: 'ig-2024', link: 'See the 2024 project',
@@ -356,14 +356,14 @@ export default {
       {
         date: '2022',
         tag: 'Outreach',
-        title: 'An online infographic exhibition, held by eight teams',
+        title: 'An online infographic exhibition, organised by eight teams',
         p: 'The teams came from Taiwan, Germany, Thailand and Norway.',
       },
       {
         size: 'lead', small: true,
         date: '2021',
         tag: 'iGEM',
-        title: 'iGEM 2021: a gold\u00a0medal the first time',
+        title: 'iGEM 2021: a gold\u00a0medal in our first year',
         photo: 'igem21-class-talk', h: 280, alt: 'In 2021, a team member presenting on vitamin D to a class',
         p: 'The team, KCIS_NewTaipei, worked on the absorption of vitamin D.',
         awards: [['Gold Medal']],
@@ -373,7 +373,7 @@ export default {
       },
     ],
     close: {
-      h2: 'Want to know about our courses?',
+      h2: 'Want to know more about our programmes?',
       p: 'Start by telling us your child’s grade and interests.',
     },
   },

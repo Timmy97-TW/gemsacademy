@@ -30,7 +30,7 @@
 <script>(function(){var d=document;if(!("IntersectionObserver"in window&&"MutationObserver"in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute("loading")!=="lazy"||i.hasAttribute("data-lz-skip"))return;["srcset","src"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=="data:"){i.setAttribute("data-lz-"+a,v);i.removeAttribute(a)}});if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src")){if(!i.hasAttribute("src"))i.setAttribute("src","data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22"+(i.getAttribute("width")||1)+"%22 height=%22"+(i.getAttribute("height")||1)+"%22/%3E");held.push(i)}}function put(i){["srcset","src"].forEach(function(a){var v=i.getAttribute("data-lz-"+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute("data-lz-"+a)}})}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")hold(n);else n.querySelectorAll("img").forEach(hold)})})}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function eye(m){return new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);put(e.target)}})},{rootMargin:m,scrollMargin:m})}function watch(m,f){if(io)io.disconnect();io=eye(m);var far=f&&eye(f);held.forEach(function(i){if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src"))(far&&(i.getAttribute("data-lz-src")||"").match("crests/|brand/")?far:io).observe(i)})}function start(e){var t=e&&e.target;if(go||t&&t.classList&&t.classList.contains("strip")&&t.classList.contains("is-live"))return;go=1;removeEventListener("scroll",start,true);watch("900px 300px","2500px 300px");d.querySelectorAll("img[data-lz-warm]").forEach(function(i){var w=new Image;w.sizes=i.sizes;w.srcset=i.getAttribute("data-lz-warm")})}d.addEventListener("DOMContentLoaded",function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch("0px");addEventListener("scroll",start,{capture:true,passive:true});addEventListener("keydown",start,{once:true});if(location.hash||scrollY)start()},{once:true})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%C3%A7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2C-.0123456789%3A%3FABCDEFGHIJKLMNOPQRSTUVWY_abcdefghijklmnoprstuvwxyz%7C%C2%A0%C2%A9%C2%B7%C3%A7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26()%2B%2C-.0123456789%3A%3FABCDEFGHIJKLMNOPQRSTUVWY_abcdefghijklmnoprstuvwxyz%7C%C2%A0%C2%A9%C2%B7%C3%A7%E2%80%93%E2%80%99%E2%80%9C%E2%80%9D%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -70,12 +70,12 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/about/">GEMS<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What we believe, and how research is done.</p>
+              <p class="menu-col__line">What we believe and how we do research.</p>
               
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/admissions/">Admissions &amp; competitions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Where students were admitted, and their subject competition results.</p>
+              <p class="menu-col__line">University admissions and subject competition results.</p>
               
             </div>
             <div class="menu-col span-3">
@@ -85,7 +85,7 @@
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/join/">Join us<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Researchers, teachers, competition coaches, administration and admissions guidance.</p>
+              <p class="menu-col__line">Researchers, teachers, competition coaches, administrators and admissions advisers.</p>
               
             </div>
           </div>
@@ -97,12 +97,12 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Six problems and six gold medals, 2021 to 2026.</p>
+              <p class="menu-col__line">Six projects and six gold medals, 2021 to 2026.</p>
               
             </div>
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/works/">Research output<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What six years of teams left behind, all of it public.</p>
+              <p class="menu-col__line">Six years of papers, devices, software and teaching materials.</p>
               
             </div>
             <div class="menu-col span-4">
@@ -153,7 +153,7 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2026-09-08">8 September</time><span class="news__tag">Publication</span></p>
             <h3>Student research published in Frontiers in Systems Biology</h3>
-            <p class="news__p">A follow-up to the 2025 project: engineered enzymes that recycle PET from cotton-blended textiles. Nearly six more months of experiments by students and mentors, and two rounds of review.</p>
+            <p class="news__p">A follow-up to the 2025 project: engineered enzymes that recover PET from cotton–polyester blends. Students and teachers ran nearly six more months of experiments, and the paper passed two rounds of review.</p>
           </div>
           <div class="news__foot"><dl class="news__stats"><div><dt><span class="ph">views </span><wbr><span class="ph">by 26 Nov 2026</span></dt><dd>1,601</dd></div><div><dt><span class="ph">continents </span><wbr><span class="ph">with readers</span></dt><dd>6</dd></div><div><dt><span class="ph">days from submission </span><wbr><span class="ph">to acceptance</span></dt><dd>48</dd></div></dl><p class="news__more"><a class="link" href="https://doi.org/10.3389/fsysb.2026.1914536" target="_blank" rel="noopener">Read the paper<span class="sr-only"> (opens in a new tab)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p></div>
         </li>
@@ -161,8 +161,8 @@
           <figure class="news__shot"><img src="../../img/field-farmer-rows-1200.jpg" srcset="../../img/field-farmer-rows-480.webp 480w, ../../img/field-farmer-rows-800.webp 800w, ../../img/field-farmer-rows-1200.webp 1200w, ../../img/field-farmer-rows-1600.webp 1600w, ../../img/field-farmer-rows-2000.webp 2000w" sizes="(min-width:1440px) 630px, (min-width:1024px) 43vw, (min-width:640px) 54vw, 112px" alt="A farmer crouching by a furrow, pointing at new shoots" width="2736" height="1824" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAA0APwFqrU8rJiQiMAgBYCAJQBdl4AAf7bDNs+SVXB4AAP2cxiszU3B9IMvrokw4zWehPJ5BScnnn0GJcgAA) center/cover no-repeat"></figure>
           <div class="news__body">
             <p class="news__when"><time datetime="2026-07-21">21 July</time><span class="news__tag">Outreach</span></p>
-            <h3>A day of work on a natural-farming farm in Tamsui</h3>
-            <p class="news__p">Harvesting, and asking the farmer about the design.</p>
+            <h3>A day’s work on a natural farm in Tamsui</h3>
+            <p class="news__p">The team helped with the harvest and asked the farmer about their design.</p>
           </div>
           
         </li>
@@ -180,39 +180,39 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2026-05">May</time><span class="news__tag">Outreach</span></p>
             <h3>Taipei Expo Farmers Market: asking more than thirty organic smallholders</h3>
-            <p class="news__p">Pests and disease came up most and became a research target.</p>
+            <p class="news__p">Pests and disease came up most often, so the team added them to its research goals.</p>
           </div>
           
         </li>
         <li class="news__item is-row">
           <h3>Bureau français de Taipei: advice on the European market</h3>
           <p class="news__when"><time datetime="2026-10-20">20 October</time><span class="news__tag">Outreach</span></p>
-          <div class="news__note"><p>On their advice, the team chose France as its first target market.</p></div>
+          <div class="news__note"><p>On their advice, the team targeted France first.</p></div>
         </li>
         <li class="news__item is-row">
           <h3>Research posters, presented at National Chung Hsing University</h3>
           <p class="news__when"><time datetime="2026-09-11">11 September</time><span class="news__tag">Symposium</span></p>
-          <div class="news__note"><p>To professors, at the Living Systems Design Research symposium.</p></div>
+          <div class="news__note"><p>Students explained their work to professors at a symposium on Living Systems Design Research.</p></div>
         </li>
         <li class="news__item is-row">
           <h3>Taiwan Smart Agriweek: showing the research to farmers and industry</h3>
           <p class="news__when"><time datetime="2026-09-09">9 September</time><span class="news__tag">Trade show</span></p>
-          <div class="news__note"><p>Young farmers showed the most interest.</p></div>
+          <div class="news__note"><p>Young farmers were the most interested.</p></div>
         </li>
         <li class="news__item is-row">
           <h3>A public forum with Green Media</h3>
           <p class="news__when"><time datetime="2026-09-05">5 September</time><span class="news__tag">Forum</span></p>
-          <div class="news__note"><p>“Field Dialogue: Agricultural Solutions to Climate Change”, at Taipei Water Garden Organic Farmers’ Market. Over fifty people took part.</p></div>
+          <div class="news__note"><p>“Field Dialogue: Agricultural Solutions to Climate Change”, at Taipei Water Garden Organic Farmers’ Market. Over fifty people took part.</p></div>
         </li>
         <li class="news__item is-row">
           <h3>BIO Asia–Taiwan: advice from industry</h3>
           <p class="news__when"><time datetime="2026-07-18">18 July</time><span class="news__tag">Trade show</span></p>
-          <div class="news__note"><p>On their advice, an oxygen sensor became a priority for the bioreactor.</p></div>
+          <div class="news__note"><p>Dissolved-oxygen sensing was added to the reactor first, on their advice.</p></div>
         </li>
         <li class="news__item is-row">
           <h3><a class="news__go" href="../../en/admissions/#awards">International subject competitions: biology, physics and chemistry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></h3>
           <p class="news__when is-said"><span class="news__tag">Subject competitions</span></p>
-          <div class="news__note"><p>Students won awards in all three, and in economics in 2024 and 2025.</p></div>
+          <div class="news__note"><p>Students won awards in all three, and in economics in 2024 and 2025.</p></div>
         </li>
         </ol>
       </section>
@@ -224,7 +224,7 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2025-10">October</time><span class="news__tag">iGEM</span></p>
             <h3>iGEM 2025: Gold Medal, Top 10 and five nominations</h3>
-            <p class="news__p">A fifth gold medal and third High School Top 10 in a row. Nominated: Best Model, Measurement, Education, Wiki and Village Project.</p>
+            <p class="news__p">A fifth gold medal and third High School Top 10 in a row. Nominated for Best Model, Measurement, Education, Wiki and Village Project.</p>
           </div>
           <div class="news__foot"><ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Top 10</span></li></ul><p class="news__more"><a class="link" href="../../en/igem/#ig-2025">See the 2025 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p></div>
         </li>
@@ -243,7 +243,7 @@
           <div class="news__body">
             <p class="news__when"><time datetime="2024-10">October</time><span class="news__tag">iGEM</span></p>
             <h3>iGEM 2024: the High School Grand Prize</h3>
-            <p class="news__p">High School overall winner. Nominated: Best Model, Education and Presentation.</p>
+            <p class="news__p">Also nominated for Best Model, Education and Presentation.</p>
           </div>
           <div class="news__foot"><ul class="news__awards"><li class="is-gold"><span lang="en">Grand Prize Winner</span></li><li><span lang="en">Top 10</span></li><li class="is-gold"><span lang="en">Gold Medal</span></li><li><span lang="en">Best Wiki</span></li><li><span lang="en">Best Project Promotion Video</span></li><li><span lang="en">Best New Basic Part</span></li></ul><p class="news__more"><a class="link" href="../../en/igem/#ig-2024">See the 2024 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p></div>
         </li>
@@ -303,7 +303,7 @@
           <p class="news__when"><time datetime="2022-03">March</time><span class="news__tag">Sustainability</span></p>
         </li>
         <li class="news__item is-row">
-          <h3>An online infographic exhibition, held by eight teams</h3>
+          <h3>An online infographic exhibition, organised by eight teams</h3>
           <p class="news__when"><span class="news__tag">Outreach</span></p>
           <div class="news__note"><p>The teams came from Taiwan, Germany, Thailand and Norway.</p></div>
         </li>
@@ -316,7 +316,7 @@
           <figure class="news__shot is-own" style="--ar:1.3333;--h:280px"><img src="../../img/igem21-class-talk-480.jpg" srcset="../../img/igem21-class-talk-480.webp 480w" sizes="(min-width:1440px) 630px, (min-width:1024px) 43vw, (min-width:640px) 54vw, 112px" alt="In 2021, a team member presenting on vitamin D to a class" width="512" height="384" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQCdACHc25zfijBqoFwA3BqEoeri6f8KoKTZTC1V87nHkORB8NkR5VAAAA==) center/cover no-repeat"></figure>
           <div class="news__body">
             <p class="news__when"><span class="news__tag">iGEM</span></p>
-            <h3>iGEM 2021: a gold medal the first time</h3>
+            <h3>iGEM 2021: a gold medal in our first year</h3>
             <p class="news__p">The team, KCIS_NewTaipei, worked on the absorption of vitamin D.</p>
           </div>
           <div class="news__foot"><ul class="news__awards"><li class="is-gold"><span lang="en">Gold Medal</span></li></ul><p class="news__more"><a class="link" href="../../en/igem/#ig-2021">See the 2021 project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p></div>
@@ -333,10 +333,10 @@
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head">
-        <h2 id="close-h">Want to know about our courses?</h2>
+        <h2 id="close-h">Want to know more about our programmes?</h2>
         <p>Start by telling us your child’s grade and interests.</p>
       </div>
-      <a class="btn btn--primary" href="../../en/enquire/">Talk with us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary" href="../../en/enquire/">Talk to us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       
     </div>
     <div class="closing__links">
@@ -346,9 +346,9 @@
           <p class="footer__lede">Research and school subjects for Grades 5 to 12 in Neihu, Taipei</p>
         </div>
         <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/about/team/">GEMS team</a></li><li><a href="../../en/join/">Join us</a></li><li><a href="../../en/news/" aria-current="page">GEMS News</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">How research runs</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">Research process</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Getting started</h3><ul><li><a href="../../en/programs/">Programmes</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/enquire/">Book a consultation</a></li></ul></div>
-        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:0287924755">02-8792-4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
+        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:+886287924755">+886 2 8792 4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 GEMS Academy</span>

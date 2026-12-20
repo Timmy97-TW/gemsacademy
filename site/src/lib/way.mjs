@@ -1,4 +1,4 @@
-import { esc, ph, arrow } from './h.mjs';
+import { esc, ph, arrow, phone, phoneHref } from './h.mjs';
 import { icon } from './course-icons.mjs';
 import { wayMap } from './way-map.mjs';
 
@@ -13,7 +13,7 @@ export function way(ctx) {
       <dl class="way__list">
         ${t.ways.map(w => `<div><dt>${icon(w.icon)}${esc(w.h)}</dt><dd>${w.rows.map(([k, v]) => `<p><span>${esc(k)}</span>${v ? `<b><span class="sr-only">${esc(t.walk)} </span>${esc(v)}</b>` : ''}</p>`).join('')}</dd></div>`).join('\n        ')}
       </dl>
-      <p class="way__foot"><a class="link" href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${esc(t.mapLink)}${arrow}</a><a class="way__tel" href="tel:${esc(String(c.phone).replace(/[^0-9+]/g, ''))}">${esc(c.phone)}</a></p>
+      <p class="way__foot"><a class="link" href="${esc(c.mapUrl)}" target="_blank" rel="noopener">${esc(t.mapLink)}${arrow}</a><a class="way__tel" href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></p>
     </div></div>
   </section>`;
 }

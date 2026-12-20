@@ -29,8 +29,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){var d=document;if(!("IntersectionObserver"in window&&"MutationObserver"in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute("loading")!=="lazy"||i.hasAttribute("data-lz-skip"))return;["srcset","src"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=="data:"){i.setAttribute("data-lz-"+a,v);i.removeAttribute(a)}});if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src")){if(!i.hasAttribute("src"))i.setAttribute("src","data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22"+(i.getAttribute("width")||1)+"%22 height=%22"+(i.getAttribute("height")||1)+"%22/%3E");held.push(i)}}function put(i){["srcset","src"].forEach(function(a){var v=i.getAttribute("data-lz-"+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute("data-lz-"+a)}})}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")hold(n);else n.querySelectorAll("img").forEach(hold)})})}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function eye(m){return new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);put(e.target)}})},{rootMargin:m,scrollMargin:m})}function watch(m,f){if(io)io.disconnect();io=eye(m);var far=f&&eye(f);held.forEach(function(i){if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src"))(far&&(i.getAttribute("data-lz-src")||"").match("crests/|brand/")?far:io).observe(i)})}function start(e){var t=e&&e.target;if(go||t&&t.classList&&t.classList.contains("strip")&&t.classList.contains("is-live"))return;go=1;removeEventListener("scroll",start,true);watch("900px 300px","2500px 300px");d.querySelectorAll("img[data-lz-warm]").forEach(function(i){var w=new Image;w.sizes=i.sizes;w.srcset=i.getAttribute("data-lz-warm")})}d.addEventListener("DOMContentLoaded",function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch("0px");addEventListener("scroll",start,{capture:true,passive:true});addEventListener("keydown",start,{once:true});if(location.hash||scrollY)start()},{once:true})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2C-.0123456789%3A%3B%3FABCDEFGHIJKLMNOPQRSTVWYabcdefghijklmnopqrstuvwxyz%7C%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2B%2C-.0123456789%3A%3FABCDEFGHIJKLMNOPQRSTUVWYabcdefghijklmnopqrstuvwxyz%7C%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -70,12 +70,12 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/about/" aria-current="page">GEMS<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What we believe, and how research is done.</p>
+              <p class="menu-col__line">What we believe and how we do research.</p>
               
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/admissions/">Admissions &amp; competitions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Where students were admitted, and their subject competition results.</p>
+              <p class="menu-col__line">University admissions and subject competition results.</p>
               
             </div>
             <div class="menu-col span-3">
@@ -85,7 +85,7 @@
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/join/">Join us<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Researchers, teachers, competition coaches, administration and admissions guidance.</p>
+              <p class="menu-col__line">Researchers, teachers, competition coaches, administrators and admissions advisers.</p>
               
             </div>
           </div>
@@ -97,12 +97,12 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Six problems and six gold medals, 2021 to 2026.</p>
+              <p class="menu-col__line">Six projects and six gold medals, 2021 to 2026.</p>
               
             </div>
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/works/">Research output<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What six years of teams left behind, all of it public.</p>
+              <p class="menu-col__line">Six years of papers, devices, software and teaching materials.</p>
               
             </div>
             <div class="menu-col span-4">
@@ -131,12 +131,12 @@
 
 <main id="top" class="page--about">
   <section class="section section--flow bhero bhero--about" aria-labelledby="hero-h">
-    <div class="bhero__pic"><img src="../../img/cabinet-hair-plates-1200.jpg" srcset="../../img/cabinet-hair-plates-480.webp 480w, ../../img/cabinet-hair-plates-800.webp 800w, ../../img/cabinet-hair-plates-1200.webp 1200w, ../../img/cabinet-hair-plates-1600.webp 1600w, ../../img/cabinet-hair-plates-2000.webp 2000w" sizes="(min-width:1024px) 82vw, 122vw" alt="A student in a lab coat and gloves, seen from behind, holding a culture plate inside a lab cabinet" width="4284" height="3884" fetchpriority="high" decoding="sync"></div>
+    <div class="bhero__pic"><img src="../../img/cabinet-pipette-back-1200.jpg" srcset="../../img/cabinet-pipette-back-480.webp 480w, ../../img/cabinet-pipette-back-800.webp 800w, ../../img/cabinet-pipette-back-1200.webp 1200w, ../../img/cabinet-pipette-back-1600.webp 1600w, ../../img/cabinet-pipette-back-2000.webp 2000w" sizes="(min-width:1024px) 82vw, 122vw" alt="A student in a lab coat pipetting inside a biosafety cabinet, seen from behind" width="3820" height="2151" fetchpriority="high" decoding="sync"></div>
     <div class="wrap"><div class="bhero__text">
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>About GEMS</p>
       <h1 id="hero-h">GEMS Academy shapes learning around each child</h1>
       <p class="bhero__lead">A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="../../en/enquire/">Talk with us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="../../en/enquire/">Talk to us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div>
   </section>
 
@@ -163,16 +163,16 @@
       <div class="ab-vpm__head"><h2 id="motto-h" lang="en">Passion · Vision · Mission</h2></div>
       <ol class="ab-vpm__list" style="--cols:minmax(0,1.3333fr) minmax(0,1.275fr) minmax(0,1.3333fr)">
         <li class="ab-vpm__item">
-          <figure class="ab-vpm__shot"><img src="../../img/tablet-drawing-1200.jpg" srcset="../../img/tablet-drawing-480.webp 480w, ../../img/tablet-drawing-800.webp 800w, ../../img/tablet-drawing-1200.webp 1200w, ../../img/tablet-drawing-1600.webp 1600w, ../../img/tablet-drawing-2000.webp 2000w" sizes="(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)" alt="A student sitting with head bent, drawing on a tablet with a stylus" width="4284" height="3213" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQC+SBorT3Jh3IfhJ5YwAP25ZTpbvMN4y+qqQHktz5cRsxizOf83Et+0JsLD8XInx9pro0sy0yYAEjgAAA==) center/cover no-repeat"></figure>
-          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">01</span><h3 lang="en">Passion</h3><p>First, help a student find the question they want to ask.</p></div>
+          <figure class="ab-vpm__shot"><img src="../../img/whiteboard-student-list-1200.jpg" srcset="../../img/whiteboard-student-list-480.webp 480w, ../../img/whiteboard-student-list-800.webp 800w, ../../img/whiteboard-student-list-1200.webp 1200w, ../../img/whiteboard-student-list-1600.webp 1600w, ../../img/whiteboard-student-list-2000.webp 2000w" sizes="(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)" alt="A student standing side-on at a whiteboard, writing out a checklist" width="5256" height="3944" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAA8APwFqrE8rJiQiMAgBYCAJZQC7AB0vz2nNREPYgAD9kk7LLsLoaCdI5dD7cJMzs6b+4QXdMJug1XoAAA==) center/cover no-repeat"></figure>
+          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">01</span><h3 lang="en">Passion</h3><p>We start by helping each student find the question they want to ask.</p></div>
         </li>
         <li class="ab-vpm__item">
           <figure class="ab-vpm__shot ab-vpm__shot--native" style="--ar:1.275"><img src="../../img/field-walk-in-1200.jpg" srcset="../../img/field-walk-in-480.webp 480w, ../../img/field-walk-in-800.webp 800w, ../../img/field-walk-in-1200.webp 1200w, ../../img/field-walk-in-1600.webp 1600w, ../../img/field-walk-in-2000.webp 2000w" sizes="(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)" alt="A group of students walking into a field between the trees, seen from behind" width="5263" height="4128" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUABAAPwFqrU8rJiQiMAgBYCAJYwAAYcxHTLjf9L7HfEUkAP7QWwDKpIrsMNDTLaO8sC8pz8xI/Pe9J91Ju4EAAAA=) center/cover no-repeat"></figure>
-          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">02</span><h3 lang="en">Vision</h3><p>Go out: to the fields, to research institutes and government offices, and onto an international stage.</p></div>
+          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">02</span><h3 lang="en">Vision</h3><p>Students go out to farms, research institutes and government offices, and onto the international stage.</p></div>
         </li>
         <li class="ab-vpm__item">
-          <figure class="ab-vpm__shot"><img src="../../img/hands-shared-sample-1152.jpg" srcset="../../img/hands-shared-sample-480.webp 480w, ../../img/hands-shared-sample-800.webp 800w, ../../img/hands-shared-sample-1152.webp 1152w" sizes="(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)" alt="The gloved hands of a teacher and a student, working together on a sample in a microtube" width="1152" height="864" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoUAA8APwFqrU6rJiQiMAgBYCAJYgCdMoAKRwGE7svz42mMN2zQAP77pk1wUxbb4rUb+JmoK9ivkWc8wHHI4z2iAoAQY8vh0twJaVNxqC4s+yqgMUmodKfibum+g0ibPh4AAA==) center/cover no-repeat"></figure>
-          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">03</span><h3 lang="en">Mission</h3><p>The teachers care about a student’s research as if it were their own, and stay with it until it is finished.</p></div>
+          <figure class="ab-vpm__shot"><img src="../../img/lab-mentor-cabinet-1200.jpg" srcset="../../img/lab-mentor-cabinet-480.webp 480w, ../../img/lab-mentor-cabinet-800.webp 800w, ../../img/lab-mentor-cabinet-1200.webp 1200w, ../../img/lab-mentor-cabinet-1600.webp 1600w, ../../img/lab-mentor-cabinet-2000.webp 2000w" sizes="(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)" alt="A teacher in the lab explaining to a circle of students" width="2254" height="1684" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJZQBUfocCJKqe7mrCMjoAAPiiQiwjyZGnCz5FOsPgMbj5mS0UEH5U3YdW44rfNApvNybwpMeTZMgAAAA=) center/cover no-repeat"></figure>
+          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">03</span><h3 lang="en">Mission</h3><p>Teachers care about each student’s research as if it were their own, and see it through.</p></div>
         </li>
       </ol>
     </div>
@@ -183,17 +183,17 @@
       <div class="ab-val__top">
         <div class="ab-val__head">
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>How we do research</p>
-          <h2 id="results-h">Students who want to do research find their own stage here</h2>
-          <p class="ab-val__lead">Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works.</p>
+          <h2 id="results-h">A place for students who want to do research</h2>
+          <p class="ab-val__lead">Students with potential or enthusiasm for research are not limited here by school grades or conventional structures.</p>
           <a class="link" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
         <figure class="ab-val__stage"><div style="--ar:1.5"><img src="../../img/res-grand-prize-1200.jpg" srcset="../../img/res-grand-prize-480.webp 480w, ../../img/res-grand-prize-800.webp 800w, ../../img/res-grand-prize-1200.webp 1200w, ../../img/res-grand-prize-1600.webp 1600w, ../../img/res-grand-prize-2000.webp 2000w" sizes="(min-width:1440px) 628px, (min-width:1024px) 44vw, calc(100vw - 48px)" alt="The 2024 Grand Jamboree stage: the screen names GEMS-Taiwan winner of the High School Grand Prize, the whole team below it" width="2048" height="1365" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAwCdASoUAA0APwFsrU6rJiQiMAgBYCAJZQDG9CHfLhMjBXIDvP3oAP7s0/FqaM0313sdbTO5oZd0ngr6LmAA) center/cover no-repeat"></div><figcaption>2024: iGEM High School Grand Prize<small>Photo: iGEM Foundation</small></figcaption></figure>
       </div>
       <ul class="ab-val">
-        <li><div class="ab-val__shot"><img src="../../img/res-ask-farmer-1200.jpg" srcset="../../img/res-ask-farmer-480.webp 480w, ../../img/res-ask-farmer-800.webp 800w, ../../img/res-ask-farmer-1200.webp 1200w, ../../img/res-ask-farmer-1600.webp 1600w, ../../img/res-ask-farmer-2000.webp 2000w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="Beside a rice field, a farmer with a basket is speaking while three team members listen" width="2736" height="1824" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZgCdABXMxRqx73QAAP7Q4ATzarJSEPoRbUJSbMNglKFhJ4LceX+KlqUz0MwulV52dwuO8WiaiB4Ue6bIAA==) center/cover no-repeat"></div><div><h3>Go out and ask</h3><p>Farmers, industry, academics: what students hear comes back to the lab.</p></div></li>
-        <li><div class="ab-val__shot"><img src="../../img/res-record-laptop-1200.jpg" srcset="../../img/res-record-laptop-480.webp 480w, ../../img/res-record-laptop-800.webp 800w, ../../img/res-record-laptop-1200.webp 1200w, ../../img/res-record-laptop-1600.webp 1600w, ../../img/res-record-laptop-2000.webp 2000w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench" width="2880" height="1920" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAA0APwForE6rJaQiMAgBYCAJYgC26ExC9fNvSUQzcCVAAPuqOp9ggVOeicey/WQAnnTouqAWY0vC7wneZdawImfJQNkz8XuHtkcLs1Lsp3mAAAA=) center/cover no-repeat"></div><div><h3>Keep a record</h3><p>Everyone checks in, and what each person did is written down.</p></div></li>
+        <li><div class="ab-val__shot"><img src="../../img/res-ask-farmer-1200.jpg" srcset="../../img/res-ask-farmer-480.webp 480w, ../../img/res-ask-farmer-800.webp 800w, ../../img/res-ask-farmer-1200.webp 1200w, ../../img/res-ask-farmer-1600.webp 1600w, ../../img/res-ask-farmer-2000.webp 2000w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="Beside a rice field, a farmer with a basket is speaking while three team members listen" width="2736" height="1824" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZgCdABXMxRqx73QAAP7Q4ATzarJSEPoRbUJSbMNglKFhJ4LceX+KlqUz0MwulV52dwuO8WiaiB4Ue6bIAA==) center/cover no-repeat"></div><div><h3>Go out and ask</h3><p>Students take advice from farmers, industry and academics back to the lab.</p></div></li>
+        <li><div class="ab-val__shot"><img src="../../img/res-record-laptop-1200.jpg" srcset="../../img/res-record-laptop-480.webp 480w, ../../img/res-record-laptop-800.webp 800w, ../../img/res-record-laptop-1200.webp 1200w, ../../img/res-record-laptop-1600.webp 1600w, ../../img/res-record-laptop-2000.webp 2000w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench" width="2880" height="1920" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAA0APwForE6rJaQiMAgBYCAJYgC26ExC9fNvSUQzcCVAAPuqOp9ggVOeicey/WQAnnTouqAWY0vC7wneZdawImfJQNkz8XuHtkcLs1Lsp3mAAAA=) center/cover no-repeat"></div><div><h3>Keep a record</h3><p>We log attendance and what each person did.</p></div></li>
         <li><div class="ab-val__shot"><img src="../../img/res-notebook-hands-1200.jpg" srcset="../../img/res-notebook-hands-480.webp 480w, ../../img/res-notebook-hands-800.webp 800w, ../../img/res-notebook-hands-1200.webp 1200w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="Two hands on a wooden table, writing in a squared lab notebook" width="1944" height="1296" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoUAA0APwForE6rJaQiMAgBYCAJQBOmUABh1+woK6BKbGpAAP5UdtWzVPGAYS8SHxv+PxpORKZcGS6G57/29Psi3rkEuvI0VuE9hSQx+51uAAAA) center/cover no-repeat"></div><div><h3>Write down the failures too</h3><p>Every experiment goes into the notebook.</p></div></li>
-        <li><div class="ab-val__shot"><img src="../../img/res-push-reactor-1200.jpg" srcset="../../img/res-push-reactor-480.webp 480w, ../../img/res-push-reactor-800.webp 800w, ../../img/res-push-reactor-1200.webp 1200w, ../../img/res-push-reactor-1600.webp 1600w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="Three people, seen from behind, pushing a large black case towards a venue" width="6336" height="4224" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJYwCdACHhvxsHJ2l46gAA+vy3Jqd5WC9zCwbmKBRkXFoWb/5NULw8pGS7DBmpUnQAAA==) center/cover no-repeat"></div><div><h3>Work alongside, never do it for them</h3><p>Teachers stay until it is finished; the work and the decisions are the students’ own.</p></div></li>
+        <li><div class="ab-val__shot"><img src="../../img/res-push-reactor-1200.jpg" srcset="../../img/res-push-reactor-480.webp 480w, ../../img/res-push-reactor-800.webp 800w, ../../img/res-push-reactor-1200.webp 1200w, ../../img/res-push-reactor-1600.webp 1600w" sizes="(min-width:1440px) 302px, (min-width:1024px) 22vw, (min-width:640px) 44vw, 34vw" alt="Three people, seen from behind, pushing a large black case towards a venue" width="6336" height="4224" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA0APwFwrk+rJqQiMAgBYCAJYwCdACHhvxsHJ2l46gAA+vy3Jqd5WC9zCwbmKBRkXFoWb/5NULw8pGS7DBmpUnQAAA==) center/cover no-repeat"></div><div><h3>We work alongside, but never do it for them</h3><p>The work and the decisions are the students’ own.</p></div></li>
       </ul>
     </div>
   </section>
@@ -202,7 +202,7 @@
     <div class="wrap">
       <div class="ab-album__head">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Days at GEMS</p>
-        <div class="section-head"><h2 id="days-h">Small things in the lab</h2></div>
+        <div class="section-head"><h2 id="days-h">Small moments in the lab</h2></div>
       </div>
       
       <div class="ab-mosaic">
@@ -234,7 +234,7 @@
         <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity=".14" stroke="none" d="M5 5h14v12H5z"/><path fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" d="M6.500 4h11A1.500 1.500 0 0 1 19 5.500V17H5V5.500A1.500 1.500 0 0 1 6.500 4zM5 11.500h14M3 8v3.500M21 8v3.500M8 14.300h.01M16 14.300h.01M7 17v2.500M17 17v2.500"/></svg>Bus</dt><dd><p><span>Neihu Police Station stop</span><b><span class="sr-only">On foot </span>3 min</b></p><p><span>Huguang Market stop</span><b><span class="sr-only">On foot </span>4 min</b></p></dd></div>
         <div><dt><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity=".14" stroke="none" d="M5 3.500h14v17H5z"/><path fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" d="M5 3.500h14v17H5zM12 3.500v17M8.500 10.500V7.200M7.200 8.500l1.300-1.500 1.300 1.500M15.500 13.500v3.300M14.200 15.500l1.300 1.500 1.300-1.500"/></svg>Inside</dt><dd><p><span>Lift to the 2nd or 9th floor</span></p></dd></div>
       </dl>
-      <p class="way__foot"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" target="_blank" rel="noopener">Open in Google Maps<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="way__tel" href="tel:0287924755">02-8792-4755</a></p>
+      <p class="way__foot"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" target="_blank" rel="noopener">Open in Google Maps<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="way__tel" href="tel:+886287924755">+886 2 8792 4755</a></p>
     </div></div>
   </section>
 </main>
@@ -244,10 +244,10 @@
   <div class="wrap">
     <div class="closing__cta">
       <div class="section-head">
-        <h2 id="close-h">Wondering if it suits your child?</h2>
-        <p>Start by telling us what they like now.</p>
+        <h2 id="close-h">Is GEMS right for your child?</h2>
+        <p>Start by telling us what they enjoy.</p>
       </div>
-      <a class="btn btn--primary" href="../../en/enquire/">Talk with us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary" href="../../en/enquire/">Talk to us first<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       
     </div>
     <div class="closing__links">
@@ -257,9 +257,9 @@
           <p class="footer__lede">Research and school subjects for Grades 5 to 12 in Neihu, Taipei</p>
         </div>
         <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/" aria-current="page">GEMS</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/about/team/">GEMS team</a></li><li><a href="../../en/join/">Join us</a></li><li><a href="../../en/news/">GEMS News</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">How research runs</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">Research process</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Getting started</h3><ul><li><a href="../../en/programs/">Programmes</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/enquire/">Book a consultation</a></li></ul></div>
-        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:0287924755">02-8792-4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
+        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:+886287924755">+886 2 8792 4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 GEMS Academy</span>

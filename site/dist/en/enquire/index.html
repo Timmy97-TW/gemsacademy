@@ -29,8 +29,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){var d=document;if(!("IntersectionObserver"in window&&"MutationObserver"in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute("loading")!=="lazy"||i.hasAttribute("data-lz-skip"))return;["srcset","src"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=="data:"){i.setAttribute("data-lz-"+a,v);i.removeAttribute(a)}});if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src")){if(!i.hasAttribute("src"))i.setAttribute("src","data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22"+(i.getAttribute("width")||1)+"%22 height=%22"+(i.getAttribute("height")||1)+"%22/%3E");held.push(i)}}function put(i){["srcset","src"].forEach(function(a){var v=i.getAttribute("data-lz-"+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute("data-lz-"+a)}})}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")hold(n);else n.querySelectorAll("img").forEach(hold)})})}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function eye(m){return new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);put(e.target)}})},{rootMargin:m,scrollMargin:m})}function watch(m,f){if(io)io.disconnect();io=eye(m);var far=f&&eye(f);held.forEach(function(i){if(i.hasAttribute("data-lz-srcset")||i.hasAttribute("data-lz-src"))(far&&(i.getAttribute("data-lz-src")||"").match("crests/|brand/")?far:io).observe(i)})}function start(e){var t=e&&e.target;if(go||t&&t.classList&&t.classList.contains("strip")&&t.classList.contains("is-live"))return;go=1;removeEventListener("scroll",start,true);watch("900px 300px","2500px 300px");d.querySelectorAll("img[data-lz-warm]").forEach(function(i){var w=new Image;w.sizes=i.sizes;w.srcset=i.getAttribute("data-lz-warm")})}d.addEventListener("DOMContentLoaded",function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch("0px");addEventListener("scroll",start,{capture:true,passive:true});addEventListener("keydown",start,{once:true});if(location.hash||scrollY)start()},{once:true})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2C-.0123456789ABCDEFGHIJLMNPQRSTVWYabcdefghijklmnoprstuvwxy%7C%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&text=%20%26%2B%2C-.0123456789ABCDEFGHIJLMNPQRSTUVWYabcdefghijklmnoprstuvwxy%7C%C2%A0%C2%A9%C2%B7%E2%80%99%E2%86%92&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
 <link rel="stylesheet" href="../../assets/motion/motion.css">
@@ -69,12 +69,12 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/about/">GEMS<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What we believe, and how research is done.</p>
+              <p class="menu-col__line">What we believe and how we do research.</p>
               
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/admissions/">Admissions &amp; competitions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Where students were admitted, and their subject competition results.</p>
+              <p class="menu-col__line">University admissions and subject competition results.</p>
               
             </div>
             <div class="menu-col span-3">
@@ -84,7 +84,7 @@
             </div>
             <div class="menu-col span-3">
               <a class="menu-col__title" href="../../en/join/">Join us<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Researchers, teachers, competition coaches, administration and admissions guidance.</p>
+              <p class="menu-col__line">Researchers, teachers, competition coaches, administrators and admissions advisers.</p>
               
             </div>
           </div>
@@ -96,12 +96,12 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Six problems and six gold medals, 2021 to 2026.</p>
+              <p class="menu-col__line">Six projects and six gold medals, 2021 to 2026.</p>
               
             </div>
             <div class="menu-col span-4">
               <a class="menu-col__title" href="../../en/works/">Research output<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">What six years of teams left behind, all of it public.</p>
+              <p class="menu-col__line">Six years of papers, devices, software and teaching materials.</p>
               
             </div>
             <div class="menu-col span-4">
@@ -141,7 +141,7 @@
           <fieldset class="chips"><legend>Your child’s current grade</legend>
             <div class="chips__row chips__row--grades"><label class="chip"><input type="radio" name="grade" value="5"><span>G5</span></label><label class="chip"><input type="radio" name="grade" value="6"><span>G6</span></label><label class="chip"><input type="radio" name="grade" value="7"><span>G7</span></label><label class="chip"><input type="radio" name="grade" value="8"><span>G8</span></label><label class="chip"><input type="radio" name="grade" value="9"><span>G9</span></label><label class="chip"><input type="radio" name="grade" value="10"><span>G10</span></label><label class="chip"><input type="radio" name="grade" value="11"><span>G11</span></label><label class="chip"><input type="radio" name="grade" value="12"><span>G12</span></label></div>
           </fieldset>
-          <fieldset class="chips"><legend>What interests you<span class="opt">Choose any</span></legend>
+          <fieldset class="chips"><legend>Areas of interest<span class="opt">Choose any</span></legend>
             <div class="chips__row"><label class="chip"><input type="checkbox" name="interests" value="research"><span>Research &amp; projects</span></label><label class="chip"><input type="checkbox" name="interests" value="lab"><span>Lab courses</span></label><label class="chip"><input type="checkbox" name="interests" value="competition"><span>Academic competitions</span></label><label class="chip"><input type="checkbox" name="interests" value="tests"><span>Tests &amp; school subjects</span></label><label class="chip"><input type="checkbox" name="interests" value="advise"><span>Not sure yet</span></label></div>
           </fieldset>
           <div class="enqo__msg">
@@ -156,8 +156,8 @@
           <h2 class="t-label muted">Reach us directly</h2>
           <dl class="reach">
             <div><dt>LINE ID</dt><dd><span data-line-id>0931050195</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="Copy" aria-label="Copy LINE ID" hidden><span data-copy-label>Copy</span></button></dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:0287924755">02-8792-4755</a></dd></div>
-            <div><dt>Address</dt><dd>2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei<br><a class="link" href="../../en/faq/#way">Getting to GEMS<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+886287924755">+886 2 8792 4755</a></dd></div>
+            <div><dt>Address</dt><dd>2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei<br><a class="link" href="../../en/faq/#way">Getting to GEMS<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></dd></div>
           </dl>
         </div>
         <p class="sr-only" role="status" data-copy-status></p>
@@ -165,7 +165,7 @@
     </div>
   </section>
 </main>
-<script type="application/json" id="enquire-i18n">{"msg":{"hello":"Hello. ","grade":"My child is in G{g}. ","want":"We would like to know about {list}.","join":", ","lower":true,"advise":"We are not sure of a direction yet and would like to talk first.","none":"We would like to book a consultation."},"labels":{"research":"Research & projects","lab":"Lab courses","competition":"Academic competitions","tests":"Tests & school subjects","advise":"Not sure yet"},"copied":"Copied","copyFailed":"Could not copy. Please select the text instead."}</script>
+<script type="application/json" id="enquire-i18n">{"msg":{"hello":"Hello. ","grade":"My child is in G{g}. ","want":"We would like to know more about {list}.","join":", ","lower":true,"advise":"We are not sure which area to choose yet and would like to talk first.","none":"We would like to book a consultation."},"labels":{"research":"Research & projects","lab":"Lab courses","competition":"Academic competitions","tests":"Tests & school subjects","advise":"Not sure yet"},"copied":"Copied","copyFailed":"Could not copy. Please select the text instead."}</script>
 <script>(function(){const KEY="gems.enquiry.v2";const panel=document.querySelector("[data-enquire]");if(panel){const T=JSON.parse(document.getElementById("enquire-i18n").textContent);const out=panel.querySelector("[data-msg]");const status=document.querySelector("[data-copy-status]");const all=name=>[...panel.querySelectorAll(`input[name="${name}"]`)];const picked=name=>all(name).filter(i=>i.checked).map(i=>i.value);const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};const write=()=>{try{const d=read();localStorage.setItem(KEY,JSON.stringify({...d,values:{...d.values||{},grade:picked("grade")[0]||"",interests:picked("interests")},ts:Date.now()}))}catch{}};const compose=()=>{const m=T.msg,g=picked("grade")[0],ints=picked("interests");const list=ints.filter(v=>v!=="advise").map(v=>m.lower?T.labels[v].toLowerCase():T.labels[v]).join(m.join);out.textContent=m.hello+(g?m.grade.replace("{g}",g):"")+(ints.includes("advise")?m.advise:list?m.want.replace("{list}",list):m.none)};const saved=read().values||{};for(const name of["grade","interests"]){const want=[].concat(saved[name]||[]);all(name).forEach(el=>{el.checked=want.includes(el.value)})}compose();panel.hidden=false;panel.addEventListener("change",e=>{const t=e.target;if(!t.name)return;if(t.type==="checkbox"&&t.checked)all(t.name).forEach(i=>{if(t.value==="advise"!==(i.value==="advise"))i.checked=false});write();compose()});const copy=async text=>{try{await navigator.clipboard.writeText(text);return true}catch{}const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();return ok};const wire=(btn,text)=>{if(!btn)return;let timer;const label=btn.querySelector("[data-copy-label]");btn.hidden=false;btn.addEventListener("click",async()=>{const ok=await copy(text());status.textContent="";label.textContent=ok?T.copied:btn.dataset.label;btn.classList.toggle("is-copied",ok);setTimeout(()=>{status.textContent=ok?T.copied:T.copyFailed;status.toggleAttribute("data-failed",!ok)},60);clearTimeout(timer);timer=setTimeout(()=>{label.textContent=btn.dataset.label;btn.classList.remove("is-copied")},2400)})};wire(panel.querySelector("[data-copy-msg]"),()=>out.textContent);const id=document.querySelector("[data-line-id]");wire(document.querySelector("[data-copy-id]"),()=>id?id.textContent:"")}})();</script>
 
 <footer class="footer footer--dark footer--plain footer--soft ground-inverse" id="contact">
@@ -177,9 +177,9 @@
           <p class="footer__lede">Research and school subjects for Grades 5 to 12 in Neihu, Taipei</p>
         </div>
         <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/about/team/">GEMS team</a></li><li><a href="../../en/join/">Join us</a></li><li><a href="../../en/news/">GEMS News</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">How research runs</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">Research process</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/">Collaborations</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Getting started</h3><ul><li><a href="../../en/programs/">Programmes</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/enquire/" aria-current="page">Book a consultation</a></li></ul></div>
-        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:0287924755">02-8792-4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
+        <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:+886287924755">+886 2 8792 4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 GEMS Academy</span>

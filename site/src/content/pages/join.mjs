@@ -22,7 +22,7 @@ export default {
     },
     together: {
       h2: '老師和學生，|一起動手',
-      lead: '我們堅持實作。|接線路、做實驗、|看懂結果、上台報告，|每一樣都要真的會。',
+      lead: '我們堅持實作。|接線路、做實驗、|看懂結果、上台報告，|學生都要學會。',
       items: [
         { id: 'bench', slug: 'join-together-bench', cap: '做實驗', alt: '老師背對鏡頭坐在實驗桌旁，學生舉手調整玻璃管柱，後面兩位學生正在移液。' },
         { id: 'rehearse', slug: 'join-together-rehearse', cap: '練報告', alt: '三位學生背對鏡頭看著螢幕練習答題，老師在旁邊彎腰操作電腦。' },
@@ -60,7 +60,7 @@ export default {
     // 刊登＝iGEM 頁 #publication；研討會與論壇＝合作紀錄頁、最新消息；反應器與光度計＝2025、2026 年 wiki 的 hardware
     lab: {
       h2: '大學等級的實驗室，|有人一起做研究',
-      lead: '2025 年的題目，|已經做到發表。',
+      lead: '',
       main: { slug: 'join-lab-redlight', alt: '紅光下的實驗台，兩位穿實驗衣的人正在移液。' },
       items: [
         { slug: 'join-lab-wide', alt: '大實驗桌旁，老師伸手拿架上的東西，幾位學生正在做實驗。' },
@@ -86,11 +86,11 @@ export default {
         want: '想了解 GEMS {list}的工作。', join: '、', last: '和',
         unsure: '還不確定適合做什麼，想先和 GEMS 聊聊。', none: '想了解加入 GEMS 的機會。',
       },
-      local: '您的選擇只用來組這段文字，不會送出，也不會儲存。',
+      local: '選項不會送出，也不會儲存。',
     },
   },
   en: {
-    title: 'Join us: researchers, teachers, competition coaches, administration and admissions guidance | GEMS Academy',
+    title: 'Join us: researchers, teachers, competition coaches, administrators and admissions advisers | GEMS Academy',
     description: 'GEMS Academy in Neihu, Taipei welcomes researchers, course teachers, competition coaches and administrators to work with students in Grades 5 to 12.',
     hero: {
       kicker: 'Join us',
@@ -100,17 +100,17 @@ export default {
       alt: 'A teacher stands behind a student and watches them work at a laboratory cabinet, both seen from behind.',
     },
     roles: {
-      h2: 'Start from what you enjoy',
+      h2: 'Start with what you enjoy',
       items: [
         { id: 'researcher', photo: 'join-hands-seedling', icon: 'lab', like: 'You like being in the lab', name: 'Researcher', line: 'Help students design experiments and read their data.', alt: 'Two hands move a seedling with tweezers over a tray of young plants.' },
-        { id: 'teacher', photo: 'join-teacher-screen', icon: 'book', like: 'You like making an idea clear', name: 'Course teacher', line: 'Plan lessons, lead discussions and hands-on work.', alt: 'A teacher explains beside a screen while students listen, seen from behind.' },
-        { id: 'coach', photo: 'join-team-backs', icon: 'medal', like: 'You like working towards a big day', name: 'Competition coach', line: 'Guide a team from its first idea to the stage.', alt: 'A team of students walks into an international competition venue, seen from behind.' },
-        { id: 'admin', photo: 'join-admissions-handshake', icon: 'tests', like: 'You like planning the next step', name: 'Admin & admissions', line: 'Arrange courses and events, and help plan admissions.', alt: 'Two people shake hands across a wooden table with laptops and papers on it.' },
+        { id: 'teacher', photo: 'join-teacher-screen', icon: 'book', like: 'You like explaining things clearly', name: 'Course teacher', line: 'Plan lessons, lead discussions and hands-on work.', alt: 'A teacher explains beside a screen while students listen, seen from behind.' },
+        { id: 'coach', photo: 'join-team-backs', icon: 'medal', like: 'You like working towards a big day', name: 'Competition coach', line: 'Prepare a team for international competitions, from topic to presentation.', alt: 'A team of students walks into an international competition venue, seen from behind.' },
+        { id: 'admin', photo: 'join-admissions-handshake', icon: 'tests', like: 'You like planning the next step', name: 'Admin & admissions', line: 'Arrange courses and events, and help students plan their applications.', alt: 'Two people shake hands across a wooden table with laptops and papers on it.' },
       ],
     },
     together: {
-      h2: 'Teachers and students, hands on together',
-      lead: 'We insist on practical work. Wiring, experiments, reading results, presenting: students learn to do each one properly.',
+      h2: 'Teachers and students work side by side',
+      lead: 'We insist on practical work. Students learn to wire circuits, run experiments, read results and present them.',
       items: [
         { id: 'bench', slug: 'join-together-bench', cap: 'Experimenting', alt: 'A teacher, seen from behind, sits at the bench while a student adjusts a glass column and two others pipette.' },
         { id: 'rehearse', slug: 'join-together-rehearse', cap: 'Rehearsing', alt: 'Three students, seen from behind, practise answering questions in front of a screen while a teacher works the laptop.' },
@@ -120,7 +120,7 @@ export default {
     },
     outside: {
       h2: 'Taking questions outside the lab',
-      lead: 'We ask farmers in their fields, professors at symposia and companies at their sites. From 2021 to 2026 we consulted or worked with 95 organisations.',
+      lead: 'We ask farmers in their fields, professors at symposia and companies at their sites. From 2021 to 2026 we consulted or worked with 95\u00a0organisations.',
       main: { slug: 'join-out-paddy', alt: 'Beside a rice field, a farmer with a basket talks to two students.' },
       items: [
         { slug: 'join-out-vertical-farm', cap: 'A vertical farm', alt: 'Students and teachers look up at a wall of growing shelves in a vertical farm.' },
@@ -128,8 +128,8 @@ export default {
       ],
     },
     team: {
-      h2: 'One research team, through all of it',
-      lead: 'We finish experiments in the evening, push equipment through a foreign city, wait for results together and share cake in the break.',
+      h2: 'One research team, through thick and thin',
+      lead: 'We work late on experiments, haul equipment abroad, wait nervously for results and share cake at breaks.',
       items: [
         { slug: 'join-team-evening', alt: 'A student, seen from behind, works at a laboratory cabinet in the evening.' },
         { slug: 'join-team-street', alt: 'Three students, seen from behind, push a black equipment case along a street in Paris.' },
@@ -138,15 +138,15 @@ export default {
       ],
     },
     growth: {
-      h2: 'Question the data, and keep people in mind',
-      lead: 'Lab notes are written line by line, and data has to stand up to questions. Students also go into primary schools to teach children about DNA.',
-      end: 'Education is what we do. What we most want to see is students growing up.',
+      h2: 'Rigorous with data, thoughtful about people',
+      lead: 'Lab notes are kept entry by entry, and the data has to stand up to questions. Students also go into primary schools to teach children about DNA.',
+      end: 'We are educators. What we most want is to see students grow.',
       main: { slug: 'join-human-class', alt: 'In a primary school classroom, a child seen from behind raises a hand. The screen shows a drawing of DNA.' },
       small: { slug: 'join-depth-notebook', alt: 'A gloved hand writes in a thick laboratory notebook.' },
     },
     lab: {
       h2: 'A university-level lab, and people to do research with',
-      lead: 'Our 2025 project has already been published.',
+      lead: '',
       main: { slug: 'join-lab-redlight', alt: 'Two people in lab coats pipette at a bench under red light.' },
       items: [
         { slug: 'join-lab-wide', alt: 'Around a large bench, a teacher reaches for a shelf while students run experiments.' },
@@ -172,7 +172,7 @@ export default {
         want: 'I would like to know more about working at GEMS as {list}.', join: ', ', last: ' or ',
         unsure: 'I am not sure which role would suit me and would like to talk first.', none: 'I would like to know more about joining GEMS.',
       },
-      local: 'Your choices are only used to write this message. They are not sent or saved.',
+      local: 'Your choices are not sent or saved.',
     },
   },
 };

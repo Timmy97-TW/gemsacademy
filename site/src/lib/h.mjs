@@ -9,6 +9,13 @@ export function ph(s) {
     line.includes('|') ? line.split('|').map(p => `<span class="ph">${esc(p)}</span>`).join('<wbr>') : esc(line)
   ).join('<br>');
 }
+// 電話：設定檔寫本地格式（02-8792-4755），中文頁照寫，英文頁寫國際格式（+886 2 8792 4755）
+export const phone = ({ config, lang }) => {
+  const p = config.contact.phone;
+  return p && lang.code === 'en' ? p.replace(/^0/, '+886 ').replace(/-/g, ' ') : p;
+};
+export const phoneHref = ctx => `tel:${phone(ctx).replace(/[^\d+]/g, '')}`;
+
 // the same string as plain text (for <title>, alt, aria-label, meta)
 export const plain = s => String(s ?? '').replace(/\|/g, '').replace(/\n/g, '');
 

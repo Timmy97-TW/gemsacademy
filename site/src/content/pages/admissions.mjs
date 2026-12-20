@@ -112,7 +112,7 @@ export default {
     h1: 'Where students were admitted, and what they won',
     adm: {
       id: 'schools',
-      p: `Universities that have admitted GEMS students over the years. ${total} are shown here; there are others.`,
+      p: `Over the years, GEMS students have been admitted to these ${total} universities and others.`,
       groups: [
         { key: 'us', h3: 'United States', count: String(US.length), items: schools(US, 'en') },
         { key: 'uk', h3: 'United Kingdom', count: String(UK.length), items: schools(UK, 'en') },
@@ -121,9 +121,9 @@ export default {
     comp: {
       id: 'awards',
       h2: 'Awards from international subject competitions',
-      p2: `Here are ${CERTS.length} of them, from 2024 to 2026.`,
+      p2: `A selection of ${CERTS.length}, from 2024 to 2026.`,
       groups: awards('en'),
     },
-    close: { h2: 'Wondering where your child should start?', p: 'Tell us your child’s grade and what they enjoy.' },
+    close: { h2: 'Not sure where your child should start?', p: 'Tell us your child’s grade and what they enjoy.' },
   },
 };

@@ -26,14 +26,14 @@ export default {
     meta: {
       // 2026-12-16（第四十批，對齊 Lika WEB-005 首頁第 1、4 點）：不再定位成科學研究孵化中心
       title: '關於 GEMS：台北內湖的研究、實驗、學科競賽與升學課程｜GEMS Academy',
-      description: 'GEMS Academy 在台北內湖，課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，上課用的是大學等級的科研實驗室。不同學校的學生在這裡提問、動手，再把做出來的東西講給外面的人聽。',
+      description: 'GEMS Academy 在台北內湖。不同學校的學生在這裡做研究、上實驗課，準備學科競賽與升學考試。',
     },
     hero: {
       kicker: '關於 GEMS',
       // 2026-12-16（第四十批）：原為「GEMS Academy，|把研究|放在中心」；新句取自下面創辦人那段「順著每個孩子的特質安排課程」
       h1: 'GEMS Academy，|順著孩子的特質|安排學習',
       lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學科競賽|與升學考試。',
-      alt: '從身後看一位穿實驗衣的學生，戴著手套在操作檯裡拿著培養盤',
+      alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
     },
     founder: {
       kicker: '創辦人',
@@ -85,9 +85,9 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'tablet-drawing', alt: '一位學生低頭坐著，用觸控筆在平板上畫圖' },
+        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
         { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
-        { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'hands-shared-sample', alt: '老師和學生戴著手套的手，一起處理離心管裡的樣本' },
+        { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
       alt: '講廳裡聽眾的背影，台上的學生正在報告',
@@ -105,10 +105,10 @@ export default {
       p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。',
       stage: { slug: 'res-grand-prize', alt: '2024 年 Grand Jamboree 的舞台，螢幕寫著高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合照', cap: '2024 年，iGEM 高中組總冠軍', credit: '照片：iGEM Foundation' }, // 業主 12-18 指名；CC BY 2.0，要標出處
       values: [
-        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', k: '自己走出去問', v: '農民、業界、學者都去請教，聽到的話帶回實驗室。' },
-        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '做了什麼，都記下來', v: '來了打卡，每個人做了什麼，都有具體的紀錄。' },
+        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', k: '自己走出去問', v: '把農民、業界和學者的意見帶回實驗室。' },
+        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '做了什麼，都記下來', v: '每次出席、每個人做的事，都有紀錄。' },
         { slug: 'res-notebook-hands', alt: '一雙手在木桌上，往方格的實驗記錄本寫字', k: '失敗的也寫下來', v: '每一次實驗，都寫進記錄本。' },
-        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向會場的大門', k: '一起拼，但不代做', v: '老師陪到做完；動手和做決定的，是學生自己。' },
+        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向會場的大門', k: '一起拼，但不代做', v: '動手和做決定的，是學生自己。' },
       ],
       links: [{ href: 'igem', label: '看 iGEM 的六年' }],
     },
@@ -153,7 +153,7 @@ export default {
           { name: 'Lika', role: '行政主管' },
           { name: 'Timmy', role: '專案總監' },
         ] },
-        { h2: '研究指導', p: '規劃課程，帶領實驗，指導學生完成研究。', people: [
+        { h2: '研究指導', p: '規劃課程，帶領實驗，|指導學生完成研究。', people: [
           { name: 'Pak', role: '指導教授' },
           { name: 'Chars', role: '研究員' },
           { name: 'Gabriel', role: '研究員' },
@@ -174,7 +174,7 @@ export default {
       // 2026-12-16 (batch 40): was 'GEMS Academy puts research at the centre'; the new line follows the founder's paragraph below
       h1: 'GEMS Academy shapes learning around each child',
       lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.',
-      alt: 'A student in a lab coat and gloves, seen from behind, holding a culture plate inside a lab cabinet',
+      alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
     },
     founder: {
       kicker: 'Founder',
@@ -221,29 +221,29 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: 'First, help a student find the question they want to ask.', slug: 'tablet-drawing', alt: 'A student sitting with head bent, drawing on a tablet with a stylus' },
-        { k: 'Vision', v: 'Go out: to the fields, to research institutes and government offices, and onto an international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
-        { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'hands-shared-sample', alt: 'The gloved hands of a teacher and a student, working together on a sample in a microtube' },
+        { k: 'Passion', v: 'We start by helping each student find the question they want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
+        { k: 'Vision', v: 'Students go out to farms, research institutes and government offices, and onto the international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
+        { k: 'Mission', v: 'Teachers care about each student’s research as if it were their own, and see it through.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
       ],
       note: 'After every round of research, students report to people outside the lab.',
       alt: 'A lecture hall from the back rows, students presenting at the front',
     },
     results: {
       kicker: 'How we do research',
-      h2: 'Students who want to do research find their own stage here',
-      p: 'Students with research potential or real enthusiasm are not held back here by school grades or by the way school usually works.',
+      h2: 'A place for students who want to do research',
+      p: 'Students with potential or enthusiasm for research are not limited here by school grades or conventional structures.',
       stage: { slug: 'res-grand-prize', alt: 'The 2024 Grand Jamboree stage: the screen names GEMS-Taiwan winner of the High School Grand Prize, the whole team below it', cap: '2024: iGEM High School Grand Prize', credit: 'Photo: iGEM Foundation' },
       values: [
-        { slug: 'res-ask-farmer', alt: 'Beside a rice field, a farmer with a basket is speaking while three team members listen', k: 'Go out and ask', v: 'Farmers, industry, academics: what students hear comes back to the lab.' },
-        { slug: 'res-record-laptop', alt: 'A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench', k: 'Keep a record', v: 'Everyone checks in, and what each person did is written down.' },
+        { slug: 'res-ask-farmer', alt: 'Beside a rice field, a farmer with a basket is speaking while three team members listen', k: 'Go out and ask', v: 'Students take advice from farmers, industry and academics back to the lab.' },
+        { slug: 'res-record-laptop', alt: 'A student at the lab bench typing up notes on a laptop, a notebook open beside it, a teacher across the bench', k: 'Keep a record', v: 'We log attendance and what each person did.' },
         { slug: 'res-notebook-hands', alt: 'Two hands on a wooden table, writing in a squared lab notebook', k: 'Write down the failures too', v: 'Every experiment goes into the notebook.' },
-        { slug: 'res-push-reactor', alt: 'Three people, seen from behind, pushing a large black case towards a venue', k: 'Work alongside, never do it for them', v: 'Teachers stay until it is finished; the work and the decisions are the students’ own.' },
+        { slug: 'res-push-reactor', alt: 'Three people, seen from behind, pushing a large black case towards a venue', k: 'We work alongside, but never do it for them', v: 'The work and the decisions are the students’ own.' },
       ],
       links: [{ href: 'igem', label: 'Six years of iGEM' }],
     },
     days: {
       kicker: 'Days at GEMS',
-      h2: 'Small things in the lab',
+      h2: 'Small moments in the lab',
       p: '',
       items: [
         { slug: 'days-playing', alt: 'Classmates sit in a ring watching two people act something out' },
@@ -256,8 +256,8 @@ export default {
       ],
     },
     close: {
-      h2: 'Wondering if it suits your child?',
-      p: 'Start by telling us what they like now.',
+      h2: 'Is GEMS right for your child?',
+      p: 'Start by telling us what they enjoy.',
     },
     team: {
       meta: {
@@ -272,7 +272,7 @@ export default {
       alt: 'A row of lab coats hanging on a wall',
       caption: '',
       groups: [
-        { h2: 'Direction and planning', p: 'They set the direction of GEMS and plan each year of research.', people: [
+        { h2: 'Direction and planning', p: 'They set the direction of GEMS and plan each year’s research.', people: [
           { name: 'Jason', role: 'Founder' },
           { name: 'Lika', role: 'Head of Administration' },
           { name: 'Timmy', role: 'Programme Director' },
@@ -284,7 +284,7 @@ export default {
         ] },
       ],
       // 第三十七批: pNoForm is used while the form has no address (form.endpoint); only "The form" is dropped, and "all" becomes "both" for two
-      close: { h2: 'Want to talk with us?', p: 'The form, a phone call or LINE all work.', pNoForm: 'A phone call or LINE both work.' },
+      close: { h2: 'Want to talk to us?', p: 'Fill in the form, call us or message us on LINE.', pNoForm: 'Call us or message us on LINE.' },
     },
   },
 };

@@ -8,7 +8,7 @@ export default {
     title: 'GEMS Academy｜台北內湖 G5–G12 的研究、實驗、學科競賽與升學課程',
     // 2026-12-11（polish iGEM 用法第 3 條）：先講四類課程，iGEM 只是其中一項的成績
     // 2026-12-16（Lika WEB-005 第 1、4 點）：先講四類課程，實驗室改寫成大學等級的科研實驗室
-    description: 'GEMS Academy 在台北內湖，G5–G12 的學生來自不同學校。課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，上課用的是大學等級的科研實驗室。2021 到 2026 年參加 iGEM，六年都拿到金牌；錄取的大學與國際學科競賽的獎項也列在網站上。',
+    description: 'GEMS Academy 在台北內湖，G5–G12 的學生來自不同學校。課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，上課用的是大學等級的科研實驗室。2021 到 2026 年參加 iGEM，六年都拿到金牌。',
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單', expand: '展開「%s」選單',
@@ -24,7 +24,7 @@ export default {
       ] },
       { href: 'research', label: '研究', cols: [
         { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
-        { id: 'works', href: 'works', title: '研究成果', line: '六年留下來的東西，每一項都打得開。' },
+        { id: 'works', href: 'works', title: '研究成果', line: '六年做出來的論文、裝置、軟體與教材。' },
         { id: 'collaborate', href: 'collaborate', title: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。' },
       ] },
       { href: 'programs', label: '課程' },
@@ -65,9 +65,9 @@ export default {
     link: '看全部課程與適合年級',
     rows: [
       { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到把結果寫出來、講出來。', photo: 'lab-bench-backs', alt: '實驗室裡，穿實驗衣的學生沿著實驗台操作' },
-      { key: 'lab', name: '實驗課程', line: '進實驗室，先把手上的功夫練穩。', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
-      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：在一個學科裡走深。', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
-      { key: 'tests', name: '升學考試與學科', line: '申請要過的考試，和學校的課內。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
+      { key: 'lab', name: '實驗課程', line: '在實驗室學操作、觀察和記錄。', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
+      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：|生物、物理、|化學、經濟。', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
+      { key: 'tests', name: '升學考試與學科', line: '大學申請測驗，|和學校的學科。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
     ],
   },
   lab: {

@@ -88,13 +88,13 @@ function programmes(ctx) {
         <a class="prog__lead m-nolift" href="${to[lead.key]}">
           <figure class="prog__shot" style="aspect-ratio:${shape(ctx, lead.photo).ar}">${img(ctx, lead.photo, { alt: lead.alt, sizes: '(min-width:1440px) 737px, (min-width:1024px) calc((100vw - 160px) * 0.576), (min-width:640px) calc(100vw - 96px), calc(100vw - 48px)' })}</figure>
           <span class="prog__name">${esc(lead.name)}${arrow}</span>
-          <span class="prog__line">${esc(lead.line)}</span>
+          <span class="prog__line">${ph(lead.line)}</span>
         </a>
         <ul class="prog__list">
           ${rest.map((r, i) => `<li><a class="prog__item m-nolift" href="${to[r.key]}">
             <figure class="prog__thumb" style="--ar:${shape(ctx, r.photo).ar}">${img(ctx, r.photo, { alt: r.alt, sizes: thumbSizes })}</figure>
             <span class="prog__name">${esc(r.name)}${arrow}</span>
-            <span class="prog__line">${esc(r.line)}</span>
+            <span class="prog__line">${ph(r.line)}</span>
           </a></li>`).join('\n          ')}
         </ul>
       </div>

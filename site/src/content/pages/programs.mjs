@@ -9,7 +9,7 @@ const groups = {
       id: 'research', href: 'research', title: '研究與專題', grades: { from: 7, to: 11, label: '國一到高二' },
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
-      p: '從一個問題出發，做完一個完整的研究。',
+      p: '從一個問題開始，做完一項研究。',
       steps: [
         ['ask', '提問', 'prog-class-listen', '學生坐著看前面的螢幕，旁邊的白板寫滿圖和字'],
         ['lab', '實驗', 'prog-seedling-roots', '戴手套的手用鑷子把小苗排在黑色墊子上，根系攤開'],
@@ -20,9 +20,9 @@ const groups = {
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: '實驗課程', grades: { from: 5, to: 12, label: '小五到高三' },
-      line: '進實驗室，先把手上的功夫練穩。',
+      line: '在實驗室學操作、觀察和記錄。',
       h2: '實驗課程',
-      p: '在大學等級的科研實驗室上課，先把基本功練穩。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
+      p: '從基本功教起，沒做過實驗也可以來。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
       steps: [['hand', '操作'], ['look', '觀察'], ['note', '記錄']],
       link: '先和我們談一次', linkTo: 'enquire', photo: 'lab-wide-work', alt: '實驗室裡，穿實驗衣的人在實驗桌旁各自操作',
       dishes: [['lab-plate-clover', '培養皿上長出一片發著綠光的四葉幸運草'], ['lab-plate-colors', '培養皿上綠色、黃色與橘色的螢光線條']],
@@ -31,17 +31,17 @@ const groups = {
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
       id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: { from: 7, to: 12, label: '國一到高三' },
-      line: 'GEMS Clubs（學科競賽社團）：在一個學科裡走深。',
+      line: 'GEMS Clubs（學科競賽社團）：生物、物理、化學、經濟。',
       h2: '學科競賽',
-      p: 'GEMS Clubs：讀原文、解難題、互相講解，參加國際競賽。',
+      p: 'GEMS Clubs：讀原文、解難題、|互相講解，|參加國際競賽。',
       subjects: [['bio', '生物'], ['phy', '物理'], ['chem', '化學'], ['econ', '經濟']],
       link: '看學科競賽的獎項', photo: 'board-pair-backs', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
-      line: '申請要過的考試，和學校的課內。',
+      line: '大學申請測驗，和學校的學科。',
       h2: '升學考試|與學科',
-      p: '依申請需要與時程，安排學科與考試的順序。',
+      p: '依申請需要與時程，|安排學科與考試的順序。',
       steps: [['book', '國際課程學科'], ['check', '申請測驗'], ['group', '一對一或小班']],
       photo: 'prog-dusk-classroom', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
       inset: ['small-class-table', '小教室裡，五位學生圍著一張木桌上課，前方是白板和螢幕'],
@@ -50,9 +50,9 @@ const groups = {
   en: [
     {
       id: 'research', href: 'research', title: 'Research & projects', grades: { from: 7, to: 11, label: 'Grades 7 to 11' },
-      line: 'From reading papers and bench work to writing up the results and presenting them.',
+      line: 'Reading papers, running experiments, then writing up and presenting the results.',
       h2: 'Research & projects',
-      p: 'Start from a question and complete a full research project.',
+      p: 'Start with a question and see a research project through.',
       steps: [
         ['ask', 'Ask', 'prog-class-listen', 'Students facing a screen, beside a whiteboard covered in drawings and notes'],
         ['lab', 'Experiment', 'prog-seedling-roots', 'A gloved hand laying out seedlings with tweezers on a black mat, their roots spread'],
@@ -63,28 +63,28 @@ const groups = {
     },
     {
       id: 'lab', href: 'programs', hash: 'lab', title: 'Lab courses', grades: { from: 5, to: 12, label: 'Grades 5 to 12' },
-      line: 'Into the lab, starting with steady hands and sound basics.',
+      line: 'Lab technique, observation and record-keeping.',
       h2: 'Lab courses',
-      p: 'Taught in a university-level research lab, where the basics come first.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
-      steps: [['hand', 'Handle'], ['look', 'Observe'], ['note', 'Record']],
-      link: 'Talk with us first', linkTo: 'enquire', photo: 'lab-wide-work', alt: 'People in lab coats working along a lab bench',
+      p: 'Taught from the basics. No lab experience needed.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
+      steps: [['hand', 'Practise'], ['look', 'Observe'], ['note', 'Record']],
+      link: 'Talk to us first', linkTo: 'enquire', photo: 'lab-wide-work', alt: 'People in lab coats working along a lab bench',
       dishes: [['lab-plate-clover', 'A four-leaf clover glowing green on a culture dish'], ['lab-plate-colors', 'Green, yellow and orange fluorescent lines on a culture dish']],
-      cap: 'Drawings on culture dishes, made with bacteria that glow.',
+      cap: 'Drawn on culture dishes with fluorescent\u00a0bacteria.',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
-      line: 'GEMS Clubs: going deep in one subject.',
+      line: 'GEMS Clubs: biology, physics, chemistry and economics.',
       h2: 'Academic competitions',
-      p: 'GEMS Clubs: original texts, hard problems, explaining to each other, and international competitions.',
+      p: 'In GEMS Clubs, students read original texts, solve hard problems, explain ideas to each other and enter international competitions.',
       subjects: [['bio', 'Biology'], ['phy', 'Physics'], ['chem', 'Chemistry'], ['econ', 'Economics']],
-      link: 'Awards in subject competitions', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
+      link: 'See subject competition awards', photo: 'board-pair-backs', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
-      line: 'The tests university applications require, and school subjects.',
+      line: 'Tests for university applications, and school subjects.',
       h2: 'Tests & school subjects',
-      p: 'Subjects and tests, ordered around each student’s applications and timeline.',
-      steps: [['book', 'International curricula'], ['check', 'Application tests'], ['group', 'One-to-one or small group']],
+      p: 'We plan the order of subjects and tests around each student’s applications and timeline.',
+      steps: [['book', 'International curricula'], ['check', 'Admissions tests'], ['group', 'One-to-one or small groups']],
       photo: 'prog-dusk-classroom', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
       inset: ['small-class-table', 'Five students around a wooden table in a small classroom, a whiteboard and a screen at the front'],
     },
@@ -95,7 +95,7 @@ export default {
   zh: {
     meta: {
       title: '課程：研究專題、生物實驗、學科競賽與升學考試｜GEMS Academy',
-      description: 'GEMS Academy 在台北內湖的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，適合小五到高三（G5–G12），各類的年級都列在這一頁。',
+      description: 'GEMS Academy 在台北內湖的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，適合小五到高三（G5–G12）。',
     },
     hero: {
       kicker: '培訓課程・G5–G12',

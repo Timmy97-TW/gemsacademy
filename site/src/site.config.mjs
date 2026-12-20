@@ -16,7 +16,7 @@ export default {
 
   contact: {
     district: { zh: '台北市內湖區', en: 'Neihu, Taipei' },
-    address: { zh: '台北市內湖區成功路三段174巷15號2樓之1', en: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei' },
+    address: { zh: '台北市內湖區成功路三段174巷15號2樓之1', en: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu\u00a0Dist.,\u00a0Taipei' },
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('台北市內湖區成功路三段174巷15號'),
     phone: '02-8792-4755',
     email: null,     // 'hello@…'
