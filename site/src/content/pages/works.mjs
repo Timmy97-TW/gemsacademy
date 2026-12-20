@@ -25,8 +25,8 @@ const IM = {
   hardware: ["wk-reactor26*", "wk-photometer26", "wk-lpa26", "wk-hydro26*", "wk-print26*", "wk-spectro25", "wk-trap24*", "wk-beet24", "wk-spray23*", "wk-inoculant22*", "wk-jar21*"],
   model: ["wk-stress26*", "wk-twin26", "wk-console26*", "wk-protein26*", "wk-geo26*", "wk-variant25*", "wk-kinetics25*", "wk-fiber25*", "wk-flow25*", "wk-mutlib25*", "wk-dengue24*", "wk-struct24*", "wk-timing24*", "wk-eggui24*", "wk-safety23*", "wk-wtp23*", "wk-coral23*", "wk-maxent22*", "wk-switch22*", "wk-banana22*", null, null],
   parts: ["wk-modules26*", "wk-parts25*", "wk-parts24*", "wk-construct23*", "wk-gel22", null],
-  bench: ["wk-bench26", "notebook-page", "wk-drylab26*", "wk-measure26", "wk-sem25*", null, "wk-exp24*", null, "wk-plate22", "wk-extract22*", null],
-  teach: ["wk-eduweb26*", "wk-cropshield26*", "data-map-hands", "wk-mahjong25", "wk-cards25*", "wk-game25*", "wk-story25*", null, null, "wk-class25", "wk-stickers25*", "wk-comic24*", "wk-amino24", "wk-cards24*", "wk-bracelet24*", "wk-journal24*", "wk-dday24*", "wk-book23*", null, "wk-street23*", "wk-podcast22*", "wk-info22*", "wk-slides22*", "wk-eduvid22", "wk-slides21*"],
+  bench: ["wk-bench26", "notebook-writing", "wk-drylab26*", "wk-measure26", "wk-sem25*", null, "wk-exp24*", null, "wk-plate22", "wk-extract22*", null],
+  teach: ["wk-eduweb26*", "wk-cropshield26*", "data-map-stall", "wk-mahjong25", "wk-cards25*", "wk-game25*", "wk-story25*", null, null, "wk-class25", "wk-stickers25*", "wk-comic24*", "wk-amino24", "wk-cards24*", "wk-bracelet24*", "wk-journal24*", "wk-dday24*", "wk-book23*", null, "wk-street23*", "wk-podcast22*", "wk-info22*", "wk-slides22*", "wk-eduvid22", "wk-slides21*"],
   film: ["wk-v26film", "wk-poster26", "wk-v25film", null, "wk-v24talk", "wk-v24final", "wk-v23film", "wk-v23talk", "wk-v23stats", "wk-v22film", "wk-v22talk", "wk-pres22*", "wk-v21film", "wk-v21talk", null],
   ask: ["wk-biz26", "igem25-booth", "wk-biz25*", null, null, "wk-map23*", "wk-biz23*", "wk-survey22*", null, "wk-survey21*", "wk-biz21*"],
 };
@@ -42,13 +42,13 @@ export default {
     },
     kicker: '研究成果 · 2021–2026',
     h1: '件|公開的成品', // 第四十一批（manager 定）：原為「件公開的|成品」，1440 會斷成「107 件公開的／成品」；數字由 src/pages/works.mjs 放在前面
-    lead: '六年研究隊伍的公開成果，分成八類。',
+    lead: '六年研究隊伍做的，分成八類。',
     ui: {
       video: '影片', pdf: 'PDF', newTab: '（另開分頁）',
       more: (n, unit) => `其餘 ${n} ${unit}`,
-      mapCaption: '八類成品在六年裡各有幾件',
+      kinds: '八類成品', years: '依年份看', unit: '件',
       numeral: n => `用成果的照片拼成的數字 ${n}`,
-      dot: '一點是一件成品，生物元件每年算一件',
+      dot: '生物元件一年算一件', spec: '更多數據',
       aw: '只看得獎與提名的',
       only: '只看 {y} 年，{n} 件', all: '看全部', yr: '看 {y} 年的題目',
       onlyAw: '只看得獎與提名的，{n} 件', onlyBoth: '只看 {y} 年得獎與提名的，{n} 件',
@@ -57,7 +57,7 @@ export default {
     groups: [
       {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: '個', short: '公開的 wiki',
-        h2: '六個|公開的 wiki', p: '每支隊伍把一年的工作寫成一個網站，由當年的隊員撰寫。',
+        h2: '六個|公開的 wiki', p: '一年一個網站，由當年的隊員撰寫。',
         items: [
           // 第二十四批：原本寫「31 位學生」，找不到出處（wiki team 頁的 Team Members 合計 30），等待業主清單第 12、32 條回答前先拿掉
           { link: true, y: '2026', h3: 'ReLEAF：|作物的高溫與鹽害', url: W(2026), tag: 'nom', tagText: '提名最佳 wiki' },
@@ -75,11 +75,13 @@ export default {
         // 內容出自 2026 wiki 硬體頁的 Summary 與 Results。不寫 ELISA 數字、「保護劑」、感測器警報（從沒測過）。
         vs: {
           labels: ['設計', '實體'], alt: ['灌流式生物反應器的 3D 設計圖', '實際做出來的灌流式生物反應器，在 Grand Jamboree 攤位上亮著綠光'],
-          lede: '一台閉環的中空纖維灌流反應器，菌留在纖維裡面，產物從殼側流出來。目標是讓田間用的製劑能在農場旁邊連續生產，少掉運送、儲存和重複購買。隊伍跑了三次整合運轉，驗證連續培養、即時監測和菌體截留。',
+          lede: '菌留在裡面，製劑流出來。目標是讓田間用的製劑能在農場旁邊連續生產，少掉運送、儲存和重複購買。',
+          // 第二段精簡（2026-12-20）：外面只留兩個數字（key），其餘收進「更多數據」
+          more: '閉環的中空纖維灌流反應器：菌留在纖維裡面，產物從殼側流出來。隊伍跑了三次整合運轉，驗證連續培養、即時監測和菌體截留；OD600、流量、壓力全程線上記錄，量 OD 不用開管取樣。',
           pts: [
+            { key: true, n: '116', u: '小時', h: '最長一次閉環運轉' },
+            { key: true, n: '0', u: '菌落', h: '流出來的培養液做兩次平板，在測試的條件下都沒有長菌' },
             { n: '0.2', u: 'µm', h: '中空纖維膜', d: '11 根纖維、200\u00a0cm² 膜面積，裝在 0.5\u00a0L 的反應器裡。' },
-            { n: '116', u: '小時', h: '最長一次閉環運轉', d: 'OD600、流量、壓力全程線上記錄，量 OD 不用開管取樣。' },
-            { n: '0', u: '菌落', h: '菌留在裡面', d: '在測試的條件下，殼側培養液做了兩次平板，都沒有長菌。' },
             { n: '263', u: 'mL/min', h: '操作流量', d: '0.30\u00a0bar 下 11 根纖維都暢通；壓降和流量的二次式擬合 R² 0.995。' },
             { n: '0.286', u: 'h⁻¹', h: '菌的生長速率', d: '取第三次整合運轉第 1.5 到 6.5 小時的讀數擬合，約 145 分鐘長一倍，落在運轉前的預測 0.2705–0.3300\u00a0h⁻¹ 內。' },
             // 第五十七批（業主）：第六條直接放 2026 wiki contribution 頁「Bioreactor」區塊的三份 PDF，另開分頁。
@@ -108,7 +110,7 @@ export default {
       },
       {
         id: 'model', im: IM.model, unit: '項', short: '模型與軟體',
-        h2: '模型|與軟體', p: '',
+        h2: '模型|與軟體', p: '預測稻米產量、辨識衣料成分、計數蚊卵的程式。',
         items: [
           { y: '2026', h3: '預測作物逆境的|數學模型', p: '把天氣資料加進 25 年的稻米產量紀錄，預測誤差比只看趨勢的基準模型少 32%，並推算製劑的需求量與施用時機。', url: W(2026, 'model') },
           { y: '2026', h3: '數位分身', p: '田間感測、反應器讀數與自動控制放在同一個介面上。', url: W(2026, 'software') },
@@ -136,7 +138,7 @@ export default {
       },
       {
         id: 'parts', im: IM.parts, unit: '個', short: '生物元件', matrix: 'sum',
-        h2: '九十五個|生物元件', p: '登錄在 iGEM 公開元件登錄處的基因元件，每一個都附序列、功能，與驗證到哪一步。',
+        h2: '九十五個|生物元件', p: '登錄在 iGEM 的公開元件登錄處，附序列、功能與驗證進度。',
         items: [
           { y: '2026', n: 35, h3: '35 個元件', p: '分成五組可以替換的模組。', url: W(2026, 'parts') },
           { y: '2025', n: 7, h3: '7 個元件', p: '野生型酵素一個加六個變異體，另有纖維素分解與產物感測的元件。', url: W(2025, 'parts') },
@@ -150,7 +152,7 @@ export default {
         id: 'bench', im: IM.bench, unit: '項', short: '量測方法與實驗記錄',
         // 第六十五批：標了 m 的幾件在畫面上併成一列，標題寫在 merge，年份並列，note 是那一年後面的短註；每一年仍是一件，照算照篩
         merge: { log: '實驗記錄' },
-        h2: '量測方法|與實驗記錄', p: '別人能照著重做的量測方法，和每天寫的記錄。失敗的實驗也留著。',
+        h2: '量測方法|與實驗記錄', p: '別人能照著重做的方法，和每天寫的記錄，失敗的也留著。',
         items: [
           { y: '2026', h3: '五個階段的量測方法', p: '從原理、校正、對照組到原始數據都寫下來，目標是讓別的隊伍能重做。', url: W(2026, 'measurement'), tag: 'win', tagText: '最佳量測' },
           { y: '2026', h3: '684 筆濕實驗記錄', p: '七個月的實驗室工作，逐筆寫下。', url: W(2026, 'notebook') },
@@ -167,11 +169,11 @@ export default {
       },
       {
         id: 'teach', im: IM.teach, unit: '項', short: '教材、遊戲與繪本',
-        h2: '教材、遊戲|與繪本', p: '繪本、有聲書、桌遊、卡牌、線上遊戲與教案，都放在網路上免費下載。',
+        h2: '教材、遊戲|與繪本', p: '都放在網路上，免費下載。',
         items: [
           { y: '2026', h3: '教育網站', p: '把教材集中成一個網站：三份教案、三套投影片、兩款卡牌遊戲、兩款線上遊戲和一個植物逆境模擬器，都可以免費下載。', url: W(2026, 'education-website') },
           { y: '2026', h3: '線上遊戲 CropShield', p: '守住生物反應器的小遊戲，手機和電腦都能玩。', url: W(2026, 'education-website-games-cropshield-final') },
-          { y: '2026', h3: '把資料做成|看得見的東西', p: '台灣的作物產量與逆境做成一張立體地圖，另做一個把逆境變成聲音的網站。展覽來了 116 位參觀者。', url: W(2026, 'data-physicalization') },
+          { y: '2026', h3: '把資料做成|看得見的東西', p: '台灣的作物產量與逆境做成立體地圖，另有一個把逆境變成聲音的網站。', url: W(2026, 'data-physicalization') },
           { y: '2025', h3: '桌遊 Genetic Match', p: '把麻將的規則改成一套認識合成生物學的桌遊。', url: W(2025, 'game') },
           { y: '2025', h3: '卡牌遊戲 ATCG Match', p: '配對鹼基的卡牌遊戲，附一本規則書。', url: S('5729/educationwiki/card-game-rulebook.pdf'), kind: 'pdf' },
           { y: '2025', h3: '四款數位遊戲', p: '酵素配對、分解點擊、裁切與分類四款小遊戲。', url: W(2025, 'game') },
@@ -181,7 +183,7 @@ export default {
           { y: '2025', h3: '國小、國中與|高中的教案', p: '三份教案與投影片，公開下載。', url: W(2025, 'education') },
           { y: '2025', h3: 'LINE 貼圖', p: '專案角色做成一組貼圖。', url: W(2025, 'contribution') },
           { y: '2024', h3: '漫畫書', p: '三隻蚊子對上一個誘捕器的故事。', url: S('5066/pdfs/bill-listen-my-children-these-evil-humans-are-trying-to-get-us-extinct-chloe-how-horrid-evil-humans-should-be-stopped-bill-i-heard-they-invented-this-new-ovitrap-they-lure-you-in-to-la.pdf'), kind: 'pdf' },
-          { y: '2024', h3: '三套桌遊', p: '依年齡分成三套，給不同年級的學生玩。', url: W24 },
+          { y: '2024', h3: '三套桌遊', p: '依年齡分成三套。', url: W24 },
           { y: '2024', h3: '英文單字卡遊戲', p: '登革熱相關的英文單字卡。', url: S('5066/human-practice/kindergaten-education-cards-compressed.pdf'), kind: 'pdf' },
           { y: '2024', h3: '國小與高中的教案', p: '兩份給老師用的教案。', url: S('5066/human-practice/elementary-lesson-plan.pdf'), kind: 'pdf' },
           { y: '2024', h3: '期刊導讀', p: '三篇短篇文獻回顧：蟲媒病毒疾病、大腸桿菌為什麼是模式生物、DNA 條碼。', url: S('5066/human-practice/gems-taiwan-academic-journal-review-compressed.pdf'), kind: 'pdf' },
@@ -198,7 +200,7 @@ export default {
       },
       {
         id: 'film', im: IM.film, ar: '16/9', unit: '項', short: '影片、海報與簡報',
-        h2: '影片、海報|與簡報', p: '每年一支專題影片和一次簡報，都放在 iGEM 官方的影音平台上。',
+        h2: '影片、海報|與簡報', p: '',
         items: [
           { y: '2026', h3: '專題影片', url: V('e5LLU13UyDpAELE9RS5ky1'), kind: 'video', talk: true },
           { y: '2026', h3: '研討會海報', p: '9 月 11 日在中興大學的國際研討會上發表。', url: W(2026, 'human-practices') },
@@ -220,7 +222,7 @@ export default {
       {
         id: 'ask', im: IM.ask, unit: '項', short: '問卷、研究與創業計畫',
         merge: { plan: '創業計畫' },
-        h2: '問卷、研究|與創業計畫', p: '六年的隊伍都發過問卷、訪談過業者，也都把產品寫成一份創業計畫。',
+        h2: '問卷、研究|與創業計畫', p: '六年的隊伍都訪談過業者，也都寫過創業計畫。',
         items: [
           { y: '2026', m: 'plan', note: '附使用手冊', h3: '創業計畫', url: W(2026, 'entrepreneurship') },
           { y: '2025', h3: '社會研究報告', p: '題目是「採用永續時尚的障礙」：文獻回顧、方法、結果與結論，另有 706 人的公眾問卷。', url: W(2025, 'social-research') },
@@ -247,13 +249,13 @@ export default {
     },
     kicker: 'Research output · 2021–2026',
     h1: 'pieces of public work',
-    lead: 'Six years of published work by the research teams, in eight kinds.',
+    lead: 'Made by six years of research teams, in eight kinds.',
     ui: {
       video: 'Video', pdf: 'PDF', newTab: ' (opens in a new tab)',
       more: (n, unit) => `The other ${n}`,
-      mapCaption: 'How many pieces of each kind, year by year',
+      kinds: 'Eight kinds of work', years: 'By year', unit: 'pieces',
       numeral: n => `The number ${n}, spelled in pictures of the work`,
-      dot: 'One dot is one piece; genetic parts count as one a year', hint: 'Pick a year to see only that year',
+      dot: 'Genetic parts count as one a year', spec: 'More data',
       aw: 'Awards and nominations only',
       only: '{y} only: {n} pieces', all: 'Show all', yr: 'What {y} was about',
       onlyAw: 'Awards and nominations only: {n} pieces', onlyBoth: '{y}, awards and nominations only: {n} pieces',
@@ -262,7 +264,7 @@ export default {
     groups: [
       {
         id: 'wiki', im: IM.wiki, ar: '3/2', unit: 'wikis', short: 'Public wikis',
-        h2: 'Six public wikis', p: 'Each team writes its year up as a website, written by that year’s members.',
+        h2: 'Six public wikis', p: 'One website a year, written by that year’s members.',
         items: [
           // Batch 24: the old "Thirty-one students" had no source (the wiki team page lists 30 Team Members); removed until owner-list items 12 and 32 are answered
           { link: true, y: '2026', h3: 'ReLEAF: heat and salt stress in crops', url: W(2026), tag: 'nom', tagText: 'Nominated for Best Wiki' },
@@ -274,14 +276,15 @@ export default {
         ],
       },
       {
-        id: 'hardware', im: IM.hardware, unit: 'pieces', short: 'Hardware of their own design',
+        id: 'hardware', im: IM.hardware, unit: 'pieces', short: 'Hardware',
         vs: {
           labels: ['Design', 'Built'], alt: ['A 3D design render of the perfusion bioreactor', 'The perfusion bioreactor as built, glowing green at the Grand Jamboree booth'],
-          lede: 'A closed-loop hollow-fibre perfusion bioreactor: the bacteria stay inside the fibres and the product flows out the shell side. The aim is to make a field preparation continuously beside the farm, with less shipping, storage and repeat buying. Three integrated runs tested continuous culture, live monitoring and cell retention.',
+          lede: 'The bacteria stay inside and the product flows out. The aim is to make a field preparation continuously beside the farm, with less shipping, storage and repeat buying.',
+          more: 'A closed-loop hollow-fibre perfusion bioreactor: the bacteria stay inside the fibres and the product flows out the shell side. Three integrated runs tested continuous culture, live monitoring and cell retention. OD600, flow and pressure were logged online, with no sampling to read OD.',
           pts: [
+            { key: true, n: '116', u: 'hours', h: 'Longest closed-loop run' },
+            { key: true, n: '0', u: 'colonies', h: 'Two platings of the medium that flowed out grew nothing under the conditions tested' },
             { n: '0.2', u: 'µm', h: 'Hollow-fibre membrane', d: '11 fibres, 200\u00a0cm² of membrane, a 0.5\u00a0L reactor.' },
-            { n: '116', u: 'hours', h: 'Longest closed-loop run', d: 'OD600, flow and pressure logged online; no sampling to read OD.' },
-            { n: '0', u: 'colonies', h: 'The bacteria stay inside', d: 'Under the conditions tested, two platings of the shell-side medium grew nothing.' },
             { n: '263', u: 'mL/min', h: 'Operating flow', d: 'At 0.30\u00a0bar, all 11 fibres open; pressure–flow quadratic fit R² 0.995.' },
             { n: '0.286', u: 'h⁻¹', h: 'Growth rate of the bacteria', d: 'Fitted to hours 1.5–6.5 of the third integrated run: the culture doubled about every 145 minutes, within the 0.2705–0.3300\u00a0h⁻¹ predicted before the run.' },
             { n: '3', u: 'documents', h: 'Built to be rebuilt', sr: ' (PDF, opens in a new tab)', docs: [
@@ -308,7 +311,7 @@ export default {
       },
       {
         id: 'model', im: IM.model, unit: 'items', short: 'Models and software',
-        h2: 'Models and software', p: '',
+        h2: 'Models and software', p: 'Programs that predict rice yields, identify fabrics and count mosquito eggs.',
         items: [
           { y: '2026', h3: 'A model that predicts crop stress', p: 'Adding weather data to 25 years of rice yield records cut prediction error by 32% against the baseline trend model. It also estimates how much protectant is needed, and when.', url: W(2026, 'model') },
           { y: '2026', h3: 'A digital twin', p: 'Field sensors, bioreactor readings and automated control in one interface.', url: W(2026, 'software') },
@@ -336,7 +339,7 @@ export default {
       },
       {
         id: 'parts', im: IM.parts, unit: 'parts', short: 'Genetic parts', matrix: 'sum',
-        h2: 'Ninety-five genetic parts', p: 'Genetic parts deposited in iGEM’s public registry, each documented by sequence, function and how far it has been validated.',
+        h2: 'Ninety-five genetic parts', p: 'In iGEM’s public registry, with sequence, function and validation status.',
         items: [
           { y: '2026', n: 35, h3: '35 parts', p: 'In five interchangeable modules.', url: W(2026, 'parts') },
           { y: '2025', n: 7, h3: '7 parts', p: 'The wild-type enzyme and six variants, plus parts for cellulose degradation and product sensing.', url: W(2025, 'parts') },
@@ -349,7 +352,7 @@ export default {
       {
         id: 'bench', im: IM.bench, unit: 'items', short: 'Measurement and notebooks',
         merge: { log: 'Lab notebooks' },
-        h2: 'Measurement and notebooks', p: 'Measurement methods another team can repeat, and a notebook written every day. The failed experiments stay in it.',
+        h2: 'Measurement and notebooks', p: 'Methods another team can repeat, and a notebook written every day, failures included.',
         items: [
           { y: '2026', h3: 'Measurement across five stages', p: 'Principle, calibration, controls and raw data are all written down, so that another team could repeat them.', url: W(2026, 'measurement'), tag: 'win', tagText: 'Best Measurement' },
           { y: '2026', h3: '684 notebook entries', p: 'Seven months of lab work, entry by entry.', url: W(2026, 'notebook') },
@@ -365,12 +368,12 @@ export default {
         ],
       },
       {
-        id: 'teach', im: IM.teach, unit: 'items', short: 'Teaching materials, games and books',
-        h2: 'Teaching materials, games and books', p: 'Picture books, an audiobook, board games, card games, online games and lesson materials, all online for anyone to download.',
+        id: 'teach', im: IM.teach, unit: 'items', short: 'Teaching and games',
+        h2: 'Teaching materials, games and books', p: 'All online, free to download.',
         items: [
           { y: '2026', h3: 'An education website', p: 'Everything in one place: three lesson plans, three slide decks, two card games, two online games and a plant stress simulator, free to download.', url: W(2026, 'education-website') },
           { y: '2026', h3: 'CropShield, an online game', p: 'Defend the bioreactor. It plays on a phone or a computer.', url: W(2026, 'education-website-games-cropshield-final') },
-          { y: '2026', h3: 'Data you can see and hear', p: 'Crop yields and stress across Taiwan built as a physical map, with a second site that turns plant stress into sound. The exhibition drew 116 visitors.', url: W(2026, 'data-physicalization') },
+          { y: '2026', h3: 'Data you can see and hear', p: 'Crop yields and stress across Taiwan as a physical map, and a site that turns plant stress into sound.', url: W(2026, 'data-physicalization') },
           { y: '2025', h3: 'Genetic Match, a board game', p: 'The rules of Mahjong turned into a game about synthetic biology.', url: W(2025, 'game') },
           { y: '2025', h3: 'ATCG Match, a card game', p: 'Matching bases, with a rulebook.', url: S('5729/educationwiki/card-game-rulebook.pdf'), kind: 'pdf' },
           { y: '2025', h3: 'Four digital games', p: 'Enzyme matching, degradation clicking, cutting and sorting.', url: W(2025, 'game') },
@@ -397,7 +400,7 @@ export default {
       },
       {
         id: 'film', im: IM.film, ar: '16/9', unit: 'items', short: 'Films, posters and talks',
-        h2: 'Films, posters and talks', p: 'A project film and a presentation every year, all on iGEM’s own video platform.',
+        h2: 'Films, posters and talks', p: '',
         items: [
           { y: '2026', h3: 'The project film', url: V('e5LLU13UyDpAELE9RS5ky1'), kind: 'video', talk: true },
           { y: '2026', h3: 'A symposium poster', p: 'Presented on 11 September at an international symposium at National Chung Hsing University.', url: W(2026, 'human-practices') },
@@ -417,9 +420,9 @@ export default {
         ],
       },
       {
-        id: 'ask', im: IM.ask, unit: 'items', short: 'Surveys, studies and business plans',
+        id: 'ask', im: IM.ask, unit: 'items', short: 'Surveys and business plans',
         merge: { plan: 'Business plans' },
-        h2: 'Surveys, studies and business plans', p: 'Every year ran surveys and interviewed people in the trade, and every year wrote the product up as a business plan.',
+        h2: 'Surveys, studies and business plans', p: 'Every team interviewed people in the trade and wrote a business plan.',
         items: [
           { y: '2026', m: 'plan', note: 'with a user manual', h3: 'A business plan', url: W(2026, 'entrepreneurship') },
           { y: '2025', h3: 'A social research report', p: '“Barriers to adopting sustainable fashion practices”: literature, method, results and conclusions, with a public survey of 706 people.', url: W(2025, 'social-research') },
