@@ -511,6 +511,10 @@ a, button { touch-action: manipulation; }
   :root .nav .nav__item:is(:hover, :focus-within) > .nav__menu { clip-path: inset(-100px); transition-property: opacity, transform, clip-path; transition-duration: 200ms, 200ms, 0s; transition-delay: 150ms, 150ms, 150ms; }
   :root .nav .nav__item:has(:focus-visible) > .nav__menu { clip-path: inset(-100px); transition: none; }
 }
+/* 按 Esc 收起（2026-12-20，site.js 加 .is-shut）：焦點還在「關於」「研究」那個字上，子選單也收著 */
+@media (min-width: 1024px) {
+  :root .nav .nav__item.is-shut.is-shut > .nav__menu { opacity: 0; clip-path: inset(0 0 100% 0); transition: none; }
+}
 /* 橫拿的觸控平板：子選單只給鍵盤（上面那條），點一下的 :hover 不打開；同樣用裁切收起，不用 visibility */
 @media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) {
   :root .nav .nav__item:not(:has(:focus-visible)) > .nav__menu { opacity: 0; clip-path: inset(0 0 100% 0); }
@@ -1339,7 +1343,7 @@ main > #paths.section > .wrap { height: auto; flex: none; }
 .paths__item:active { opacity: .85; }
 /* iGEM 官方照片的出處：首頁不載入 pages.css，樣子照那邊的 .ph-credit，位置改在右上角，不碰標題與箭頭 */
 .paths__list > li { position: relative; }
-.paths__list .ph-credit { position: absolute; z-index: 1; top: 12px; right: 16px; font: 400 11px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: rgb(255 255 255 / .86); text-shadow: 0 0 4px rgb(0 0 0 / .8); pointer-events: none; white-space: nowrap; }
+.paths__list .ph-credit { position: absolute; z-index: 1; top: 12px; right: 16px; font: 400 12px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: #fff; text-shadow: 0 0 4px rgb(0 0 0 / .8); pointer-events: none; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .paths__item > img { transition: transform 700ms cubic-bezier(.2, .7, .2, 1); } .paths__item:hover > img { transform: scale(1.035); } .paths__item:hover .paths__name > svg { transform: translateX(4px); } }
 @media (min-width: 768px) and (max-width: 1100px) { .paths__item--igem { --at: 35% 50%; } .paths__item--collaborate { --at: 54% 50%; } }
 @media (max-width: 767px) {

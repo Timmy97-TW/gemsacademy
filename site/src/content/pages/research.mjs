@@ -8,11 +8,11 @@
 export default {
   zh: {
     meta: {
-      title: '高中生怎麼做研究：從提問到發表的五個步驟｜GEMS Academy',
+      title: '學生怎麼做研究：從提問到發表的五個步驟｜GEMS Academy',
       description: '學生在 GEMS 做研究的五個步驟：從一個問題開始、在實驗桌上動手、走出去請教、回來改設計、講給校外的人聽。每一步附 2026 年的例子。',
     },
     hero: {
-      kicker: '研究・G5–G12',
+      kicker: '研究',
       h1: '從一個問題，|做到|一場報告',
       lead: '不同學校的學生|一起做一個題目：|提問、實驗、請教、|修改，再對外發表。',
       alt: '穿著隊服的學生排成一列走在田埂上，背對鏡頭',
@@ -27,7 +27,7 @@ export default {
           h: '從一個問題開始',
           p: '讀文獻，|請教學者與相關單位，|確認問題存在，|再縮小研究範圍。',
           when: '2026 年 2–4 月',
-          ex: '向迦納的社會企業與研究植物逆境的學者求證後，移除滲透壓一項，實驗植物改用阿拉伯芥。',
+          ex: '向迦納的社會企業與研究植物逆境的學者求證後，縮小研究範圍，也換了實驗用的植物。',
           photos: [
             { slug: 'seedling-rack', alt: '藍色育苗架上一排排阿拉伯芥幼苗，從上往下拍' },
             { slug: 'root-plate', alt: '影像箱裡直立的方形培養盤，一排幼苗的根往下長' },
@@ -38,7 +38,7 @@ export default {
           h: '在實驗桌上動手',
           p: '設計實驗、動手操作，|把每一次的結果|寫進記錄，|包括失敗的。',
           when: '2026 年 4–10 月',
-          ex: '改造枯草桿菌，分泌三種保護蛋白。運轉反應器之前先寫下生長速率的預測，量到的值落在預測區間內；另一次運轉十小時中斷，未列入。',
+          ex: '改造一種細菌，讓它分泌三種保護蛋白。運轉反應器之前，先寫下細菌會長多快的預測；那一次量到的速率落在預測的範圍內。',
           photos: [
             { slug: 'plate-tray-cabinet', alt: '穿實驗衣的學生背對鏡頭，雙手把一盒培養盤送進櫃子' },
             { slug: 'membrane-tray', alt: '從上方看戴手套的雙手在紅色托盤裡處理轉漬膜' },
@@ -49,7 +49,7 @@ export default {
           h: '走出去請教',
           p: '把設計拿給會用到的人看，|用他們的意見|檢查原本的假設。',
           when: '2026 年 5–9 月',
-          ex: '在花博農民市集訪問三十多位有機小農。農民最常提到病蟲害，隊伍因此把生物逆境列入目標。',
+          ex: '在花博農民市集訪問三十多位有機小農。農民最常提到病蟲害，隊伍因此把病蟲害也列入研究目標。',
           photos: [
             { slug: 'good-farm-trellis', alt: '農場的瓜棚邊，隊員背對鏡頭，跟著農友採收' },
             { slug: 'about-okra-basket', alt: '淡水的農場裡，一隻手提著一籃剛採的秋葵' },
@@ -60,7 +60,7 @@ export default {
           h: '回來改設計',
           p: '依請教與實驗的結果|修改設計，|再做一次。',
           when: '2026 年 7–10 月',
-          ex: '反應器由田間移到室內，感測器留在戶外；以數學模型換算逆境指數，決定保護劑的用量。',
+          ex: '反應器從田間移到室內，感測器留在戶外；再用數學模型，依田間的狀況決定保護劑的用量。',
           photos: [
             { slug: 'pair-laptop-backs', alt: '兩位學生的背影，一人拿著零件，一人看筆電上的程式' },
             { slug: 'reactor-case-hands', alt: '兩隻手把擋板裝進黑色的機殼' },
@@ -78,7 +78,6 @@ export default {
           ],
         },
       ],
-      src: '例子出自 2026 年隊伍公開 wiki 的 human-practices、results、jamboree 三頁。',
     },
     // 2026-12-10：出自 0618 簡報「Shaping Change-Makers for a Lifetime」（第 30、33 頁），使用者說明這一段是 Pak 的分享。
     // 原文是英文的條列，中文是翻譯，原文並列。
@@ -97,11 +96,11 @@ export default {
   },
   en: {
     meta: {
-      title: 'How high-school students do research: five steps from question to talk | GEMS Academy',
-      description: 'The five steps of a research project at GEMS: start with a question, work at the bench, go out and ask, revise the design, and present it outside. Each step has an example from 2026.',
+      title: 'How students do research: five steps from question to talk | GEMS Academy',
+      description: 'How a research project runs at GEMS: start with a question, work at the bench, ask people outside the lab, revise the design, then present it.',
     },
     hero: {
-      kicker: 'Research · Grades 5–12',
+      kicker: 'Research',
       h1: 'From one question to one talk',
       lead: 'Students from different schools work on one project together: they ask, experiment, seek advice, revise, and present it outside.',
       alt: 'Students in team shirts walking in a line along a field path, seen from behind',
@@ -114,7 +113,7 @@ export default {
           h: 'Start with a question',
           p: 'Read the literature, ask researchers and the people involved, confirm the problem is real, then narrow the scope.',
           when: 'February–April 2026',
-          ex: 'After checking with a social enterprise in Ghana and plant-stress researchers, the team dropped osmotic stress and chose Arabidopsis as the test plant.',
+          ex: 'After checking with a social enterprise in Ghana and plant-stress researchers, the team narrowed the scope and changed the plant used in the experiments.',
           photos: [
             { slug: 'seedling-rack', alt: 'Rows of Arabidopsis seedlings in a blue rack, seen from above' },
             { slug: 'root-plate', alt: 'A square plate standing upright in an imaging box, a row of seedlings sending roots down' },
@@ -125,7 +124,7 @@ export default {
           h: 'Work at the bench',
           p: 'Design the experiment, run it, and write down every result, including the failures.',
           when: 'April–October 2026',
-          ex: 'The team engineered Bacillus subtilis to secrete three protective proteins. Before running the bioreactor they wrote down a predicted growth rate, and the measured value fell inside the interval. Another run stopped after ten hours and was left out.',
+          ex: 'The team engineered a bacterium to secrete three protective proteins. Before running the bioreactor they wrote down how fast they expected it to grow, and the rate measured in that run fell within the predicted range.',
           photos: [
             { slug: 'plate-tray-cabinet', alt: 'A student in a lab coat, seen from behind, placing a box of culture plates into a cabinet' },
             { slug: 'membrane-tray', alt: 'Gloved hands handling a blotting membrane in a red tray, seen from above' },
@@ -136,7 +135,7 @@ export default {
           h: 'Go out and ask',
           p: 'Show the design to the people who would use it, and test the original assumptions against what they say.',
           when: 'May–September 2026',
-          ex: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so biotic stress was added to the targets.',
+          ex: 'The team interviewed more than thirty organic smallholders at the Taipei Expo Farmers Market. Pests and disease came up most often, so the team added them to the research targets.',
           photos: [
             { slug: 'good-farm-trellis', alt: 'Beside a trellis on the farm, team members seen from behind harvesting with the farmer' },
             { slug: 'about-okra-basket', alt: 'A hand holding a basket of freshly picked okra on the farm in Tamsui' },
@@ -147,7 +146,7 @@ export default {
           h: 'Revise the design',
           p: 'Change the design according to the advice and the results, then try again.',
           when: 'July–October 2026',
-          ex: 'The bioreactor moved indoors and the sensors stayed outside. A mathematical model turns field conditions into a stress index that sets how much protectant to release.',
+          ex: 'The bioreactor moved indoors and the sensors stayed outside. A mathematical model uses the conditions in the field to set how much protectant to release.',
           photos: [
             { slug: 'pair-laptop-backs', alt: 'Two students seen from behind, one holding a component, the other reading code on a laptop' },
             { slug: 'reactor-case-hands', alt: 'Two hands fitting a panel into a black case' },
@@ -165,7 +164,6 @@ export default {
           ],
         },
       ],
-      src: 'Examples are from the human-practices, results and jamboree pages of the 2026 team’s public wiki.',
     },
     voice: {
       kicker: 'From our advising professor',

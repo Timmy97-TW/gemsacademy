@@ -239,10 +239,16 @@ export function footer(ctx) {
 </footer>`;
 }
 
+// 網站現在的網址（結尾不加斜線）。canonical、hreflang、og:url、og:image 都從這裡組。2026-12-20（體檢-1219 第 11 項）。
+// 正式網域決定後填 site.config.mjs 的 origin，就會蓋過這一行，其他地方不用改。
+const SITE_NOW = 'https://timmy97-tw.github.io/gemsacademy';
+
 export function layout(ctx, { title, description, main, foot, moments = [], enter = false, scripts = [], styles = [], bodyClass = '', jsonld = null }) {
   const { rel, lang, config, page } = ctx;
   const other = config.langs.find(l => l.code !== lang.code);
-  const url = l => config.origin ? config.origin + '/' + [l.prefix, page.path].filter(Boolean).map(s => s + '/').join('') : null;
+  const origin = config.origin || SITE_NOW;
+  const url = l => origin + '/' + [l.prefix, page.path].filter(Boolean).map(s => s + '/').join('');
+  const lost = page.id === 'notfound'; // 404 沒有自己的網址，不寫 canonical、hreflang、og:url
   const top = nav(ctx);
   // 第二十七批 #3（2026-12-14）：中文襯線字只要這一頁寫到的字。原本用全站字典（ctx.t），字數長到 1,143 個，Google 的
   // text= 超過約 820 字就不理會，改回整套字型的 108 片 unicode-range（每頁 9–19 片、450–1,040 KB）。改成從這一頁的
@@ -263,29 +269,31 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <meta property="og:locale" content="${lang.og}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${config.origin ? config.origin + '/' : rel}${lang.code === 'en' ? 'share-en.jpg' : 'share.jpg'}">
+<meta property="og:image" content="${origin}/${lang.code === 'en' ? 'share-en.jpg' : 'share.jpg'}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">${/* 第三十九批（w3 QA-11）：分享圖固定 1200×630（tools/share.mjs）。先寫尺寸，Facebook 第一次分享就能排大圖，不必等抓完圖。
-  origin 填了才有 og:url 和絕對網址的 og:image；origin 空著時 LINE、Facebook 抓不到相對路徑的圖，預覽沒有圖。 */''}${config.origin ? `\n<meta property="og:url" content="${url(lang)}">` : ''}
+  og:url 和 og:image 用絕對網址；相對路徑的圖 LINE、Facebook 抓不到。 */''}${!lost ? `\n<meta property="og:url" content="${url(lang)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
 <link rel="apple-touch-icon" href="${rel}brand/gem.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">${/* 第三十二批（巡檢-1215-二 第 5 節）：Android Chrome「網頁內容自動深色」、三星瀏覽器的強制深色不反轉這個站，全站維持白底 */''}
 <meta name="format-detection" content="telephone=no">
-${config.origin ? `<link rel="canonical" href="${url(lang)}">
+${!lost ? `<link rel="canonical" href="${url(lang)}">
 <link rel="alternate" hreflang="${lang.htmlLang}" href="${url(lang)}">
 <link rel="alternate" hreflang="${other.htmlLang}" href="${url(other)}">
-<link rel="alternate" hreflang="x-default" href="${url(config.langs[0])}">` : `<link rel="alternate" hreflang="${other.htmlLang}" href="${ctx.alt(other)}">`}
+<link rel="alternate" hreflang="x-default" href="${url(config.langs[0])}">` : ''}
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <script>document.documentElement.classList.add('js')</script>
 ${/* 第二十六批 #1（2026-12-14，巡檢載入）：設計套件 system.js 在 load 之後把所有 loading="lazy" 改成 eager（assets/ 不能改），
    瀏覽器自己的 lazy 也會先抓第一屏下方 1250px 內的照片，手機不捲動就下載幾十張。這一小段在 HTML 解析時把 lazy 照片的
    srcset／src 先收進 data-lz-*：DOMContentLoaded 起，照片一進畫面就放回去（第一屏、照片帶自己漂進來的）；讀者開始捲動
-   （含照片帶橫向捲動）或按鍵後，改成離畫面 300px 以內就放回去。
+   （含照片帶橫向捲動）或按鍵後，改成離畫面上下 900px（約一個手機畫面）、左右 300px 以內就放回去（2026-12-20 前上下也是 300px，快速捲動時常看到還沒載的圖）；
+   校徽和標誌沒有模糊預覽，提早到 2500px。
    第二十七批（gate 附記①）：收起來時 src 換成一張和照片同寬高的透明 SVG，載入前也照照片比例排版，不再以 alt 文字排版。
-   沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function watch(m){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))io.observe(i);});}function start(){if(go++)return;removeEventListener('scroll',start,true);watch('300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
+   2026-12-20（體檢-1219 第 1 項）：首頁照片帶啟動時會把自己的捲動位置歸零，那一次 scroll 不算讀者開始捲動（.strip.is-live）。
+   沒有 script 時照原本的 lazy 載入。照片的版面、大小、srcset 內容都不變。 */''}<script>(function(){var d=document;if(!('IntersectionObserver' in window&&'MutationObserver' in window))return;var held=[],go=0,io;function hold(i){if(i.getAttribute('loading')!=='lazy'||i.hasAttribute('data-lz-skip'))return;['srcset','src'].forEach(function(a){var v=i.getAttribute(a);if(v&&v.slice(0,5)!=='data:'){i.setAttribute('data-lz-'+a,v);i.removeAttribute(a);}});if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src')){if(!i.hasAttribute('src'))i.setAttribute('src','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22'+(i.getAttribute('width')||1)+'%22 height=%22'+(i.getAttribute('height')||1)+'%22/%3E');held.push(i);}}function put(i){['srcset','src'].forEach(function(a){var v=i.getAttribute('data-lz-'+a);if(v!=null){i.setAttribute(a,v);i.removeAttribute('data-lz-'+a);}});}function seen(rs){rs.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')hold(n);else n.querySelectorAll('img').forEach(hold);});});}var mo=new MutationObserver(seen);mo.observe(d,{childList:true,subtree:true});function eye(m){return new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);put(e.target);}});},{rootMargin:m,scrollMargin:m});}function watch(m,f){if(io)io.disconnect();io=eye(m);var far=f&&eye(f);held.forEach(function(i){if(i.hasAttribute('data-lz-srcset')||i.hasAttribute('data-lz-src'))(far&&(i.getAttribute('data-lz-src')||'').match('crests/|brand/')?far:io).observe(i);});}function start(e){var t=e&&e.target;if(go||t&&t.classList&&t.classList.contains('strip')&&t.classList.contains('is-live'))return;go=1;removeEventListener('scroll',start,true);watch('900px 300px','2500px 300px');d.querySelectorAll('img[data-lz-warm]').forEach(function(i){var w=new Image();w.sizes=i.sizes;w.srcset=i.getAttribute('data-lz-warm');});}d.addEventListener('DOMContentLoaded',function(){seen(mo.takeRecords());mo.disconnect();if(!go)watch('0px');addEventListener('scroll',start,{capture:true,passive:true});addEventListener('keydown',start,{once:true});if(location.hash||scrollY)start();},{once:true});})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${latinLinks(latinSerif, latinSans, typeable(main))}${cjkLinks.length ? '\n' + cjkLinks.join('\n') : ''}
 <link rel="stylesheet" href="${rel}assets/system.css">

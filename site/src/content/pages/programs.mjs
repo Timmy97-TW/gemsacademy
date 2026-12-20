@@ -116,7 +116,7 @@ export default {
   en: {
     meta: {
       title: 'Programmes: research projects, lab courses, competitions and tests | GEMS Academy',
-      description: 'GEMS Academy in Neihu, Taipei teaches students in Grades 5 to 12 four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, each listed with the grades it suits.',
+      description: 'Four kinds of programme for Grades 5 to 12 in Neihu, Taipei: research projects, lab courses, academic competitions, and tests and school subjects.',
     },
     hero: {
       kicker: 'Programmes · Grades 5–12',

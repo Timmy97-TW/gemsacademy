@@ -32,7 +32,7 @@ const HALF_TALL = '(min-width:1440px) 628px, (min-width:1024px) 45vw, 100vw';
 // 這一列是照高度排的，每張的寬度是「列高 × 自己的比例」。列高在 site.css（.hero--intro .strip）：1024 以上是 46svh，
 // 640–1023 是 34svh，手機是 clamp(200px, 100svh − 380px, 440px)。
 // 第二十六批（2026-12-14，巡檢載入 #2）：手機那一段的寬度乘 2/3，等於以 DPR 2 為上限挑檔（DPR 3 的手機不再抓 2000w）；
-// 照片顯示的大小不變。前兩張 eager＋fetchpriority=high，其餘 lazy（原本前四張）。原本宣告 40vh／26vh，比實際小，手機上小了一半，
+// 照片顯示的大小不變。第一張 eager＋fetchpriority=high，其餘由 site.js 依位置放（2026-12-20；手機第一屏只看得到第一張和最後一張的邊）。原本宣告 40vh／26vh，比實際小，手機上小了一半，
 // 瀏覽器抓到小一號的檔再放大，照片發糊。改這一列的高度時，這裡的三個數字要一起改。
 // 第三十九批（w2，Lika WEB-005 第 3 點）：上一張／下一張按鈕的名稱從 a11y.prev／a11y.next 帶進 data-prev／data-next，
 // 按鈕本身、拖曳、方向鍵、觸控板橫捲都由 site.js 加上；沒有 JS 時這一列是原生橫向捲動。
@@ -64,7 +64,7 @@ function hero(ctx) {
           <p class="hero__kicker hero__kicker--logo"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         </div>
       </div>
-      ${strip(ctx, t.strip, { eager: 2, label: t.stripLabel, speed: 64 })}
+      ${strip(ctx, t.strip, { eager: 1, label: t.stripLabel, speed: 64 })}
     </div></div>
   </section>`;
 }
@@ -356,9 +356,13 @@ function faq(ctx) {
 // are kept on the device (never in the URL) and the wizard page opens with them filled in. It is a
 // group of choices and a link, not a form: nothing is sent from here.
 // GEMS Academy 的動態 logo（首屏右側與頁尾諮詢區塊共用）：字標是原圖，寶石是照原圖描的一筆線。
+// sizes 照 site.css 的 .hero__logo、.door__logo 實際寬度（2026-12-20）：原本兩顆都寫 300px，手機只顯示 172px 卻抓 1094w（61 KB）。
+const PHONE_LOGO = '(min-width:500px) 220px, (min-width:341px) 44vw, 150px';
+const HERO_LOGO = `(min-width:1450px) 290px, (min-width:1024px) 20vw, ${PHONE_LOGO}`;
+const DOOR_LOGO = `(min-width:1530px) 260px, (min-width:1059px) 17vw, (min-width:1024px) 180px, ${PHONE_LOGO}`;
 function logoMark(ctx, cls = '') {
   return `<div class="hero__logo${cls}" role="img" aria-label="GEMS Academy" data-logo>
-            <img class="hero__logo-word" src="${ctx.rel}brand/logo-1094.png" srcset="${ctx.rel}brand/logo.png 547w, ${ctx.rel}brand/logo-1094.png 1094w" sizes="300px" alt="" width="1641" height="480" decoding="async">
+            <img class="hero__logo-word" src="${ctx.rel}brand/logo-1094.png" srcset="${ctx.rel}brand/logo.png 547w, ${ctx.rel}brand/logo-1094.png 1094w" sizes="${cls ? DOOR_LOGO : HERO_LOGO}" alt="" width="1641" height="480" decoding="async">
             <svg class="hero__logo-gem" viewBox="0 0 270 270" aria-hidden="true" focusable="false"><path class="hero__logo-line" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/><path class="hero__logo-glint" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/></svg>
           </div>`;
 }

@@ -94,6 +94,18 @@ async function glass() {
   });
 }
 
+// 2026-12-20：清單裡沒有模糊預覽（lqip）的照片，建置時補上（作法同 tools/lqip.mjs），網路慢時照片框不會全空。
+// 新照片常忘了跑 lqip.mjs，這時有 61 張缺。去背的圖（有透明）不補。只補在記憶體裡，不改 manifest.json。
+async function fillLqip(manifest) {
+  const { default: sharp } = await import('sharp');
+  await Promise.all(Object.entries(manifest).map(async ([slug, m]) => {
+    const src = path.join(SRC, 'img', `${slug}-${m.widths[0]}.webp`);
+    if (m.lqip || !fss.existsSync(src) || (await sharp(src).metadata()).hasAlpha) return;
+    const buf = await sharp(src).resize({ width: 20 }).blur(1.2).webp({ quality: 35, effort: 6 }).toBuffer();
+    m.lqip = `data:image/webp;base64,${buf.toString('base64')}`;
+  }));
+}
+
 export async function build() {
   const t0 = Date.now();
   const { default: config } = await load('site.config.mjs');
@@ -112,6 +124,7 @@ export async function build() {
   if (process.env.GEMS_FORM_ENDPOINT != null) config.form.endpoint = process.env.GEMS_FORM_ENDPOINT;
   if (process.env.GEMS_FORM_PREVIEW === '1') config.form.preview = true;
   const manifest = JSON.parse(await fs.readFile(path.join(SRC, 'img/manifest.json'), 'utf8'));
+  await fillLqip(manifest);
 
   await fs.mkdir(DIST, { recursive: true });
   for (const k of KIT_COPY) await copy(path.join(KIT, k), path.join(DIST, 'assets', k));
@@ -177,7 +190,7 @@ export async function build() {
     if (!c.lineId) todo.push('contact.lineId is empty: the form does not offer LINE (a LINE Official Account cannot message a parent first)');
     if (!config.legal.entity) todo.push('legal.entity is empty: the privacy notice names the brand, not the registered organisation');
     if (!config.legal.registration) todo.push('legal.registration is empty: no registration number a parent can look up (footer, privacy notice)');
-    if (!config.origin) todo.push('origin is empty: no canonical link, and the share picture has no absolute address');
+    if (!config.origin) todo.push('origin is empty: canonical, hreflang and the share picture use the GitHub Pages address (SITE_NOW in src/lib/layout.mjs)');
     if (!c.replyDays) todo.push('contact.replyDays is empty: the confirmation screen promises no reply time');
     if (todo.length) console.log('\nbefore launch, set in src/site.config.mjs:\n' + todo.map(x => '  - ' + x).join('\n') + '\n');
   }

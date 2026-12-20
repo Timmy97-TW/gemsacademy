@@ -52,7 +52,6 @@ function steps(ctx) {
           </div>
         </li>`).join('\n        ')}
       </ol>
-      <p class="rs-src">${esc(t.src)}</p>
     </div>
   </section>`;
 }

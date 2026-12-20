@@ -102,12 +102,20 @@ document.querySelectorAll('[data-strip]').forEach(root => {
   const track = root.querySelector('.strip__track');
   if (!track || track.children.length < 3 || !('ResizeObserver' in window)) return;
   const items = [...track.children], n = items.length, speed = +root.dataset.stripSpeed || 36;
-  // 複本：不進無障礙樹；首頁的延後載入（layout.mjs）把還沒載的照片網址藏在 data-lz-*，複本放回原生 lazy
-  const copy = () => items.map(li => {
+  // 照片的載入由這一列自己管（2026-12-20，體檢-1219 第 1 項）。原本複本放回原生 lazy，瀏覽器和 system.js（load 之後把所有
+  // lazy 改成 eager，免得照片框空白）都會立刻抓，十二張一打開就全下載。現在還沒載的照片把網址收在 data-lz-*（和 layout.mjs
+  // 同一種收法），由 feed() 依這一列的位置放回去。同一張照片的本尊和複本一起放，繞回開頭換成另一份時不會空白。
+  const URLS = ['srcset', 'src'], fed = new Set();
+  const load = i => { i.loading = 'eager'; URLS.forEach(a => { const v = i.getAttribute('data-lz-' + a); if (v != null) { i.setAttribute(a, v); i.removeAttribute('data-lz-' + a); } }); };
+  const feedOne = k => { fed.add(k); for (let j = k; j < track.children.length; j += n) track.children[j].querySelectorAll('img').forEach(load); };
+  const copy = () => items.map((li, k) => {   // 複本不進無障礙樹
     const c = li.cloneNode(true); c.classList.add('strip__clone'); c.setAttribute('aria-hidden', 'true');
     c.querySelectorAll('img').forEach(i => {
-      ['srcset', 'src'].forEach(a => { const v = i.getAttribute('data-lz-' + a); if (v != null) { i.setAttribute(a, v); i.removeAttribute('data-lz-' + a); } });
-      i.alt = ''; i.loading = 'lazy'; i.removeAttribute('fetchpriority'); i.setAttribute('data-lz-skip', '');
+      i.alt = ''; i.removeAttribute('fetchpriority'); i.setAttribute('data-lz-skip', '');
+      if (fed.has(k)) { load(i); return; }
+      // 先收 src 再收 srcset：反過來的話，Safari 在中間那一刻會去抓 src 的 jpg
+      ['src', 'srcset'].forEach(a => { const v = i.getAttribute(a); if (v && !v.startsWith('data:')) { i.setAttribute('data-lz-' + a, v); i.removeAttribute(a); } });
+      if (!i.hasAttribute('src')) i.setAttribute('src', `data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22${i.getAttribute('width') || 1}%22 height=%22${i.getAttribute('height') || 1}%22/%3E`);
     });
     return c;
   });
@@ -130,15 +138,29 @@ document.querySelectorAll('[data-strip]').forEach(root => {
   root.append(ctrl);
 
   // 版面：offs 是每張照片的左緣（相對第一張），w 是一份列寬（含最後一個間距），pre 是前面那份複本的寬
-  let x = 0, w = 0, pre = 0, offs = [];
+  let x = 0, w = 0, pre = 0, lead = 0, offs = [], wide = [];
   const mod = v => (w ? ((v % w) + w) % w : 0);
-  const draw = () => { track.style.transform = `translate3d(${-(pre + mod(x))}px,0,0)`; };
+  const draw = () => { track.style.transform = `translate3d(${-(pre + mod(x))}px,0,0)`; feed(); };
+  // 看得到的照片一定放，左右再多放 ahead 個畫面寬。會自己捲動的（桌機）多放半個；手機一開始只放看得到的，使用者一動這一列
+  // （按鈕、橫向拖、方向鍵、橫向捲）就多放一個，也就是快速甩一次最遠會到的地方。
+  let ahead = auto && !calm.matches ? .5 : 0;
+  const feed = () => {
+    if (!w || fed.size === n) return;
+    const cw = root.clientWidth, m = ahead * cw, at = mod(x);
+    for (let k = 0; k < n; k++) {
+      if (fed.has(k)) continue;
+      for (let l = lead + offs[k] - at - w; l < cw + m; l += w) if (l + wide[k] > -m) { feedOne(k); break; }
+    }
+  };
+  const engage = () => { if (ahead < 1) { ahead = 1; feed(); } };
   const fit = () => {
     const after = track.children[2 * n];
     if (!after) return;
     const base = items[0].offsetLeft, was = w;
     offs = items.map(li => li.offsetLeft - base);
-    pre = base - track.children[0].offsetLeft;
+    wide = items.map(li => li.offsetWidth);
+    lead = track.children[0].offsetLeft;
+    pre = base - lead;
     w = after.offsetLeft - base;
     if (!(w > 0)) return;
     // 後面的複本要夠：畫面最寬時也看不到列的尾巴
@@ -163,10 +185,13 @@ document.querySelectorAll('[data-strip]').forEach(root => {
     if (anim) { x = anim.from + (anim.to - anim.from) * ease(Math.min(1, (performance.now() - anim.t0) / anim.ms)); }
     go(to, Math.min(700, Math.max(380, Math.abs(to - x) * 0.9)));
   };
-  const userMove = () => { if (!root.classList.contains('is-paused')) setPaused(true); };
+  const userMove = () => { engage(); if (!root.classList.contains('is-paused')) setPaused(true); };
   prev.addEventListener('click', () => { userMove(); step(-1); });
   next.addEventListener('click', () => { userMove(); step(1); });
   if (pause) pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
+
+  // 按下按鈕或鍵盤焦點進來，就先去抓旁邊的照片，不等放開
+  ctrl.addEventListener('pointerdown', engage); root.addEventListener('focusin', engage);
 
   // 鍵盤：焦點在列上（或它的按鈕上）時，左右方向鍵一次一張
   root.tabIndex = 0;
@@ -298,6 +323,8 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
 // （滑鼠移上去、或焦點在這一項裡）。收起的子選單在 site.css 裡只是被裁掉、仍在無障礙樹上，閱讀模式找得到；
 // 它的連結在焦點不在這一項時設 tabindex="-1"，所以 Tab 和 Shift+Tab 走的順序和原本一樣
 // （Tab 從字進子選單，Shift+Tab 從下一個字回到上一個字，不鑽進收起的子選單）。1023 以下拿掉這些，手機由展開鈕報狀態。
+// 2026-12-20（體檢-1219 第 12 項）：焦點一進來就開放子選單的連結（原本晚一拍，Tab 連按會跳過）。Esc 收起子選單（.is-shut，
+// 樣式在 site.css），焦點回到「關於」「研究」那個字；焦點或滑鼠離開這一項之後，下次照常打開。
 {
   const desk = matchMedia('(min-width: 1024px)'), hover = matchMedia('(hover: hover)');
   document.querySelectorAll('.nav__links > .nav__item').forEach(item => {
@@ -305,14 +332,25 @@ if ('WebGL2RenderingContext' in window && !navigator.connection?.saveData) {
     if (!word || !menu) return;
     const subs = [...menu.querySelectorAll('a')], id = menu.id;
     const sync = () => {
-      const inside = item.contains(document.activeElement);
+      const shut = item.classList.contains('is-shut'), inside = !shut && item.contains(document.activeElement);
       if (desk.matches) {
         word.setAttribute('aria-controls', id);
-        word.setAttribute('aria-expanded', String(inside || (hover.matches && item.matches(':hover'))));
+        word.setAttribute('aria-expanded', String(inside || (!shut && hover.matches && item.matches(':hover'))));
       } else { word.removeAttribute('aria-expanded'); word.removeAttribute('aria-controls'); }
       subs.forEach(a => { if (desk.matches && !inside) a.setAttribute('tabindex', '-1'); else a.removeAttribute('tabindex'); });
     };
-    ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(e => item.addEventListener(e, () => setTimeout(sync)));
+    const reset = () => { if (!item.contains(document.activeElement) && !item.matches(':hover')) item.classList.remove('is-shut'); sync(); };
+    item.addEventListener('focusin', sync);
+    item.addEventListener('mouseenter', () => { item.classList.remove('is-shut'); setTimeout(sync); });
+    ['mouseleave', 'focusout'].forEach(e => item.addEventListener(e, () => setTimeout(reset)));
+    // 掛在 window 的捕捉階段，比 system.js 早：它遇到 Esc 會直接讓焦點消失
+    addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !desk.matches || word.getAttribute('aria-expanded') !== 'true') return;
+      const had = item.contains(document.activeElement);
+      item.classList.add('is-shut');
+      if (had) { e.stopPropagation(); word.focus(); }
+      sync();
+    }, true);
     desk.addEventListener('change', sync);
     sync();
   });

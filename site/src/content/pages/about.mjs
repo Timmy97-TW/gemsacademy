@@ -33,7 +33,7 @@ export default {
       // 2026-12-16（第四十批）：原為「GEMS Academy，|把研究|放在中心」；新句取自下面創辦人那段「順著每個孩子的特質安排課程」
       h1: 'GEMS Academy，|順著孩子的特質|安排學習',
       lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學科競賽|與升學考試。',
-      alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
+      alt: '從身後看一位穿實驗衣的學生，戴著手套在操作檯裡拿著培養盤',
     },
     founder: {
       kicker: '創辦人',
@@ -85,9 +85,9 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
+        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'tablet-drawing', alt: '一位學生低頭坐著，用觸控筆在平板上畫圖' },
         { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
-        { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
+        { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'hands-shared-sample', alt: '老師和學生戴著手套的手，一起處理離心管裡的樣本' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
       alt: '講廳裡聽眾的背影，台上的學生正在報告',
@@ -167,14 +167,14 @@ export default {
     meta: {
       // 2026-12-16 (batch 40, in line with Lika's WEB-005 home-page items 1 and 4): no longer 'a science research incubator'
       title: 'About GEMS: research, lab courses, competitions and school subjects in Neihu, Taipei | GEMS Academy',
-      description: 'GEMS Academy is in Neihu, Taipei. Four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, taught in a university-level research lab. Students from different schools ask, build, and present their work to people outside the lab.',
+      description: 'GEMS Academy in Neihu, Taipei: students from different schools do research, take lab courses, and prepare for subject competitions and admissions tests.',
     },
     hero: {
       kicker: 'About GEMS',
       // 2026-12-16 (batch 40): was 'GEMS Academy puts research at the centre'; the new line follows the founder's paragraph below
       h1: 'GEMS Academy shapes learning around each child',
       lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.',
-      alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
+      alt: 'A student in a lab coat and gloves, seen from behind, holding a culture plate inside a lab cabinet',
     },
     founder: {
       kicker: 'Founder',
@@ -221,9 +221,9 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: 'First, help a student find the question they want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
+        { k: 'Passion', v: 'First, help a student find the question they want to ask.', slug: 'tablet-drawing', alt: 'A student sitting with head bent, drawing on a tablet with a stylus' },
         { k: 'Vision', v: 'Go out: to the fields, to research institutes and government offices, and onto an international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
-        { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
+        { k: 'Mission', v: 'The teachers care about a student’s research as if it were their own, and stay with it until it is finished.', slug: 'hands-shared-sample', alt: 'The gloved hands of a teacher and a student, working together on a sample in a microtube' },
       ],
       note: 'After every round of research, students report to people outside the lab.',
       alt: 'A lecture hall from the back rows, students presenting at the front',

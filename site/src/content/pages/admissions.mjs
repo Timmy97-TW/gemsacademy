@@ -106,7 +106,7 @@ export default {
     navLabel: 'Admissions & competitions',
     meta: {
       title: 'University admissions and competition results | GEMS Academy',
-      description: `Universities that have admitted GEMS students over the years (${US.length} in the United States and ${UK.length} in the United Kingdom are shown), and awards from international subject competitions.`,
+      description: `Universities that have admitted GEMS students, ${US.length} in the United States and ${UK.length} in the UK shown here, and awards from international subject competitions.`,
     },
     kicker: 'Admissions & competition results',
     h1: 'Where students were admitted, and what they won',

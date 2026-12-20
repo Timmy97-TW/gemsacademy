@@ -93,7 +93,7 @@ html:lang(en) .bhero__lead { line-height: 1.55; }
 .bhero .btn-row { margin-top: var(--s-6); }
 .bhero__pic { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(74vw, calc(50vw + 340px)); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); }
 .bhero__pic img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; }
-.bhero--about .bhero__pic img { height: 118%; object-position: 0 100%; }
+.bhero--about .bhero__pic img { object-position: 50% 42%; }
 main > .section.section--flow.bhero--research { --ground: #14241c; color: #f3f7f4; }
 .bhero--research .bhero__text h1 { color: #fff; }
 .bhero--research .hero__kicker { color: #b9d9a6; }
@@ -106,7 +106,6 @@ html:lang(zh) .bhero--about .bhero__text h1 { font-size: clamp(36px, 3.5vw, 52px
   .bhero__pic { position: relative; inset: auto; width: 100%; height: clamp(280px, 78vw, 560px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%); }
   .bhero { display: flex !important; flex-direction: column; }
   .bhero > .wrap { order: -1; }
-  .bhero--about .bhero__pic img { height: 100%; object-position: 0 100%; }
 }
 
 /* 消息頁首屏（第八十六批）：獎座去背（1388×884），--tr-cut 是邊界線落在照片的哪個高度，底座在線下的白底上 */
@@ -443,7 +442,6 @@ main > .section.section--flow.rs-steps { min-height: 0; padding-block: var(--s-9
 html:lang(en) :is(.rs-st__p, .rs-st__ex) { line-height: 1.6; }
 .rs-photos { grid-column: 6 / -1; display: flex; align-items: flex-start; gap: 14px; }
 .rs-photos > .rs-fig { flex: var(--ar, 1) 1 0; min-width: 0; }
-.rs-src { margin: var(--s-8) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 @media (max-width: 1023px) {
   .rs-list { gap: var(--s-8); }
   .rs-st__text, .rs-photos { grid-column: 1 / -1; }
@@ -1637,8 +1635,18 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 .ig-row__pics figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
 /* 2026-12-18 第七十二批：iGEM 官方照片的出處，圖上右下角一行小字（lib/h.mjs 的 credit()） */
 :is(.ig-what__photo, .ig-row__pics figure, .news__shot, .ig-stage, .ig-hero) { position: relative; }
-.ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 11px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: rgb(255 255 255 / .82); text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; white-space: nowrap; }
-@media (max-width: 639px) { .ig-row__pics .ph-credit { right: 5px; bottom: 3px; font-size: 9px; letter-spacing: 0; } } /* 第七十八批：手機小圖上原本折成兩行蓋住照片 */
+.ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 12px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: #fff; text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; white-space: nowrap; }
+/* 2026-12-20（體檢-1219 第 10 項）：字最小 12px、對比 4.5:1。亮的照片在字底下墊一塊往左、往上淡掉的暗角，暗的照片上看不出來 */
+:is(.ig-what__photo, .ig-row__pics figure, .news__shot) > .ph-credit::before { content: ""; position: absolute; z-index: -1; inset: -20px -10px -8px -48px; border-end-end-radius: var(--r-md, 14px);
+  background: rgb(0 0 0 / .62); -webkit-mask: linear-gradient(to right, transparent, #000 44px), linear-gradient(transparent, #000 18px); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent, #000 44px), linear-gradient(transparent, #000 18px); mask-composite: intersect; }
+/* 「站上世界的舞台」在窄螢幕文字排到照片下面，版權字跟著照片走（原本貼在整塊右下角，英文版壓到內文） */
+@media (max-width: 767px) { .ig-stage .ph-credit { position: relative; display: block; inset: auto; margin: -24px 10px 7px; text-align: right; } }
+/* 手機一排三張時一格只有約 100px，12px 的字放不進照片（第七十八批是縮到 9px），改放在那一張的正下方 */
+@media (max-width: 639px) {
+  .ig-row__pics:has(.ph-credit) { padding-bottom: 20px; }
+  .ig-row__pics .ph-credit { top: 100%; right: auto; bottom: auto; left: 0; margin-top: 2px; letter-spacing: -.03em; color: #5a6b6d; text-shadow: none; }
+  .ig-row__pics figure > .ph-credit::before { content: none; }
+}
 .ig-row__pics img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
 /* 一列只有一張時不撐滿整欄，高度封頂 460px（寬度跟著自己的比例） */
 .ig-row__pics figure:only-child { flex: none; width: min(100%, calc(var(--ar) * 460px)); }
@@ -1865,7 +1873,7 @@ main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.
 .way-svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--font-text);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 89%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 89%, transparent); mask-composite: intersect; }
-.way__note { position: absolute; right: var(--gutter); bottom: 0; margin: 0; font-size: 11px; line-height: 1.5; color: #839395; }
+.way__note { position: absolute; right: var(--gutter); bottom: 0; margin: 0; font-size: 12px; line-height: 1.5; color: #5a6b6d; }
 .way-svg text { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
 .way-svg { --k: 1; }
 .wm-k { transform: scale(var(--k)); }

@@ -187,7 +187,7 @@ export default {
       h2: '走完一年，|回來帶下一隊',
       p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，和新隊員使用同樣的資源，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
       photos: [
-        { slug: 'advisor-demo', alt: '實驗桌前，Advisor 拿著微量吸管示範操作，隊員圍著看' },
+        { slug: 'advisor-demo-hands', alt: 'Advisor 戴著手套，拿著一個小容器示範，隊員背對鏡頭看著' },
         { slug: 'lab-demo-point', alt: 'Advisor 站著指向白板講解，隊員圍著實驗桌看過去' },
       ],
       cap: '2026 年 4 月，Advisor 在實驗室帶隊員練習。',
@@ -211,7 +211,7 @@ export default {
     navLabel: 'iGEM',
     meta: {
       title: 'iGEM High School 2021–2026 | GEMS Academy',
-      description: 'GEMS teams in the iGEM High School division, 2021 to 2026: Grand Prize Winner in 2024, a gold medal every year, the Top 10 four years running from 2023, and nine special awards.',
+      description: 'GEMS teams in the iGEM High School division, 2021 to 2026: six gold medals, four years in the Top 10, nine special awards and the 2024 Grand Prize.',
     },
     hero: {
       alt: 'The Grand Jamboree entrance: the green iGEM sign lit up, people in team shirts walking past',
@@ -259,7 +259,7 @@ export default {
       year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows. The team had bacteria make protective proteins inside a reactor, let only the protectant flow to the plants, and let sensors in the field and a model decide the dose.'),
       year('2025', 'en', 'Recycling blended textiles', 'Most clothes blend cotton and polyester, and recyclers cannot separate the two. The team engineered enzymes that cut the polyester, three of six faster than the original, and left the cotton to cellulases.'),
       year('2024', 'en', 'The dengue mosquito', 'Dengue control leans on insecticides the mosquitoes have evolved resistance to. The team aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant and a sticky egg trap.'),
-      year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics will not stay on coral. A biofilm holds the probiotics in the coral’s mucus and switches itself off after a set time, and an underwater sprayer delivers them.'),
+      year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics will not stay on coral. A biofilm holds the probiotics in the coral’s mucus, bacteria that drift away from the group destroy themselves, and an underwater sprayer delivers them.'),
       year('2022', 'en', 'Fusarium wilt in bananas', 'Panama disease (TR4) lives in the soil, and nearly all exported bananas are a single cultivar. Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.'),
       year('2021', 'en', 'Taking up vitamin D', 'More than a billion people are short of vitamin D, and the pandemic kept people indoors. Probiotics engineered to make butyrate increase the vitamin D receptors on cells, and went into a fermented food called D-licious.'),
     ],
@@ -317,7 +317,7 @@ export default {
       h2: 'A year in, back to guide the next team',
       p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.'],
       photos: [
-        { slug: 'advisor-demo', alt: 'At the bench, an advisor demonstrates with a micropipette while team members watch' },
+        { slug: 'advisor-demo-hands', alt: 'An advisor’s gloved hands holding up a small container, team members watching with their backs to the camera' },
         { slug: 'lab-demo-point', alt: 'An advisor pointing at a whiteboard while team members look on around the bench' },
       ],
       cap: 'April 2026: an advisor training team members in the lab.',

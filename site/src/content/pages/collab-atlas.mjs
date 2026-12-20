@@ -4,7 +4,7 @@ export default {
  "src": {
   "all": 134,
   "used": 123,
-  "generated": "2026-12-11"
+  "generated": "2026-12-20"
  },
  "map": {
   "w": 700,
@@ -79,15 +79,15 @@ export default {
   ],
   [
    "biz",
-   24
+   25
   ],
   [
    "school",
-   16
+   18
   ],
   [
    "ngo",
-   13
+   14
   ],
   [
    "igem",
@@ -1512,7 +1512,7 @@ export default {
    "cc": "TW",
    "zh": "台灣",
    "en": "Taiwan",
-   "n": 85,
+   "n": 88,
    "x": 566.4,
    "y": 111.3
   },
@@ -1520,7 +1520,7 @@ export default {
    "cc": "US",
    "zh": "美國",
    "en": "United States",
-   "n": 14,
+   "n": 15,
    "x": 128.3,
    "y": 82.1
   },
@@ -1604,5 +1604,6 @@ export default {
    "x": 328.6,
    "y": 146.5
   }
- ]
+ ],
+ "unplaced": 1
 };

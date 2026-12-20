@@ -14,10 +14,7 @@ import atlas from '../content/pages/collab-atlas.mjs';
 
 const ORDER = ['uni', 'biz', 'gov', 'school', 'ngo', 'igem'];
 const HIDE = new Set(['igem-syn-bio-summer-camp-participants']);   // GEMS 自己的營隊，不算外部單位
-// 地圖的投影要和 atlas.mjs 一致；2021 年才有的國家（日本）用國家中心點
 const { w: MW, h: MH } = atlas.map;
-const MX = lon => ((lon < -170 ? lon + 360 : lon) + 170) / 360 * MW, MY = lat => (78 - lat) / 134 * MH;
-const CENTER = { JP: [36.2, 138.3], TW: [23.7, 121], US: [39, -98] };
 
 // 單位清單：atlas（2022–2026）＋文案檔的 extra（atlas 沒有、這一頁先前查證過的）
 function orgs(ctx) {
@@ -30,19 +27,10 @@ function orgs(ctx) {
   return list;
 }
 
-// 地點：atlas 的國家點加上 extra 的國家
-function places(ctx, list) {
-  const L = ctx.lang.code;
-  const names = new Intl.DisplayNames([L === 'en' ? 'en' : 'zh-Hant-TW'], { type: 'region' });
-  const out = atlas.places.map(p => ({ ...p, name: L === 'en' ? p.en : p.zh }));
-  for (const e of ctx.t.collaborate.wall.extra) {
-    if (!e.cc) continue;
-    let p = out.find(x => x.cc === e.cc);
-    if (!p) { const [lat, lng] = CENTER[e.cc]; p = { cc: e.cc, name: names.of(e.cc), n: 0, x: +MX(lng).toFixed(1), y: +MY(lat).toFixed(1) }; out.push(p); }
-    p.n++;
-  }
-  return out.sort((a, b) => b.n - a.n);
-}
+// 地圖：只算有逐筆紀錄的那些（2026-12-20），和年份、分類同一個算法；extra 的單位沒有逐筆紀錄，只在標誌牆
+const places = ctx => atlas.places.map(p => ({ ...p, name: ctx.lang.code === 'en' ? p.en : p.zh }));
+// 標誌牆的國家與地區數：紀錄裡的加上 extra 的
+const countries = ctx => new Set([...atlas.places, ...ctx.t.collaborate.wall.extra].map(p => p.cc).filter(Boolean)).size;
 
 // 標誌的寬高（以 --logo 為單位）：面積相同，寬不超過 2.3、高不超過 1.15
 function size(r) {
@@ -104,7 +92,7 @@ function map(ctx, pl) {
             ${pl.map(p => `<span class="co-spot${p.n >= 3 ? ' is-big' : ''}" style="left:${(p.x / MW * 100).toFixed(2)}%;top:${(p.y / MH * 100).toFixed(2)}%;--d:${(9 + 3.4 * Math.sqrt(p.n)).toFixed(1)}px" data-tip="${esc(`${p.name} ${p.n}`)}" aria-hidden="true">${p.n >= 3 ? `<b>${esc(p.name)} ${p.n}</b>` : ''}</span>`).join('')}
           </div>
           <ul class="co-places">${pl.map(p => `<li><span>${esc(p.name)}</span><b>${p.n}</b></li>`).join('')}</ul>
-          <p class="co-ex__note">${esc(t.note(atlas.years.find(y => y.y === '2026')?.total ?? 0))}</p>
+          <p class="co-ex__note">${esc(t.note(atlas.years.find(y => y.y === '2026')?.total ?? 0, atlas.unplaced))}</p>
         </div>`;
 }
 
@@ -143,7 +131,7 @@ export function render(ctx) {
   // 第三十七批：表單網址（form.endpoint）還沒接上時，enquire 只有 LINE 與電話，連結字改用頁首既有的「聯絡我們」／“Contact us”（t.nav.contact）；
   // 接上後（或 GEMS_FORM_PREVIEW=1）恢復「用表單留下聯絡方式」。判斷和 enquire.mjs、about.mjs 相同。連結目標不變。
   const formReady = Boolean(String(ctx.config.form.endpoint || '').trim()) || Boolean(ctx.config.form.preview);
-  const list = orgs(ctx), pl = places(ctx, list);
+  const list = orgs(ctx), pl = places(ctx);
   const nEx = atlas.years.reduce((n, y) => n + y.total, 0);
   const ch = charts(ctx);
   // 首屏照片兩列，每列等高、寬度照比例分（flex-grow 吃 --ar），照片完整不裁切
@@ -179,7 +167,7 @@ export function render(ctx) {
     <div class="wrap">
       <div class="co-wall__head">
         <h2 id="wall-h">${ph(t.wall.h2)}</h2>
-        <p>${esc(t.wall.p)}<span class="co-wall__count">${esc(t.wall.count(list.length, pl.length))}</span></p>
+        <p>${esc(t.wall.p)}<span class="co-wall__count">${esc(t.wall.count(list.length, countries(ctx)))}</span></p>
       </div>
       ${wall(ctx, list)}
       <p class="co-wall__note">${esc(t.wall.note)}${t.wall.link ? `<a class="link" href="${ctx.href(t.wall.link[0])}">${esc(t.wall.link[1])}${arrow}</a>` : ''}</p>

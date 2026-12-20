@@ -91,7 +91,7 @@ export default {
   },
   en: {
     title: 'Join us: researchers, teachers, competition coaches, administration and admissions guidance | GEMS Academy',
-    description: 'If you would like to guide Grade 5 to 12 students through research, teach, coach a competition team, guide their school applications or keep courses and events running, come and talk to GEMS Academy in Neihu, Taipei.',
+    description: 'GEMS Academy in Neihu, Taipei welcomes researchers, course teachers, competition coaches and administrators to work with students in Grades 5 to 12.',
     hero: {
       kicker: 'Join us',
       h1: 'Help a student see something through',

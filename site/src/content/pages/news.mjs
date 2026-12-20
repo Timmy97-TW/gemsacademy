@@ -109,7 +109,7 @@ export default {
         title: 'iGEM 2025：|金牌、Top\u00a010 |與五項提名',
         p: '連續第五年金牌，連續第三年進入高中組 Top 10。提\u2060名：Best Model、Measurement、Education、Wiki、Village Project。',
         awards: [['Gold Medal', '金牌'], ['Top 10']],
-        photo: 'igem25-clothes', pos: '50% 80%', ar: 4 / 3, alt: '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
+        photo: 'igem25-school-hands', ar: 4 / 3, alt: '2025 年隊伍到高中帶課，兩隻手拿著裝了紫色液體的蓋子，下面是綠色的實驗盤',
         href: 'igem', hash: 'ig-2025', link: '看 2025 年的題目',
       },
       {
@@ -199,7 +199,7 @@ export default {
   en: {
     meta: {
       title: 'GEMS News: student research, teaching and competitions | GEMS Academy',
-      description: 'What GEMS students have been doing: presenting research posters at a symposium at National Chung Hsing University, teaching in five schools, asking organic smallholders at a farmers’ market, holding a public forum, each year’s iGEM results, and awards in international subject competitions.',
+      description: 'What GEMS students have been doing: iGEM results, published research, lessons in schools, trade shows, public forums and subject competition awards.',
     },
     kicker: 'GEMS News',
     h1: 'Competitions, talks and events',
@@ -290,7 +290,7 @@ export default {
         title: 'iGEM 2025: Gold\u00a0Medal, Top\u00a010 and five nominations',
         p: 'A fifth gold medal and third High School Top 10 in a row. Nominated: Best Model, Measurement, Education, Wiki and Village Project.',
         awards: [['Gold Medal'], ['Top 10']],
-        photo: 'igem25-clothes', pos: '50% 80%', ar: 4 / 3, alt: 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
+        photo: 'igem25-school-hands', ar: 4 / 3, alt: 'A 2025 team visit to a senior high school: two hands holding a lid of purple liquid above a green lab tray',
         href: 'igem', hash: 'ig-2025', link: 'See the 2025 project',
       },
       {

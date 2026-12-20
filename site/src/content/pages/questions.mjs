@@ -49,7 +49,7 @@ export default {
     homeLink: 'All questions',
     meta: {
       title: 'Questions parents ask: programmes, grades and fees | GEMS Academy',
-      description: 'The six things parents most often ask GEMS Academy: whether it is a cram school, what is taught, which grades, whether a child needs lab experience, how often and what it costs, and where we are.',
+      description: 'What parents ask GEMS Academy most: whether it is a cram school, what it teaches, which grades it takes, what it costs and where it is.',
     },
     kicker: 'FAQ',
     h1: 'What parents and students ask most',

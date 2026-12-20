@@ -46,8 +46,8 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪室內垂直農場' },
       { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學，提供研究用的枯草桿菌菌株' },
-      { slug: 'good-ntu-lab', alt: '植物培養室裡，老師站在培養箱前說明，學生背對鏡頭圍著聽', y: '2026', cap: '國立臺灣大學，請教實驗植物的選擇' },
-      { slug: 'igem22-tbri-visit', alt: '參訪香蕉研究所時，隊員一行人在園區的草地上合影', y: '2022', cap: '參訪台灣香蕉研究所' },
+      { slug: 'ntu-growth-chamber', alt: '學生背對鏡頭，看著打開的植物培養箱，燈光下的層架上是一盆盆幼苗', y: '2026', cap: '國立臺灣大學，請教實驗植物的選擇' },
+      { slug: 'tbri-plantlets', alt: '台灣香蕉研究所的組織培養室，層架上是一排排試管，裡面是香蕉苗', y: '2022', cap: '參訪台灣香蕉研究所' },
     ],
     wall: {
       h2: '交流|單位',
@@ -88,9 +88,8 @@ export default {
       map: '交流對象所在地區',
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
       unit: '次', who: '個',
-      // 2026-12-14 第二十三批：原本寫「同一個人或單位跨年只算一個交流對象」，但 collab-atlas 的長條圖與地圖都是筆數（例：台灣大學四個年份各算一次，大學 37＝各年加總）；
-      //   一個單位只算一次的是上面的標誌牆（95 個單位）。
-      note: n26 => `以次數計算，同一單位在不同年份分別計入。2021 年沒有逐筆紀錄，只列入地圖。2026 年的 ${n26} 筆與該年 wiki 所列的 31 組受訪者，計算方式不同。`,
+      // 2026-12-20：三張圖都改成一筆紀錄算一次（123 筆；地圖 122 筆，另 1 筆是線上刊物，原始資料沒有地區）。一個單位只算一次的是標誌牆（95 個單位）。
+      note: (n26, off) => `三張圖都以紀錄筆數計算，同一單位有幾筆就算幾次；另有 ${off} 筆沒有標示地區，不在地圖上。2021 年與後來補上的單位沒有逐筆紀錄，只列在標誌牆。2026 年的 ${n26} 筆與該年 wiki 所列的 31 組受訪者，計算方式不同。`,
     },
     contact: {
       h2: '聯絡',
@@ -110,7 +109,7 @@ export default {
     navLabel: 'Collaborations',
     meta: {
       title: 'Collaborations | GEMS Academy',
-      description: 'The organisations GEMS student teams consulted, visited and worked with from 2021 to 2026, and the lessons and public events the teams ran. Sources: each year’s public wiki.',
+      description: 'The organisations GEMS student teams consulted, visited and worked with from 2021 to 2026, and the lessons and public events the 2026 team ran.',
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
@@ -118,8 +117,8 @@ export default {
     shots: [
       { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
       { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University, which supplied the Bacillus subtilis strain' },
-      { slug: 'good-ntu-lab', alt: 'In a plant growth room, a professor explains beside a growth chamber while students listen, seen from behind', y: '2026', cap: 'National Taiwan University, consulted on the choice of test plant' },
-      { slug: 'igem22-tbri-visit', alt: 'On a visit to the banana research institute, the team photographed together on the lawn', y: '2022', cap: 'Visit to the Taiwan Banana Research Institute' },
+      { slug: 'ntu-growth-chamber', alt: 'A student, seen from behind, looks into an open plant growth chamber with trays of seedlings under its lights', y: '2026', cap: 'National Taiwan University, consulted on the choice of test plant' },
+      { slug: 'tbri-plantlets', alt: 'The tissue-culture room at the Taiwan Banana Research Institute: rows of tubes holding banana plantlets on lit shelves', y: '2022', cap: 'Visit to the Taiwan Banana Research Institute' },
     ],
     wall: {
       h2: 'Organisations',
@@ -156,7 +155,7 @@ export default {
       map: 'Exchanges by region',
       labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
       unit: '', who: '',
-      note: n26 => `Counted by exchange: an organisation met in two years counts twice. 2021 has no itemised record and appears on the map only. The ${n26} exchanges for 2026 and the 31 people and organisations on that year’s wiki are counted differently.`,
+      note: (n26, off) => `All three charts count records, so an organisation with several records is counted each time; ${off} record has no stated location and is not on the map. Organisations from 2021 and those added later have no itemised record and appear among the logos only. The ${n26} exchanges for 2026 and the 31 people and organisations on that year’s wiki are counted differently.`,
     },
     contact: {
       h2: 'Contact',

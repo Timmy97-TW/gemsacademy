@@ -6,7 +6,7 @@ export default {
   ctaShort: 'Book', // the nav's button on a 320px phone, where the whole label would push the menu button off the screen
   meta: {
     title: 'GEMS Academy: research, lab courses, competitions and school subjects for Grades 5 to 12 in Neihu, Taipei',
-    description: 'GEMS Academy is in Neihu, Taipei; students in Grades 5 to 12 come from different schools. Four kinds of programme: research and projects, lab courses, academic competitions, and tests and school subjects, taught in a university-level research lab. A gold medal at iGEM in each of six years, 2021 to 2026; the universities students were admitted to and their awards in international subject competitions are on the site too.',
+    description: 'Research, lab courses, academic competitions and admissions tests for Grades 5 to 12 in Neihu, Taipei. GEMS teams have won iGEM gold six years running.',
   },
   nav: {
     skip: 'Skip to content', aria: 'Main', menu: 'Menu', expand: 'Show %s links',
@@ -144,7 +144,7 @@ export default {
     items: [
       { q: 'Is GEMS a cram school?', a: 'Not a traditional one. We teach school subjects and admissions tests too, and we have a university-level research lab where students run experiments and projects.' },
       { q: 'New to lab work. Is that fine?', a: 'Yes. Choose “Not sure, please advise” and we find a starting point together.' },
-      { q: 'Do schools and grades mix in one research project?', a: 'Yes. Students in grades 5 to 12, from different schools, work on the same research.' },
+      { q: 'Do schools and grades mix in one research project?', a: 'Yes. Students in different grades and from different schools work on the same research.' },
       { q: 'Where are the programme details and fees?', a: 'Fees and times depend on programme and grade; we go through all of it at the consultation.' },
     ],
   },

@@ -26,7 +26,7 @@ const IM = {
   model: ["wk-stress26*", "wk-twin26", "wk-console26*", "wk-protein26*", "wk-geo26*", "wk-variant25*", "wk-kinetics25*", "wk-fiber25*", "wk-flow25*", "wk-mutlib25*", "wk-dengue24*", "wk-struct24*", "wk-timing24*", "wk-eggui24*", "wk-safety23*", "wk-wtp23*", "wk-coral23*", "wk-maxent22*", "wk-switch22*", "wk-banana22*", null, null],
   parts: ["wk-modules26*", "wk-parts25*", "wk-parts24*", "wk-construct23*", "wk-gel22", null],
   bench: ["wk-bench26", "notebook-page", "wk-drylab26*", "wk-measure26", "wk-sem25*", null, "wk-exp24*", null, "wk-plate22", "wk-extract22*", null],
-  teach: ["wk-eduweb26*", "wk-cropshield26*", "good-data-map", "wk-mahjong25", "wk-cards25*", "wk-game25*", "wk-story25*", null, null, "wk-class25", "wk-stickers25*", "wk-comic24*", "wk-amino24", "wk-cards24*", "wk-bracelet24*", "wk-journal24*", "wk-dday24*", "wk-book23*", null, "wk-street23*", "wk-podcast22*", "wk-info22*", "wk-slides22*", "wk-eduvid22", "wk-slides21*"],
+  teach: ["wk-eduweb26*", "wk-cropshield26*", "data-map-hands", "wk-mahjong25", "wk-cards25*", "wk-game25*", "wk-story25*", null, null, "wk-class25", "wk-stickers25*", "wk-comic24*", "wk-amino24", "wk-cards24*", "wk-bracelet24*", "wk-journal24*", "wk-dday24*", "wk-book23*", null, "wk-street23*", "wk-podcast22*", "wk-info22*", "wk-slides22*", "wk-eduvid22", "wk-slides21*"],
   film: ["wk-v26film", "wk-poster26", "wk-v25film", null, "wk-v24talk", "wk-v24final", "wk-v23film", "wk-v23talk", "wk-v23stats", "wk-v22film", "wk-v22talk", "wk-pres22*", "wk-v21film", "wk-v21talk", null],
   ask: ["wk-biz26", "igem25-booth", "wk-biz25*", null, null, "wk-map23*", "wk-biz23*", "wk-survey22*", null, "wk-survey21*", "wk-biz21*"],
 };
@@ -81,7 +81,7 @@ export default {
             { n: '116', u: '小時', h: '最長一次閉環運轉', d: 'OD600、流量、壓力全程線上記錄，量 OD 不用開管取樣。' },
             { n: '0', u: '菌落', h: '菌留在裡面', d: '在測試的條件下，殼側培養液做了兩次平板，都沒有長菌。' },
             { n: '263', u: 'mL/min', h: '操作流量', d: '0.30\u00a0bar 下 11 根纖維都暢通；壓降和流量的二次式擬合 R² 0.995。' },
-            { n: '0.286', u: 'h⁻¹', h: '反應器裡的生長', d: 'WB800 在 37 小時內 OD600 從 0.14 長到 2.71，落在模型預測的 0.2705–0.3300\u00a0h⁻¹ 內（第三次整合運轉）。' },
+            { n: '0.286', u: 'h⁻¹', h: '菌的生長速率', d: '取第三次整合運轉第 1.5 到 6.5 小時的讀數擬合，約 145 分鐘長一倍，落在運轉前的預測 0.2705–0.3300\u00a0h⁻¹ 內。' },
             // 第五十七批（業主）：第六條直接放 2026 wiki contribution 頁「Bioreactor」區塊的三份 PDF，另開分頁。
             // 業主指定要連，是 12-11「iGEM 網域只顯示不連」的例外（只限這三個）。
             { n: '3', u: '份文件', h: '別人也能重做', sr: '（PDF，另開分頁）', docs: [
@@ -122,7 +122,7 @@ export default {
           { y: '2025', h3: '酵素突變庫', p: '文獻上的突變與自己設計的變異體整理成一個庫。', url: W(2025, 'contribution'), tag: 'share' },
           { y: '2024', h3: '登革熱傳播模型', p: '用 10 條微分方程模擬人與病媒蚊的互動，頁面上可以自己調參數試算。', url: S('5066/drylab/dengue-model.pdf'), kind: 'pdf' },
           { y: '2024', h3: '毒素結構與協同比例模型', p: '先預測重組毒素的立體結構，再推算幾種毒素混合的最佳比例，交給實驗組驗證。', url: W24 },
-          { y: '2024', h3: '施用時機模型', p: '用 2023 年官方的病例資料擬合，推算誘捕器該在什麼時候布設。', url: W24 },
+          { y: '2024', h3: '誘捕器布設時機模型', p: '用 2023 年官方的病例資料擬合，推算誘捕器該在什麼時候布設。', url: W24 },
           { y: '2024', h3: '蚊卵計數軟體', p: '自動數照片裡的蚊卵，取代人工計數。', url: W24 },
           { y: '2023', h3: '生物安全模型', p: '模擬改造過的菌在低密度時自毀、高密度時存活的動態，並做穩定性分析。', url: W(2023, 'model') },
           { y: '2023', h3: '付費意願的分群模型', p: '從問卷裡找出民眾對珊瑚保育付費意願的隱藏分群。', url: W(2023, 'model') },
@@ -243,7 +243,7 @@ export default {
     navLabel: 'Research output',
     meta: {
       title: 'Research output: six years of iGEM wikis, hardware and teaching materials | GEMS Academy',
-      description: 'What six years of research teams made, 2021 to 2026: six public wikis, eleven pieces of hardware of their own design, ninety-five genetic parts, models and software, measurement methods and lab notebooks, teaching materials and games, films and business plans, set out kind by kind.',
+      description: 'What GEMS research teams made from 2021 to 2026: six wikis, eleven pieces of hardware, genetic parts, models, software, teaching materials and films.',
     },
     kicker: 'Research output · 2021–2026',
     h1: 'pieces of public work',
@@ -283,7 +283,7 @@ export default {
             { n: '116', u: 'hours', h: 'Longest closed-loop run', d: 'OD600, flow and pressure logged online; no sampling to read OD.' },
             { n: '0', u: 'colonies', h: 'The bacteria stay inside', d: 'Under the conditions tested, two platings of the shell-side medium grew nothing.' },
             { n: '263', u: 'mL/min', h: 'Operating flow', d: 'At 0.30\u00a0bar, all 11 fibres open; pressure–flow quadratic fit R² 0.995.' },
-            { n: '0.286', u: 'h⁻¹', h: 'Growth in the reactor', d: 'WB800 went from OD600 0.14 to 2.71 in 37\u00a0h (third integrated run), inside the predicted 0.2705–0.3300\u00a0h⁻¹.' },
+            { n: '0.286', u: 'h⁻¹', h: 'Growth rate of the bacteria', d: 'Fitted to hours 1.5–6.5 of the third integrated run: the culture doubled about every 145 minutes, within the 0.2705–0.3300\u00a0h⁻¹ predicted before the run.' },
             { n: '3', u: 'documents', h: 'Built to be rebuilt', sr: ' (PDF, opens in a new tab)', docs: [
               { t: 'Assembly guide', m: '10 pages · 578 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-assembly-guide-contribution.pdf' },
               { t: 'User manual', m: '16 pages · 498 KB', url: 'https://static.igem.wiki/teams/6072/wiki/contribution/contribution-files/releaf-bioreactor-user-manual-contribution.pdf' },
@@ -322,7 +322,7 @@ export default {
           { y: '2025', h3: 'An enzyme variant library', p: 'Mutations from the literature alongside the ones the team designed.', url: W(2025, 'contribution'), tag: 'share' },
           { y: '2024', h3: 'A dengue transmission model', p: 'Ten differential equations for how people and mosquitoes interact, with parameters the reader can change.', url: S('5066/drylab/dengue-model.pdf'), kind: 'pdf' },
           { y: '2024', h3: 'Toxin structure and synergy', p: 'Predicting the structures of the recombinant toxins, then the best ratio to combine them in, for the bench team to test.', url: W24 },
-          { y: '2024', h3: 'A model for timing', p: 'Fitted to the 2023 official case records, it works out when the traps should go out.', url: W24 },
+          { y: '2024', h3: 'A model for when to set the traps', p: 'Fitted to the 2023 official case records, it works out when the traps should go out.', url: W24 },
           { y: '2024', h3: 'Egg-counting software', p: 'It counts mosquito eggs in a photograph instead of by hand.', url: W24 },
           { y: '2023', h3: 'A biosafety model', p: 'How the modified bacteria behave if they disperse: a kill switch at low density, survival at high, with a stability analysis.', url: W(2023, 'model') },
           { y: '2023', h3: 'A willingness-to-pay model', p: 'It finds the hidden groups in a survey about paying for coral conservation.', url: W(2023, 'model') },
