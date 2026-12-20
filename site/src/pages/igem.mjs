@@ -120,12 +120,13 @@ function stage(ctx) {
 // 一年一個區塊，六年同一套版型
 function year(ctx, y) {
   const t = ctx.t.igem;
-  const rows = y.rows.map(r => {
-    const ars = r.shots.map(s => shape(ctx, s).ar), sum = ars.reduce((a, b) => a + b, 0);
-    // 右欄寬：1440 以上約 940px，1024–1439 約 66vw，以下整寬；一張的寬度＝欄寬 × 自己那一份
-    const sz = k => `(min-width:1440px) ${Math.round(940 * ars[k] / sum)}px, (min-width:1024px) ${Math.round(66 * ars[k] / sum)}vw, calc(${Math.round(100 * ars[k] / sum)}vw - ${Math.round(48 * ars[k] / sum)}px)`;
-    return `<div class="ig-row">${r.label ? `<p class="ig-row__k">${esc(r.label)}</p>` : ''}<div class="ig-row__pics">${r.shots.map((s, k) => `<figure style="--ar:${ars[k]}">${img(ctx, s, { alt: t.alts[s] || '', sizes: sz(k) })}${credit(s)}</figure>`).join('')}</div></div>`;
-  }).join('\n          ');
+  // 一列一組照片：同高、照比例分寬、不裁切；桌機高度封頂 240px，所以六年的列高差不多（pages.css 的 --row）。
+  // 手機一列放不下的第三張（比例加起來超過 3.2，一張會只剩 80px 高）標 is-extra，639 以下不顯示，也不會下載（loading=lazy）。
+  const ars = y.shots.map(s => shape(ctx, s).ar), sum = ars.reduce((a, b) => a + b, 0);
+  const extra = k => k > 1 && ars.slice(0, k + 1).reduce((a, b) => a + b, 0) > 3.2;
+  const small = ars.filter((_, k) => !extra(k)).reduce((a, b) => a + b, 0);
+  const sz = k => `(min-width:1024px) ${Math.round(Math.min(240 * ars[k], 940 * ars[k] / sum))}px, (min-width:640px) ${Math.round(100 * ars[k] / sum)}vw, ${Math.round(Math.min(160 * ars[k], 382 * ars[k] / small))}px`;
+  const pics = y.shots.map((s, k) => `<figure${extra(k) ? ' class="is-extra"' : ''} style="--ar:${ars[k]}">${img(ctx, s, { alt: t.alts[s] || '', sizes: sz(k) })}${credit(s)}</figure>`).join('');
   const n = ctx.t.works.groups.reduce((s, g) => s + g.items.filter(i => i.y === y.year).length, 0);
   return `<section class="section section--flow ig-year" id="ig-${y.year}" aria-labelledby="ig-${y.year}-h">
     <div class="wrap"><div class="ig-year__grid">
@@ -137,38 +138,41 @@ function year(ctx, y) {
         ${y.noms.length ? `<p class="ig-noms"><span>${esc(t.nomsLabel)}</span>${y.noms.map(x => `<span lang="en">${esc(x)}</span>`).join('')}</p>` : ''}
       </header>
       <div class="ig-year__body">
-        <h2 id="ig-${y.year}-h">${esc(y.name)}</h2>
+        <h2 id="ig-${y.year}-h">${ph(y.name)}</h2>
         <p class="ig-year__d">${esc(y.d)}</p>
-        <div class="ig-photos">
-          ${rows}
-        </div>
+        <div class="ig-row__pics">${pics}</div>
         ${n ? `<p class="ig-year__more"><a class="link" href="${ctx.href('works')}?y=${y.year}" aria-label="${esc(t.worksLabel(n, y.year))}">${esc(t.works(n))}${arrow}</a></p>` : ''}
       </div>
     </div></div>
   </section>`;
 }
 
-// 第八十二批（業主）：論文。左邊說明與三個數字、右邊論文首頁（作者姓名已模糊、GEMS 標黃）；下面讀者地圖（投稿時程業主 12-18「這個不用 show 出來」，拿掉）
+// 第八十二批（業主）：論文。上面標題、說明與三個數字，下面一列兩張同高：論文首頁（作者姓名已模糊、GEMS 標黃）與讀者地圖（2026-12-20 縮短，原本地圖自成一段）（投稿時程業主 12-18「這個不用 show 出來」，拿掉）
 function pub(ctx) {
-  const t = ctx.t.igem.pub;
+  const t = ctx.t.igem.pub, ar = k => shape(ctx, k).ar, both = ar(t.cover) + ar(t.map);
+  const figSz = k => `(min-width:1440px) ${Math.round(1260 * ar(k) / both)}px, (min-width:768px) ${Math.round(90 * ar(k) / both)}vw, calc(100vw - 48px)`;
   return `<section class="section section--flow ig-pub" id="publication" aria-labelledby="pub-h">
     <div class="wrap">
-      <div class="ig-pub__top">
-        <header>
+      <header class="ig-pub__top">
+        <div>
           <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span lang="en">${esc(t.kicker)}</span></p>
           <h2 id="pub-h">${ph(t.h2)}</h2>
+        </div>
+        <div class="ig-pub__say">
           <p>${esc(t.p)}</p>
           <dl class="ig-pub__stats">${t.stats.map(([n, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>
           <p><a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.link)}<span class="sr-only">${esc(t.out)}</span>${arrow}</a></p>
-        </header>
-        <figure class="ig-pub__cover">
-          <div style="aspect-ratio:${shape(ctx, t.cover).ar}">${img(ctx, t.cover, { alt: t.coverAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}<span class="ig-pub__tag" aria-hidden="true">${esc(t.tag)}</span></div>
+        </div>
+      </header>
+      <div class="ig-pub__figs">
+        <figure class="ig-pub__cover" style="--ar:${ar(t.cover)}">
+          <div>${img(ctx, t.cover, { alt: t.coverAlt, sizes: figSz(t.cover) })}<span class="ig-pub__tag" aria-hidden="true">${esc(t.tag)}</span></div>
           <figcaption>${esc(t.coverCap)}</figcaption>
         </figure>
-      </div>
-      <div class="ig-pub__low">
-        <header><h3>${esc(t.mapH)}</h3><p>${esc(t.mapCap)}</p></header>
-        <div class="ig-pub__map" style="aspect-ratio:${shape(ctx, t.map).ar}">${img(ctx, t.map, { alt: t.mapAlt, sizes: '(min-width:1440px) 740px, (min-width:1024px) 53vw, calc(100vw - 48px)' })}</div>
+        <figure class="ig-pub__map" style="--ar:${ar(t.map)}">
+          <div>${img(ctx, t.map, { alt: t.mapAlt, sizes: figSz(t.map) })}</div>
+          <figcaption><b>${esc(t.mapH)}</b>${esc(t.mapCap)}</figcaption>
+        </figure>
       </div>
     </div>
   </section>`;

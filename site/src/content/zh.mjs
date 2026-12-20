@@ -48,7 +48,7 @@ export default {
       { slug: 'cabinet-over-shoulder', alt: '從學生肩後看：戴手套的手用鑷子處理培養盤' },
       { slug: 'plate-seedlings-hand', alt: '一隻手托著圓形培養皿，裡面長滿綠色的幼苗' },
       { slug: 'field-woods-backs', alt: '穿隊服的學生排成一列走進樹林裡的小路，背對鏡頭' },
-      { slug: 'lab-demo-point', alt: '實驗室裡，一個人站著指向白板，其他穿實驗衣的人圍著實驗桌看過去' },
+      { slug: 'lab-plate-draw', alt: '戴手套的手用玻璃棒在培養皿上塗菌' },
       { slug: 'jam-cheer-fists', alt: '巴黎頒獎典禮的觀眾席，穿隊服的學生站起來舉拳歡呼，背對鏡頭' },
       { slug: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
       { slug: 'seedling-roots', alt: '戴手套的手用鑷子夾起一株帶著長根的幼苗' },
@@ -56,7 +56,7 @@ export default {
       { slug: 'incubator-two-backs', alt: '兩位穿實驗衣的學生背對鏡頭，一起伸手拿發著綠光的試管' },
       { slug: 'plantlets-hand', alt: '一隻手拿著培養皿，裡面是剛發芽的幼苗' },
       { slug: 'plate-two-heads', alt: '兩位穿實驗衣的學生低著頭，一起在同一個培養盤上挑種子' },
-      { slug: 'seedling-transplant', alt: '兩隻手用鑷子把幼苗移進水耕盒' },
+      { slug: 'data-map-hands', alt: '一隻手在台灣形狀的白色模型上接電線，桌上放著工具' },
     ],
   },
   programmes: {
@@ -91,7 +91,7 @@ export default {
       ],
       [
         { photo: 'out-forum-dadaocheng-wide', where: '公開論壇', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
-        { photo: 'out-school-luzhou', where: '回學校教學', alt: '國小教室裡，隊員站在前面講解，小學生的背影坐在台下' },
+        { photo: 'out-school-yonghe', where: '回學校教學', alt: '國中教室裡，兩位隊員站在黑板前講解，台下的學生背對鏡頭' },
       ],
     ],
   },
@@ -122,8 +122,8 @@ export default {
     p: '我們記錄每位學生的成長，把成果從點連成線，再鋪成面。',
     steps: [
       { mark: '點', h3: '一次實驗', p: '一次實驗、一頁筆記，當天就記下來。', note: '穿上實驗衣照步驟做，老師在旁邊帶。' },
-      { mark: '線', h3: '一項研究', p: '幾次結果接起來，成為一張講得清楚的研究海報。', note: '從五月的第一頁實驗記錄，到九月研討會上的海報。' },
-      { mark: '面', h3: '一整年的成果', p: '一年的實驗、報告與競賽匯集起來，成為一份作品集。' }, // 2026-12-16（第四十批 w1-2，QA-03）：原為「…成為專屬於孩子的真實 portfolio。」
+      { mark: '線', h3: '一項研究', p: '幾次結果接起來，成為一\u2060張講得清楚的研究海報。', note: '從五月的第一頁實驗記錄，到九月研討會上的海報。' },
+      { mark: '面', h3: '一整年的成果', p: '一年的實驗、報告與競賽匯\u2060集起來，成為一份作品集。' }, // 2026-12-16（第四十批 w1-2，QA-03）：原為「…成為專屬於孩子的真實 portfolio。」
     ],
   },
   // 首頁通往「研究」的一列三個入口（2026-12-10，使用者選定 B）。2026-12-11 每個入口加一張照片；備選見 ops/home/研究入口-照片候選.jpg

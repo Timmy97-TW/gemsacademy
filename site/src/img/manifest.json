@@ -4786,5 +4786,101 @@
   ],
   "fallback": 1200,
   "color": "rgb(8,8,8)"
+ },
+ "close-sesame-field": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,24,24)"
+ },
+ "close-wildflower": {
+  "w": 2031,
+  "h": 1651,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(88,88,24)"
+ },
+ "close-photometer": {
+  "w": 2880,
+  "h": 1944,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(168,168,152)"
+ },
+ "close-medal-trophies": {
+  "w": 1444,
+  "h": 830,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)"
+ },
+ "out-school-yonghe": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(168,152,136)"
+ },
+ "igem25-sorter": {
+  "w": 1328,
+  "h": 893,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAA0APwFqr0+rJiQiMAgBYCAJZQC/OBHr0sWh+OPAAPC/xnypOu5BcH4lEQam4Dc8nMdEKzPdFxirYETkzRoAAAA="
+ },
+ "igem23-coral-post": {
+  "w": 1286,
+  "h": 974,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,24,40)",
+  "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAA8APwForE6rJaQiMAgBYCAJZQCw7CHfFANLMouPOaHAAP7i2hoxPJECCCMTl0tvVUGYbAsBVnqJ6wVAW0v/CAA="
+ },
+ "igem21-online-class": {
+  "w": 480,
+  "h": 193,
+  "widths": [
+   480
+  ],
+  "fallback": 480,
+  "color": "rgb(248,248,248)",
+  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAAgAPwForE6rJaQiMAgBYCAJYwCdABjsadJpVQKBCAD+yMUy0yWbYCb1DDdkzDXYfdbtx67dxfmADRkXZQAA"
  }
 }

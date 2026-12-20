@@ -202,14 +202,14 @@ function footerLinks(ctx) {
 const CLOSE_PHOTO = {
   about: { slug: 'window-monstera', pos: '50% 46%', zh: '教室窗邊的龜背芋，窗外是城市的樓房', en: 'A monstera by the classroom window, with the city outside' },
   team: { slug: 'bench-live-data', pos: '50% 62%', zh: '實驗桌上的反應器和線路，筆電顯示量測曲線', en: 'A bioreactor and wiring on the bench, with a measurement curve on a laptop' },
-  admissions: { slug: 'paris-street-backs', pos: '50% 9%', posM: '40% 12%', light: 1.2, zh: '背著書包的隊員走在巴黎灑滿陽光的街上，都是背影', en: 'Team members with backpacks, from behind, walking down a sunlit street in Paris' },
-  collaborate: { slug: 'chbio-greenhouse-backs', pos: '50% 74%', zh: '兩位學生背對鏡頭，走在合作單位的溫室裡', en: 'Two students, from behind, walking through a partner’s greenhouse' },
-  questions: { slug: 'hallway-gems-board', pos: '0% 50%', posM: '30% 50%', hM: '140px', zh: '走廊的玻璃白板上手寫著 GEMS Academy 與勤思國際', en: 'The glass board in the hallway, with GEMS Academy written on it by hand' },
+  admissions: { slug: 'close-medal-trophies', pos: '50% 55%', posM: '48% 50%', light: 1.2, zh: '木桌上的金牌和藍色獎座', en: 'A gold medal and blue trophies on a wooden table' },
+  collaborate: { slug: 'close-sesame-field', pos: '50% 43%', light: 1.35, zh: '開著白花的田壟，後面是一片竹林', en: 'Rows of plants in white flower, with bamboo behind them' },
+  questions: { slug: 'close-wildflower', pos: '50% 62%', zh: '草叢裡的白色野花', en: 'White wildflowers in the grass' },
   igem: { slug: 'jam-audience-blue', pos: '50% 30%', light: 1.35, zh: '巴黎 iGEM Grand Jamboree 的觀眾席，舞台打著藍光', en: 'The audience at the iGEM Grand Jamboree in Paris, the stage lit in blue' },
   news: { slug: 'jam-walk-in-backs', pos: '50% 62%', zh: '隊員走進巴黎 Grand Jamboree 會場的背影', en: 'Team members, from behind, walking into the Grand Jamboree in Paris' },
   programs: { slug: 'close-classroom', pos: '50% 50%', zh: '沒有人的教室，木桌、黑椅和白磚牆', en: 'An empty classroom with wooden tables, black chairs and a white brick wall' },
   research: { slug: 'close-rice-field', pos: '50% 40%', zh: '晴天的稻田，後面是一整排樹', en: 'A rice field on a clear day, with a line of trees behind it' },
-  works: { slug: 'bench-rig-laptop', pos: '50% 46%', zh: '木桌上學生自製的線路，筆電顯示量測數據', en: 'Wiring built by students on a wooden table, with readings on a laptop' },
+  works: { slug: 'close-photometer', pos: '50% 60%', light: 1.02, zh: '學生自製的光度計，透出橘色的光', en: 'A photometer built by students, glowing orange' },
 };
 
 export function closing(ctx, { cta = true, blend = null } = {}) {

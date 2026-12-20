@@ -2,8 +2,7 @@
 
 /* ------------------------------------------------------------------ a page that runs at its own height (news, blog, a post) */
 .page-head { display: grid; gap: var(--s-5); max-width: 56rem; margin-bottom: var(--s-9); }
-.page-head h1 { font-size: var(--t-h1); line-height: 1.08; }
-html:lang(zh) .page-head h1 { line-height: 1.25; }
+.page-head h1 { font-size: var(--t-page); line-height: var(--lh-page); }
 .page-head .t-lead { color: var(--muted); }
 main > .section.section--flow.plate { min-height: 0; padding-top: var(--s-9); }
 main > .section.section--flow:not(:last-child) { min-height: 0; }
@@ -37,10 +36,16 @@ main > .section.section--flow:not(:last-child) { min-height: 0; }
 .post__figure figcaption { font-size: var(--t-small); color: var(--muted); }
 
 
+/* a photograph in the run of a page: the same corner on every page, smaller below 1024 */
+:root { --r-photo: var(--r-lg); }
+@media (max-width: 1023px) { :root { --r-photo: var(--r-md); } }
+/* phone: short paragraphs do not end on one or two characters */
+@media (max-width: 639px) { .ab-vpm__text p, main .ab-results .ab-val p, .news__item:not(.is-small, .is-row) .news__p, .rs-st__ex, .jn-msg__text { text-wrap: balance; } }
+
 /* 2026-12-10 — About: founder, team list (the tab bar and the spirit list left with the two-page rewrite; see the end of this file) */
 .founder__grid { align-items: center; }
 .founder__shot { margin: 0; }
-.founder__img { aspect-ratio: var(--ar); border-radius: var(--radius-l, 16px); overflow: hidden; }
+.founder__img { aspect-ratio: var(--ar); border-radius: var(--r-md); overflow: hidden; }
 .founder__img img, .founder__img picture { width: 100%; height: 100%; object-fit: cover; display: block; }
 .founder__shot figcaption { margin-top: 12px; }
 .founder__text h2 { margin: 12px 0 0; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.05; }
@@ -83,9 +88,8 @@ main > .section.section--flow:not(:last-child) { min-height: 0; }
 main > .section.section--flow.bhero { --ground: #e6eef0; position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; min-height: clamp(540px, 78svh, 740px); padding-block: calc(var(--nav, 72px) + 40px) 56px; background: var(--ground); }
 .bhero > .wrap { flex: none; }
 .bhero__text { max-width: 27em; }
-.bhero__text h1 { margin: var(--s-4) 0 0; max-width: 11em; font-size: clamp(38px, 4.3vw, 64px); line-height: 1.16; }
-html:lang(zh) .bhero__text h1 { line-height: 1.34; }
-html:lang(en) .bhero__text h1 { max-width: 10em; font-size: clamp(34px, 3.7vw, 56px); }
+.bhero__text h1 { margin: var(--s-4) 0 0; max-width: 11em; font-size: var(--t-page); line-height: var(--lh-page); }
+html:lang(en) .bhero__text h1 { max-width: 10em; }
 .bhero__lead { margin: var(--s-5) 0 0; max-width: 23em; font-size: var(--t-lead, 18px); line-height: 1.75; }
 html:lang(en) .bhero__lead { line-height: 1.55; }
 .bhero .btn-row { margin-top: var(--s-6); }
@@ -113,8 +117,7 @@ main > .section.section--flow.news-hero { position: relative; isolation: isolate
 .news-hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: radial-gradient(40% 62% at 74% 52%, rgb(122 190 255 / .5), transparent 72%), radial-gradient(26% 40% at 96% 12%, rgb(150 236 226 / .22), transparent 72%); }
 .news-hero > .wrap { flex: none; }
 .news-hero__text { max-width: min(44%, 560px); }
-.news-hero h1 { margin: var(--s-4) 0 0; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.16; color: #fff; }
-html:lang(zh) .news-hero h1 { line-height: 1.32; }
+.news-hero h1 { margin: var(--s-4) 0 0; font-size: var(--t-page); line-height: var(--lh-page); color: #fff; }
 .news-hero .hero__kicker { color: #9fd3f5; }
 .news-hero__top { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .2); }
 .news-hero__top h2 { margin: var(--s-2) 0 0; font: var(--display-weight) clamp(21px, 1.7vw, 25px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: #fff; }
@@ -141,10 +144,9 @@ main > .section.section--flow.news { padding-top: calc(var(--tr-h) * (1 - var(--
 main > .section.section--flow.team-hero { position: relative; isolation: isolate; z-index: 2; display: flex; align-items: center; min-height: 0; height: calc(var(--nav, 72px) + 14px + var(--coat-h) * var(--coat-cut)); padding-block: calc(var(--nav, 72px) + 24px) 40px; background: linear-gradient(100deg, #0a222d 0%, #0d3542 58%, #11505a 100%); color: #fff; }
 .team-hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: radial-gradient(38% 58% at 72% 30%, rgb(143 224 205 / .42), transparent 72%), radial-gradient(30% 46% at 94% 78%, rgb(217 192 138 / .16), transparent 72%); }
 .team-hero > .wrap { flex: none; }
-.team-hero__text { max-width: 12.2em; font-size: clamp(38px, 4.6vw, 68px); }
-.team-hero__text h1 { margin: var(--s-4) 0 0; font-size: 1em; line-height: 1.2; color: #fff; text-shadow: 0 2px 30px rgb(10 34 45 / .6); }
-html:lang(zh) .team-hero__text h1 { line-height: 1.35; }
-html:lang(en) .team-hero__text { max-width: 10.6em; font-size: clamp(34px, 3.8vw, 56px); }
+.team-hero__text { max-width: 12.2em; font-size: var(--t-page); }
+.team-hero__text h1 { margin: var(--s-4) 0 0; font-size: 1em; line-height: var(--lh-page); color: #fff; text-shadow: 0 2px 30px rgb(10 34 45 / .6); }
+html:lang(en) .team-hero__text { max-width: 10.6em; }
 .team-hero .hero__kicker { color: #8fe0cd; }
 .team-hero__coats { position: absolute; z-index: -1; bottom: calc(var(--coat-h) * (var(--coat-cut) - 1)); right: max(16px, calc((100vw - 1440px) / 2 + 16px)); width: var(--coat-w); pointer-events: none; filter: drop-shadow(0 16px 18px rgb(6 30 38 / .22)); }
 .team-hero__coats img { display: block; width: 100%; height: auto; }
@@ -464,7 +466,7 @@ html:lang(en) :is(.rs-st__p, .rs-st__ex) { line-height: 1.6; }
 main > .section.section--flow.qa { min-height: 0; padding-block: calc(var(--nav) + var(--s-7)) var(--s-9); scroll-margin-top: 0; }
 .qa__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: var(--s-6); }
 .qa__head { grid-column: 1 / span 5; margin-bottom: 0; }
-.qa__shot { grid-column: 1 / span 4; width: 100%; max-width: 360px; margin: 0; border-radius: var(--r-md); overflow: hidden; align-self: start; }
+.qa__shot { grid-column: 1 / span 4; width: 100%; max-width: 360px; margin: 0; border-radius: var(--r-photo); overflow: hidden; align-self: start; }
 .qa__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .qa__list { grid-column: 7 / -1; grid-row: 1 / span 2; display: grid; align-content: start; }
 .qa__item { display: grid; gap: var(--s-2); padding-block: var(--s-5); }
@@ -496,9 +498,8 @@ html:lang(zh) .news__item h3 { line-height: 1.4; }
 .news__p { margin: 0; max-width: 36em; color: var(--muted); }
 .news__foot { display: grid; gap: var(--s-4); }
 .news__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3); margin: 0; }
-.news__when time, .news__date, .news__tag { font: 400 13px/1.6 var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.news__when time, .news__date, .news__tag { font: 400 13px/1.6 var(--font-text); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .news__when time, .news__date { color: var(--ink); }
-.news__item :is(time, .news__date, .news__tag) { font-family: var(--font-text); letter-spacing: .02em; }
 .news__tag { color: var(--muted); }
 .news__tag::before { content: "·"; margin-right: var(--s-3); }
 .news__when > .news__tag:first-child::before { content: none; }
@@ -513,7 +514,7 @@ html:lang(zh) .news__item h3 { line-height: 1.4; }
 .news__more { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: 0; }
 .news__item .news__more { margin-block: -10px; }
 .news__item .news__more > .link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding-block: 0; }
-.news__shot { margin: 0; aspect-ratio: var(--ar, 1.5); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.news__shot { margin: 0; aspect-ratio: var(--ar, 1.5); border-radius: var(--r-photo); overflow: hidden; background: var(--surface); }
 .news__shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* 大照片：文字在左，照片在右；標題靠上、成績與連結貼齊照片下緣 */
@@ -521,7 +522,9 @@ html:lang(zh) .news__item h3 { line-height: 1.4; }
 .is-lead > .news__body { grid-column: 1; grid-row: 1; padding-right: var(--s-4); }
 .is-lead > .news__foot { grid-column: 1; grid-row: 2; align-self: end; padding-right: var(--s-4); }
 .is-lead > .news__shot { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
-.is-lead > .news__shot.is-own { width: min(100%, calc(var(--h) * var(--ar))); }
+.news__item.is-lead:has(> .is-own) { grid-template-columns: minmax(0, 1fr) auto; }
+.is-lead > .news__shot.is-own { width: min(44vw, calc(var(--h) * var(--ar))); }
+.is-lead.is-small > .news__foot { align-self: start; }
 .is-lead h3 { font-size: clamp(22px, 1.1vw + 11px, 28px); }
 .is-lead + .is-card { margin-top: var(--s-7); }
 
@@ -680,7 +683,7 @@ main > section.section.prog { display: block; }
    首屏：照片拼的「107」接標題，下面八類件數、六年細線。接著硬體（深色段）、教材（香檳淡底）、wiki、影片，
    最後四類各收成一行 .wk-idx，點開才是全部。每一件都是 .wk-tile、.wk-row、.wk-num 或 .wk-ys__i，各有自己的錨點。
    段與段的底色都用漸層接起來，頁尾前停在純白（共用結尾自己淡出）。 */
-.page--works { --wk-mono: var(--font-mono, ui-monospace, Menlo, monospace); --wk-teal: #0f6f7a; --wk-gold: #c9a45c; --wk-deep: #0f2c3a; --wk-hair: color-mix(in srgb, var(--ink) 16%, transparent); overflow-x: clip; }
+.page--works { --wk-mono: var(--font-text); --wk-teal: #0f6f7a; --wk-gold: #c9a45c; --wk-deep: #0f2c3a; --wk-hair: color-mix(in srgb, var(--ink) 16%, transparent); overflow-x: clip; }
 /* 系統給 main > section 的高度與上下留白權重很高（640–1279 至少一個螢幕高），這一頁一律照內容走，所以選擇器寫到 section.wk-* */
 main.page--works > :is(section.wk-hero, section.wk-sec) { display: block; height: auto; min-height: 0; }
 main.page--works > section .wrap { display: block; height: auto; min-height: 0; }
@@ -693,7 +696,7 @@ main.page--works > section .wrap { display: block; height: auto; min-height: 0; 
 /* 首屏 */
 main.page--works > section.wk-hero { padding-block: calc(var(--nav) + clamp(24px, 4.4vh, 48px)) var(--s-7); background: linear-gradient(#e1ebed, #eef3f3 55%, #f6f7f5); }
 .wk-hero__top { display: grid; gap: var(--s-4); }
-.wk-hero__k { order: -1; margin: 0; font: 400 13px/1.6 var(--wk-mono); letter-spacing: .04em; color: var(--muted); }
+.wk-hero__k { order: -1; margin: 0; }
 .page--works .wk-hero h1 { display: flex; align-items: flex-end; gap: clamp(20px, 2.6vw, 40px); margin: 0; font-size: clamp(44px, 5.4vw, 80px); line-height: 1.12; }
 html:lang(en) .page--works .wk-hero h1 { font-size: clamp(44px, 5vw, 74px); }
 .wk-hero__t { margin-bottom: -.12em; }
@@ -756,7 +759,7 @@ html:lang(zh) .wk-head h2 { line-height: 1.3; }
 
 /* 圖卡。--ar 是照片自己的比例，由頁面寫在 li 上；星號的畫面與圖表放在白底上完整顯示 */
 .wk-tile__a { display: block; }
-.wk-tile__pic { display: block; overflow: hidden; border-radius: var(--r-sm); background: var(--surface); aspect-ratio: var(--ar, 4 / 3); }
+.wk-tile__pic { display: block; overflow: hidden; border-radius: var(--r-md); background: var(--surface); aspect-ratio: var(--ar, 4 / 3); }
 .wk-tile__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 480ms var(--ease, ease); }
 .wk-tile--shot .wk-tile__pic { background: #fff; }
 .wk-tile--shot .wk-tile__pic img { object-fit: contain; padding: 8px; }
@@ -777,7 +780,7 @@ html:lang(zh) .wk-tile__h { line-height: 1.5; }
 .wk-vs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
 .wk-vs__pics { display: flex; align-items: flex-end; gap: clamp(12px, 2vw, 32px); }
 .wk-vs__fig { flex: var(--iar) 1 0; min-width: 0; margin: 0; }
-.wk-vs__pic { display: block; aspect-ratio: var(--iar); overflow: hidden; border-radius: var(--r-sm); background: #000; }
+.wk-vs__pic { display: block; aspect-ratio: var(--iar); overflow: hidden; border-radius: var(--r-md); background: #000; }
 .wk-vs__pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: none !important }
 .wk-vs__fig figcaption { margin-top: var(--s-3); font: 400 14px/1.6 var(--wk-mono); letter-spacing: .06em; text-align: center; color: #e6cf98; }
 .wk-vs .wk-tag--nom { background: rgba(230, 207, 152, .2); color: #f1e2bd; }
@@ -1004,8 +1007,8 @@ main.page--co > .section.section--flow.co-hero { position: relative; isolation: 
 .co-hero > .wrap { pointer-events: none; }
 .co-hero__text { pointer-events: auto; max-width: 560px; }
 .co-hero .hero__kicker { color: #cfd5ea; }
-.co-hero h1 { margin: var(--s-4) 0 0; color: #fff; font-size: clamp(36px, 4.1vw, 60px); line-height: 1.34; }
-html:lang(en) .co-hero h1 { max-width: 10em; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.14; }
+.co-hero h1 { margin: var(--s-4) 0 0; color: #fff; font-size: var(--t-page); line-height: var(--lh-page); }
+html:lang(en) .co-hero h1 { max-width: 10em; }
 .co-hero__lead { margin: var(--s-4) 0 0; max-width: 23em; font-size: var(--t-lead, 18px); line-height: 1.7; color: #dfe3f0; }
 html:lang(en) .co-hero__lead { max-width: 27em; line-height: 1.5; }
 .co-scene__pic { margin: 0; }
@@ -1080,7 +1083,7 @@ html:lang(zh) .co-cluster h3 > span:first-child { word-break: keep-all; }
 main.page--co > .section.section--flow.co-ev { padding-block: clamp(56px, 6vw, 88px) clamp(48px, 5vw, 72px); background: linear-gradient(in oklab, #fff, #f7f3ea 30%, #f7f3ea 68%, #fff); }
 .co-ev__list { list-style: none; margin: clamp(24px, 2.6vw, 40px) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
 .co-ev__list > li { margin: 0; }
-.co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; }
+.co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-photo); overflow: hidden; }
 .co-ev__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .co-ev__list p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
 .co-ev__list .co-ev__d { margin-top: var(--s-4); font-size: 14px; line-height: 1.5; }
@@ -1203,7 +1206,7 @@ main.page--programs > .section.section--flow.prog, main.page--programs > #tests 
 /* 2026-12-11 業主：Vision 那張用原圖、不裁切。標了 native 的照片照自己的比例；桌機的三欄寬度由 about.mjs 的 --cols 依比例分配，三張等高。 */
 .ab-vpm__shot.ab-vpm__shot--native { aspect-ratio: var(--ar); }
 .ab-vpm__text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: baseline; margin-top: 18px; }
-.ab-vpm__n { font: 400 12px/1 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .06em; color: var(--muted); }
+.ab-vpm__n { font: 400 13px/1 var(--font-text); letter-spacing: .06em; color: var(--muted); }
 .ab-vpm__text h3 { margin: 0; font: var(--display-weight, 400) clamp(1.5rem, .8vw + 1.2rem, 1.9rem)/1.15 var(--font-display); }
 .ab-vpm__text p { grid-column: 2; margin: 8px 0 0; font-size: 1rem; line-height: 1.75; max-width: 22em; }
 /* about/「有幾件事，我們不做」：四條各兩行，沒有框線，靠留白分開。業主確認前預設不顯示（SHOW_NOTDO）。 */
@@ -1250,7 +1253,7 @@ main.page--programs > .section.section--flow.prog, main.page--programs > #tests 
 main.page--about > section#motto.ab-vpm { min-height: 0; }
 .ab-ext { width: 12px; height: 12px; margin-left: 6px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; }
 @media (max-width: 899px) {
-  .ab-vpm__head { grid-template-columns: 1fr; } .ab-vpm__head h2 { font-size: clamp(1.25rem, 6.2vw, 2rem); }
+  .ab-vpm__head { grid-template-columns: 1fr; } .ab-vpm__head h2 { font-size: clamp(1.25rem, 7.9vw, 2rem); letter-spacing: -.01em; }
   .ab-vpm__text { margin-top: 14px; }
 }
 /* 2026-12-11：三張直排只在手機（639 以下）。平板維持三欄，不然 768 寬要捲 2100px 以上，
@@ -1333,9 +1336,8 @@ main.page--igem > .ig-hero > .ig-hero__wrap { position: relative; z-index: 3; di
 main.page--igem > .section.section--flow.ig-what { --what-bg: #15191e; --what-edge: clamp(72px, 9vw, 140px); color: #f3f5f6; padding-block: clamp(72px, 7vw, 112px);
   background: linear-gradient(180deg, var(--night) 0, var(--what-bg) var(--what-edge)); }
 /* iGEM 的一年（12-12 業主）：接在 iGEM 是什麼後面，同一個深灰底，下緣漸到舞台段的黑。 */
-main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #f3f5f6; padding-block: clamp(24px, 3vw, 48px) clamp(96px, 11vw, 168px);
-  background: linear-gradient(180deg, var(--what-bg) 0, var(--what-bg) calc(100% - clamp(72px, 9vw, 140px)), #000 100%); }
-.ig-cycle__head { margin-bottom: clamp(40px, 5vw, 72px); }
+main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #f3f5f6; padding-block: clamp(8px, 1vw, 16px) clamp(56px, 6vw, 88px); background: var(--what-bg); }
+.ig-cycle__head { margin-bottom: clamp(24px, 3vw, 44px); }
 .ig-cycle__head h2 { margin: 0; color: inherit; }
 /* 一年五段：寬度照月數（--m），每段一條色帶，色帶下面是月份、名稱、一句話 */
 .ig-yr { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
@@ -1363,12 +1365,12 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
 @media (max-width: 639px) {
   /* 手機：直的一列，色帶變成左邊的一條 */
   .ig-yr { flex-direction: column; gap: 0; }
-  .ig-yr > li { flex: none; position: relative; padding: 0 0 20px 26px; }
+  .ig-yr > li { flex: none; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 0 0 12px 26px; }
   .ig-yr__bar { position: absolute; left: 0; top: 4px; bottom: 6px; width: 8px; height: auto; margin: 0; border-radius: 4px; }
   .ig-yr > li:nth-child(5) { --c: linear-gradient(180deg, #6FE3F2, #00D492); padding-bottom: 0; }
-  .ig-yr__when { margin-bottom: 2px; }
-  .ig-yr h3 { margin-bottom: 4px; font-size: 18px; }
-  .ig-yr__d { font-size: 14px; line-height: 1.65; padding-right: 0; }
+  .ig-yr__when { margin: 0; }
+  .ig-yr h3 { order: -1; margin: 0; font-size: 18px; }
+  .ig-yr__d { grid-column: 1 / -1; margin-top: 4px; font-size: 14px; line-height: 1.6; padding-right: 0; }
 }
 .ig-what .ig-what__text h2 { color: inherit; }
 /* 數字的 dt 直接指定淺色：外層 div 會被套件規則染成深色，inherit 會拿到深色（第二十批發現，2004／430+／350+ 原本在深底上幾乎看不見） */
@@ -1378,17 +1380,18 @@ main.page--igem > .section.section--flow.ig-cycle { --what-bg: #15191e; color: #
 /* ── 世界舞台：全黑、整版的主會場照片，大字疊在照片下緣；最後由黑轉回白 ── */
 main.page--igem > .section.section--flow.ig-stage { padding: 0; background: #000; color: #fff; }
 .ig-stage__frame { position: relative; margin: 0; }
-.ig-stage__img { display: block; width: 100%; height: auto; }
-.ig-stage__copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 14vw 24px 4.6vw; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .86)); }
+.ig-stage__img { display: block; width: 100%; height: clamp(440px, 41vw, 640px); object-fit: cover; object-position: 50% 62%; }
+.ig-stage__copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 9vw 24px 3vw; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .86)); }
 .ig-eye { display: inline-block; font: 600 15px/1.4 var(--font-text); letter-spacing: .22em; text-transform: uppercase; background: linear-gradient(100deg, var(--sky), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ig-stage__copy h2 { margin: 10px 0 0; font: 700 clamp(44px, 8.6vw, 128px)/1 var(--ig-font); letter-spacing: -.04em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
 html:lang(zh) .ig-stage__copy h2 { font-family: var(--font-text); font-weight: 700; letter-spacing: .02em; }
 .ig-stage__copy p { margin: 18px auto 0; max-width: none; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.7; color: rgba(255, 255, 255, .78); }
 /* 12-12 業主：中文這一句不換行（1024 以上放得下；以下照常折行） */
 @media (min-width: 1024px) { html:lang(zh) .ig-stage__copy p { white-space: nowrap; } }
-.ig-stage__row { display: flex; gap: 16px; align-items: flex-start; padding-top: clamp(40px, 5vw, 72px); }
+.ig-stage__row { display: flex; gap: 16px; align-items: flex-start; padding-top: clamp(24px, 2.4vw, 36px); }
 .ig-stage__row figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
-.ig-stage__row img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
+/* 2026-12-20：兩張裁成 16:9（頒獎那張只裁掉下緣的黑色舞台），整段矮一點 */
+.ig-stage__row img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 12%; border-radius: var(--r-md, 14px); }
 .ig-stage__row figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .ig-stage__row figcaption span { margin-right: 8px; font: 600 12px/1.5 var(--ig-font); color: var(--ink, #17252b); }
 /* 由黑轉回白的漸層，最多 200px（刻意的轉場，不算空白；接著是 2026 區塊自己的上內距） */
@@ -1452,12 +1455,18 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
   .ig-aw__ico { width: 32px; height: 32px; }
   html:lang(zh) .ig-aw__en { display: none; }
   .ig-aw__zh { margin-top: 0; font-size: 11.5px; color: #fff; }
-  .ig-stage__copy { position: static; padding: 22px 20px 6px; background: #000; }
+  /* 手機：標題疊在主會場照片下緣（和桌機一樣），不另外佔一塊；版權字移到照片右上角 */
+  .ig-stage__img { height: 300px; object-position: 50% 30%; }
+  .ig-stage__copy { padding: 64px 20px 0; background: linear-gradient(transparent, rgb(0 0 0 / .8) 46%, #000 92%); }
+  .ig-stage__copy p { margin-top: 10px; text-wrap: balance; }
   .ig-eye { font-size: 11.5px; }
   .ig-stage__copy h2 { font-size: 40px; }
-  .ig-stage__row { flex-direction: column; gap: 18px; padding-top: 24px; }
-  .ig-stage__row figure { flex: none; }
-  .ig-stage { --over: calc(27vw + 46px); }
+  .ig-stage__row { flex-direction: column; gap: 14px; padding-top: 20px; }
+  .ig-stage__row figure { flex: none; width: 100%; }
+  /* 手機：第二張（獎座）改成左圖右字的一小列，落在白底上 */
+  .ig-stage__row figure:last-child { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; align-items: center; padding-top: 14px; }
+  .ig-stage__row figure:last-child figcaption { margin: 0; }
+  .ig-stage { --over: calc((100vw - 48px) * .234 + 14px); }
   .ig-stage__row figure:not(:last-child) figcaption { color: rgba(255, 255, 255, .7); }
   .ig-stage__row figure:not(:last-child) figcaption span { color: #fff; }
 }
@@ -1487,7 +1496,7 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
 .ig-what__photo { margin: 0; }
 .ig-what__photo img { display: block; width: 100%; height: auto; border-radius: var(--r-lg, 20px); }
 .ig-what__text h2 { margin: 0 0 20px; }
-.ig-what__text p { margin: 0 0 14px; line-height: 1.85; max-width: 36em; }
+.ig-what__text p { text-wrap: pretty; margin: 0 0 14px; line-height: 1.85; max-width: 36em; }
 .ig-what__text p:last-child { margin-bottom: 0; }
 /* 1279 以下一欄：照片、文字、數字（第二十批） */
 @media (max-width: 1279px) {
@@ -1496,6 +1505,7 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
   .ig-what__photo { order: 1; }
   .ig-what__text { order: 2; }
   .ig-what__facts { order: 3; }
+  .ig-what__photo img { aspect-ratio: 2.2; object-fit: cover; object-position: 50% 30%; }
 }
 .ig-what__facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .ig-what__facts div { display: grid; gap: 4px; align-content: start; }
@@ -1504,55 +1514,50 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
 
 
 /* ── 每一年：同一套版型。左欄年份與成績（桌機上黏著），右欄題目、描述、照片 ── */
-main.page--igem > .section.section--flow.ig-year { padding-block: clamp(56px, 7vw, 112px) 0; }
+main.page--igem > .section.section--flow.ig-year { padding-block: clamp(44px, 5vw, 76px) 0; }
 /* 第八十二批：Publication。白底；下緣直線，Advisor 的照片往上跨過來（第八十五批） */
-main.page--igem { --adv-up: clamp(72px, 9vw, 136px); }
-main.page--igem > .section.section--flow.ig-pub { min-height: 0; padding-block: clamp(88px, 10vw, 160px) calc(var(--adv-up) + clamp(56px, 6vw, 96px)); background: #fff; }
-.ig-pub__top, .ig-pub__low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.ig-pub__top { align-items: center; }
-.ig-pub__top > header { grid-column: 1 / span 5; }
+main.page--igem { --adv-up: clamp(56px, 7vw, 104px); }
+main.page--igem > .section.section--flow.ig-pub { min-height: 0; padding-block: clamp(56px, 6vw, 96px) calc(var(--adv-up) + clamp(36px, 4vw, 60px)); background: #fff; }
+/* 2026-12-20：標題與說明在上，論文首頁和讀者地圖同高並排在下（原本地圖自成一段，多一個螢幕） */
+.ig-pub__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.ig-pub__top > :first-child { grid-column: 1 / span 5; }
+.ig-pub__say { grid-column: 6 / -1; }
 .ig-pub h2 { margin: var(--s-3) 0 0; font-size: var(--t-h2); line-height: 1.15; }
 html:lang(zh) .ig-pub h2 { line-height: 1.3; }
-.ig-pub__top > header > p:not(.hero__kicker) { margin: var(--s-5) 0 0; max-width: 27em; line-height: 1.8; }
-html:lang(en) .ig-pub__top > header > p { line-height: 1.6; }
-.ig-pub__stats { margin: var(--s-5) 0 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s-3) var(--s-5); max-width: 440px; }
+.ig-pub__say p { margin: 0; max-width: 40em; line-height: 1.8; }
+html:lang(en) .ig-pub__say p { line-height: 1.6; }
+.ig-pub__stats { margin: var(--s-4) 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s-3) var(--s-6); }
 .ig-pub__stats > div { display: grid; align-content: start; }
 .ig-pub__stats dd { margin: 0; font: 700 clamp(30px, 2.6vw, 40px)/1.1 var(--ig-font); letter-spacing: -.02em; color: #0d5f6b; }
-.ig-pub__stats dt { order: 2; margin-top: 4px; max-width: 14em; font-size: 13px; line-height: 1.55; color: var(--muted); }
-.ig-pub figure { margin: 0; }
-.ig-pub__cover { grid-column: 6 / -1; }
-.ig-pub__cover > div { position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgb(14 44 58 / .08), 0 40px 70px -40px rgb(14 44 58 / .5), 0 10px 24px -14px rgb(14 44 58 / .25); }
-.ig-pub__cover img, .ig-pub__map img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ig-pub__tag { position: absolute; left: 58.6%; top: 74.1%; padding: .4em .95em; border-radius: 999px; background: #ffd84d; color: #3b2f14; font-size: clamp(11px, 1.02vw, 15px); font-weight: 600; line-height: 1.4; white-space: nowrap; }
-.ig-pub figcaption { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); }
-.ig-pub__low { margin-top: var(--s-9); align-items: start; }
-.ig-pub h3 { margin: 0 0 var(--s-4); font: var(--display-weight) var(--t-h3)/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
-.ig-pub__low > header { grid-column: 1 / span 5; }
-.ig-pub__low > header p { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
-.ig-pub__map { grid-column: 6 / -1; overflow: hidden; border-radius: var(--r-lg, 20px); }
-@media (min-width: 640px) and (max-width: 1023px) { .ig-pub__tag { font-size: 14px; } }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .ig-pub__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ig-pub__stats > div:nth-child(3) { grid-column: 1 / -1; }
-  .ig-pub__stats > div:nth-child(3) dt { max-width: none; }
-}
+.ig-pub__stats dt { order: 2; margin-top: 4px; max-width: 22em; font-size: 13px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 768px) { .ig-pub__stats > div:nth-child(2) dt { max-width: 11em; } }
+.ig-pub__figs { margin-top: clamp(28px, 3.4vw, 52px); display: flex; gap: 20px; align-items: flex-start; }
+.ig-pub__figs figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
+.ig-pub__figs figure > div { position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 14px; container-type: inline-size; background: #fff; box-shadow: 0 0 0 1px rgb(14 44 58 / .1); }
+.ig-pub__figs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ig-pub__tag { position: absolute; left: 58.6%; top: 74.1%; padding: .4em .95em; border-radius: 999px; background: #ffd84d; color: #3b2f14; font-size: max(11px, 2.05cqw); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.ig-pub figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ig-pub figcaption b { margin-right: .8em; font-weight: 600; color: var(--ink); }
+/* 圖窄於 540px 時標籤靠右，才不會被切掉 */
+@container (max-width: 540px) { .ig-pub__tag { left: auto; right: 8px; } }
 @media (max-width: 1023px) {
-  .ig-pub__top > header, .ig-pub__cover, .ig-pub__low > header, .ig-pub__map { grid-column: 1 / -1; }
-  .ig-pub__cover { margin-top: var(--s-7); }
-  .ig-pub__map { margin-top: var(--s-5); }
+  .ig-pub__top > :first-child, .ig-pub__say { grid-column: 1 / -1; }
+  .ig-pub__say { margin-top: var(--s-4); }
 }
-@media (max-width: 639px) {
-  .ig-pub__low { margin-top: var(--s-8); }
-  .ig-pub__cover > div { border-radius: 10px; }
+@media (max-width: 767px) {
+  .ig-pub__figs { flex-direction: column; gap: 18px; }
+  .ig-pub__figs figure { flex: none; width: 100%; }
+  .ig-pub__figs figure > div { border-radius: 10px; }
   .ig-pub__tag { left: auto; right: 10px; top: auto; bottom: 10px; padding: 4px 11px; font-size: 13px; }
-  .ig-pub__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
-  .ig-pub__stats > div:nth-child(3) { grid-column: 1 / -1; }
-  .ig-pub__stats > div:nth-child(3) dt { max-width: none; }
+  /* 手機：數字在左、說明在右，一行一個 */
+  .ig-pub__stats { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ig-pub__stats > div { grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .ig-pub__stats dt { margin: 0; max-width: none; }
 }
 
 /* 第七十九批：Advisor。第八十二批（業主：「背景顏色也要轉換 tone，昇華到 advisor，做出區隔」）：深青底接到頁尾同一個顏色，
    兩團薄荷與天藍的光隨捲動升起（支援 scroll-driven animation 的瀏覽器才動；其他與減少動態的設定直接顯示）。 */
-main.page--igem > .section.section--flow.ig-adv { --pt: clamp(64px, 7vw, 104px); position: relative; isolation: isolate; min-height: 0; padding-block: var(--pt) clamp(64px, 7vw, 104px); background: linear-gradient(#0b2430, #0d3542 45%, var(--p-inv-bg)); color: #f3f7f6; }
+main.page--igem > .section.section--flow.ig-adv { --pt: clamp(40px, 4.4vw, 68px); position: relative; isolation: isolate; min-height: 0; padding-block: var(--pt) clamp(40px, 4.4vw, 68px); background: linear-gradient(#0b2430, #0d3542 45%, var(--p-inv-bg)); color: #f3f7f6; }
 .ig-adv::before { content: ""; position: absolute; z-index: -1; inset: 0; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); background: radial-gradient(46% 52% at 80% 30%, rgb(0 212 146 / .30), transparent 72%), radial-gradient(44% 56% at 12% 78%, rgb(111 227 242 / .22), transparent 72%); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -1577,23 +1582,28 @@ html:lang(en) .ig-adv__top > header > p { line-height: 1.6; }
 .ig-adv__pics span { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-lg, 20px); background: var(--surface, #eee); }
 .ig-adv__pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ig-adv__pics figcaption { margin-top: 10px; font-size: var(--t-small); line-height: 1.6; color: rgb(255 255 255 / .66); }
-.ig-adv__h { margin: var(--s-8) 0 var(--s-5); font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
+.ig-adv__h { margin: var(--s-6) 0 var(--s-4); font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
 .ig-adv__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .ig-adv__bar { display: block; height: 8px; border-radius: 8px; background: color-mix(in oklab, #6fe3f2 calc(var(--i) * 25%), #00d492); box-shadow: 0 0 18px rgb(0 212 146 / .25); }
 .ig-adv__when { margin: 14px 0 0; font-size: var(--t-small); line-height: 1.5; color: #8fe0cd; font-variant-numeric: tabular-nums; }
 .ig-adv h4 { margin: 2px 0 0; font: var(--display-weight) 20px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
 .ig-adv__steps li > p:last-child { margin: 6px 12px 0 0; font-size: var(--t-small); line-height: 1.75; color: rgb(255 255 255 / .74); text-wrap: pretty; }
-.ig-adv__foot { margin: var(--s-6) 0 0; }
+.ig-adv__foot { margin: var(--s-5) 0 0; }
 @media (max-width: 1023px) {
   .ig-adv__top > header, .ig-adv__pics { grid-column: 1 / -1; }
-  .ig-adv__pics { order: -1; margin-bottom: var(--s-6); }
+  .ig-adv__pics { order: -1; margin-bottom: var(--s-5); }
 }
 @media (max-width: 767px) {
   .ig-adv__pics > div { gap: 8px; }
   .ig-adv__pics span { border-radius: var(--r-md, 14px); }
-  .ig-adv__h { margin-top: var(--s-7); }
   .ig-adv__steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .ig-adv__steps li { position: relative; padding: 2px 0 8px 22px; }
+  .ig-adv__h { margin: var(--s-5) 0 var(--s-3); }
+  .ig-adv__top > header > p:not(.hero__kicker) { margin-top: var(--s-3); }
+  .ig-adv__foot { margin-top: var(--s-3); }
+  /* 手機：角色和月份排同一行，說明在下面 */
+  .ig-adv__steps li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 0 0 4px 22px; }
+  .ig-adv h4 { order: -1; margin: 0; }
+  .ig-adv__steps li > p:last-child { grid-column: 1 / -1; margin: 2px 0 0; line-height: 1.6; }
   .ig-adv__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; height: auto; }
   .ig-adv__when { margin-top: 0; }
 }
@@ -1613,11 +1623,8 @@ html:lang(en) .ig-adv__top > header > p { line-height: 1.6; }
 html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 .ig-year__body h2 { margin: 0; }
 .ig-year__d { margin: 16px 0 0; max-width: 40em; line-height: 1.85; }
-.ig-photos { margin-top: clamp(24px, 3vw, 40px); display: grid; gap: 14px; }
-.ig-row__k { margin: 12px 0 8px; font: 400 12px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .04em; color: var(--muted); }
-.ig-row:first-child .ig-row__k { margin-top: 0; }
-.ig-row__pics { display: flex; gap: 14px; align-items: flex-start; }
-.ig-row__pics figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
+.ig-row__pics { --row: 240px; margin-top: clamp(18px, 2vw, 28px); display: flex; gap: 14px; align-items: flex-start; }
+.ig-row__pics figure { margin: 0; flex: 0 1 calc(var(--ar) * var(--row)); min-width: 0; }
 /* 2026-12-18 第七十二批：iGEM 官方照片的出處，圖上右下角一行小字（lib/h.mjs 的 credit()） */
 :is(.ig-what__photo, .ig-row__pics figure, .news__shot, .ig-stage, .ig-hero) { position: relative; }
 .ph-credit { position: absolute; z-index: 3; right: 10px; bottom: 8px; font: 400 12px/1.4 var(--font-sans, sans-serif); letter-spacing: .01em; color: #fff; text-shadow: 0 0 4px rgb(0 0 0 / .7); pointer-events: none; white-space: nowrap; }
@@ -1625,17 +1632,19 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
 :is(.ig-what__photo, .ig-row__pics figure, .news__shot) > .ph-credit::before { content: ""; position: absolute; z-index: -1; inset: -20px -10px -8px -48px; border-end-end-radius: var(--r-md, 14px);
   background: rgb(0 0 0 / .62); -webkit-mask: linear-gradient(to right, transparent, #000 44px), linear-gradient(transparent, #000 18px); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent, #000 44px), linear-gradient(transparent, #000 18px); mask-composite: intersect; }
 /* 「站上世界的舞台」在窄螢幕文字排到照片下面，版權字跟著照片走（原本貼在整塊右下角，英文版壓到內文） */
-@media (max-width: 767px) { .ig-stage .ph-credit { position: relative; display: block; inset: auto; margin: -24px 10px 7px; text-align: right; } }
+@media (max-width: 1023px) { .ig-stage__copy p { max-width: 34em; text-wrap: balance; } .ig-stage__frame > .ph-credit { top: 8px; right: 10px; bottom: auto; left: auto; } }
 /* 手機一排三張時一格只有約 100px，12px 的字放不進照片（第七十八批是縮到 9px），改放在那一張的正下方 */
 @media (max-width: 639px) {
-  .ig-row__pics:has(.ph-credit) { padding-bottom: 20px; }
+  .ig-row__pics:has(figure:not(.is-extra) > .ph-credit) { padding-bottom: 20px; }
   .ig-row__pics .ph-credit { top: 100%; right: auto; bottom: auto; left: 0; margin-top: 2px; letter-spacing: -.03em; color: #5a6b6d; text-shadow: none; }
   .ig-row__pics figure > .ph-credit::before { content: none; }
 }
 .ig-row__pics img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
-/* 一列只有一張時不撐滿整欄，高度封頂 460px（寬度跟著自己的比例） */
-.ig-row__pics figure:only-child { flex: none; width: min(100%, calc(var(--ar) * 460px)); }
-.ig-year__more { margin: 22px 0 0; }
+.ig-year__more { margin: 18px 0 0; }
+html:lang(en) :is(.ig-year__d, .ig-what__text p) { line-height: 1.65; }
+/* 英文頁的獎名沒有第二行小字，圖示和獎名對齊中線 */
+html:lang(en) .ig-res li { grid-template-rows: auto; align-items: center; }
+html:lang(en) .ig-res__ico { grid-row: auto; margin-top: 0; }
 
 
 @media (max-width: 1023px) {
@@ -1646,15 +1655,36 @@ html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
   .ig-noms { grid-column: 1 / -1; margin-top: 4px; }
 }
 @media (max-width: 767px) {
-  .ig-what__facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ig-what__facts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ig-what__facts div { grid-template-columns: 84px minmax(0, 1fr); align-items: center; }
+  .ig-what__text p { line-height: 1.75; }
+  .ig-what__text h2 { margin-bottom: 12px; }
+  .ig-what__grid { gap: 22px; }
+  .ig-what__photo img { aspect-ratio: 2; object-fit: cover; object-position: 50% 30%; }
+  main.page--igem > .section.section--flow.ig-what { padding-block: 48px 32px; }
+  main.page--igem > .section.section--flow.ig-cycle { padding-block: 8px 44px; }
+  main.page--igem > .section.section--flow.ig-year { padding-top: 36px; }
+  main.page--igem > .section.section--flow.ig-pub { padding-top: 48px; padding-bottom: calc(var(--adv-up) + 28px); }
+  /* 手機的成績表：圖示加獎名一個接一個排，獎名不折行；中文頁只寫中文獎名（和首屏的特別獎同一個做法） */
+  .ig-res { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .ig-res li { grid-template-columns: 24px auto; grid-template-rows: auto; column-gap: 8px; align-items: center; }
+  .ig-res__ico { grid-row: auto; width: 24px; height: 24px; margin: 0; }
+  html:lang(zh) .ig-res__en { display: none; }
+  .ig-res__zh { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .ig-res li.is-gp .ig-res__zh { color: var(--ig-teal); }
   .ig-year__side { grid-template-columns: minmax(0, 1fr); }
   .ig-year__no { font-size: 48px; margin-bottom: 4px; }
-  .ig-row__pics { gap: 8px; }
-  .ig-photos { gap: 8px; }
+  .ig-year__grid { position: relative; gap: 16px; }
+  .ig-year__d { margin-top: 10px; line-height: 1.75; }
+  html:lang(en) :is(.ig-year__d, .ig-what__text p) { line-height: 1.55; }
+  /* 手機：這一年的成品連結移到年份右邊，和年份同一行 */
+  .ig-year__more { position: absolute; top: 12px; right: 0; margin: 0; }
+  .ig-row__pics { margin-top: 14px; gap: 8px; }
+  .ig-row__pics figure { flex: var(--ar) 1 0; }
+  .ig-row__pics .is-extra { display: none; }
 }
-/* 2026-12-15（第三十三批，放大 200%）：195 寬時每一年的成績表（.ig-res）仍是兩欄，一欄 72px、字只剩 32px，
-   英文獎名撐出去，整頁寬到 224（240 寬時 246）。300 以下改成一欄。320 以上不受影響。 */
-@media (max-width: 300px) { .ig-res { grid-template-columns: minmax(0, 1fr); } }
+/* 300 以下（放大 200%）：年份和成品連結同一行放不下，連結回到照片下面 */
+@media (max-width: 339px) { .ig-year__more { position: static; margin-top: 12px; } }
 /* 2026-12-15（第三十四批）：成績表「Best Measurement」的軟連字號（src/pages/igem.mjs 的 softRes）只在 341 以下有效；
    342 以上 hyphens: none，畫面和沒放一樣（Chrome 有了斷點會把「Best Measure-」擠在同一行，所以不能全寬度有效）。 */
 @media (min-width: 342px) { .ig-res__hy { -webkit-hyphens: none; hyphens: none; } }
@@ -1689,7 +1719,7 @@ main.page--team + footer.closing { min-height: 0; }
 .ab-results .ab-val__stage small { font-size: 12px; line-height: 1.85; }
 .ab-results .ab-val { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-5); }
 .ab-results .ab-val > li { margin: 0; display: grid; grid-template-columns: 36% minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
-.ab-results .ab-val__shot { aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; }
+.ab-results .ab-val__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md); overflow: hidden; }
 .ab-results .ab-val h3 { margin: 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
 .ab-results .ab-val p { margin: 6px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
 @media (min-width: 640px) {
@@ -1746,8 +1776,7 @@ main > .section.section--flow.rs-voice { min-height: 0; }
 body:has(main.page--adm) .footer--soft { --from: var(--g-mist); }
 main > .section.section--flow.adm-first { min-height: 0; padding-block: calc(var(--nav, 72px) + 34px) 60px; scroll-margin-top: 0; }
 .adm-first__head { display: grid; justify-items: center; text-align: center; }
-.adm-first__head h1 { margin: 10px 0 0; font-size: clamp(34px, 4.1vw, 60px); line-height: 1.2; }
-html:lang(zh) .adm-first__head h1 { line-height: 1.34; }
+.adm-first__head h1 { margin: 10px 0 0; font-size: var(--t-page); line-height: var(--lh-page); }
 .adm-first__head .t-lead { margin: 10px 0 0; text-wrap: balance; font-size: 17px; color: var(--muted); }
 .adm-group ul { list-style: none; margin: 0; padding: 0; }
 .adm-group__h { display: flex; align-items: center; gap: 18px; margin: 0; font: var(--display-weight) 19px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }

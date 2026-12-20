@@ -86,7 +86,7 @@ export default {
       h2: 'Passion · Vision · Mission',
       facts: [
         { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
-        { k: 'Vision', v: '走出去，到田裡、到研究與政府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
+        { k: 'Vision', v: '走出去，到田裡、到研究與政\u2060府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
         { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
@@ -105,10 +105,10 @@ export default {
       p: '有研究潛力或熱忱的學生，|在這裡不受學校成績|或框架限制。',
       stage: { slug: 'res-grand-prize', alt: '2024 年 Grand Jamboree 的舞台，螢幕寫著高中組 Grand Prize 得主 GEMS-Taiwan，全隊在台上合照', cap: '2024 年，iGEM 高中組總冠軍', credit: '照片：iGEM Foundation' }, // 業主 12-18 指名；CC BY 2.0，要標出處
       values: [
-        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', k: '自己走出去問', v: '把農民、業界和學者的意見帶回實驗室。' },
-        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '做了什麼，都記下來', v: '每次出席、每個人做的事，都有紀錄。' },
+        { slug: 'res-ask-farmer', alt: '稻田邊，一位提著竹籃的農友正在說話，三位隊員在旁邊聽', k: '自己走出去問', v: '把農民、業界和學\u2060者\u2060的意見帶回實驗室。' },
+        { slug: 'res-record-laptop', alt: '學生坐在實驗桌前把紀錄打進筆電，手邊攤著記錄本，老師在對面', k: '做了什麼，都記下來', v: '每次出席、每個人做\u2060的事，都有紀錄。' },
         { slug: 'res-notebook-hands', alt: '一雙手在木桌上，往方格的實驗記錄本寫字', k: '失敗的也寫下來', v: '每一次實驗，都寫進記錄本。' },
-        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向會場的大門', k: '一起拼，但不代做', v: '動手和做決定的，是學生自己。' },
+        { slug: 'res-push-reactor', alt: '三個人的背影推著一個黑色大箱子，走向會場的大門', k: '一起拼，但不代做', v: '動手和做決定\u2060的，是學生自己。' },
       ],
       links: [{ href: 'igem', label: '看 iGEM 的六年' }],
     },

@@ -111,7 +111,7 @@ export default {
     },
     kicker: 'Collaboration and exchange, 2021–2026',
     h1: 'Out of the classroom, into the real world',
-    lead: 'Organisations that GEMS student teams consulted, visited and worked with during their research, 2021 to 2026.',
+    lead: 'Organisations that GEMS student teams consulted, visited and worked with during their research, 2021\u00a0to\u00a02026.',
     shots: [
       { slug: 'vertical-farm', alt: 'Students and teachers in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
       { slug: 'ntu-growth-chamber', alt: 'A student, seen from behind, looks into an open plant growth chamber with trays of seedlings under its lights', y: '2026', cap: 'National Taiwan University, consulted on the choice of test plant' },

@@ -28,18 +28,15 @@ const AW9_EN = AW9_ZH.map(([a]) => [a, '']);
 // 業主同日再改：seedling-transplant（用太多次）→ lab-team-gel；igem26-hardware-stage → igem26-booth-crowd（攤位交流）。
 // lab-team-gel 業主再退：學生正臉、看得出實驗室配置 → plate-photo-box（2026-05-31 在攝影箱拍阿拉伯芥洋菜盤，只有手）。
 // plate-photo-box 業主也退，兩輪候選後選 lpa-first-light（2026-07-11 光照板第一次全部點亮）。
+// 2026-12-20（縮短整頁）：每年一列、最多三張，留最能說明題目的；手機只放得下兩張時，多的那張不顯示（src/pages/igem.mjs 的 is-extra）。
+// 換掉 igem23-coral-model、igem23-professor（和消息頁重複）、igem26-booth-crowd、igem25-school-class。
 const ROWS = {
-  2026: [
-    ['lpa-first-light', 'reactor-incubator', 'reactor-fiber-membrane'], // 第六十四批：各頁照片不重複，reactor-booth（首頁成長檔案）、field-farmer-kneel（首頁）換掉
-    ['field-farmer-basket', 'field-trellis-backs', 'out-nchu-croc'],
-    ['forum-booth-crowd', 'jam-stage-talk', 'igem26-booth-crowd'],
-    ['jam-winners-screen', 'igem26-group-prizes', 'trophies-table'],
-  ],
-  2025: [['igem25-clothes', 'igem25-game', 'igem25-school-class']], // 12-12 業主：第一張換成沒有正臉的 igem25-clothes
-  2024: [['igem24-beetroot', 'igem24-stage-cheer', 'igem24-stage-talk']], // 第六十四批：igem24-grand-prize 上面「站上世界的舞台」已經有一張
-  2023: [['igem23-whiteboard-drawing', 'igem23-professor', 'igem23-coral-model']],
-  2022: [['igem22-tbri-visit', 'igem22-stage', 'igem22-prize']],
-  2021: [['igem21-meet', 'igem21-gel']],
+  2026: ['reactor-incubator', 'field-trellis-backs', 'jam-winners-screen'],
+  2025: ['igem25-clothes', 'igem25-game', 'igem25-sorter'],
+  2024: ['igem24-beetroot', 'igem24-stage-cheer', 'igem24-stage-talk'],
+  2023: ['igem23-whiteboard-drawing', 'igem23-coral-post'],
+  2022: ['igem22-tbri-visit', 'igem22-stage', 'igem22-prize'],
+  2021: ['igem21-online-class', 'igem21-gel'],
 };
 // 2026-12-15（第三十四批，提案-1215-record 第 2 項）：中文頁的 Top 10 原本沒有中文小字，補「高中組前十名」；出處見檔頭第 6–7 行
 // （competition.igem.org/results 2023–2026 的高中組 Top 10）。英文頁照下面第 60 行只取英文，不受影響。
@@ -57,11 +54,11 @@ const NOMS = {
   2024: ['Best Presentation', 'Best Education', 'Best Model'],
   2022: ['Safety and Security Award', 'Best Wiki', 'Best Education'],
 };
-const year = (y, L, name, d, labels) => ({
+const year = (y, L, name, d) => ({
   year: y, name, d,
   awards: L === 'zh' ? AWARDS[y] : AWARDS[y].map(([a]) => [a, '']),
   noms: NOMS[y] || [],
-  rows: ROWS[y].map((shots, i) => ({ label: labels ? labels[i] : '', shots })),
+  shots: ROWS[y],
 });
 
 export default {
@@ -83,9 +80,9 @@ export default {
       alt: 'Grand Jamboree 的入口，大看板寫著多國語言的歡迎、iGEM 標誌與「合成生物學的世界博覽會」，下面是排隊進場的人',
       h2: 'iGEM 是什麼',
       p: [
-        'iGEM 是國際合成生物學競賽，源自麻省理工學院（MIT）2003 年的一門課程，現由非營利的 iGEM 基金會主辦，2011 年起設高中組。',
+        'iGEM 是國際合成生物學競賽，源自 MIT 2003 年的一門課程，由非營利的 iGEM 基金會主辦，2011 年起設高中組。',
         '每一隊用好幾個月設計並做出一套生物系統，把過程寫成公開的網站，秋天到巴黎的 Grand Jamboree 發表。',
-        '獎牌不分名次，各隊依銅、銀、金三級標準分別評定。Grand Prize 是各組的總冠軍，依專題、簡報與網站的加權分數評出。',
+        '獎牌不分名次，依銅、銀、金三級標準評定；Grand Prize 是各組總冠軍。',
       ],
       facts: [['2004', '第一屆競賽，5 支隊伍'], ['430+', '2026 年的隊伍，來自 74 個國家與地區'], ['350+', '2026 年的評審']],
     },
@@ -121,13 +118,12 @@ export default {
     // 2026-12-15（巡檢-1215 第 5 條）：兩年的連結字相同，螢幕閱讀器的連結清單分不出來。無障礙名稱在看得到的字後面接年份（看得到的字原樣放最前面，語音控制照著念也點得到）
     worksLabel: (n, y) => `這一年的成品（${n} 件），${y} 年`,
     years: [
-      // 第四十一批：h2 用 esc() 輸出，不認「|」；字與字之間放 U+2060（word joiner），只能在冒號後換行，「的」不會落在行首
-      year('2026', 'zh', 'ReLEAF：作\u2060物\u2060的\u2060高\u2060溫\u2060與\u2060鹽\u2060害', '高溫與鹽分讓作物在看得出來之前就先受傷。隊伍讓細菌在反應器裡做出保護蛋白，只讓保護劑流到植物身邊，田裡的感測器和數學模型決定給多少。'),
-      year('2025', 'zh', '混紡衣料的回收', '衣服多是棉與聚酯的混紡，回收處理不了混在一起的兩種纖維。隊伍改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶，兩種纖維分開處理。'),
-      year('2024', 'zh', '登革熱的病媒蚊', '登革熱防治靠化學殺蟲劑，蚊子已經演化出抗藥性。隊伍從蚊子的生活史下手：重組的殺幼蟲蛋白、甜菜根皮做的誘引劑，和黏性的產卵誘捕器。'),
-      year('2023', 'zh', '珊瑚礁的益生菌', '珊瑚白化與疾病擴散得比復育快，益生菌很難留在珊瑚身上。改造過的菌先長一層生物膜，把益生菌黏在珊瑚的黏液上；菌一離群就自毀，再用水下噴霧裝置把菌送到珊瑚上。'),
-      year('2022', 'zh', '香蕉的黃葉病', '黃葉病 TR4 從土裡感染香蕉，而出口的香蕉幾乎是同一個品種。隊伍讓枯草桿菌分泌幾丁質酶分解真菌的細胞壁，並以香蕉根部的蘋果酸為訊號，菌一離開根圈就自毀。'),
-      year('2021', 'zh', '維生素 D 的吸收', '全球有超過十億人維生素 D 不足，疫情期間大家待在室內，曬得更少。隊伍改造會產丁酸的益生菌，讓細胞上的維生素 D 受體變多，再把菌做進發酵食品，取名 D-licious。'),
+      year('2026', 'zh', 'ReLEAF：|作物的高溫與鹽害', '高溫與鹽分讓作物還看不出來就先受傷。隊伍讓細菌在反應器裡做出保護蛋白，由田裡的感測器和數學模型決定給多少。'),
+      year('2025', 'zh', '混紡衣料的回收', '衣服多是棉與聚酯的混紡，很難分開回收。隊伍改造會切聚酯的酵素，六個突變體裡三個更快；棉交給纖維素酶處理。'),
+      year('2024', 'zh', '登革熱的病媒蚊', '登革熱防治靠殺蟲劑，蚊子已經演化出抗藥性。隊伍從生活史下手：殺幼蟲蛋白、甜菜根皮誘引劑和黏性的產卵誘捕器。'),
+      year('2023', 'zh', '珊瑚礁的益生菌', '珊瑚白化比復育快，益生菌又很難留在珊瑚身上。隊伍用生物膜把益生菌黏住，菌一離群就自毀，再用水下噴霧裝置送過去。'),
+      year('2022', 'zh', '香蕉的黃葉病', '黃葉病 TR4 從土裡感染香蕉，而出口的香蕉幾乎是同一個品種。隊伍讓枯草桿菌分泌酵素分解真菌，菌一離開根圈就自毀。'),
+      year('2021', 'zh', '維生素 D 的吸收', '全球有超過十億人維生素 D 不足。隊伍改造會產丁酸的益生菌，讓細胞上的維生素 D 受體變多，再做成發酵食品 D-licious。'),
     ],
     alts: {
       'whiteboard-system': '兩位學生的背影，在白板上畫滿系統設計與研究流程',
@@ -145,7 +141,6 @@ export default {
       'igem26-hardware-stage': '頒獎台上，Best Hardware 的得獎螢幕下隊員舉起獎座',
       'plate-photo-box': '一隻手拿著手機，在攝影箱上方拍阿拉伯芥的培養盤',
       'lpa-first-light': '自製的光照板第一次全部點亮，麵包板上接滿紅黑導線與橘色標籤',
-      'igem26-booth-crowd': 'Grand Jamboree 的攤位前，戴斗笠的隊員對著 GEMS-Taiwan 的螢幕向圍過來的人解說',
       'jam-winners-screen': '舞台大螢幕寫著 Best Integrated Human Practices，高中組是 GEMS-Taiwan，全隊站在台上',
       'trophies-table': '桌上三座 2026 年的 iGEM 獎座',
       'field-farmer-kneel': '農民跪在田邊指著土裡的幼苗，兩位學生蹲在一旁看',
@@ -155,17 +150,16 @@ export default {
       'igem25-recycler-team': '隊員在舊衣回收廠堆成小山的舊衣前合照',
       'igem25-clothes': '隊員穿著 Textile Fighters 隊服的背影，面前是回收廠裡堆成小山的舊衣',
       'igem25-game': '隊伍做的桌遊 Genetic Match: Textile Fighters，盒子立在木盤上',
-      'igem25-school-class': '國小教室的廣角：隊員站在螢幕旁上課，學童坐在座位上背對鏡頭',
+      'igem25-sorter': '回收廠的分選機，螢幕顯示 PET 100%，輸送帶上放著一件衣服，後面堆滿裝舊衣的布袋',
+      'igem23-coral-post': '隊伍合作製作的珊瑚白化圖文封面：深藍底上一叢白色珊瑚，標題是 All About Coral Bleaching!',
       'igem24-beetroot': '窗邊木櫃上堆滿一桌甜菜根',
       'igem24-grand-prize': '2024 年 Grand Jamboree 的舞台上，螢幕寫著 Grand Prize, High School，Winner 是 GEMS-Taiwan，全隊在台上合影',
       'igem24-stage-talk': '2024 年 Grand Jamboree 的舞台上，隊伍對滿場觀眾報告',
       'igem23-whiteboard-drawing': '白板上學生畫的 GEMS-Taiwan、獨角鯨 Nixie、章魚與水母',
-      'igem23-professor': '教授站在投影幕前指著珊瑚的圖解，三位隊員背對鏡頭聽',
-      'igem23-coral-model': '桌上擺著編織的珊瑚礁和珊瑚模型，老師和兩位隊員低頭看',
       'igem22-tbri-visit': '參訪香蕉研究所時，隊員一行人在園區的草地上合影',
       'igem22-stage': '2022 年 Grand Jamboree 的 Plaza 舞台上，四位隊員站在螢幕兩側報告',
       'igem22-prize': '觀眾席裡，兩位戴口罩的隊員一起拿著 2022 年的獎座',
-      'igem21-meet': '2021 年隊員在線上對學生上課的畫面',
+      'igem21-online-class': '2021 年隊員在線上對學生上課的畫面',
       'igem21-gel': '2021 年隊伍的電泳膠片，多數樣本在同一個位置出現亮帶',
     },
     // 第八十二批（2026-12-18，業主）：年份之後的論文段。時程、閱讀次數、讀者地圖出自業主的 Post-iGEM 家長同意書「去年我們已經完整走過一次」；
@@ -185,7 +179,7 @@ export default {
     advisor: {
       kicker: 'Student Advisor',
       h2: '走完一年，|回來帶下一隊',
-      p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，和新隊員使用同樣的資源，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
+      p: ['第一年是參與者，第二年開始替別人看見盲點。', 'Advisor 由走完前一年專案的學生擔任，在熟悉的實驗室和老師身邊，練習教學、建立制度、帶領團隊。'],
       photos: [
         { slug: 'advisor-demo-hands', alt: 'Advisor 戴著手套，拿著一個小容器示範，隊員背對鏡頭看著' },
         { slug: 'lab-demo-point', alt: 'Advisor 站著指向白板講解，隊員圍著實驗桌看過去' },
@@ -199,7 +193,7 @@ export default {
         { when: '7–8 月', name: '工作線負責人', d: '暑期集訓期間帶一條工作線，做到成果被隊伍採用。' },
         { when: '8–11 月', name: '把關者', d: '和全隊一起完成 wiki 與影片，陪隊員準備評審。' },
       ],
-      foot: '每個階段都有具名的產出，由老師依品質驗收。',
+      foot: '每個階段都有具名的產出，由老師驗收。',
     },
     close: {
       h2: '想了解|研究課程？',
@@ -225,9 +219,9 @@ export default {
       alt: 'The Grand Jamboree entrance: a board with welcome in several languages, the iGEM logo and “The World Expo of Synthetic Biology”, people queuing to go in',
       h2: 'What iGEM is',
       p: [
-        'iGEM is an international synthetic biology competition. It grew out of a 2003 course at MIT, is run by the non-profit iGEM Foundation, and has had a High School division since 2011.',
-        'Over several months each team designs and builds a biological system, documents the work on a public website, and presents it at the Grand Jamboree in Paris in the autumn.',
-        'Medals are not a ranking: each team is measured against the bronze, silver and gold criteria. The Grand Prize goes to the overall winner of each division, decided by weighted scores for the project, the presentation and the wiki.',
+        'iGEM is an international synthetic biology competition that grew out of a 2003 MIT course. The non-profit iGEM Foundation runs it, with a High School division since 2011.',
+        'Over several months each team designs and builds a biological system, documents it on a public website, and presents it at the Grand Jamboree in Paris in autumn.',
+        'Medals are not a ranking: each team is measured against the bronze, silver and gold criteria. The Grand Prize goes to the overall winner of each division.',
       ],
       facts: [['2004', 'The first competition, five teams'], ['430+', 'Teams in 2026, from 74 countries and regions'], ['350+', 'Judges in 2026']],
     },
@@ -253,15 +247,15 @@ export default {
     },
     yearsH: '2026 back to 2021',
     nomsLabel: 'Nominated',
-    works: n => `The work from that year (${n})`,
-    worksLabel: (n, y) => `The work from that year (${n}), ${y}`,
+    works: n => `That year’s work (${n})`,
+    worksLabel: (n, y) => `That year’s work (${n}), ${y}`,
     years: [
-      year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows. The team had bacteria make protective proteins inside a reactor, let only the protectant flow to the plants, and let sensors in the field and a model decide the dose.'),
-      year('2025', 'en', 'Recycling blended textiles', 'Most clothes blend cotton and polyester, and recyclers cannot separate the two. The team engineered enzymes that cut the polyester, three of six faster than the original, and left the cotton to cellulases.'),
-      year('2024', 'en', 'The dengue mosquito', 'Dengue control leans on insecticides the mosquitoes have evolved resistance to. The team aimed at the mosquito’s life cycle: larvicidal proteins, a beetroot-peel attractant and a sticky egg trap.'),
-      year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics will not stay on coral. A biofilm holds the probiotics in the coral’s mucus, bacteria that drift away from the group destroy themselves, and an underwater sprayer delivers them.'),
-      year('2022', 'en', 'Fusarium wilt in bananas', 'Panama disease (TR4) lives in the soil, and nearly all exported bananas are a single cultivar. Soil bacteria secrete a chitinase that breaks the fungus’s wall, and die once they leave the root zone.'),
-      year('2021', 'en', 'Taking up vitamin D', 'More than a billion people are short of vitamin D, and the pandemic kept people indoors. Probiotics engineered to make butyrate increase the vitamin D receptors on cells, and went into a fermented food called D-licious.'),
+      year('2026', 'en', 'ReLEAF: heat and salt stress in crops', 'Heat and salt hurt a crop before the damage shows. The team had bacteria make protective proteins in a reactor; field sensors and a model set the dose.'),
+      year('2025', 'en', 'Recycling blended textiles', 'Recyclers cannot separate cotton from polyester. The team engineered enzymes to cut the polyester, three of six faster than the original; cellulases took the cotton.'),
+      year('2024', 'en', 'The dengue mosquito', 'Dengue mosquitoes have evolved resistance to insecticides. The team aimed at the life cycle: larvicidal proteins, a beetroot-peel lure and a sticky egg trap.'),
+      year('2023', 'en', 'Probiotics for coral', 'Bleaching outruns reef restoration, and probiotics do not stay on coral. A biofilm holds them, strays destroy themselves, and an underwater sprayer delivers them.'),
+      year('2022', 'en', 'Fusarium wilt in bananas', 'Panama disease (TR4) lives in the soil, and nearly all exported bananas are one cultivar. Soil bacteria secrete an enzyme that breaks it down, and die once they leave the roots.'),
+      year('2021', 'en', 'Taking up vitamin D', 'More than a billion people lack vitamin D. Probiotics engineered to make butyrate increase the vitamin D receptors on cells, and went into a fermented food, D-licious.'),
     ],
     alts: {
       'whiteboard-system': 'Two students seen from behind, filling a whiteboard with the system design',
@@ -279,7 +273,6 @@ export default {
       'igem26-hardware-stage': 'Team members raising their trophy on stage under the Best Hardware winners screen',
       'plate-photo-box': 'A hand holding a phone over a light box, photographing an Arabidopsis plate',
       'lpa-first-light': 'The home-built light plate lit up for the first time, a breadboard full of red and black wires and orange labels',
-      'igem26-booth-crowd': 'At the Grand Jamboree booth, a team member in a straw hat explains the GEMS-Taiwan screen to the people gathered round',
       'jam-winners-screen': 'The giant screen reads Best Integrated Human Practices, GEMS-Taiwan for the high school division, the whole team on stage',
       'trophies-table': 'Three 2026 iGEM trophies on a table',
       'field-farmer-kneel': 'A farmer kneeling at the edge of a field pointing at seedlings, two students crouched beside her',
@@ -289,17 +282,16 @@ export default {
       'igem25-recycler-team': 'The team in front of a mountain of used clothes at a recycling plant',
       'igem25-clothes': 'A team member seen from behind in a Textile Fighters shirt, facing a hill of used clothes at a recycling plant',
       'igem25-game': 'The team’s board game, Genetic Match: Textile Fighters, standing on a wooden tray',
-      'igem25-school-class': 'A primary classroom: a team member teaching by the screen, pupils seated with their backs to the camera',
+      'igem25-sorter': 'A sorting machine at a recycling plant, its screen reading PET 100%, one garment on the belt and sacks of used clothes stacked behind',
+      'igem23-coral-post': 'The cover of a coral bleaching post the team made with a partner: white coral on dark blue under the title All About Coral Bleaching!',
       'igem24-beetroot': 'A table by the window piled with beetroot',
       'igem24-grand-prize': 'On the Grand Jamboree stage in 2024, the screen reads Grand Prize, High School, Winner GEMS-Taiwan, the whole team on stage',
       'igem24-stage-talk': 'The 2024 team presenting to a full hall at the Grand Jamboree',
       'igem23-whiteboard-drawing': 'A whiteboard drawn by students: GEMS-Taiwan, Nixie the narwhal, an octopus and a jellyfish',
-      'igem23-professor': 'A professor pointing at a coral diagram on the screen, three team members listening from behind',
-      'igem23-coral-model': 'A knitted coral reef and coral models on a table, a teacher and two team members looking down',
       'igem22-tbri-visit': 'The team photographed on the lawn at the banana research institute',
       'igem22-stage': 'Four team members on either side of the screen on the Plaza stage, Grand Jamboree 2022',
       'igem22-prize': 'Two masked team members holding the 2022 trophy in the audience',
-      'igem21-meet': 'The 2021 team teaching students online',
+      'igem21-online-class': 'The 2021 team teaching students online',
       'igem21-gel': 'The 2021 team’s gel: most samples show a band at the same place',
     },
     pub: {
@@ -315,12 +307,12 @@ export default {
     advisor: {
       kicker: 'Student advisors',
       h2: 'A year in, back to guide the next team',
-      p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. With the same resources as the new team, in a lab and beside mentors they already know, they practise teaching, building systems and leading.'],
+      p: ['In the first year they take part. In the second they start to see what others miss.', 'Advisors are students who have completed the previous year’s project. In a lab and beside mentors they know, they practise teaching, building systems and leading.'],
       photos: [
         { slug: 'advisor-demo-hands', alt: 'An advisor’s gloved hands holding up a small container, team members watching with their backs to the camera' },
         { slug: 'lab-demo-point', alt: 'An advisor pointing at a whiteboard while team members look on around the bench' },
       ],
-      cap: 'April 2026: an advisor training team members in the lab.',
+      cap: 'April 2026: an advisor training the team in the lab.',
       h3: 'Five stages, five roles',
       steps: [
         { when: 'Dec–Jan', name: 'Scout', d: 'Researches candidate topics, checks the literature and past projects, and weighs the options with the mentors.' },
@@ -329,7 +321,7 @@ export default {
         { when: 'Jul–Aug', name: 'Workstream lead', d: 'Runs one workstream through the summer intensive until the team adopts the result.' },
         { when: 'Aug–Nov', name: 'Gatekeeper', d: 'Finishes the wiki and the video with the whole team, and helps members prepare for judging.' },
       ],
-      foot: 'Every stage has a named piece of work, reviewed by the mentors for quality.',
+      foot: 'Each stage has a named, reviewed output.',
     },
     close: {
       h2: 'Interested in the research programme?',

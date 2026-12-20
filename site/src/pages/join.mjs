@@ -15,7 +15,7 @@ function hero(ctx, t) {
       <p class="hero__kicker"><span class="dot"></span>${esc(t.kicker)}</p>
       <h1 id="jn-h">${ph(t.h1)}</h1>
       <p class="bhero__lead">${ph(t.lead)}</p>
-      <div class="btn-row"><a class="btn btn--primary" href="#hello">${esc(t.btn)}</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#hello">${esc(t.btn)}${arrow}</a></div>
     </div></div>
   </section>`;
 }

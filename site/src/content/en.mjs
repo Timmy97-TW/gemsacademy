@@ -46,7 +46,7 @@ export default {
       { slug: 'cabinet-over-shoulder', alt: 'Over a student’s shoulder: gloved hands handling a culture plate with tweezers' },
       { slug: 'plate-seedlings-hand', alt: 'A hand holding a round plate covered in green seedlings' },
       { slug: 'field-woods-backs', alt: 'Students in team shirts walking in a line down a path into the trees, seen from behind' },
-      { slug: 'lab-demo-point', alt: 'In the lab, one person stands pointing at a whiteboard while others in lab coats look on around the bench' },
+      { slug: 'lab-plate-draw', alt: 'Gloved hands spreading bacteria on a culture plate with a glass rod' },
       { slug: 'jam-cheer-fists', alt: 'In the audience at the awards ceremony in Paris, students in team shirts on their feet, fists raised, seen from behind' },
       { slug: 'pipette-hands', alt: 'Gloved hands holding a micropipette, spotting a sample onto a test strip' },
       { slug: 'seedling-roots', alt: 'A gloved hand lifting a seedling with long roots with tweezers' },
@@ -54,7 +54,7 @@ export default {
       { slug: 'incubator-two-backs', alt: 'Two students in lab coats seen from behind, reaching together for tubes glowing green' },
       { slug: 'plantlets-hand', alt: 'A hand holding a culture dish of newly sprouted seedlings' },
       { slug: 'plate-two-heads', alt: 'Two students in lab coats with their heads bowed, picking seeds from the same plate' },
-      { slug: 'seedling-transplant', alt: 'Two hands moving a seedling into a hydroponic box with tweezers' },
+      { slug: 'data-map-hands', alt: 'A hand wiring a white model in the shape of Taiwan, tools on the bench' },
     ],
   },
   programmes: {
@@ -88,7 +88,7 @@ export default {
       ],
       [
         { photo: 'out-forum-dadaocheng-wide', where: 'Public forums', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
-        { photo: 'out-school-luzhou', where: 'Teaching', alt: 'An elementary classroom: team members presenting at the front, pupils seen from behind' },
+        { photo: 'out-school-yonghe', where: 'Teaching', alt: 'A junior high classroom: two team members presenting at the board, students seen from behind' },
       ],
     ],
   },

@@ -171,7 +171,7 @@ export default {
         { text: 'From consuming knowledge to creating it — conducting authentic research, solving problems, and innovating.' },
         { text: 'Projects designed to benefit local and global communities, not just win awards.' },
       ],
-      by: 'Pak, advising professor at GEMS. From the talk “Shaping Change-Makers for a Lifetime”, June 2026.',
+      by: 'Pak, advising professor at GEMS. From the talk “Shaping Change-Makers for a Lifetime”, June\u00a02026.',
     },
     close: {
       h2: 'What will their first question be?',

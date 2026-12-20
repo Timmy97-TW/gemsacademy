@@ -251,7 +251,7 @@ export function render(ctx) {
     <div class="wrap">
       <header class="wk-hero__top">
         <h1 id="works-h">${numeral(ctx, count)}<span class="wk-hero__t"><span class="wk-sr">${count} </span>${ph(t.h1)}</span></h1>
-        <p class="wk-hero__k">${esc(t.kicker)}</p>
+        <p class="hero__kicker wk-hero__k"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <p class="wk-hero__p">${ph(t.lead)}</p>
       </header>
       <nav class="wk-kinds" aria-label="${esc(t.ui.kinds)}"><ul>
