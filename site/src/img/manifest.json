@@ -4923,21 +4923,6 @@
   "color": "rgb(24,24,24)",
   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBQCdASoUABsAPwFwr1CrJiQiqA1RYCAJYwC/OD9rXyDJ2RsOK8i5j+7XaZeZTelJAAD7YBjSB/x/W5q7TzIfXym6qCyRAfxe20RGtQCySQAbtnSK0ylhMaahHbFKemjZvJW/np7vGHxO4ULFXS8BxVeQ5q6wAAA="
  },
- "close-eiffel": {
-  "w": 2160,
-  "h": 2246,
-  "widths": [
-   480,
-   800,
-   1200,
-   1600,
-   2000,
-   2160
-  ],
-  "fallback": 1200,
-  "color": "rgb(184,200,200)",
-  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoUABUAPvVop06qpiOiMAwBUB6JZwDKABohE/CE48JGE6GDuAAA/MSWY0p0U/joQ8XI40vvFjY8YMcuFIm9jLbodM7WfRTTUQVqzWOD1Q+nvnPbdRTIQ6tb/Xm/W0IAAAA="
- },
  "advisor-demo-full": {
   "w": 2160,
   "h": 2880,
