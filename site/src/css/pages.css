@@ -358,7 +358,6 @@ html .jn-reach > div { grid-template-columns: 4.6em minmax(0, 1fr); }
 
 
 /* 牆的提示：整格是連結，這一句說點了會到哪裡 */
-.co-wall__hint { margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 
 
 
@@ -1041,143 +1040,182 @@ html:lang(zh) .wk-row__h { line-height: 1.5; }
   .wk-num107 > span { grid-row: var(--r2); grid-column: var(--c2); }
 }
 
-/* 2026-12-11 — 合作紀錄 /collaborate/ (src/pages/collaborate.mjs)，第三輪（業主）。全部掛在 .page--co 底下。
-   首屏：左邊標題，右邊四張現場照片兩列；每列等高、寬度照比例分（flex-grow 吃 --ar），照片完整不裁切。
-   照片區的寬度由視窗高度反推（.co-shots 的 width），1440×900 一屏放得下標題和四張照片。
-   走過的單位：五欄的格子，大學、企業、中小學、協會各佔兩欄，公部門與 iGEM 隊伍各佔一欄，1440×900 一屏看完。
-   標誌的大小看面積：頁面算好 --w、--h（以 --logo 為單位），方的校徽和橫長的字標一樣重。
-   交流的次數與地方：左邊點陣世界地圖（每個國家一個點，大小照交流對象數），右邊兩張長條圖。
-   分類顏色取自網站的青綠、夜藍、鼠尾草綠與沙色，七色在 .co-c--* 。 */
-main.page--co > .section.section--flow { min-height: 0; padding-block: var(--s-9); }
-main.page--co > .section.section--flow.co-hero { padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-8); }
-main.page--co > .section.section--flow.co-reach-sec { scroll-margin-top: calc(var(--nav) + 8px); }
-/* 單位牆要在 1440×900 一屏看完：上下留白比別段少一級 */
-main.page--co > .section.section--flow.co-wall-sec { padding-block: var(--s-7) var(--s-8); }
-main.page--co .section-head { margin-bottom: 0; }
+/* ---------- 合作紀錄 /collaborate/（2026-12-20 重做，pages/collaborate.mjs） ----------
+   首屏與交流次數是同一片深色（靛 → 深青），段尾漸變到白；單位牆以下是白底，公開活動那一段帶一點暖色，最後收到白接共用頁尾。 */
+.page--co { --co-night: #0e1330; --co-deep: #0c2734; --co-gold: #e3c98f; --co-line: rgb(227 201 143 / .34); }
+main.page--co > .section.section--flow { min-height: 0; }
+.co-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 48px; }
+.co-head h2 { margin: 0; }
+.co-head p { margin: 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
 
-.co-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4.5vw, 80px); align-items: center; }
-.co-hero .page-head { margin: 0; }
-/* 寬度由視窗高度反推：四張照片兩列的總高約是寬度的 0.74 倍（2026-12-11 中興那張換成橫幅 out-nchu-croc 後），1 / 0.74 ≈ 1.36 */
-.co-shots { display: grid; gap: 14px; justify-self: end; width: min(100%, calc((100svh - var(--nav) - 230px) * 1.36)); }
-.co-shots__row { display: flex; gap: 14px; align-items: flex-start; }
-.co-shot { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
-.co-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 14px); }
-.co-shot figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }  /* 第二十三批（gate 巡檢 11）：手機「垂直農／場」最後一行剩一個字 */
-.co-shot__y { margin-right: 8px; font: 400 12px/1.5 var(--font-mono, ui-monospace, Menlo, monospace); letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* 首屏：三個現場都是燈光下的層架，邊緣互相淡接，沒有方框；右邊那張撐滿高度，另外兩張在標題下面 */
+main.page--co > .section.section--flow.co-hero { position: relative; isolation: isolate; overflow: clip; display: block; padding-block: calc(var(--nav, 72px) + clamp(36px, 6svh, 64px)) 0; background: var(--co-night); color: #fff; }
+.co-hero > .wrap { pointer-events: none; }
+.co-hero__text { pointer-events: auto; max-width: 560px; }
+.co-hero .hero__kicker { color: #cfd5ea; }
+.co-hero h1 { margin: var(--s-4) 0 0; color: #fff; font-size: clamp(36px, 4.1vw, 60px); line-height: 1.34; }
+html:lang(en) .co-hero h1 { max-width: 10em; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.14; }
+.co-hero__lead { margin: var(--s-4) 0 0; max-width: 23em; font-size: var(--t-lead, 18px); line-height: 1.7; color: #dfe3f0; }
+html:lang(en) .co-hero__lead { max-width: 27em; line-height: 1.5; }
+.co-scene__pic { margin: 0; }
+.co-scene__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.co-scene figcaption { font-size: 13px; line-height: 1.5; color: #e6e9f4; text-wrap: pretty; }
+.co-scene figcaption > span { margin-right: 8px; color: var(--co-gold); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  main.page--co > .section.section--flow.co-hero { height: clamp(640px, 86svh, 800px); }
+  .co-scene { position: absolute; z-index: -1; inset: 0; }
+  .co-scene__pic { position: absolute; bottom: 0; }
+  .co-scene__pic img { -webkit-mask-image: var(--mx), var(--my); -webkit-mask-composite: source-in; mask-image: var(--mx), var(--my); mask-composite: intersect; }
+  .co-scene__pic--1 { top: 0; right: 0; width: 64vw; --mx: linear-gradient(90deg, transparent, rgb(0 0 0 / .18) 10%, rgb(0 0 0 / .7) 24%, #000 36%); --my: linear-gradient(#000 70%, rgb(0 0 0 / .5) 86%, transparent 99%); }
+  .co-scene__pic--1 img { object-position: 40% 60%; }
+  .co-scene__pic--2 { left: 24vw; width: 23vw; height: 44%; --mx: linear-gradient(90deg, transparent, #000 30%, #000 62%, transparent); --my: linear-gradient(transparent, #000 34%, #000 66%, transparent 98%); }
+  .co-scene__pic--2 img { object-position: 60% 40%; }
+  .co-scene__pic--3 { left: 0; width: 31vw; height: 44%; --mx: linear-gradient(90deg, #000 62%, transparent); --my: linear-gradient(transparent, #000 34%, #000 66%, transparent 98%); }
+  .co-scene figcaption { position: absolute; bottom: 14px; white-space: nowrap; text-shadow: 0 0 8px var(--co-night); }
+  .co-scene__pic--1 figcaption { right: max(80px, calc((100vw - 1280px) / 2)); }
+  .co-scene__pic--2 figcaption { left: 22%; }
+  .co-scene__pic--3 figcaption { left: max(80px, calc((100vw - 1280px) / 2)); }
+}
 
-/* 標題列：左邊大標，右邊一句話和總數 */
-:is(.co-wall__head, .co-ex__head) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: end; }
-:is(.co-wall__head, .co-ex__head) h2 { margin: 0; }
-:is(.co-wall__head, .co-ex__head) p { margin: 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 40em; }
-.co-wall__count { display: block; margin-top: 4px; font: var(--display-weight) 21px/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* 交流次數與地區 */
+main.page--co > .section.section--flow.co-ex { position: relative; padding-block: clamp(56px, 6vw, 88px); color: #fff;
+  background: linear-gradient(in oklab, var(--co-night), var(--co-deep) clamp(240px, 36%, 420px)); }
+.co-ex h2 { color: #fff; }
+.co-ex .co-head p, .co-ex__note { color: #b9cdd2; }
+.co-ex__grid { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+.co-mapbox { margin: 0; min-width: 0; }
+.co-mapbox > figcaption, .co-mx > caption { margin: 0 0 14px; text-align: left; font-size: var(--t-small); line-height: 1.5; color: #dbe7ea; }
+.co-map { position: relative; }
+.co-map__land, .co-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-map__land { background: radial-gradient(circle at 81% 42%, #7fb3bd, #4d8390 26%, #2c5764 62%, #234854); -webkit-mask: url(../partners/world.svg) 0 0 / 100% 100% no-repeat; mask: url(../partners/world.svg) 0 0 / 100% 100% no-repeat; }
+.co-map > svg { overflow: visible; fill: none; stroke: var(--co-gold); stroke-opacity: .5; stroke-width: 1; }
+.co-map path { vector-effect: non-scaling-stroke; }
+.co-spot { position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: var(--co-gold); box-shadow: 0 0 0 4px rgb(227 201 143 / .16), 0 0 22px 4px rgb(227 201 143 / .32); }
+.co-spot b { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font: 500 13px/1 var(--font-text); white-space: nowrap; color: #fff; text-shadow: 0 0 6px var(--co-deep), 0 0 6px var(--co-deep); }
+.co-spot.is-left b { left: auto; right: calc(100% + 8px); }
+.co-places { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; line-height: 1.6; color: #b9cdd2; }
+.co-places b { margin-left: 6px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
+.co-mx { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.co-mx :is(th, td) { padding: 0; height: 43px; text-align: center; vertical-align: middle; font-weight: 400; font-size: 14px; line-height: 1.3; }
+.co-mx tr > :first-child { width: 33%; padding-right: 8px; text-align: left; color: #dbe7ea; }
+.co-mx thead :is(th, td) { height: 28px; font-size: 13px; color: #b9cdd2; }
+.co-mx tbody td > span { display: grid; place-items: center; width: var(--d); height: var(--d); margin: auto; border-radius: 50%; background: rgb(120 190 199 / .26); color: #fff; font-size: 13px; line-height: 1; }
+.co-mx tbody td.is-none::before { content: ""; display: block; width: 3px; height: 3px; margin: auto; border-radius: 50%; background: rgb(185 205 210 / .4); }
+.co-mx .co-mx__sum { font: var(--display-weight) 17px/1.2 var(--font-display); color: var(--co-gold); }
+.co-mx tfoot :is(th, td) { border-top: 1px solid var(--co-line); }
+.co-mx tfoot td:last-child { font-size: 22px; }
+.co-ex__note { margin: clamp(20px, 2vw, 28px) 0 0; max-width: 78em; font-size: 13px; line-height: 1.7; text-wrap: pretty; }
 
-/* 走過的單位 */
-.co-atlas { --logo: 40px; margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 44px) clamp(24px, 3vw, 52px); }
-.co-cluster--uni, .co-cluster--biz, .co-cluster--school, .co-cluster--ngo { grid-column: span 2; }
-.co-cluster h3 { margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; }
-.co-cluster__n { font: 400 12px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
-.co-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.co-logo { position: relative; display: grid; place-items: center; height: calc(var(--logo) * 1.15); }
-.co-logo img { display: block; width: calc(var(--logo) * var(--w, 1)); height: calc(var(--logo) * var(--h, 1)); object-fit: contain; }
-.co-logo--word { display: block; height: auto; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
-/* 滑鼠移到標誌上看名字和年份；讀螢幕的人聽到的是替代文字 */
-:is(.co-logo, .co-spot)[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 5px 9px; border-radius: 8px; background: var(--ink); color: #fff; font: 400 12px/1.35 var(--font-text); white-space: nowrap; pointer-events: none; z-index: 3; display: none; }
-/* 平常不畫出來（透明的也會把頁面撐寬），滑鼠移上去才出現 */
+/* 單位牆：每組左邊是類別與數量，右邊是等寬的格子（電腦一列 16 格、平板 14、手機 8）；標誌面積相同，橫長的字標佔兩格 */
+main.page--co > .section.section--flow.co-wall-sec { padding-block: clamp(56px, 6vw, 88px) clamp(56px, 6vw, 88px); background: #fff; }
+.co-wall-sec .co-head b { margin-right: 14px; font: var(--display-weight) 21px/1.45 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
+.co-atlas { --logo: 43px; margin-top: clamp(24px, 2.6vw, 40px); display: grid; gap: clamp(20px, 1.9vw, 28px); }
+.co-cluster { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 24px; }
+.co-cluster h3 { margin: 0; padding-top: 18px; font: 500 var(--t-small)/1.5 var(--font-text); letter-spacing: 0; text-wrap: balance; }
+.co-cluster__n { margin-left: 8px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+html:lang(zh) .co-cluster h3 > span:first-child { word-break: keep-all; }
+.co-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.co-logo { position: relative; display: grid; place-items: center; height: 60px; }
+.co-logo img { display: block; width: calc(var(--logo) * var(--w, 1)); height: calc(var(--logo) * var(--h, 1)); max-width: 90%; object-fit: contain; }
+.co-logo.is-wide { grid-column: span 2; }
+.co-logo.is-wide img { max-width: 86%; }
+.co-names { grid-column: 1 / -1; }
+.co-names > ul { list-style: none; margin: 6px 0 0; padding: 0 0 0 12px; display: flex; flex-wrap: wrap; gap: 2px 24px; font: var(--display-weight) 15px/1.6 var(--font-display); color: var(--ink); }
+/* 滑鼠移到標誌或光點上看名字；讀螢幕的人聽到的是替代文字。平常不畫出來（透明的也會把頁面撐寬） */
+:is(.co-logo, .co-spot)[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 5px 9px; border-radius: 8px; background: var(--ink); color: #fff; font: 400 12px/1.35 var(--font-text); white-space: nowrap; pointer-events: none; z-index: 3; display: none; }
 @media (hover: hover) and (pointer: fine) { :is(.co-logo, .co-spot)[data-tip]:hover::after { display: block; } }
-.co-wall__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: var(--t-small); line-height: 1.7; color: var(--muted); max-width: 46em; }
-.co-wall__note .link { margin-left: var(--s-3); white-space: nowrap; }
-/* 2026-12-18 第七十二批：學校課程與公開活動。列與列靠留白分開。 */
-main.page--co > .section.section--flow.co-ev { min-height: 0; padding-block: var(--s-8); }
-.co-ev__list { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
+
+/* 學校課程與公開活動 */
+main.page--co > .section.section--flow.co-ev { padding-block: clamp(56px, 6vw, 88px) clamp(48px, 5vw, 72px); background: linear-gradient(in oklab, #fff, #f7f3ea 30%, #f7f3ea 68%, #fff); }
+.co-ev__list { list-style: none; margin: clamp(24px, 2.6vw, 40px) 0 0; padding: 0; display: grid; gap: var(--s-6) var(--gutter); }
 .co-ev__list > li { margin: 0; }
 .co-ev__shot { aspect-ratio: 3 / 2; border-radius: var(--r-md, 12px); overflow: hidden; }
 .co-ev__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.co-ev__list p { margin: 6px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+.co-ev__list p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
 .co-ev__list .co-ev__d { margin-top: var(--s-4); font-size: 14px; line-height: 1.5; }
 .co-ev__list h3 { margin: 2px 0 0; font: var(--display-weight) clamp(18px, .45vw + 15.5px, 22px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); }
-@media (max-width: 639px) {
-  .co-ev__list > li { display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
-  .co-ev__shot { grid-row: 1 / span 4; align-self: start; border-radius: 10px; }
-  .co-ev__list .co-ev__d { margin-top: 0; }
-}
+
+/* 聯絡：一條，下面直接是共用結尾 */
+main.page--co > .section.section--flow.co-reach { padding-block: 0 clamp(24px, 3vw, 44px); background: #fff; scroll-margin-top: calc(var(--nav) + 24px); }
+main.page--co > .section.co-reach > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 48px; align-items: center; }
+.co-reach__say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.co-reach h2 { margin: 0; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.4; }
+.co-reach p { margin: 0; line-height: 1.7; }
+.co-reach__go { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 32px; }
+.co-reach__go > li { display: flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap; }
+.co-reach__go span { font-size: var(--t-small); color: var(--muted); }
+.co-reach__go b { font-weight: 400; }
+.co-reach__go a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
+.co-reach .co-reach__note { grid-column: 1 / -1; font-size: var(--t-small); color: var(--muted); }
+
 @media (min-width: 640px) { .co-ev__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .co-ev__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-/* 交流的次數與地方 */
-.co-c--uni { --c: #12808a; } .co-c--biz { --c: #0e2c3a; } .co-c--school { --c: #7fc3c8; } .co-c--ngo { --c: #c8a76a; }
-.co-c--igem { --c: #6f9461; } .co-c--people { --c: #d9ceb6; } .co-c--gov { --c: #9db3b6; }
-.co-ex__grid { margin-top: clamp(28px, 3vw, 48px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4.5vw, 80px); align-items: start; }
-.co-ex__charts { display: grid; gap: clamp(32px, 3vw, 48px); }
-.co-chart h3 { margin: 0 0 16px; font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; }
-.co-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 22px); height: 210px; }
-.co-cols > li { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; text-align: center; min-height: 0; }
-.co-cols__n { font: var(--display-weight) 17px/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
-.co-cols > li { position: relative; }
-.co-cols__bar { align-self: end; display: flex; flex-direction: column-reverse; margin-top: 6px; border-radius: 6px; overflow: hidden; }
-.co-cols__bar i { display: block; min-height: 0; flex-basis: 0; background: var(--c); }
-.co-cols__y { margin-top: 8px; font: 400 12px/1.4 var(--font-mono, ui-monospace, Menlo, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
-.co-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; line-height: 1.4; color: var(--muted); }
-.co-key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; background: var(--c); }
-.co-hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.co-hbars li { display: grid; grid-template-columns: 11em minmax(0, 1fr) 2.2em; gap: 12px; align-items: center; font-size: 13px; line-height: 1.35; }
-html:lang(en) .co-hbars li { grid-template-columns: 13.5em minmax(0, 1fr) 2.2em; }
-.co-hbars__t { height: 10px; border-radius: 5px; background: rgb(14 44 58 / .07); overflow: hidden; }
-.co-hbars__t i { display: block; height: 100%; border-radius: 5px; background: var(--c); }
-.co-hbars__n { text-align: right; font-variant-numeric: tabular-nums; }
-/* 第二十三批（record #8）：中文橫條數字後補「次」（content 的 exchange.unit；英文沒有單位），數字欄放寬 */
-html:lang(zh) .co-hbars li { grid-template-columns: 11em minmax(0, 1fr) 3.4em; }
-.co-map { position: relative; }
-.co-map img { display: block; width: 100%; height: 100%; }
-.co-spot { position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: rgb(44 160 168 / .28); box-shadow: inset 0 0 0 1.5px #12808a; }
-.co-spot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #12808a; }
-.co-spot b { position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); font: 500 12px/1 var(--font-text); white-space: nowrap; color: var(--ink); }
-.co-places { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.co-places b { margin-left: 5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-.co-ex__note { margin: clamp(28px, 3vw, 48px) 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 52em; }
-
-/* contact */
-.co-reach__note { display: block; margin-top: 4px; font-size: var(--t-small); line-height: 1.55; color: var(--muted); }
-.co-reach dd a { color: inherit; text-underline-offset: 3px; }
-/* 2026-12-15（巡檢-1215 第 4 條）：電話與 LINE ID 是一行字的連結，點擊高度只有 19px。行內元素的上下內距不推動版面，
-   只把可點的範圍上下各加 12px（43px 高），字、底線、行距和段高都不變。兩個連結之間隔著說明文字與列距，範圍不重疊。
-   要用整數：12.5px 會讓行內框捨入，字上下移 1 個裝置像素（gate 退回）；12px 在中英 × 390／1440 和 5833d87 逐像素相同，
-   13px 加上 position 之後 1440 中文差 2266 px，所以用 12。position + z-index 讓連結疊在下面那行說明文字之上，
-   電話連結最下面約 6px 不再被說明文字蓋住（連結沒有底色，畫面不變）。 */
-.co-reach dd a { position: relative; z-index: 1; padding-block: 12px; }
-
-@media (max-width: 1279px) {
-  .co-atlas { --logo: 36px; }
-}
-/* 第四十一批（w2）：1024–1279 第三欄（公部門、醫院與國際組織／一起做過事的 iGEM 隊伍）原本是五等分的一份，只有 145px，
-   「醫院」被拆開、「的」落到行首，英文斷成四行。這一段改成三欄 2 : 2 : 1.45，第三欄約 230px，中文一行、英文兩行 */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .co-atlas { grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.45fr); }
-  .co-cluster--uni, .co-cluster--biz, .co-cluster--school, .co-cluster--ngo { grid-column: span 1; }
+  .co-ex__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .co-mx tr > :first-child { width: 36%; }
+  .co-atlas { --logo: 34px; }
+  .co-logo { height: 52px; }
+  .co-names > ul { padding-left: 4px; }
+  .co-hero__text { max-width: 400px; }
+  .co-hero .co-hero__lead { max-width: 19em; }
+  .co-scene__pic--1 { width: 60vw; }
+  .co-scene__pic:not(.co-scene__pic--1) figcaption { width: 200px; white-space: normal; }
+  .co-scene__pic--3 figcaption { width: 180px; }
+  .co-cluster { grid-template-columns: 132px minmax(0, 1fr); }
+  main.page--co > .section.co-reach > .wrap { grid-template-columns: minmax(0, 1fr); }
 }
-/* 中文群組名只在標點或空格處換行（窄欄時「醫院」「做過事的」不會被拆開） */
-html:lang(zh) .co-cluster h3 > span:first-child { word-break: keep-all; }
 @media (max-width: 1023px) {
-  .co-reach-sec > .wrap > .grid > * { grid-column: 1 / -1; }
-  .co-reach-sec .facts { margin-top: var(--s-6); }
-  main.page--co > .section.section--flow:not(.co-hero) { padding-block: var(--s-8); }
-  .co-hero__grid, :is(.co-wall__head, .co-ex__head), .co-ex__grid { grid-template-columns: minmax(0, 1fr); }
-  .co-hero__grid { gap: var(--s-6); }
-  .co-shots { width: 100%; justify-self: stretch; }
-  :is(.co-wall__head, .co-ex__head) { gap: var(--s-3); }
-  .co-atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .co-cluster--uni, .co-cluster--biz { grid-column: 1 / -1; }
-  .co-cluster--school, .co-cluster--ngo { grid-column: span 1; }
+  main.page--co > .section.section--flow.co-hero { padding-top: calc(var(--nav, 72px) + 28px); display: flex; flex-direction: column; }
+  .co-hero > .wrap { order: -1; flex: none; }
+  .co-scene { position: relative; margin-top: 4px; display: grid; grid-template-columns: 1fr 1fr; }
+  .co-scene__pic img { height: var(--ph); -webkit-mask-image: var(--mk); mask-image: var(--mk); }
+  .co-scene__pic--1 { grid-column: 1 / -1; --ph: clamp(250px, 68vw, 520px); --mk: linear-gradient(transparent, rgb(0 0 0 / .6) 12%, #000 26%, #000 78%, rgb(0 0 0 / .3) 94%, transparent); }
+  .co-scene__pic:not(.co-scene__pic--1) { --ph: clamp(128px, 34vw, 260px); --mk: linear-gradient(transparent, #000 26%, #000 70%, transparent); margin-top: -8px; }
+  .co-scene figcaption { padding-inline: 48px 24px; }
+  .co-scene__pic--1 figcaption { margin-top: -22px; position: relative; }
+  .co-scene__pic--2 figcaption { padding-right: 8px; }
+  .co-scene__pic--3 figcaption { padding-inline: 10px; }
+  .co-ex__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .co-atlas { --logo: 37px; }
+  .co-logo { height: 52px; }
+  .co-cluster { grid-template-columns: minmax(0, 1fr); }
+  .co-cluster h3 { padding: 0 0 2px; }
+  .co-logos { grid-template-columns: repeat(14, minmax(0, 1fr)); margin-inline: -5px; }
+  .co-names > ul { padding-left: 5px; }
+  main.page--co > .section.co-reach > .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 639px) {
-  .co-shots, .co-shots__row { gap: 10px; }
-  .co-atlas { --logo: 32px; grid-template-columns: minmax(0, 1fr); }
-  .co-cluster--school, .co-cluster--ngo { grid-column: 1 / -1; }
-  .co-logos { gap: 12px 14px; }
-  .co-logo--word { white-space: normal; }
-  .co-hbars li, html:lang(en) .co-hbars li { grid-template-columns: 8.5em minmax(0, 1fr) 2em; font-size: 12px; }
-  html:lang(zh) .co-hbars li { grid-template-columns: 8.5em minmax(0, 1fr) 3.2em; }
-  .co-spot b { display: none; }   /* 手機上地圖太小，國家和數字看地圖下面的清單 */
+  .co-scene figcaption { padding-left: 24px; }
+  .co-scene__pic--3 figcaption { padding-left: 10px; }
+  .co-head { display: block; }
+  .co-head p { margin-top: 8px; }
+  .co-places { gap: 2px 16px; font-size: 13px; margin-top: 14px; }
+  .co-spot { --k: .72; width: calc(var(--d) * var(--k)); height: calc(var(--d) * var(--k)); margin: calc(var(--d) * var(--k) / -2) 0 0 calc(var(--d) * var(--k) / -2); box-shadow: 0 0 0 3px rgb(227 201 143 / .14), 0 0 12px 2px rgb(227 201 143 / .28); }
+  .co-spot b { font-size: 12px; left: calc(100% + 6px); }
+  .co-spot.is-left b { right: calc(100% + 6px); }
+  main.page--co > .section.section--flow.co-ex { padding-bottom: 48px; }
+  .co-mx :is(th, td) { height: 37px; font-size: 13px; }
+  .co-mx tr > :first-child { width: 35%; padding-right: 0; font-size: 12px; }
+  .co-mx tbody td > span { width: calc(var(--d) * .84); height: calc(var(--d) * .84); font-size: 12px; }
+  .co-mx thead :is(th, td) { font-size: 12px; }
+  /* 手機一列 8 格，橫長的字標佔兩格 */
+  .co-atlas { --logo: 31px; gap: 18px; }
+  .co-logos { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-inline: -6px; }
+  .co-logo { height: 40px; }
+  .co-names > ul { margin-top: 4px; padding-left: 6px; gap: 0 16px; font-size: 14px; }
+  .co-wall-sec .co-head b { display: block; margin: 0 0 2px; font-size: 19px; }
+  .co-ev__list { gap: 20px; }
+  .co-ev__list > li { display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
+  .co-ev__shot { grid-row: 1 / span 4; align-self: start; border-radius: 10px; }
+  .co-ev__list .co-ev__d { margin-top: 0; font-size: 13px; }
+  .co-ev__list p { margin-top: 2px; font-size: 14px; line-height: 1.6; }
+  .co-reach__go { gap: 0 14px; font-size: 15px; }
+  .co-reach__go > li { gap: 6px; }
+  main.page--co > .section.section--flow.co-wall-sec { padding-bottom: 36px; }
+  main.page--co > .section.section--flow.co-ev { padding-block: 36px 36px; }
 }
+
+@media print { .page--co :is(.co-hero, .co-ex), .page--co :is(.co-hero, .co-ex) * { color: #201c20 !important; text-shadow: none !important; } }
 
 /* album, three photographs and two cards: a wide | head ; b tall + e card ; f wide + h card */
 @media (min-width: 1024px) {

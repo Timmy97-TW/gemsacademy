@@ -41,11 +41,10 @@ export default {
     // 2026-12-18 第七十二批（業主：「caption 的語氣我都不喜歡」「把這一頁做的客觀一些」「再多做 2 段」）：全頁改成只寫誰、何時、做了什麼、結果是什麼；
     //   新增 events（學校課程與公開活動）。h1 是業主 12-11 定的，不動。
     lead: '2021 到 2026 年，GEMS 學生隊伍|在研究過程中請教、參訪|與合作的單位。',
-    // 首屏右邊四張現場照片（2026-12-11 業主要求：原本的「三件具體的事」併進首屏）。照片原比例、不裁切。
-    // 說明的出處：植物工廠＝2026 HP；中興大學的菌株與海報＝2026 wiki human-practices、milestones；香蕉研究所＝2022 wiki human-practices。
+    // 首屏三個現場，淡接成一片（2026-12-20：原本四張方框照片；中興大學那張和 iGEM 頁重複，拿掉）。
+    // 說明的出處：植物工廠＝2026 HP；香蕉研究所＝2022 wiki human-practices。
     shots: [
-      { slug: 'vertical-farm', alt: '四位學生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪室內垂直農場' },
-      { slug: 'out-nchu-croc', alt: '中興大學生命科學院裡，教授在標本桌旁講解，穿隊服的學生背對鏡頭圍著聽', y: '2026', cap: '中興大學，提供研究用的枯草桿菌菌株' },
+      { slug: 'vertical-farm', alt: '參訪的師生站在發著紫光的垂直農場層架前，多數是背影', y: '2026', cap: '參訪室內垂直農場' },
       { slug: 'ntu-growth-chamber', alt: '學生背對鏡頭，看著打開的植物培養箱，燈光下的層架上是一盆盆幼苗', y: '2026', cap: '國立臺灣大學，請教實驗植物的選擇' },
       { slug: 'tbri-plantlets', alt: '台灣香蕉研究所的組織培養室，層架上是一排排試管，裡面是香蕉苗', y: '2022', cap: '參訪台灣香蕉研究所' },
     ],
@@ -83,24 +82,23 @@ export default {
     exchange: {
       h2: '交流次數|與地區',
       p: n => `2022 到 2026 年，各年隊伍公開 wiki 上的 ${n} 筆交流紀錄。`,
-      years: '每年交流次數',
-      cats: '交流對象類別',
+      matrix: '每年與各類交流次數',
+      total: '合計',
       map: '交流對象所在地區',
       labels: { uni: '大學與研究機構', biz: '企業與產業', school: '中小學與教育', ngo: '協會、基金會與媒體', igem: 'iGEM 隊伍', people: '農友與民眾', gov: '公部門與國際組織' },
-      unit: '次', who: '個',
-      // 2026-12-20：三張圖都改成一筆紀錄算一次（123 筆；地圖 122 筆，另 1 筆是線上刊物，原始資料沒有地區）。一個單位只算一次的是標誌牆（95 個單位）。
-      note: (n26, off) => `三張圖都以紀錄筆數計算，同一單位有幾筆就算幾次；另有 ${off} 筆沒有標示地區，不在地圖上。2021 年與後來補上的單位沒有逐筆紀錄，只列在標誌牆。2026 年的 ${n26} 筆與該年 wiki 所列的 31 組受訪者，計算方式不同。`,
+      // 2026-12-20：年份、類別、地區都是一筆紀錄算一次（123 筆；地圖 122 筆，另 1 筆是線上刊物，原始資料沒有地區）。一個單位只算一次的是標誌牆（95 個單位）。
+      //   31 組受訪者寫在關於頁，所以留一句說明兩個數字的算法不同。
+      note: (n26, off) => `一筆紀錄算一次；${off} 筆沒有標示地區，不在地圖上，2021 年與後來補上的單位沒有逐筆紀錄，也不計入。2026 年的 ${n26} 筆與 wiki 的 31 組受訪者算法不同。`,
     },
     contact: {
       h2: '聯絡',
       p: '學術合作、產業合作與參訪，請以電話或 LINE 聯絡。',
+      // 地址在共用頁尾，這裡不重複
       facts: [
-        { k: '電話', kind: 'tel', v: '02-8792-4755', note: '來電請說明合作性質，由負責的老師回覆。' },
-        { k: 'LINE', kind: 'line', v: 'ID 0931050195', note: '' },
-        { k: '地點', v: '台北市內湖區成功路三段174巷15號2樓之1', note: '可預約參訪實驗室。' },
-        { k: '語言', v: '中文、英文', note: '' },
+        { k: '電話', kind: 'tel', v: '02-8792-4755' },
+        { k: 'LINE', kind: 'line', v: 'ID 0931050195' },
       ],
-      link: '用表單留下聯絡方式',
+      note: '來電請說明合作性質，由負責的老師回覆。可預約參訪實驗室，中文、英文皆可。',
     },
     close: { h2: '想了解|合作方式？', p: '學術、產業與學校的來訪，|都可以先和我們聯絡。' },
   },
@@ -115,8 +113,7 @@ export default {
     h1: 'Out of the classroom, into the real world',
     lead: 'Organisations that GEMS student teams consulted, visited and worked with during their research, 2021 to 2026.',
     shots: [
-      { slug: 'vertical-farm', alt: 'Four students in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
-      { slug: 'out-nchu-croc', alt: 'At National Chung Hsing University’s life-science museum, a professor explains at a specimen table while students in team shirts listen, seen from behind', y: '2026', cap: 'National Chung Hsing University, which supplied the Bacillus subtilis strain' },
+      { slug: 'vertical-farm', alt: 'Students and teachers in front of the purple-lit racks of a vertical farm, mostly seen from behind', y: '2026', cap: 'Visit to an indoor vertical farm' },
       { slug: 'ntu-growth-chamber', alt: 'A student, seen from behind, looks into an open plant growth chamber with trays of seedlings under its lights', y: '2026', cap: 'National Taiwan University, consulted on the choice of test plant' },
       { slug: 'tbri-plantlets', alt: 'The tissue-culture room at the Taiwan Banana Research Institute: rows of tubes holding banana plantlets on lit shelves', y: '2022', cap: 'Visit to the Taiwan Banana Research Institute' },
     ],
@@ -150,23 +147,20 @@ export default {
     exchange: {
       h2: 'Exchanges by year and region',
       p: n => `${n} exchanges recorded on the teams’ public wikis, 2022 to 2026.`,
-      years: 'Exchanges per year',
-      cats: 'Exchanges by type',
+      matrix: 'Exchanges by year and type',
+      total: 'Total',
       map: 'Exchanges by region',
       labels: { uni: 'Universities and research', biz: 'Companies and industry', school: 'Schools', ngo: 'Associations, foundations, media', igem: 'iGEM teams', people: 'Farmers and the public', gov: 'Government and international bodies' },
-      unit: '', who: '',
-      note: (n26, off) => `All three charts count records, so an organisation with several records is counted each time; ${off} record has no stated location and is not on the map. Organisations from 2021 and those added later have no itemised record and appear among the logos only. The ${n26} exchanges for 2026 and the 31 people and organisations on that year’s wiki are counted differently.`,
+      note: (n26, off) => `Each record counts once; ${off} has no stated location and is not on the map, and organisations from 2021 or added later have no itemised record, so they are not counted. The ${n26} for 2026 and the 31 people and organisations on that year’s wiki are counted differently.`,
     },
     contact: {
       h2: 'Contact',
       p: 'For academic or industry collaboration and visits, please phone or use LINE.',
       facts: [
-        { k: 'Phone', kind: 'tel', v: '+886 2 8792 4755', note: 'Please state the nature of the collaboration; the teacher responsible will reply.' },
-        { k: 'LINE', kind: 'line', v: 'ID 0931050195', note: '' },
-        { k: 'Address', v: '2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei', note: 'Lab visits by appointment.' },
-        { k: 'Language', v: 'Chinese or English', note: '' },
+        { k: 'Phone', kind: 'tel', v: '+886 2 8792 4755' },
+        { k: 'LINE', kind: 'line', v: 'ID 0931050195' },
       ],
-      link: 'Leave your details on the form',
+      note: 'Please state the nature of the collaboration; the teacher responsible will reply. Lab visits by appointment, in Chinese or English.',
     },
     close: { h2: 'Interested in working together?', p: 'Universities, companies and schools are welcome to contact us.' },
   },
