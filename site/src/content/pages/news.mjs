@@ -64,7 +64,7 @@ export default {
         date: '2026.07.21',
         tag: '校外交流',
         title: '淡水的自然農法農場：|跟著農友工作一天',
-        photo: 'field-farmer-rows', alt: '農民蹲在田壟邊，伸手指著土裡剛長出來的苗',
+        photo: 'field-okra-bend', alt: '田裡，穿隊服的學生彎腰採秋葵，其他隊員在後面',
         p: '下田採收，請教農友的看法。',
       },
       {
@@ -253,7 +253,7 @@ export default {
         date: '2026.07.21',
         tag: 'Outreach',
         title: 'A day’s work on a natural farm in Tamsui',
-        photo: 'field-farmer-rows', alt: 'A farmer crouching by a furrow, pointing at new shoots',
+        photo: 'field-okra-bend', alt: 'A student in a team shirt bending to pick okra, with teammates behind',
         p: 'The team helped with the harvest and asked the farmer about their design.',
       },
       {

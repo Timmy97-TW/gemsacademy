@@ -213,10 +213,10 @@ main > .section.section--flow.jn-s { position: relative; min-height: 0; padding-
 /* 一起動手 */
 main > .section > .wrap.jn-together__grid { display: grid; gap: 14px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 350px 290px; }
 .jn-together__text { grid-column: 1 / span 5; align-self: center; padding-right: var(--s-5); }
-.jn-pic--bench { grid-column: 6 / -1; --at: 50% 60%; }
+.jn-pic--bench { grid-column: 6 / -1; --at: 50% 50%; }
 .jn-pic--rehearse { grid-column: 1 / span 5; --at: 50% 70%; }
 .jn-pic--wiring { grid-column: 6 / span 4; --at: 50% 34%; }
-.jn-pic--result { grid-column: 10 / -1; --at: 60% 24%; }
+.jn-pic--result { grid-column: 10 / -1; --at: 62% 50%; }
 
 /* 走出去 */
 main > .section > .wrap:is(.jn-outside__head, .jn-team__head) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
@@ -1910,27 +1910,35 @@ main > .section.section--flow.way { min-height: 0; padding-block: clamp(32px, 4.
 @media (max-width: 374px) { .way__list > div { grid-template-columns: 84px minmax(0, 1fr); } .way__list dd, .way__list dd:lang(en) { font-size: 15px; } .way__list dd p { gap: 6px; } }
 
 /* ---------- 課程 /programs/（2026-12-19 重做，pages/programs.mjs）----------
-   底色從上到下連續：淺青 → 淺 → 深青（實驗課程）→ 淺 → 暖 → 白。最下緣收到白，接共用結尾的漸層。 */
-.page--programs { --pg-teal: #0f6f7a; --pg-gold: #c9a45c; --pg-deep: #0f2c3a; }
-main > .section.section--flow.prog { position: relative; min-height: 0; padding-block: clamp(72px, 7vw, 104px); scroll-margin-top: 0; }
-main > .section.section--flow.prog--research { scroll-margin-top: 28px; }
-main > .section.section--flow.prog--clubs { scroll-margin-top: 84px; }
-.prog__say { display: grid; gap: var(--s-5); align-content: start; justify-items: start; }
-main > .section .prog__head { display: grid; gap: var(--s-4); margin: 0; }
-.prog__head h2 { display: flex; align-items: center; gap: .32em; }
-.prog__ic { flex: none; width: .92em; height: .92em; color: var(--pg-teal); }
+   2026-12-20：四段共用一個版型（.prog），照片是直線邊、一律貼齊視窗的一側，左右交替；不用漸層和淡出。首屏照片約四成寬，讓標題和年級圖當主角。 */
+.page--programs { --pg-teal: #0f6f7a; --pg-gold: #c9a45c; --pg-ph: clamp(330px, 30vw, 470px); background: #fff; }
+main.page--programs > .section.section--flow.prog { position: relative; isolation: isolate; display: flex; align-items: center; min-height: var(--pg-ph); padding-block: 32px; scroll-margin-top: 0; background: none; }
+.prog__say { display: grid; gap: var(--s-6); align-content: start; justify-items: start; }
+main > .section .prog__head { display: grid; gap: var(--s-4); max-width: none; margin: 0; }
+.prog__head > p { max-width: none; text-wrap: balance; }
+.prog__way { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+.prog__way > li { display: grid; gap: 10px; align-content: start; font-size: 18px; line-height: 1.4; }
+.prog__way .c-ic { width: 34px; height: 34px; color: var(--pg-teal); }
 .prog__go { margin: 0; }
 .prog__go > .link { display: inline-flex; align-items: center; min-height: 44px; }
+.prog__photo > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--at); }
+@media (min-width: 1024px) {
+  .prog__photo { position: absolute; inset-block: 0; right: 0; width: 50%; }
+  main.page--programs > .section#tests.prog { min-height: var(--pg-ph); padding-block: 32px; flex-direction: row; } main.page--programs > .section#tests.prog > .wrap { flex: 0 1 auto; }
+  .prog__say { width: min(42%, 500px); }
+  main > .prog:nth-of-type(odd) > .prog__photo { right: auto; left: 0; }
+  main > .prog:nth-of-type(odd) .prog__say { margin-left: auto; }
+}
 
 /* 首屏 */
-main > .section.section--flow.bhero--prog { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + clamp(40px, 6svh, 64px)) 0; overflow: visible; background: linear-gradient(in oklab, #e1ebed, #eaf0f0 55%, #f6f7f5); }
+main > .section.section--flow.bhero--prog { display: block; min-height: 0; padding-block: calc(var(--nav, 72px) + clamp(40px, 6svh, 64px)) 0; overflow: visible; background: #eaf0f0; }
 .bhero--prog .bhero__text h1 { max-width: 7.4em; }
 html:lang(en) .bhero--prog .bhero__text h1 { max-width: 9em; }
 @media (min-width: 1024px) {
-  .bhero--prog { --ph: clamp(470px, 64svh, 600px); }
-  main > .section.section--flow.bhero--prog > .wrap:not(.prog-map__wrap) { min-height: calc(var(--ph) - var(--nav, 72px) - clamp(40px, 6svh, 64px) - 44px); }
-  main > .section.bhero--prog > .prog-map__wrap { margin-top: 0; }
-  .bhero--prog .bhero__pic { bottom: auto; width: min(66vw, calc(50vw + 280px)); height: var(--ph); --fx: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .12) 8%, rgb(0 0 0 / .62) 22%, #000 36%); --fy: linear-gradient(#000 56%, rgb(0 0 0 / .7) 71%, rgb(0 0 0 / .22) 88%, transparent); -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; }
+  .bhero--prog { --ph: clamp(340px, 28vw, 440px); }
+  main > .section.section--flow.bhero--prog > .wrap:not(.prog-map__wrap) { min-height: calc(var(--ph) - var(--nav, 72px) - clamp(40px, 6svh, 64px) + 40px); }
+  main > .section.bhero--prog > .prog-map__wrap { margin-top: 0; padding-bottom: 48px; }
+  .bhero--prog .bhero__pic { bottom: auto; width: 40vw; height: var(--ph); -webkit-mask-image: none; mask-image: none; }
 }
 .bhero--prog .bhero__pic img { object-position: 60% 40%; filter: brightness(1.1) saturate(.86); }
 
@@ -1959,113 +1967,18 @@ html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 6.5em; }
 .prog-map__row:focus-visible { outline: 3px solid var(--pg-teal); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .prog-map__k, .prog-map__t > i::before { transition: color .2s, height .2s; } .prog-map__row:hover .prog-map__k { color: var(--pg-teal); } .prog-map__row:hover .is-on::before { height: 5px; } }
 
-/* 研究與專題：階梯 */
-main > .section.section--flow.prog--research { background: linear-gradient(in oklab, #f6f7f5, #f3f5f3 60%, #e9f0f1); }
-.prog-stair { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
-.prog-stair > li { position: relative; display: grid; gap: 14px; }
-.prog-stair__k { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--pg-gold); font: var(--display-weight) 22px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
-.prog-stair__k .c-ic { width: 30px; height: 30px; color: var(--pg-teal); }
-.prog-stair__pic { display: block; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-md); }
-.prog-stair__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 1024px) {
-  .prog--research > .wrap { position: relative; }
-  .prog--research .prog__say { position: absolute; z-index: 1; top: 0; left: 0; max-width: 48%; gap: var(--s-4); }
-  .prog-stair { --step: 76px; }
-  .prog-stair > li { margin-bottom: calc(var(--i, 0) * var(--step)); }
-  .prog-stair > li:nth-child(2) { --i: 1; } .prog-stair > li:nth-child(3) { --i: 2; } .prog-stair > li:nth-child(4) { --i: 3; }
-}
-
-/* 實驗課程：深青 */
-main > .section.section--flow.prog--lab { isolation: isolate; padding-block: clamp(170px, 14vw, 205px) clamp(210px, 17.5vw, 255px); color: #f2f7f7; --muted: #c4d6da; background: linear-gradient(in oklab, #e9f0f1, #bed6db 5%, #93b6be 9%, #4f7f8c 14%, #234f5f 19%, var(--pg-deep) 25%, var(--pg-deep) 72%, #234f5f 79%, #4f7f8c 85%, #93b6be 91%, #bed6db 95%, #eaf1f2); }
-.prog--lab :is(h2, p, .link) { color: inherit; }
-.prog--lab .c-ic, .prog--lab .prog__ic { color: #e6cf98; }
-.prog-lab__pic { position: absolute; z-index: -1; top: 9%; bottom: 13%; right: 0; width: min(66vw, calc(50vw + 280px)); --fx: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .3) 12%, rgb(0 0 0 / .85) 30%, #000 42%); --fy: linear-gradient(transparent, rgb(0 0 0 / .5) 11%, #000 24%, #000 66%, rgb(0 0 0 / .5) 84%, transparent); -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; }
-.prog-lab__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; filter: brightness(.92); }
-.prog-lab__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 30px; font: var(--display-weight) 20px/1.4 var(--font-display); }
-.prog-lab__steps > li { display: flex; align-items: center; gap: 10px; }
-.prog-lab__steps .c-ic { width: 30px; height: 30px; }
-main > .section .prog-lab__grid > .prog-dishes { position: relative; margin: 0; overflow: visible; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; }
-.prog-dish { position: relative; display: block; overflow: hidden; border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 0 1px rgb(236 240 150 / .35), 0 0 70px rgb(190 214 40 / .3), 0 24px 50px rgb(4 18 24 / .5); }
-.prog-dish > img { position: absolute; max-width: none; height: auto; }
-main .prog-dish--1.prog-dish--1 > img { width: 110.8%; height: 111.1%; left: -5.8%; top: -6%; }
-main .prog-dish--2.prog-dish--2 > img { width: 118.7%; height: 110.7%; left: -10.4%; top: -.4%; }
-.prog-dishes figcaption { font-size: var(--t-small); line-height: 1.6; color: #f2f7f7; }
-@media (min-width: 1024px) {
-  main > .section.prog--lab > .wrap.prog-lab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-  .prog--lab .prog__say { grid-column: 1 / span 5; }
-  main > .section .prog-lab__grid > .prog-dishes { grid-column: 6 / -1; height: 400px; }
-  .prog-dish { position: absolute; }
-  .prog-dish--1 { width: 250px; left: 0; bottom: -70px; }
-  .prog-dish--2 { width: 176px; left: 222px; bottom: -104px; }
-  .prog-dishes figcaption { position: absolute; left: 420px; bottom: -92px; }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .prog-dish--1 { width: 206px; } .prog-dish--2 { width: 146px; left: 184px; }
-  .prog-dishes figcaption { left: 346px; }
-  html:lang(en) .bhero--prog .bhero__text h1 { max-width: 8.2em; }
-  .prog-lab__steps { gap: 10px 20px; }
-  html:lang(en) .prog-lab__steps { gap: 10px 14px; font-size: 18px; }
-  html:lang(en) .prog-lab__steps > li { gap: 6px; }
-}
-
-/* 學科競賽：照片跨過深淺交界 */
-main > .section.section--flow.prog--clubs { z-index: 1; padding-block: 0 clamp(72px, 7vw, 104px); background: linear-gradient(in oklab, #eaf1f2, #f2f4f1 55%, #f5f1e9); }
-.prog-clubs__pic { display: block; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-lg, 20px); box-shadow: 0 30px 60px -28px rgb(10 36 46 / .5); }
-.prog-clubs__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.prog-sub { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
-.prog-sub > li { display: flex; align-items: center; gap: 16px; min-height: 84px; border-top: 1px solid rgb(14 44 58 / .16); font: var(--display-weight) 25px/1.3 var(--font-display); letter-spacing: var(--display-tracking); }
-.prog-sub > li:nth-child(n+3) { border-bottom: 1px solid rgb(14 44 58 / .16); }
-.prog-sub svg { flex: none; width: 36px; height: 36px; color: var(--pg-teal); }
-html:lang(en) .prog-sub > li { font-size: 22px; }
-@media (min-width: 1024px) {
-  main > .section.prog--clubs > .wrap.prog-clubs__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  .prog-clubs__pic { grid-column: 1 / span 5; margin-top: -130px; }
-  .prog--clubs .prog__say { grid-column: 7 / -1; padding-top: clamp(48px, 5vw, 72px); }
-}
-
-/* 升學考試與學科：夕陽的教室融進暖底 */
-main > .section.section--flow.prog--tests { isolation: isolate; padding-block: clamp(96px, 9vw, 136px) clamp(120px, 11vw, 168px); background: linear-gradient(in oklab, #f5f1e9, #f1e8d8 40%, #f5efe4 70%, #fff); }
-.prog-tests__pic { position: absolute; z-index: -1; top: 0; bottom: 30px; right: 0; width: min(60vw, calc(50vw + 180px)); --fx: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .14) 8%, rgb(0 0 0 / .64) 22%, #000 36%); --fy: linear-gradient(transparent, rgb(0 0 0 / .5) 12%, #000 26%, #000 70%, rgb(0 0 0 / .5) 87%, transparent); -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; }
-.prog-tests__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; filter: brightness(1.12) saturate(1.05); }
-.prog-tests__list { list-style: none; width: 100%; margin: 0; padding: 0; }
-.prog-tests__list > li { display: flex; align-items: center; gap: 16px; min-height: 68px; border-top: 1px solid rgb(90 70 30 / .22); font: var(--display-weight) 22px/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
-.prog-tests__list > li:last-child { border-bottom: 1px solid rgb(90 70 30 / .22); }
-.prog-tests__list .c-ic { flex: none; width: 32px; height: 32px; color: var(--pg-teal); }
-.prog-tests__inset { display: block; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-md); box-shadow: 0 24px 50px -22px rgb(50 34 8 / .6); }
-.prog-tests__inset > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 1024px) {
-  main > .section.prog--tests > .wrap.prog-tests__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
-  .prog--tests .prog__say { grid-column: 1 / span 5; }
-  .prog-tests__inset { grid-column: 7 / span 4; margin-bottom: -72px; }
-}
-
 /* 平板與手機 */
 @media (max-width: 1023px) {
   main > .section.section--flow.bhero--prog { padding-block: calc(var(--nav, 72px) + 28px) 0; }
-  .bhero--prog .bhero__pic { height: clamp(250px, 62vw, 480px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%, #000 66%, rgb(0 0 0 / .4) 86%, transparent); mask-image: linear-gradient(transparent 0, rgb(0 0 0 / .6) 14%, #000 30%, #000 66%, rgb(0 0 0 / .4) 86%, transparent); }
-  .bhero--prog > .prog-map__wrap { order: 1; margin-top: -12px; padding-bottom: 0; }
+  .bhero--prog .bhero__pic { height: clamp(210px, 54vw, 420px); margin-top: 28px; -webkit-mask-image: none; mask-image: none; }
+  .bhero--prog > .prog-map__wrap { order: 1; margin-top: 24px; padding-bottom: 32px; }
   .prog-map { --row: 14em minmax(0, 1fr) 5em; }
   html:lang(en) .prog-map { --row: 15.5em minmax(0, 1fr) 5em; }
-  .prog-stair { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); align-items: start; margin-top: var(--s-6); }
-  .prog-stair > li:nth-child(even) { translate: 0 36px; }
-  main > .section.section--flow.prog--research { padding-bottom: 72px; }
-  main > .section.section--flow.prog--lab { padding-block: 0 150px; background: linear-gradient(in oklab, #e9f0f1, #bed6db 60px, #93b6be 100px, #4f7f8c 150px, #234f5f 200px, var(--pg-deep) 260px, var(--pg-deep) calc(100% - 170px), #234f5f calc(100% - 138px), #4f7f8c calc(100% - 100px), #93b6be calc(100% - 62px), #bed6db calc(100% - 32px), #eaf1f2); }
-  .prog-lab__pic { position: relative; inset: auto; width: 100%; height: clamp(300px, 78vw, 600px); --fx: linear-gradient(#000, #000); --fy: linear-gradient(transparent, rgb(0 0 0 / .5) 18%, #000 38%, #000 62%, rgb(0 0 0 / .4) 84%, transparent); }
-  main > .section.prog--lab > .wrap.prog-lab__grid { margin-top: -28px; }
-  main > .section .prog-lab__grid > .prog-dishes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: end; width: min(100%, 440px); margin-top: var(--s-6); justify-self: start; }
-  .prog-dishes figcaption { grid-column: 1 / -1; }
-  main > .section.prog--clubs > .wrap.prog-clubs__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; row-gap: var(--s-5); align-items: center; }
-  .prog--clubs .prog__say { display: contents; }
-  .prog-clubs__grid .prog__head { grid-column: 1 / -1; grid-row: 1; padding-top: var(--s-5); }
-  .prog-clubs__pic { grid-column: 1; grid-row: 2; }
-  .prog-sub { grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
-  .prog-sub > li:nth-child(3) { border-bottom: 0; }
-  .prog-clubs__grid .prog__go { grid-column: 1 / -1; }
-  main > .section.section--flow.prog--tests { padding-block: 0 72px; }
-  .prog-tests__pic { position: relative; inset: auto; width: 100%; height: clamp(300px, 80vw, 600px); --fx: linear-gradient(#000, #000); --fy: linear-gradient(transparent, rgb(0 0 0 / .5) 14%, #000 32%, #000 66%, rgb(0 0 0 / .4) 86%, transparent); }
-  main > .section.prog--tests > .wrap.prog-tests__grid { display: grid; }
-  .prog--tests .prog__say { margin-top: var(--s-5); }
-  .prog-tests__inset { order: -1; justify-self: end; width: min(56%, 360px); margin-top: -110px; }
+  main.page--programs > .section.section--flow.prog { display: block; min-height: 0; padding-block: 0 56px; }
+  .prog__photo { aspect-ratio: 3 / 2; max-height: 480px; width: 100%; }
+  main.page--programs > .section.section--flow.prog:last-child { padding-bottom: 40px; }
+  .prog__say { gap: var(--s-5); margin-top: var(--s-6); }
+  .prog__way { max-width: 560px; }
 }
 @media (max-width: 719px) {
   .prog-map__head, .prog-map__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
@@ -2073,12 +1986,6 @@ main > .section.section--flow.prog--tests { isolation: isolate; padding-block: c
   .prog-map__t { grid-column: 1 / -1; grid-row: 2; }
   .prog-map__row { padding-block: 10px 8px; }
   .prog-map__k { font-size: 19px; } .prog-map__g { font-size: 17px; }
-  .prog-stair__k { font-size: 19px; gap: 8px; padding-top: 10px; } .prog-stair__k .c-ic { width: 26px; height: 26px; }
-  .prog-stair > li { gap: 10px; }
-  .prog-lab__steps { gap: 10px 22px; } html:lang(en) .prog-lab__steps { gap: 10px 16px; font-size: 18px; } .prog-lab__steps > li { gap: 8px; } .prog-lab__steps .c-ic { width: 26px; height: 26px; }
-  main > .section.section--flow.prog--clubs { padding-bottom: 56px; }
-  .prog-sub > li { min-height: 52px; gap: 10px; font-size: 20px; } html:lang(en) .prog-sub > li { font-size: 18px; }
-  .prog-sub svg { width: 28px; height: 28px; }
-  .prog-tests__list > li { min-height: 56px; font-size: 19px; }
+  .prog__way { display: flex; justify-content: space-between; gap: 12px; } .prog__way > li { font-size: 16px; gap: 8px; } .prog__way .c-ic { width: 30px; height: 30px; }
+  html:lang(en) .prog__way > li { font-size: 15px; }
 }
-@media print { main > .section.section--flow.prog--lab { color: inherit; background: none; } .prog-lab__pic { display: none; } }

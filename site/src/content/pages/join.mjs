@@ -24,10 +24,10 @@ export default {
       h2: '老師和學生，|一起動手',
       lead: '我們堅持實作。|接線路、做實驗、|看懂結果、上台報告，|學生都要學會。',
       items: [
-        { id: 'bench', slug: 'join-together-bench', cap: '做實驗', alt: '老師背對鏡頭坐在實驗桌旁，學生舉手調整玻璃管柱，後面兩位學生正在移液。' },
+        { id: 'bench', slug: 'join-do-cabinet', cap: '做實驗', alt: '實驗櫃前有人正在操作，老師和其他人站在後面看，都是背影。' },
         { id: 'rehearse', slug: 'join-together-rehearse', cap: '練報告', alt: '三位學生背對鏡頭看著螢幕練習答題，老師在旁邊彎腰操作電腦。' },
         { id: 'wiring', slug: 'join-together-wiring', cap: '接線路', alt: '幾雙手圍著木桌接線路，中間的人戴著手套。' },
-        { id: 'result', slug: 'join-together-result', cap: '看結果', alt: '老師坐著操作儀器，兩位學生站在身後一起看螢幕。' },
+        { id: 'result', slug: 'join-see-gel', cap: '看結果', alt: '四個人穿著實驗衣圍在儀器前，一起看螢幕上的結果。' },
       ],
     },
     // 95 個單位＝合作紀錄頁的標誌牆（collaborate.mjs），那邊改了這裡要跟著改
@@ -47,7 +47,7 @@ export default {
         { slug: 'join-team-evening', alt: '晚上的實驗室，學生坐在實驗櫃前操作的背影。' },
         { slug: 'join-team-street', alt: '三位學生的背影，在巴黎街上推著裝器材的黑色箱子。' },
         { slug: 'join-team-reveal', at: '16% 50%', alt: '頒獎典禮的觀眾席上，一位學生高舉雙手，隊友跟著站起來。' },
-        { slug: 'join-team-cake', at: '78% 50%', alt: '幾位學生端著點了蠟燭的蛋糕走進教室。' },
+        { slug: 'join-cake-hands', alt: '一雙手捧著點了蠟燭的蛋糕。' },
       ],
     },
     growth: {
@@ -63,7 +63,7 @@ export default {
       lead: '',
       main: { slug: 'join-lab-redlight', alt: '紅光下的實驗台，兩位穿實驗衣的人正在移液。' },
       items: [
-        { slug: 'join-lab-wide', alt: '大實驗桌旁，老師伸手拿架上的東西，幾位學生正在做實驗。' },
+        { slug: 'join-lab-coats', alt: '幾個人穿著實驗衣站在實驗台前的背影。' },
         { slug: 'join-lab-incubator', at: '50% 14%', alt: '老師的背影，正在培養箱前調整裡面的反應器。' },
       ],
       facts: [
@@ -112,10 +112,10 @@ export default {
       h2: 'Teachers and students work side by side',
       lead: 'We insist on practical work. Students learn to wire circuits, run experiments, read results and present them.',
       items: [
-        { id: 'bench', slug: 'join-together-bench', cap: 'Experimenting', alt: 'A teacher, seen from behind, sits at the bench while a student adjusts a glass column and two others pipette.' },
+        { id: 'bench', slug: 'join-do-cabinet', cap: 'Experimenting', alt: 'Someone works at a laboratory cabinet while a teacher and others watch, all seen from behind.' },
         { id: 'rehearse', slug: 'join-together-rehearse', cap: 'Rehearsing', alt: 'Three students, seen from behind, practise answering questions in front of a screen while a teacher works the laptop.' },
         { id: 'wiring', slug: 'join-together-wiring', cap: 'Wiring', alt: 'Several pairs of hands wire up a circuit on a wooden table.' },
-        { id: 'result', slug: 'join-together-result', cap: 'Reading results', alt: 'A teacher operates an instrument while two students stand behind and watch the screen.' },
+        { id: 'result', slug: 'join-see-gel', cap: 'Reading results', alt: 'Four people in lab coats gather at an instrument to look at the result on its screen.' },
       ],
     },
     outside: {
@@ -134,7 +134,7 @@ export default {
         { slug: 'join-team-evening', alt: 'A student, seen from behind, works at a laboratory cabinet in the evening.' },
         { slug: 'join-team-street', alt: 'Three students, seen from behind, push a black equipment case along a street in Paris.' },
         { slug: 'join-team-reveal', at: '16% 50%', alt: 'In the audience at an awards ceremony, a student raises both arms and teammates stand up.' },
-        { slug: 'join-team-cake', at: '78% 50%', alt: 'Students carry a cake with lit candles into the classroom.' },
+        { slug: 'join-cake-hands', alt: 'A pair of hands holding a cake with a lit candle.' },
       ],
     },
     growth: {
@@ -149,7 +149,7 @@ export default {
       lead: '',
       main: { slug: 'join-lab-redlight', alt: 'Two people in lab coats pipette at a bench under red light.' },
       items: [
-        { slug: 'join-lab-wide', alt: 'Around a large bench, a teacher reaches for a shelf while students run experiments.' },
+        { slug: 'join-lab-coats', alt: 'People in lab coats at a bench, seen from behind.' },
         { slug: 'join-lab-incubator', at: '50% 14%', alt: 'A teacher, seen from behind, adjusts a reactor inside an incubator.' },
       ],
       facts: [

@@ -1,8 +1,8 @@
 // Programs (/programs/): the menu's second item and the page its four columns lead from. Four groups only,
 // each with one sentence, the grades it is for and a photograph (2026-12-10: the individual offerings are not
 // listed). The copy and the groups live in src/content/pages/programs.mjs, which the menu reads too.
-// 2026-12-19 重做：首屏照片融進淺底，年級只在首屏那張圖；四段各有構圖（階梯、深色融入、照片跨過交界、夕陽融入），底色連續漸層。
-import { esc, ph, img, shape as ratio, arrow } from '../lib/h.mjs';
+// 2026-12-19 重做：年級只在首屏那張圖。2026-12-20：四段改成同一個版型，首屏換照片。
+import { esc, ph, img, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
 import { SUBJECT_ICON } from './admissions.mjs';
@@ -26,11 +26,11 @@ function map(ctx) {
       </nav>`;
 }
 
-// 首屏：共用的 .bhero，照片淡進底色；年級圖接在照片下緣
+// 首屏：共用的 .bhero，照片在右上，約四成寬、直線邊；年級圖接在下面
 function hero(ctx) {
   const t = ctx.t.programs;
   return `<section class="section section--flow bhero bhero--prog" aria-labelledby="hero-h">
-    <div class="bhero__pic">${img(ctx, 'prog-class-hero', { alt: t.hero.alt, sizes: '(min-width:1024px) 66vw, 100vw', eager: true, lqip: false })}</div>
+    <div class="bhero__pic">${img(ctx, 'prog-class-backs', { alt: t.hero.alt, sizes: '(min-width:1024px) 40vw, 100vw', eager: true, lqip: false })}</div>
     <div class="wrap">
       <div class="bhero__text">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.hero.kicker)}</p>
@@ -43,76 +43,28 @@ function hero(ctx) {
   </section>`;
 }
 
-const go = (ctx, g) => g.link ? `<p class="prog__go"><a class="link" href="${g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '')}">${esc(g.link)}${arrow}</a></p>` : '';
-const head = g => `<div class="section-head prog__head"><h2 id="${g.id}-h">${icon(g.id, 'prog__ic')}<span>${ph(g.h2)}</span></h2><p>${ph(g.p)}</p></div>`;
-const shot = (ctx, [slug, alt], cls, sizes) => `<span class="${cls}" style="--ar:${ratio(ctx, slug).ar}">${img(ctx, slug, { alt, sizes })}</span>`;
-const open = (g, cls) => `<section class="section section--flow prog prog--${g.id}${cls || ''}" id="${g.id}" aria-labelledby="${g.id}-h">`;
+const go = (ctx, g) => g.link ? `<p class="prog__go"><a class="link" href="${g.linkTo?.startsWith('#') ? ctx.href('') + g.linkTo : g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '')}">${esc(g.link)}${arrow}</a></p>` : '';
+const mark = k => SUBJECT_ICON[k] ? `<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg>` : icon(k);
 
-// 研究與專題：提問、實驗、分析、發表，一步一張照片，往右一階一階升高，標題放在左上空出來的位置
-function research(ctx, g) {
-  return `${open(g)}
+// 2026-12-20 業主：「現在有點亂，沒有一致性」。四段共用同一個版型：一張直線邊的照片貼齊視窗一側、左右交替；
+// 標題、說明、一排圖示、連結的順序、位置與尺寸都一樣。要改版型就改這裡，不要替某一段另外開樣式。
+const group = (ctx, g) => `<section class="section section--flow prog" id="${g.id}" aria-labelledby="${g.id}-h">
+    <div class="prog__photo" style="--at:${g.at || '50% 50%'}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 50vw, 100vw' })}</div>
     <div class="wrap">
-      <div class="prog__say">${head(g)}${go(ctx, g)}</div>
-      <ol class="prog-stair">${g.steps.map(([k, name, slug, alt]) => `
-        <li><span class="prog-stair__k">${icon(k)}${esc(name)}</span>${shot(ctx, [slug, alt], 'prog-stair__pic', '(min-width:1440px) 302px, (min-width:1024px) 22vw, 46vw')}</li>`).join('')}
-      </ol>
-    </div>
-  </section>`;
-}
-
-// 實驗課程：照片從右邊融進深青，兩個會發光的培養皿去掉方框放在上面
-function lab(ctx, g) {
-  return `${open(g, ' ground-inverse')}
-    <div class="prog-lab__pic">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 66vw, 100vw' })}</div>
-    <div class="wrap prog-lab__grid">
       <div class="prog__say">
-        ${head(g)}
-        <ul class="prog-lab__steps">${g.steps.map(([k, x]) => `<li>${icon(k)}<span>${esc(x)}</span></li>`).join('')}</ul>
-        ${go(ctx, g)}
-      </div>
-      <figure class="prog-dishes">
-        ${g.dishes.map(([slug, alt], i) => `<span class="prog-dish prog-dish--${i + 1}">${img(ctx, slug, { alt, sizes: i ? '(min-width:1024px) 240px, 34vw' : '(min-width:1024px) 320px, 46vw', lqip: false })}</span>`).join('')}
-        <figcaption>${esc(g.cap)}</figcaption>
-      </figure>
-    </div>
-  </section>`;
-}
-
-// 學科競賽：直幅照片從上一段的深色跨進淺色，四個學科是兩欄細線
-function clubs(ctx, g) {
-  return `${open(g)}
-    <div class="wrap prog-clubs__grid">
-      ${shot(ctx, [g.photo, g.alt], 'prog-clubs__pic', '(min-width:1440px) 520px, (min-width:1024px) 38vw, 48vw')}
-      <div class="prog__say">
-        ${head(g)}
-        <ul class="prog-sub">${g.subjects.map(([k, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg><span>${esc(t)}</span></li>`).join('')}</ul>
+        <div class="section-head prog__head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
+        <ul class="prog__way" style="--n:${g.list.length}">${g.list.map(([k, x]) => `<li>${mark(k)}<span>${ph(x)}</span></li>`).join('')}</ul>
         ${go(ctx, g)}
       </div>
     </div>
   </section>`;
-}
-
-// 升學考試與學科：傍晚的教室融進暖底，小班的照片疊在左下
-function tests(ctx, g) {
-  return `${open(g)}
-    <div class="prog-tests__pic">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 58vw, 100vw' })}</div>
-    <div class="wrap prog-tests__grid">
-      <div class="prog__say">
-        ${head(g)}
-        <ul class="prog-tests__list">${g.steps.map(([k, x]) => `<li>${icon(k)}<span>${esc(x)}</span></li>`).join('')}</ul>
-      </div>
-      ${shot(ctx, g.inset, 'prog-tests__inset', '(min-width:1024px) 400px, 56vw')}
-    </div>
-  </section>`;
-}
-const SECTION = { research, lab, clubs, tests };
 
 export function render(ctx) {
   const t = ctx.t.programs;
   const main = `<main id="top" class="page page--programs">
   ${hero(ctx)}
 
-  ${t.groups.map(g => SECTION[g.id](ctx, g)).join('\n\n  ')}
+  ${t.groups.map(g => group(ctx, g)).join('\n\n  ')}
 </main>`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, styles: ['pages.css'], bodyClass: 'is-page' });
