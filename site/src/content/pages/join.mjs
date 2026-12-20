@@ -67,7 +67,7 @@ export default {
         { slug: 'join-lab-incubator', at: '50% 14%', alt: '老師的背影，正在培養箱前調整裡面的反應器。' },
       ],
       facts: [
-        { k: '寫成論文', v: '2025 年的題目，|學生與老師|補做近半年的實驗，|刊登於國際期刊\u00a0|Frontiers in Systems\u00a0Biology。' },
+        { k: '寫成論文', v: '2025 年的題目，|學生與老師|補做近半年的實驗，|刊登於國際期刊。' },
         { k: '和同行交流', v: '在中興大學的|國際研討會發表海報，|也和綠媒體|合辦公開論壇。' },
         { k: '自己做儀器', v: '實驗要用的|生物反應器和光度計，|團隊自己設計、組裝。' },
       ],
@@ -153,7 +153,7 @@ export default {
         { slug: 'join-lab-incubator', at: '50% 14%', alt: 'A teacher, seen from behind, adjusts a reactor inside an incubator.' },
       ],
       facts: [
-        { k: 'Publishing', v: 'Students and teachers added nearly six months of experiments to the 2025 project, published in Frontiers in Systems\u00a0Biology.' },
+        { k: 'Publishing', v: 'Students and teachers added nearly six months of experiments to the 2025 project, published in an international\u00a0journal.' },
         { k: 'Meeting other researchers', v: 'We presented a poster at an international symposium at National Chung Hsing University and co-hosted a public forum with Green Media.' },
         { k: 'Building instruments', v: 'The team designs and assembles the bioreactors and photometers its experiments need.' },
       ],
