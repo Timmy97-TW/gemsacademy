@@ -36,7 +36,7 @@ export default {
   form: {
     // The Google Apps Script web-app URL (see ops/apps-script/README.md). While this is empty the
     // form cannot send: it says so plainly and never shows a success message.
-    endpoint: 'https://script.google.com/macros/s/AKfycbwef9YT3547ZqPn2IyPtIQZ2BupTen7iTvLMRzUCMqv4e0ClQEo8E5764jrrnoHBLW8xw/exec',
+    endpoint: 'https://script.google.com/macros/s/AKfycbyvePim3p4w6EajmakbadanuTcj7QhppLBQefyEMtIxQX66mJ0x_0SG0novuHuWWV46/exec',
     consentVersion: '2026-12-23',
     // A submission faster than this many seconds after the page loaded is treated as a bot.
     minSeconds: 4,
