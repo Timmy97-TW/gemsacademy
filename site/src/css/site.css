@@ -1099,11 +1099,19 @@ main > #application.appf { height: auto; min-height: 0; }
   .appf__photo { display: flex; flex-direction: column; }
   .appf__photo > img { flex: 1 1 0; height: 0; min-height: 200px; aspect-ratio: auto; }
 }
-/* 進到畫面時，年級由 9 到 12 依序勾上，只動一次 */
-.appf__sheet.is-wait .appf__opt.is-on::after { opacity: 0; }
-.appf__sheet.is-wait .appf__opt--check.is-on::before { background: #fff; border-color: var(--f-line); }
-.appf__sheet .appf__opt.is-on::after { transition: opacity .25s var(--ease) calc(var(--n) * .16s + .1s); }
-.appf__sheet .appf__opt.is-on::before { transition: background-color .25s var(--ease) calc(var(--n) * .16s), border-color .25s var(--ease) calc(var(--n) * .16s); }
+/* 滑到時表單自己填一次（js/growth.js）：打字的那一格像被點選，勾選框一個個勾上，照片由下往上長出來 */
+.appf__in, .appf__opt::before { transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease); }
+.appf__in.is-focus { border-color: #12808a; box-shadow: 0 0 0 1px #12808a; }
+.appf__rest { color: transparent; }
+.appf__caret { display: inline-block; width: 0; height: 1.15em; margin: -.1em 0; vertical-align: -.22em; box-shadow: 0 0 0 .75px #12808a; }
+.appf__opt.is-on::after { transition: opacity .15s var(--ease) .06s, scale .3s var(--ease) .06s; }
+.appf__opt.is-on.is-wait::after { opacity: 0; scale: .4; }
+.appf__opt--check.is-on.is-wait::before { background: #fff; border-color: var(--f-line); }
+.appf__opt--radio.is-on.is-wait::before { border-color: var(--f-line); }
+.appf__photo { border-radius: var(--r-md); transition: background-color 1s var(--ease); }
+.appf__photo.is-wait { background: #f4f5f5; }
+.appf__photo > img { clip-path: inset(0 round var(--r-md)); transition: clip-path 1.4s var(--ease); }
+.appf__photo.is-wait > img { clip-path: inset(calc((1 - var(--g, 0)) * 100%) 0 0 0 round var(--r-md)); transition: none; }
 
 /* the stills */
 .growth:not(.is-live) .gr__stage { display: none; }

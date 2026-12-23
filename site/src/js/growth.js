@@ -9,12 +9,61 @@
 const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
 
-// 申請表：進到畫面時年級依序勾上（只有允許動態時；沒有這段程式也看得到勾好的樣子）
+// 申請表 (#application)：滑到時，表單自己填一次。游標走過每一格，字逐一打出來（字數跟著跑），年級與選項依序勾上；
+// 旁邊兩張照片跟著長出來：開始打字時是幼苗；開花的植株跟著活動描述，每多打一個字就往上長一點。照片在表單上面的寬度（手機、平板），照片進到畫面就長出來。
+// 只動一次；滑走就直接填完。沒有這段程式，或系統設定減少動態時，看到的就是填好的樣子。版面從頭到尾不動：還沒打到的字先佔著位置，只是透明。
 const sheet = document.querySelector('[data-appf]');
-if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) {
-  sheet.classList.add('is-wait');
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sheet.classList.remove('is-wait'); io.disconnect(); } }, { threshold: 0.35 });
+if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) fill(sheet);
+
+function fill(sheet) {
+  const all = (q, el = sheet) => [...el.querySelectorAll(q)];
+  const photos = all('.appf__photo', sheet.closest('.appf'));
+  const stacked = () => photos.length && photos[0].getBoundingClientRect().bottom <= sheet.getBoundingClientRect().top;
+  const caret = document.createElement('i'); caret.className = 'appf__caret';
+  const steps = []; // [ms before it, what happens]
+
+  // a line of text: the typed part, and the rest, which keeps its place but does not show
+  function type(el, box, ms, count, grown) {
+    const s = el.textContent, w = document.createElement('span'), on = document.createElement('span'), off = document.createElement('span');
+    const set = n => { on.textContent = s.slice(0, n); off.textContent = s.slice(n); if (count) count.textContent = count.dataset.of.replace('#', n); if (grown && !stacked()) grown.style.setProperty('--g', n / s.length); };
+    if (count) count.dataset.of = count.textContent.replace(/^\d+/, '#');
+    off.className = 'appf__rest'; w.append(on, off); el.replaceChildren(w); set(0);
+    steps.push([150, () => { box.classList.add('is-focus'); on.after(caret); }]);
+    for (let n = 1; n <= s.length; n++) steps.push([/[.,:]/.test(s[n - 2] || '') ? ms * 4 : ms, () => set(n)]);
+    steps.push([90, () => { box.classList.remove('is-focus'); caret.remove(); }]);
+  }
+  const tick = (opts, ms) => opts.forEach(o => { o.classList.add('is-wait'); steps.push([ms, () => o.classList.remove('is-wait')]); });
+
+  photos.forEach(p => p.classList.add('is-wait'));
+  if (photos[0]) steps.push([0, () => photos[0].classList.remove('is-wait')]);
+  for (const f of all('.appf__open .appf__field')) {
+    if (!f.offsetHeight) continue; // the phone leaves one field out
+    const box = f.querySelector('.appf__in');
+    const long = box && box.textContent.length > 60;
+    if (box) type(box, box, f.classList.contains('appf__field--select') ? 26 : long ? 13 : 18, f.querySelector('.appf__max > :last-child'), long && photos[1]);
+    else tick(all('.is-on', f), 240);
+    if (long && photos[1]) steps.push([0, () => photos[1].classList.remove('is-wait')]);
+  }
+  for (const row of all('.appf__shut')) { type(row.querySelector('.appf__name'), row, 11); tick(all('.is-on', row), 90); }
+
+  let k = 0, due = 0, raf = 0, begun = false;
+  const run = now => {
+    if (!due) due = now + steps[0][0];
+    while (k < steps.length && now >= due) { steps[k][1](); k++; if (k < steps.length) due = Math.max(due, now - 50) + steps[k][0]; }
+    if (k < steps.length) raf = requestAnimationFrame(run); else io.disconnect();
+  };
+  const io = new IntersectionObserver(es => {
+    const e = es[es.length - 1];
+    if (!begun && e.intersectionRatio >= 0.3) { begun = true; raf = requestAnimationFrame(run); }
+    else if (begun ? !e.isIntersecting : e.boundingClientRect.bottom < 0) { cancelAnimationFrame(raf); while (k < steps.length) steps[k++][1](); io.disconnect(); }
+  }, { threshold: [0, 0.3] });
   io.observe(sheet);
+
+  // photographs above the sheet do not wait for it
+  const po = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && stacked()) { const i = photos.indexOf(e.target); setTimeout(() => e.target.classList.remove('is-wait'), i * 450); po.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  photos.forEach(p => po.observe(p));
 }
 
 function init(sec) {
