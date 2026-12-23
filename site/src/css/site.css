@@ -1861,6 +1861,8 @@ html:lang(en) .ig-pub__say p { line-height: 1.6; }
 .ig-pub__figs figure > div { position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 14px; container-type: inline-size; background: #fff; box-shadow: 0 0 0 1px rgb(14 44 58 / .1); }
 .ig-pub__figs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ig-pub__tag { position: absolute; left: 58.6%; top: 74.1%; padding: .4em .95em; border-radius: 999px; background: #ffd84d; color: #3b2f14; font-size: max(11px, 2.05cqw); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.ig-pub--plain .ig-pub__cover img { object-position: 50% 100%; }
+@media (min-width: 768px) { .ig-pub--plain .ig-pub__tag { top: 66.1%; } }
 .ig-pub figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .ig-pub figcaption b { margin-right: .8em; font-weight: 600; color: var(--ink); }
 /* 圖窄於 540px 時標籤靠右，才不會被切掉 */

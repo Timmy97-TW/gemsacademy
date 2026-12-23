@@ -416,7 +416,7 @@ export function render(ctx) {
 
   ${paths(ctx)}
 
-  ${publication(ctx)}
+  ${publication(ctx, { plain: true })}
 
   ${programmes(ctx)}
 
