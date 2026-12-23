@@ -1932,16 +1932,21 @@ main.page--programs > .section.section--flow.pgm-three { display: block; min-hei
 .pgm__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); filter: var(--tone, none); }
 main.page--programs .pgm > h2 { margin: 28px 0 0; font-size: clamp(26px, 2.1vw, 32px); line-height: 1.35; }
 main.page--programs .pgm > .pgm__p { margin-top: 10px; }
-.pgm__list { list-style: none; margin: 16px -22px 0 0; padding: 0; text-wrap: balance; font: var(--display-weight) 18px/1.65 var(--font-display); letter-spacing: var(--display-tracking); color: #4d6570; }
-.pgm__list > li { display: inline-block; margin-right: 22px; }
-.pgm__list > .pgm__kv { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9em; }
-.pgm__kv > span:first-child { color: var(--ink); }
-html:lang(en) .pgm__list > .pgm__kv { grid-template-columns: minmax(0, 1fr); margin-bottom: 4px; }
 .pgm > .pgm__go { margin-top: 6px; }
 
+/* 學科與考試的物件：圖是白底，用 multiply 疊，放大後邊緣可以互相重疊 */
+main.page--programs > .section.section--flow.pgm-art { display: block; min-height: 0; padding-block: 0 clamp(56px, 6vw, 96px); background: #fff; }
+main.page--programs .pgm-kind > h3 { margin: 0; padding-top: 18px; border-top: 1px solid rgb(14 44 58 / .1); font: var(--display-weight) 20px/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+.pgm-kind > ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+.pgm-kind li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 20px; font-size: 17px; line-height: 1.4; text-align: center; white-space: nowrap; }
+.pgm-kind img { display: block; width: calc(100% + var(--grow, 24px)); max-width: none; height: auto; margin: calc(var(--grow, 24px) / -2); mix-blend-mode: multiply; }
+
 @media (min-width: 720px) {
-  main.page--programs > .pgm-three > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--gutter); }
-  .pgm { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  main.page--programs > .pgm-art > .wrap { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(44px, 4vw, 64px) var(--gutter); }
+  .pgm-kind { grid-column: span var(--n); }
+  .pgm-kind > ul { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--gutter); }
+  main.page--programs > .pgm-three > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: var(--gutter); }
+  .pgm { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   main.page--programs > .section.section--flow.pgm-lead { height: clamp(460px, 44vw, 680px); }
   .pgm-lead__photo { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 62vw; --fade: linear-gradient(90deg, #000 46%, rgb(0 0 0 / .8) 60%, rgb(0 0 0 / .4) 74%, rgb(0 0 0 / .12) 86%, transparent 95%); -webkit-mask: var(--fade); mask: var(--fade); }
   main.page--programs > .pgm-lead > .wrap { height: 100%; display: grid; align-content: center; }
@@ -1949,14 +1954,19 @@ html:lang(en) .pgm__list > .pgm__kv { grid-template-columns: minmax(0, 1fr); mar
   .pgm-lead__say { margin-left: calc(var(--from, 6) / 12 * (100% + var(--gutter))); }
 }
 @media (min-width: 1024px) { .page--programs { --from: 7; } }
+@media (min-width: 1280px) { .pgm-art { --grow: 40px; } }
 @media (max-width: 1279px) { html:lang(en) .pgm-lead__steps { font-size: 15px; } }
-@media (min-width: 720px) and (max-width: 1023px) { main.page--programs .pgm > .pgm__p { font-size: 16px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { html:lang(en) .pgm-kind li { font-size: 15px; } }
+@media (min-width: 720px) and (max-width: 1023px) {
+  main.page--programs .pgm > .pgm__p { font-size: 16px; }
+  .pgm-art { --gutter: 14px; }
+  .pgm-kind li { font-size: 15px; } html:lang(en) .pgm-kind li { font-size: 14px; }
+}
 @media (max-width: 1023px) {
   main > .section.section--flow.bhero--prog { padding-block: calc(var(--nav, 72px) + 28px) 48px; }
   .bhero--prog > .prog-map__wrap { order: 1; margin-top: 28px; }
   .prog-map { --row: 13.5em minmax(0, 1fr) 5em; }
   html:lang(en) .prog-map { --row: 15em minmax(0, 1fr) 5em; }
-  .pgm__list { margin-right: -14px; font-size: 17px; } .pgm__list > li { margin-right: 14px; }
 }
 @media (max-width: 719px) {
   .prog-map__head, .prog-map__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
@@ -1969,4 +1979,5 @@ html:lang(en) .pgm__list > .pgm__kv { grid-template-columns: minmax(0, 1fr); mar
   main.page--programs > .section.pgm-lead > .wrap { margin-top: -12px; padding-bottom: 40px; }
   .pgm__photo { aspect-ratio: 1; }
   .pgm + .pgm { margin-top: 52px; }
+  .pgm-kind + .pgm-kind { margin-top: 44px; }
 }
