@@ -4946,5 +4946,18 @@
   "fallback": 528,
   "color": "rgb(40,56,72)",
   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJaAC06AaN5PfYAAD+pmXmS5Rk+GRXoFXnejbTWnOMYZ2CsE0Z8VyanVmo7cSe0yHthZ3jGs4eeE6IOBNa7PSKRcoweZdAAAA="
+ },
+ "plates-stacked": {
+  "w": 2191,
+  "h": 1728,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(216,232,216)",
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUABAAPwFurk+rJqQiMAgBYCAJZQAARcHMQLxCFepHgAD992/R85tMMhuEK5wyEfDO8Bp4lfZgGwV5ngyvVNxqBqOitLMAAAA="
  }
 }

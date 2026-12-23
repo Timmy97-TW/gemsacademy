@@ -288,7 +288,50 @@ export function portfolio(ctx) {
       ${stage}
     </div></div>
   </section>
-  <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>`;
+  <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>
+  ${applicationForm(ctx)}`;
+}
+
+// 成長檔案之後：一份填好的申請表（2026-12-23）。頁面上不寫申請系統的名稱，靠欄位的原文、字數上限與年級勾選框讓人認出來。
+// 第一項攤開，後兩項收合；勾選的年級由 9 年級的實驗課、四年的學科競賽，到 10、11 年級的研究。純展示，不是可以填的表單。
+const FORM = {
+  type: 'Academic', role: 'Plant subteam lead', org: 'GEMS Academy, iGEM team', grades: [10, 11],
+  text: 'Grew Arabidopsis, ran gels and interviewed farmers; presented a poster at a symposium and joined the iGEM Grand Jamboree in Paris.',
+  more: [['Biology, GEMS Clubs', [9, 10, 11, 12]], ['Lab courses, GEMS Academy', [9]]],
+};
+function applicationForm(ctx) {
+  const c = ctx.t.portfolio.form, f = FORM;
+  const field = (k, v, o = {}) => `<div class="appf__field${o.cls ? ' ' + o.cls : ''}"><p class="appf__q">${k}${o.req ? '<i aria-hidden="true">*</i>' : ''}</p>${o.max ? `<p class="appf__max"><span>Max characters: ${o.max}</span><span aria-hidden="true">${v.length}/${o.max}</span></p>` : ''}<p class="appf__in">${esc(v)}</p></div>`;
+  const opt = (name, on, kind, n = 0) => `<li class="appf__opt appf__opt--${kind}${on ? ' is-on' : ''}" style="--n:${n}">${name}${on ? '<span class="sr-only"> (selected)</span>' : ''}</li>`;
+  return `<section class="section appf" id="application" aria-labelledby="appf-h">
+    <div class="wrap appf__grid">
+      <div class="appf__side">
+        <div class="section-head"><h2 id="appf-h">${ph(c.h2)}</h2><p>${ph(c.p)}</p></div>
+        <figure class="appf__photo">${img(ctx, c.photo.slug, { alt: c.photo.alt, sizes: '(min-width:1024px) 440px, (min-width:640px) 420px, 100vw' })}<figcaption>${esc(c.photo.cap)}</figcaption></figure>
+      </div>
+      <figure class="appf__fig" aria-label="${esc(c.label)}">
+        <div class="appf__sheet" lang="en" data-appf>
+          <div class="appf__open">
+            <p class="appf__no">Activity 1</p>
+            <div class="appf__cols">
+              <div class="appf__col">
+                ${field('Activity or experience type', f.type, { req: true, cls: 'appf__field--select' })}
+                ${field('Describe this activity or experience, including what you accomplished and any recognition you received.', f.text, { req: true, max: 150 })}
+                ${field('Organization or group (if applicable)', f.org, { max: 100, cls: 'appf__field--org' })}
+              </div>
+              <div class="appf__col">
+                ${field('What was your role?', f.role, { req: true, max: 50 })}
+                <div class="appf__field"><p class="appf__q">When did you participate?<i aria-hidden="true">*</i></p><ul class="appf__opts">${[9, 10, 11, 12].map((g, i) => opt(`${g}th grade`, f.grades.includes(g), 'check', i)).join('')}</ul></div>
+                <div class="appf__field"><p class="appf__q">Do you plan on participating in this activity in college?<i aria-hidden="true">*</i></p><ul class="appf__opts appf__opts--row">${['Yes', 'No', 'Not sure'].map((s, i) => opt(s, !i, 'radio', 4)).join('')}</ul></div>
+              </div>
+            </div>
+          </div>
+          ${f.more.map(([name, grades], k) => `<div class="appf__shut"><p class="appf__no">Activity ${k + 2}</p><p class="appf__name">${esc(name)}</p><ul class="appf__years">${[9, 10, 11, 12].map((g, i) => opt(`${g}th`, grades.includes(g), 'check', i)).join('')}</ul></div>`).join('\n          ')}
+        </div>
+        <figcaption>${esc(c.note)}</figcaption>
+      </figure>
+    </div>
+  </section>`;
 }
 
 // 通往研究各頁的一列三個入口（2026-12-10，使用者選定）：整塊可點。

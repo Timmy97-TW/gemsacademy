@@ -11,6 +11,14 @@
 const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
 
+// 申請表：進到畫面時年級依序勾上（只有允許動態時；沒有這段程式也看得到勾好的樣子）
+const sheet = document.querySelector('[data-appf]');
+if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) {
+  sheet.classList.add('is-wait');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sheet.classList.remove('is-wait'); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(sheet);
+}
+
 function init(sec) {
   const stage = sec.querySelector('.gr__stage');
   const tiles = [...stage.querySelectorAll('.gr__tile')].map((el, i) => ({

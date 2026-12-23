@@ -116,12 +116,20 @@ export default {
   },
   portfolio: {
     h2: 'One portfolio per student',
-    p: 'We record each student’s progress, from single points to the whole\u00a0picture.',
+    p: 'Years of work, from first foundations to university applications, joined from single points into the whole\u00a0picture.',
     steps: [
-      { mark: 'Point', h3: 'One lab experiment', p: 'One experiment, one page of notes, the same day.', note: 'In a lab coat, following the protocol, with a teacher beside them.' },
-      { mark: 'Line', h3: 'One research study', p: 'Several results come together as one study, explained clearly on a poster.', note: 'From a first page of lab notes in May to a poster at a symposium in September.' },
-      { mark: 'Whole picture', h3: 'A year of research', p: 'A year of experiments, talks and competitions, gathered into one portfolio.' },
+      { mark: 'Point', h3: 'Foundations', p: 'Lab technique, research methods, data science and advanced coursework, taught step by step.', note: 'Each piece of hands-on work is a chance to find an interest.' },
+      { mark: 'Line', h3: 'Projects & competitions', p: 'Separate skills become one direction: long-term research, journal publication, iGEM and international subject competitions.', note: 'Students prepare together in GEMS Clubs and help lead others.' },
+      { mark: 'Whole picture', h3: 'Applications', p: 'Years of research and competitions, with SAT and AP preparation, brought together in one personal portfolio.' },
     ],
+    // a filled-in application form (2026-12-23); the form's own wording and fields are in home.mjs
+    form: {
+      h2: 'Years of work, in one application',
+      p: 'What they did, in which years and in what role: it is all in the portfolio.',
+      label: 'The activities part of a university application, filled in with sample content',
+      note: 'Sample content, not a real student’s record',
+      photo: { slug: 'plates-stacked', alt: 'Stacks of culture plates on a lab bench, each stack with a handwritten label', cap: 'Culture plates from one project, July 2026' },
+    },
   },
   // the home page's three plain entries into the research pages (2026-12-10)
   paths: {
