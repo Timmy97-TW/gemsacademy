@@ -4947,17 +4947,28 @@
   "color": "rgb(40,56,72)",
   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJaAC06AaN5PfYAAD+pmXmS5Rk+GRXoFXnejbTWnOMYZ2CsE0Z8VyanVmo7cSe0yHthZ3jGs4eeE6IOBNa7PSKRcoweZdAAAA="
  },
- "plates-stacked": {
-  "w": 2191,
-  "h": 1728,
+ "grow-pot-june": {
+  "w": 2903,
+  "h": 3790,
   "widths": [
    480,
    800,
-   1200,
-   1600
+   1200
   ],
   "fallback": 1200,
-  "color": "rgb(216,232,216)",
-  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUABAAPwFurk+rJqQiMAgBYCAJZQAARcHMQLxCFepHgAD992/R85tMMhuEK5wyEfDO8Bp4lfZgGwV5ngyvVNxqBqOitLMAAAA="
+  "color": "rgb(88,216,184)",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABoAPvVmqU6qpaQiMAwBUB6JZgDA3BU8RsUKjHMZaYjLZR8KCgOEpM+AAP5ejuS65ldYRieB7OrrXO3R3K2U/lYPiEvweNRj0dQW/gfHDZ9lOrvKDJTMMTCql8Hn5YjQCi8SE95ihZiVrec1aByd/J9BvgAA"
+ },
+ "grow-stakes-aug": {
+  "w": 2472,
+  "h": 3278,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 1200,
+  "color": "rgb(200,168,152)",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQBACdASoUABoAPwFwsFCrJqSisBgIAWAgCWUAgpcDdPXgkcx4JOcL04nIRkvgAADcageZAvPHchi2s7fYLr5zrsJiqoTw4TpVCd0y/f/i5NxbLBUl0h8Zx//VhjP6gcEIPeMoZxotZUc6ggmUqeAA"
  }
 }

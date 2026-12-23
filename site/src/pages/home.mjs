@@ -295,9 +295,10 @@ export function portfolio(ctx) {
 // 成長檔案之後：一份填好的申請表（2026-12-23）。頁面上不寫申請系統的名稱，靠欄位的原文、字數上限與年級勾選框讓人認出來。
 // 第一項攤開，後兩項收合；勾選的年級由 9 年級的實驗課、四年的學科競賽，到 10、11 年級的研究。純展示，不是可以填的表單。
 const FORM = {
-  type: 'Academic', role: 'Plant subteam lead', org: 'GEMS Academy, iGEM team', grades: [10, 11],
-  text: 'Grew Arabidopsis, ran gels and interviewed farmers; presented a poster at a symposium and joined the iGEM Grand Jamboree in Paris.',
-  more: [['Biology, GEMS Clubs', [9, 10, 11, 12]], ['Lab courses, GEMS Academy', [9]]],
+  type: 'Academic', role: 'Project Lead, Plant Lead', org: 'GEMS Academy, iGEM team', grades: [10, 11],
+  // 數字出自 2026 wiki 的 Plant 頁（set 6：0、75、100、150 mM 各 9 株；100 mM 平均根長由 74.95 降到 11.00 mm，少 85%）與 Drylab notebook 頁（Hill 擬合半效濃度 73.1 mM），獎項同 /igem/ 的 2026
+  text: 'Designed a 4-level NaCl assay, traced 36 Arabidopsis roots: length halved at 73 mM and fell 85% at 100 mM. iGEM Gold, Top 10, Best Measurement.',
+  more: [['Biology, GEMS Clubs', [9, 10, 11, 12]], ['Academic Publication, GEMS Academy', [11, 12]]],
 };
 function applicationForm(ctx) {
   const c = ctx.t.portfolio.form, f = FORM;
@@ -307,7 +308,7 @@ function applicationForm(ctx) {
     <div class="wrap appf__grid">
       <div class="appf__side">
         <div class="section-head"><h2 id="appf-h">${ph(c.h2)}</h2><p>${ph(c.p)}</p></div>
-        <figure class="appf__photo">${img(ctx, c.photo.slug, { alt: c.photo.alt, sizes: '(min-width:1024px) 440px, (min-width:640px) 420px, 100vw' })}<figcaption>${esc(c.photo.cap)}</figcaption></figure>
+        <div class="appf__photos">${c.photos.map(x => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1024px) 240px, (min-width:640px) 200px, 50vw' })}<figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>
       </div>
       <figure class="appf__fig" aria-label="${esc(c.label)}">
         <div class="appf__sheet" lang="en" data-appf>

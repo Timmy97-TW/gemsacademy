@@ -16,7 +16,7 @@ const tiles = [
   { slug: 'cabinet-over-shoulder', date: '2026-07-07', stop: true, at: [3, 0, 1, 1], atm: [2, 1, 1, 1] },
   { slug: 'field-farmer-kneel', date: '2026-07-21', stop: true, at: [2, 1, 1, 1], atm: [0, 2, 1, 1], pos: '85% 50%' },
   { slug: 'seedling-plate', date: '2026-08-14', at: [3, 1, 1, 1], atm: [1, 2, 1, 1] },
-  { slug: 'plant-stakes', date: '2026-08-22', atm: [2, 2, 1, 1], pos: '50% 85%' },
+  // 2026-12-23：plant-stakes 拿掉（原本只在手機的照片牆出現），同一株改放到下面的申請表段
   { slug: 'poster-professor-2', date: '2026-09-11', stop: true, at: [0, 2, 1, 1], atm: [0, 3, 1, 1], pos: '50% 38%' },
   { slug: 'booth-explain-backs', date: '2026-11-14', at: [0, 3, 1, 1], atm: [0, 4, 1, 1], pos: '30% 50%' },
   { slug: 'reactor-booth', date: '2026-11-14', at: [1, 2, 1, 2] },
@@ -61,7 +61,7 @@ const wall = ['V',
 ];
 const wallm = ['V',
   ['H', 'mentor-shows-plate', ['V', 'gel-bluelight', 'cabinet-over-shoulder']],
-  ['H', 'field-farmer-kneel', 'seedling-plate', 'plant-stakes'],
+  ['H', 'field-farmer-kneel', 'seedling-plate'],
   ['H', ['V', 'poster-professor-2', 'booth-explain-backs'], 'jam-cheer-backs'],
 ];
 

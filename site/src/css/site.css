@@ -1036,7 +1036,8 @@ main > #application.appf { height: auto; min-height: 0; }
 .appf .section-head { margin-bottom: 0; }
 .appf__fig, .appf__photo { margin: 0; min-width: 0; }
 .appf__side { display: grid; gap: var(--s-5); }
-.appf__photo > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--r-md); }
+.appf__photo > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-md); }
+.appf__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
 :is(.appf__fig, .appf__photo) > figcaption { margin-top: var(--s-3); color: var(--muted); font-size: 13px; }
 .appf__sheet { --f-line: #3b4247; background: #f4f5f5; border-radius: var(--r-md); padding: 0 var(--s-5); color: var(--ink); }
 :where(.appf__sheet) :where(p, ul) { margin: 0; padding: 0; list-style: none; }
@@ -1080,10 +1081,10 @@ main > #application.appf { height: auto; min-height: 0; }
 }
 @media (min-width: 1024px) {
   main > .section.appf > .appf__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gutter); align-items: stretch; }
-  /* 照片填滿左欄剩下的高度，下緣和表單切齊 */
+  /* 兩張照片填滿左欄剩下的高度，下緣和表單切齊；1280 以下欄窄，照原比例靠下 */
   .appf__side { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--s-6); padding-right: var(--s-5); }
-  .appf__photo { flex: 1 1 0; display: flex; flex-direction: column; }
-  .appf__photo > img { flex: 1 1 0; height: 0; min-height: 220px; aspect-ratio: auto; }
+  .appf__photos { margin-top: auto; }
+
   .appf__fig { grid-column: 5 / -1; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -1093,6 +1094,11 @@ main > #application.appf { height: auto; min-height: 0; }
   .appf__opts--row { column-gap: var(--s-3); }
   .appf__opts--row .appf__opt { padding-left: 24px; }
   .appf__years { gap: var(--s-3); }
+}
+@media (min-width: 1280px) {
+  .appf__photos { flex: 1 1 0; margin-top: 0; }
+  .appf__photo { display: flex; flex-direction: column; }
+  .appf__photo > img { flex: 1 1 0; height: 0; min-height: 200px; aspect-ratio: auto; }
 }
 /* 進到畫面時，年級由 9 到 12 依序勾上，只動一次 */
 .appf__sheet.is-wait .appf__opt.is-on::after { opacity: 0; }

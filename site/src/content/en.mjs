@@ -128,7 +128,10 @@ export default {
       p: 'What they did, in which years and in what role: it is all in the portfolio.',
       label: 'The activities part of a university application, filled in with sample content',
       note: 'Sample content, not a real student’s record',
-      photo: { slug: 'plates-stacked', alt: 'Stacks of culture plates on a lab bench, each stack with a handwritten label', cap: 'Culture plates from one project, July 2026' },
+      photos: [
+        { slug: 'grow-pot-june', alt: 'Hands around a red pot, planting small seedlings in soil', cap: 'June: just planted' },
+        { slug: 'grow-stakes-aug', alt: 'Two hands staking tall, flowering Arabidopsis plants', cap: 'August: in flower' },
+      ],
     },
   },
   // the home page's three plain entries into the research pages (2026-12-10)
