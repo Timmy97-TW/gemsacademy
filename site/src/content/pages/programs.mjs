@@ -3,7 +3,7 @@
 // 年級範圍取自業主傳單上該類各課程的最低到最高年級。不寫價格、時數與師資學歷。
 // 第四十八批（w3）：grades 拆成 from／to（數字，G5–G12 之間）與 label（中文寫國小國中高中的說法，英文寫 Grades x to y）。
 // 2026-12-19：年級只在首屏的「課程 × 年級」圖出現一次，label 給螢幕閱讀器讀。
-// 2026-12-20：四類的欄位一致：h2、p、list（圖示與字）、link、photo（at＝裁切重心）、alt。
+// 2026-12-23：四類的欄位一致：h2、p、list、link、photo（at＝裁切重心，tone＝調色，讓三張照片的光線成一組）、alt。
 const groups = {
   zh: [
     {
@@ -11,8 +11,8 @@ const groups = {
       line: '從讀文獻、做實驗，到把結果寫出來、講出來。',
       h2: '研究與專題',
       p: '從一個問題開始，|做完一項研究。',
-      list: [['ask', '提問'], ['lab', '實驗'], ['data', '分析'], ['present', '發表']],
-      photo: 'prog-roots-mat', at: '50% 12%', alt: '戴手套的手用鑷子把小苗排在黑色墊子上，根系攤開',
+      list: ['提問', '實驗', '分析', '發表'],
+      photo: 'prog-roots-scene', alt: '戴手套的手用鑷子把小苗排在黑色墊子上，根系攤開',
       link: '看研究怎麼做',
     },
     {
@@ -20,8 +20,8 @@ const groups = {
       line: '在實驗室學操作、觀察和記錄。',
       h2: '實驗課程',
       p: '從基本功教起，|沒做過實驗也可以來。', // 2026-12-16（第四十批）：原為「在內湖自己的生物實驗室上課…」
-      list: [['hand', '操作'], ['look', '觀察'], ['note', '記錄']],
-      link: '看實驗室', linkTo: '#lab', photo: 'prog-cabinet-drops', at: '50% 12%', alt: '從身後看，戴藍手套的學生在操作台裡用微量吸管，把液體加進小培養皿',
+      list: ['操作', '觀察', '記錄'],
+      link: '看實驗室', linkTo: '#lab', photo: 'prog-cabinet-back', at: '50% 50%', tone: 'saturate(.8) brightness(1.02)', alt: '從身後看，戴藍手套的學生在操作台裡用微量吸管，把液體加進小培養皿',
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
@@ -29,17 +29,17 @@ const groups = {
       line: 'GEMS Clubs（學科競賽社團）：生物、物理、化學、經濟。',
       h2: '學科競賽',
       p: 'GEMS Clubs：讀原文、|解難題、互相講解，|參加國際競賽。',
-      list: [['bio', '生物'], ['phy', '物理'], ['chem', '化學'], ['econ', '經濟']],
-      link: '看學科競賽的獎項', photo: 'board-pair-backs', at: '50% 58%', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
+      list: ['生物', '物理', '化學', '經濟'],
+      link: '看學科競賽的獎項', photo: 'board-pair-backs', at: '50% 100%', tone: 'saturate(.8)', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
       line: '大學申請測驗，和學校的學科。',
       h2: '升學考試|與學科',
       p: '依申請需要與時程，|安排學科與考試的順序。',
-      list: [['book', '國際課程|學科'], ['check', '申請測驗'], ['group', '一對一|或小班']],
+      list: ['國際課程|學科', '申請測驗', '一對一|或小班'],
       link: '看升學與競賽成果', linkTo: 'admissions',
-      photo: 'prog-dusk-classroom', at: '50% 74%', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
+      photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
     },
   ],
   en: [
@@ -48,8 +48,8 @@ const groups = {
       line: 'Reading papers, running experiments, then writing up and presenting the results.',
       h2: 'Research & projects',
       p: 'Start with a question and see a research project through.',
-      list: [['ask', 'Ask'], ['lab', 'Experiment'], ['data', 'Analyse'], ['present', 'Present']],
-      photo: 'prog-roots-mat', at: '50% 12%', alt: 'A gloved hand laying out seedlings with tweezers on a black mat, their roots spread',
+      list: ['Ask', 'Experiment', 'Analyse', 'Present'],
+      photo: 'prog-roots-scene', alt: 'A gloved hand laying out seedlings with tweezers on a black mat, their roots spread',
       link: 'See how research is done',
     },
     {
@@ -57,25 +57,25 @@ const groups = {
       line: 'Lab technique, observation and record-keeping.',
       h2: 'Lab courses',
       p: 'Taught from the basics. No lab experience needed.', // 2026-12-16 (batch 40): was 'our own biology lab in Neihu'
-      list: [['hand', 'Practise'], ['look', 'Observe'], ['note', 'Record']],
-      link: 'See the lab', linkTo: '#lab', photo: 'prog-cabinet-drops', at: '50% 12%', alt: 'Seen from behind, a student in blue gloves pipettes liquid into small culture dishes inside a lab cabinet',
+      list: ['Practise', 'Observe', 'Record'],
+      link: 'See the lab', linkTo: '#lab', photo: 'prog-cabinet-back', at: '50% 50%', tone: 'saturate(.8) brightness(1.02)', alt: 'Seen from behind, a student in blue gloves pipettes liquid into small culture dishes inside a lab cabinet',
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
       line: 'GEMS Clubs: biology, physics, chemistry and economics.',
       h2: 'Academic competitions',
       p: 'In GEMS Clubs, students read original texts, solve hard problems, explain ideas to each other and enter international competitions.',
-      list: [['bio', 'Biology'], ['phy', 'Physics'], ['chem', 'Chemistry'], ['econ', 'Economics']],
-      link: 'See subject competition awards', photo: 'board-pair-backs', at: '50% 58%', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
+      list: ['Biology', 'Physics', 'Chemistry', 'Economics'],
+      link: 'See subject competition awards', photo: 'board-pair-backs', at: '50% 100%', tone: 'saturate(.8)', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
       line: 'Tests for university applications, and school subjects.',
       h2: 'Tests & school subjects',
       p: 'We plan the order of subjects and tests around each student’s applications and timeline.',
-      list: [['book', 'International curricula'], ['check', 'Admissions tests'], ['group', 'One-to-one or small groups']],
+      list: ['International curricula', 'Admissions tests', 'One-to-one or small groups'],
       link: 'See admissions and competition results', linkTo: 'admissions',
-      photo: 'prog-dusk-classroom', at: '50% 74%', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
+      photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
     },
   ],
 };

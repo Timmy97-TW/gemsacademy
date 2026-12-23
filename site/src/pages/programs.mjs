@@ -1,11 +1,11 @@
 // Programs (/programs/): the menu's second item and the page its four columns lead from. Four groups only,
 // each with one sentence, the grades it is for and a photograph (2026-12-10: the individual offerings are not
 // listed). The copy and the groups live in src/content/pages/programs.mjs, which the menu reads too.
-// 2026-12-19 重做：年級只在首屏那張圖。2026-12-20：四段改成同一個版型，首屏換照片。
+// 2026-12-19 重做：年級只在首屏那張圖。2026-12-23：下面四塊重新設計。
 import { esc, ph, img, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
-import { SUBJECT_ICON } from './admissions.mjs';
+import { NAV_SCRIPT } from './igem.mjs';
 
 const SCALE = [5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -42,39 +42,45 @@ function hero(ctx) {
   </section>`;
 }
 
-const go = (ctx, g) => g.link ? `<p class="prog__go"><a class="link" href="${g.linkTo?.startsWith('#') ? ctx.href('') + g.linkTo : g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '')}">${esc(g.link)}${arrow}</a></p>` : '';
-const mark = k => SUBJECT_ICON[k] ? `<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SUBJECT_ICON[k]}</svg>` : icon(k);
+const go = (ctx, g) => `<p class="pgm__go"><a class="link" href="${g.linkTo?.startsWith('#') ? ctx.href('') + g.linkTo : g.linkTo ? ctx.href(g.linkTo) : ctx.href(g.href) + (g.hash ? '#' + g.hash : '')}">${esc(g.link)}${arrow}</a></p>`;
 
-// 四張照片的光線調成一組：偏冷的白光為準，藍塑膠、櫃內黃光和夕陽的橘色降一點飽和。只改色調，不改內容。
-const TONE = {
-  'prog-roots-mat': 'saturate(.82) brightness(1.06)',
-  'prog-cabinet-drops': 'saturate(.72) brightness(1.02)',
-  'board-pair-backs': 'saturate(.8)',
-  'prog-dusk-classroom': 'saturate(.62) brightness(1.18) contrast(.95)',
-};
-
-// 2026-12-20 業主：「現在有點亂，沒有一致性」。四段共用同一個版型：一張直線邊的照片貼齊視窗一側、左右交替；
-// 標題、說明、一排圖示、連結的順序、位置與尺寸都一樣。要改版型就改這裡，不要替某一段另外開樣式。
-const group = (ctx, g) => `<section class="section section--flow prog" id="${g.id}" aria-labelledby="${g.id}-h">
-    <div class="prog__photo" style="--at:${g.at || '50% 50%'}${TONE[g.photo] ? `;--tone:${TONE[g.photo]}` : ''}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 50vw, 100vw' })}</div>
+// 2026-12-23 重新設計（業主：「下面的那四塊太難看，幫我重新設計」）。一主三從：
+// 研究與專題是一整幅深色場景，四個步驟沿用年級圖的線與節點；實驗、競賽、升學三類排成一列，直幅照片同高，
+// 標題、說明、項目、連結各自對齊。四塊的文字順序相同。
+const lead = (ctx, g) => `<section class="section section--flow pgm-lead" id="${g.id}" data-ig-dark aria-labelledby="${g.id}-h">
+    <div class="pgm-lead__photo">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1024px) 64vw, 100vw', lqip: false })}</div>
     <div class="wrap">
-      <div class="prog__say">
-        <div class="section-head prog__head"><h2 id="${g.id}-h">${ph(g.h2)}</h2><p>${ph(g.p)}</p></div>
-        <div class="prog__more">
-          <ul class="prog__way" style="--n:${g.list.length}">${g.list.map(([k, x]) => `<li>${mark(k)}<span>${ph(x)}</span></li>`).join('')}</ul>
-          ${go(ctx, g)}
-        </div>
+      <div class="pgm-lead__say">
+        <h2 id="${g.id}-h">${ph(g.h2)}</h2>
+        <p class="pgm__p">${ph(g.p)}</p>
+        <ol class="pgm-lead__steps" style="--n:${g.list.length}">${g.list.map(x => `<li>${ph(x)}</li>`).join('')}</ol>
+        ${go(ctx, g)}
       </div>
     </div>
   </section>`;
 
+const one = (ctx, g) => `<section class="pgm" id="${g.id}" aria-labelledby="${g.id}-h">
+        <div class="pgm__photo" style="--at:${g.at || '50% 50%'}${g.tone ? `;--tone:${g.tone}` : ''}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1440px) 411px, (min-width:720px) 30vw, 100vw' })}</div>
+        <h2 id="${g.id}-h">${ph(g.h2)}</h2>
+        <p class="pgm__p">${ph(g.p)}</p>
+        <ul class="pgm__list">${g.list.map(x => `<li>${ph(x)}</li>`).join('')}</ul>
+        ${go(ctx, g)}
+      </section>`;
+
 export function render(ctx) {
-  const t = ctx.t.programs;
+  const t = ctx.t.programs, [first, ...rest] = t.groups;
   const main = `<main id="top" class="page page--programs">
   ${hero(ctx)}
 
-  ${t.groups.map(g => group(ctx, g)).join('\n\n  ')}
-</main>`;
+  ${lead(ctx, first)}
+
+  <div class="section section--flow pgm-three">
+    <div class="wrap">
+      ${rest.map(g => one(ctx, g)).join('\n      ')}
+    </div>
+  </div>
+</main>
+${NAV_SCRIPT}`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });
   return layout(ctx, { title: t.meta.title, description: t.meta.description, main, foot, styles: ['pages.css'], bodyClass: 'is-page' });
 }
