@@ -36,7 +36,7 @@ const letter = key => String.fromCharCode(64 + col(key)); // 欄數在 26 以內
 
 // 表單選項 → 試算表上的中文。網站改了選項（zh.mjs、en.mjs 的 form），這裡要跟著改
 const LABELS = {
-  interests: { research: '研究與專題', lab: '實驗課程', competition: '學科競賽', tests: '升學考試與學科', advise: '還不確定' },
+  interests: { research: '研究與專題', lab: '實驗課程', competition: '學術競賽', tests: '升學考試與學科', advise: '還不確定' },
   times: { 'weekday-day': '平日白天', 'weekday-eve': '平日晚上', weekend: '週末' },
   heard: { friend: '親友介紹', school: '學校或老師', search: '網路搜尋', social: '社群媒體', event: '活動或論壇', other: '其他' },
 };

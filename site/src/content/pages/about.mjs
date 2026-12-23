@@ -25,14 +25,14 @@ export default {
   zh: {
     meta: {
       // 2026-12-16（第四十批，對齊 Lika WEB-005 首頁第 1、4 點）：不再定位成科學研究孵化中心
-      title: '關於 GEMS：台北內湖的研究、實驗、學科競賽與升學課程｜GEMS Academy',
-      description: 'GEMS Academy 在台北內湖。不同學校的學生在這裡做研究、上實驗課，準備學科競賽與升學考試。',
+      title: '關於 GEMS：台北內湖的研究、實驗、學術競賽與升學課程｜GEMS Academy',
+      description: 'GEMS Academy 在台北內湖。不同學校的學生在這裡做研究、上實驗課，準備學術競賽與升學考試。',
     },
     hero: {
       kicker: '關於 GEMS',
       // 2026-12-16（第四十批）：原為「GEMS Academy，|把研究|放在中心」；新句取自下面創辦人那段「順著每個孩子的特質安排課程」
       h1: 'GEMS Academy，|順著孩子的特質|安排學習',
-      lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學科競賽|與升學考試。',
+      lead: '一間大學等級的|科研實驗室。|不同學校的孩子在這裡|做研究、上實驗課，|準備學術競賽|與升學考試。',
       alt: '一位穿實驗衣的學生在生物安全櫃前用微量吸管加樣，從身後拍',
     },
     founder: {
@@ -85,9 +85,9 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: '先讓孩子找到自己想問的那個問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
-        { k: 'Vision', v: '走出去，到田裡、到研究與政\u2060府機構，也上國際的舞台。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
-        { k: 'Mission', v: '老師把孩子的研究當成自己的事，陪到做完。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
+        { k: 'Passion', sub: '點燃內在驅動力', v: '讓好奇心成為起點，幫孩子找到真正想解決的問題。', slug: 'whiteboard-student-list', alt: '一位學生側身站在白板前，舉手寫下一條條待辦的清單' },
+        { k: 'Vision', sub: '描繪未來人才樣貌', v: '培養能走出教室、連結真實世界，並在國際舞台發揮影響力的跨領域人才。', slug: 'field-walk-in', native: true, alt: '一群學生走進樹林間的田地，背對鏡頭' },
+        { k: 'Mission', sub: '定義 GEMS 的孵化角色', v: '以大學級資源與深度陪伴，將孩子的潛力孵化為看得見的專業成果。', slug: 'lab-mentor-cabinet', alt: '老師站在實驗室裡，對圍成一圈的學生講解' },
       ],
       note: '孩子每做完一輪研究，就要對外報告一次。',
       alt: '講廳裡聽眾的背影，台上的學生正在報告',
@@ -133,7 +133,7 @@ export default {
     team: {
       meta: {
         title: 'GEMS 團隊：帶學生做研究的老師與同仁｜GEMS Academy',
-        description: 'GEMS Academy 的團隊：創辦人、專案總監、指導教授與研究員。',
+        description: 'GEMS Academy 的團隊：創辦人、專案總監、研究院長與研究員。',
       },
       // 方案 A（ops/about/團隊頁-需要的資料.md）的欄位，業主給資料前一律留空：空的就不會出現在頁面上。
       // intro：整體介紹兩三句。photo／photoAlt：教職員合照（照原比例，不裁切；沒有就維持牆上實驗衣那張）。
@@ -150,11 +150,10 @@ export default {
       groups: [
         { h2: '經營與規劃', p: '規劃 GEMS 的方向與每一年的研究。', people: [
           { name: 'Jason', role: '創辦人' },
-          { name: 'Lika', role: '行政主管' },
           { name: 'Timmy', role: '專案總監' },
+          { name: 'Pak', role: '研究院長' },
         ] },
         { h2: '研究指導', p: '規劃課程，帶領實驗，|指導學生完成研究。', people: [
-          { name: 'Pak', role: '指導教授' },
           { name: 'Chars', role: '研究員' },
           { name: 'Gabriel', role: '研究員' },
         ] },
@@ -167,13 +166,13 @@ export default {
     meta: {
       // 2026-12-16 (batch 40, in line with Lika's WEB-005 home-page items 1 and 4): no longer 'a science research incubator'
       title: 'About GEMS: research, lab courses, competitions and school subjects in Neihu, Taipei | GEMS Academy',
-      description: 'GEMS Academy in Neihu, Taipei: students from different schools do research, take lab courses, and prepare for subject competitions and admissions tests.',
+      description: 'GEMS Academy in Neihu, Taipei: students from different schools do research, take lab courses, and prepare for academic competitions and admissions tests.',
     },
     hero: {
       kicker: 'About GEMS',
       // 2026-12-16 (batch 40): was 'GEMS Academy puts research at the centre'; the new line follows the founder's paragraph below
       h1: 'GEMS Academy shapes learning around each child',
-      lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for subject competitions and admissions tests.',
+      lead: 'A university-level research lab. Students from different schools come here to do research, take lab courses, and prepare for academic competitions and admissions tests.',
       alt: 'A student in a lab coat pipetting inside a biosafety cabinet, seen from behind',
     },
     founder: {
@@ -221,9 +220,9 @@ export default {
     motto: {
       h2: 'Passion · Vision · Mission',
       facts: [
-        { k: 'Passion', v: 'We start by helping each student find the question they want to ask.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
-        { k: 'Vision', v: 'Students go out to farms, research institutes and government offices, and onto the international stage.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
-        { k: 'Mission', v: 'Teachers care about each student’s research as if it were their own, and see it through.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
+        { k: 'Passion', v: 'Igniting curiosity so students discover the questions they truly care about.', slug: 'whiteboard-student-list', alt: 'A student standing side-on at a whiteboard, writing out a checklist' },
+        { k: 'Vision', v: 'Cultivating interdisciplinary innovators who connect with the real world and make a global impact.', slug: 'field-walk-in', native: true, alt: 'A group of students walking into a field between the trees, seen from behind' },
+        { k: 'Mission', v: 'Incubating student potential into tangible achievements through university-grade resources and dedicated mentorship.', slug: 'lab-mentor-cabinet', alt: 'A teacher in the lab explaining to a circle of students' },
       ],
       note: 'After every round of research, students report to people outside the lab.',
       alt: 'A lecture hall from the back rows, students presenting at the front',
@@ -262,7 +261,7 @@ export default {
     team: {
       meta: {
         title: 'GEMS team: the teachers and staff behind the research | GEMS Academy',
-        description: 'The GEMS Academy team: founder, programme director, advising professor and researchers.',
+        description: 'The GEMS Academy team: founder, programme director, dean of research and researchers.',
       },
       intro: '', photo: '', photoAlt: '',
       helpers: null,
@@ -274,11 +273,10 @@ export default {
       groups: [
         { h2: 'Direction and planning', p: 'They set the direction of GEMS and plan each year’s research.', people: [
           { name: 'Jason', role: 'Founder' },
-          { name: 'Lika', role: 'Head of Administration' },
           { name: 'Timmy', role: 'Programme Director' },
+          { name: 'Pak', role: 'Dean of Research' },
         ] },
         { h2: 'Research mentors', p: 'They plan the courses, lead the lab work, and guide students through their research.', people: [
-          { name: 'Pak', role: 'Advising Professor' },
           { name: 'Chars', role: 'Researcher' },
           { name: 'Gabriel', role: 'Researcher' },
         ] },

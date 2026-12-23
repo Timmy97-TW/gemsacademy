@@ -17,7 +17,7 @@ export default {
     items: [
       { href: 'about', label: 'About', cols: [
         { id: 'about', href: 'about', title: 'GEMS', line: 'What we believe and how we do research.' },
-        { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'University admissions and subject competition results.' },
+        { id: 'admissions', href: 'admissions', title: 'Admissions & competitions', line: 'University admissions and academic competition results.' },
         { id: 'team', href: 'about/team', title: 'GEMS team', line: 'The teachers who lead research, and the staff here every day.' },
         { id: 'join', href: 'join', title: 'Join us', line: 'Researchers, teachers, competition coaches, administrators and admissions advisers.' },
       ] },
@@ -37,7 +37,7 @@ export default {
     record: { date: '2026.11', label: 'iGEM Grand Jamboree, Paris: three High School awards' },
     // 2026-12-16 (Lika, WEB-005 item 1): all four kinds of programme, not research alone; was 'A Science Research Incubator'
     h1: 'Research, Labs,\nCompetitions &\u00a0Subjects', // the no-break space keeps “&” on the line with “Subjects”
-    lead: 'Students from different schools do research, take lab courses, prepare for subject competitions, and keep up with tests and school subjects.',
+    lead: 'Students from different schools do research, take lab courses, prepare for academic competitions, and keep up with tests and school subjects.',
     alt: 'Three students in lab coats working together with beakers at the lab bench',
     altWide: 'Ten students around the bench running a gel, the steps on the screen',
     float: { label: 'iGEM 2021–2026', title: 'Six years, six gold medals' },
@@ -64,8 +64,8 @@ export default {
     rows: [
       { key: 'research', name: 'Research & projects', line: 'Reading papers, running experiments, then writing up and presenting the results.', photo: 'lab-bench-backs', alt: 'Students in lab coats working along the bench in the lab' },
       { key: 'lab', name: 'Lab courses', line: 'Lab technique, observation and record-keeping.', photo: 'pipette-hands', alt: 'A gloved hand holding a micropipette, spotting a sample onto a test strip' },
-      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: biology, physics, chemistry and economics.', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind' },
-      { key: 'tests', name: 'Tests & school subjects', line: 'Tests for university applications, and school subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
+      { key: 'clubs', name: 'Academic competitions', line: 'GEMS Clubs: biology, physics, chemistry, economics and data science.', photo: 'class-lesson', alt: 'A class in session in the large classroom, students at wooden desks seen from behind' },
+      { key: 'tests', name: 'Tests & school subjects', line: 'SAT, AP and IB, and GPA in international curriculum subjects.', photo: 'class-lecture-wide', alt: 'A full classroom, students at wooden desks with their laptops open' },
     ],
   },
   lab: {
@@ -88,7 +88,7 @@ export default {
       ],
       [
         { photo: 'out-forum-dadaocheng-wide', where: 'Public forums', alt: 'A panel talk: a full audience seen from behind, facing the speaker and the screen' },
-        { photo: 'out-school-yonghe', where: 'Teaching', alt: 'A junior high classroom: two team members presenting at the board, students seen from behind' },
+        { photo: 'out-school-yonghe', where: 'Wider impact', alt: 'A junior high classroom: two team members presenting at the board, students seen from behind' },
       ],
     ],
   },
@@ -119,8 +119,8 @@ export default {
     p: 'Years of work, from first foundations to university applications, joined from single points into the whole\u00a0picture.',
     steps: [
       { mark: 'Point', h3: 'Foundations', p: 'Lab technique, research methods, data science and advanced coursework, taught step by step.', note: 'Each piece of hands-on work is a chance to find an interest.' },
-      { mark: 'Line', h3: 'Projects & competitions', p: 'Separate skills become one direction: long-term research, journal publication, iGEM and international subject competitions.', note: 'Students prepare together in GEMS Clubs and help lead others.' },
-      { mark: 'Whole picture', h3: 'Applications', p: 'Years of research and competitions, with SAT and AP preparation, brought together in one personal portfolio.' },
+      { mark: 'Line', h3: 'Projects & competitions', p: 'Separate skills become one direction: long-term research, journal publication, iGEM and international academic competitions.', note: 'Students prepare together in GEMS Clubs and help lead others.' },
+      { mark: 'Whole picture', h3: 'Applications', p: 'Years of research and competitions, with SAT and AP preparation, brought together in one personal portfolio.', note: 'Photographs from 2021 to 2026.' },
     ],
     // a filled-in application form (2026-12-23); the form's own wording and fields are in home.mjs
     form: {
@@ -129,8 +129,8 @@ export default {
       label: 'The activities part of a university application, filled in with sample content',
       note: 'Sample content, not a real student’s record',
       photos: [
-        { slug: 'grow-pot-june', alt: 'Hands around a red pot, planting small seedlings in soil', cap: 'June: just planted' },
-        { slug: 'grow-stakes-aug', alt: 'Two hands staking tall, flowering Arabidopsis plants', cap: 'August: in flower' },
+        { slug: 'grow-pot-june', alt: 'Hands around a red pot, planting small seedlings in soil' },
+        { slug: 'grow-stakes-aug', alt: 'Two hands staking tall, flowering Arabidopsis plants' },
       ],
     },
   },
@@ -142,6 +142,7 @@ export default {
       { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching materials made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
       { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'textile-visit', alt: 'The 2025 team visiting a textile recycler, members in team shirts seen from behind' },
     ],
+    paper: { h3: 'Student research, published', title: 'Engineering <i>Thermobifida fusca</i> cutinase variants for the sustainable recycling of PET from cotton-blended textiles', p: 'The 2025 project, with nearly six more months of experiments and two rounds of review, in an international journal.', link: 'Read the paper', out: ' (opens in a new tab)', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full' },
   },
   admit: {
     h2: 'Where GEMS students were admitted',

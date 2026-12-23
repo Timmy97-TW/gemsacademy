@@ -82,12 +82,12 @@ export default {
     // 2026-12-10：出自 0618 簡報「Shaping Change-Makers for a Lifetime」（第 30、33 頁），使用者說明這一段是 Pak 的分享。
     // 原文是英文的條列，中文是翻譯，原文並列。
     voice: {
-      kicker: '指導教授的話',
+      kicker: 'GEMS 研究院長的話',
       quotes: [
         { text: '從吸收知識，|走到創造知識：|做真的研究、|解決問題、|做出新的東西。' },
         { text: '題目是為了|對在地與全球的社群有用|而設計的，|不只是為了得獎。' },
       ],
-      by: 'Pak，GEMS 指導教授。2026 年 6 月的分享「Shaping Change-Makers for a Lifetime」，原文為英文。',
+      by: 'Dr. Pak，GEMS 研究院長。2026 年 6 月的分享「Shaping Change-Makers for a Lifetime」，原文為英文。',
     },
     close: {
       h2: '孩子的|第一個問題，|會是什麼？',
@@ -166,12 +166,12 @@ export default {
       ],
     },
     voice: {
-      kicker: 'From our advising professor',
+      kicker: 'From the GEMS Dean of Research',
       quotes: [
         { text: 'From consuming knowledge to creating it — conducting authentic research, solving problems, and innovating.' },
         { text: 'Projects designed to benefit local and global communities, not just win awards.' },
       ],
-      by: 'Pak, advising professor at GEMS. From the talk “Shaping Change-Makers for a Lifetime”, June\u00a02026.',
+      by: 'Dr. Pak, GEMS Dean of Research. From the talk “Shaping Change-Makers for a Lifetime”, June\u00a02026.',
     },
     close: {
       h2: 'What will their first question be?',

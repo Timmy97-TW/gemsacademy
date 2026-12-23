@@ -25,8 +25,12 @@ export default {
     lineId: '0931050195',
     hours: null,     // { zh: '週二至週日 10:00–20:00', en: 'Tue–Sun 10:00–20:00' }
     replyDays: null, // working days until the first reply, e.g. 2 — only shown when set
-    instagram: null,
-    facebook: null,
+    // 2026-12-22（Jason WEB-006）：頁尾的社群連結
+    social: [
+      { icon: 'fb', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100083182389754' },
+      { icon: 'ig', label: 'Instagram', url: 'https://www.instagram.com/gems.academy_/' },
+      { icon: 'ig', label: 'iGEM Instagram', url: 'https://www.instagram.com/gems_taiwan/' },
+    ],
   },
 
   form: {

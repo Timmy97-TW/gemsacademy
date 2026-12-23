@@ -80,8 +80,8 @@ export default {
   zh: {
     navLabel: '升學與競賽成果',
     meta: {
-      title: '升學與競賽成果：學生錄取的大學與學科競賽獎項｜GEMS Academy',
-      description: `GEMS 學生歷年錄取的大學（這裡列出美國 ${US.length} 所、英國 ${UK.length} 所），以及在國際學科競賽拿到的獎。`,
+      title: '升學與競賽成果：學生錄取的大學與學術競賽獎項｜GEMS Academy',
+      description: `GEMS 學生歷年錄取的大學（這裡列出美國 ${US.length} 所、英國 ${UK.length} 所），以及在國際學術競賽拿到的獎。`,
     },
     kicker: '升學與競賽成果',
     h1: '學生錄取的學校，|和拿過的獎',
@@ -95,7 +95,7 @@ export default {
     },
     comp: {
       id: 'awards',
-      h2: '國際學科競賽的|獎項',
+      h2: '國際學術競賽的|獎項',
       p2: `這裡是其中 ${CERTS.length} 項，2024 到 2026 年。`,
       groups: awards('zh'),
     },
@@ -106,7 +106,7 @@ export default {
     navLabel: 'Admissions & competitions',
     meta: {
       title: 'University admissions and competition results | GEMS Academy',
-      description: `Universities that have admitted GEMS students, ${US.length} in the United States and ${UK.length} in the UK shown here, and awards from international subject competitions.`,
+      description: `Universities that have admitted GEMS students, ${US.length} in the United States and ${UK.length} in the UK shown here, and awards from international academic competitions.`,
     },
     kicker: 'Admissions & competition results',
     h1: 'Where students were admitted, and what they won',
@@ -120,7 +120,7 @@ export default {
     },
     comp: {
       id: 'awards',
-      h2: 'Awards from international subject competitions',
+      h2: 'Awards from international academic competitions',
       p2: `A selection of ${CERTS.length}, from 2024 to 2026.`,
       groups: awards('en'),
     },
