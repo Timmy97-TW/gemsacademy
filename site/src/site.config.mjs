@@ -47,6 +47,6 @@ export default {
     // the number a parent can look up on a government register, written as it should appear,
     // e.g. '立案字號：北市教…字第…號' or '統一編號 12345678'. Shown beside the name in the footer and the privacy notice.
     registration: null,
-    privacyContact: 'gems.taiwan@gems.com.tw' // who to write to about personal data; shown on the privacy page only
+    privacyContact: 'jason.wang@gems.com.tw' // who to write to about personal data; shown on the privacy page only
   },
 };
