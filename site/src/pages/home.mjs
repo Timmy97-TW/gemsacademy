@@ -249,6 +249,7 @@ export function portfolio(ctx) {
 // 第一項攤開，後兩項收合；勾選的年級由 9 年級的實驗課、四年的學科競賽，到 10、11 年級的研究。純展示，不是可以填的表單。
 const FORM = {
   type: 'Academic', role: 'Project Lead, Plant Lead', org: 'GEMS Academy, iGEM team', grades: [10, 11],
+  hours: '10', weeks: '40', // 示範值，不是任何一位學生的紀錄（2026-12-23 業主要加時數）
   // 數字出自 2026 wiki 的 Plant 頁（set 6：0、75、100、150 mM 各 9 株；100 mM 平均根長由 74.95 降到 11.00 mm，少 85%）與 Drylab notebook 頁（Hill 擬合半效濃度 73.1 mM），獎項同 /igem/ 的 2026
   text: 'Designed a 4-level NaCl assay, traced 36 Arabidopsis roots: length halved at 73 mM and fell 85% at 100 mM. iGEM Gold, Top 10, Best Measurement.',
   more: [['Biology, GEMS Clubs', [9, 10, 11, 12]], ['Academic Publication, GEMS Academy', [11, 12]]],
@@ -261,7 +262,7 @@ function applicationForm(ctx) {
     <div class="wrap appf__grid">
       <div class="appf__side">
         <div class="section-head"><h2 id="appf-h">${ph(c.h2)}</h2><p>${ph(c.p)}</p></div>
-        <div class="appf__photos">${c.photos.map(x => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1024px) 240px, (min-width:640px) 200px, 50vw' })}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
+        <div class="appf__photos">${c.photos.map((x, i) => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: i ? '(min-width:1024px) 280px, (min-width:640px) 220px, 50vw' : '(min-width:1024px) 480px, (min-width:640px) 50vw, 100vw' })}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
       </div>
       <figure class="appf__fig" aria-label="${esc(c.label)}">
         <div class="appf__sheet" lang="en" data-appf>
@@ -276,6 +277,7 @@ function applicationForm(ctx) {
               <div class="appf__col">
                 ${field('What was your role?', f.role, { req: true, max: 50 })}
                 <div class="appf__field"><p class="appf__q">When did you participate?<i aria-hidden="true">*</i></p><ul class="appf__opts">${[9, 10, 11, 12].map((g, i) => opt(`${g}th grade`, f.grades.includes(g), 'check', i)).join('')}</ul></div>
+                <div class="appf__pair">${field('Hours spent per week', f.hours, { req: true })}${field('Weeks spent per year', f.weeks, { req: true })}</div>
                 <div class="appf__field"><p class="appf__q">Do you plan on participating in this activity in college?<i aria-hidden="true">*</i></p><ul class="appf__opts appf__opts--row">${['Yes', 'No', 'Not sure'].map((s, i) => opt(s, !i, 'radio', 4)).join('')}</ul></div>
               </div>
             </div>

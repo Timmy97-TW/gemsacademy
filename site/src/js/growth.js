@@ -10,22 +10,23 @@ const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
 
 // 申請表 (#application)：滑到時，表單自己填一次。游標走過每一格，字逐一打出來（字數跟著跑），年級與選項依序勾上；
-// 旁邊兩張照片跟著長出來：開始打字時是幼苗；開花的植株跟著活動描述，每多打一個字就往上長一點。照片在表單上面的寬度（手機、平板），照片進到畫面就長出來。
+// 旁邊的照片由一張變兩張：先是種幼苗那張佔滿整塊；打活動描述的那幾秒，鏡頭慢慢拉遠、讓出右邊，開花的植株從中間打開（CSS 的 --g，0 到 1）。
+// 照片在表單上面的寬度（手機、平板），照片進到畫面就開始。
 // 只動一次；滑走就直接填完。沒有這段程式，或系統設定減少動態時，看到的就是填好的樣子。版面從頭到尾不動：還沒打到的字先佔著位置，只是透明。
 const sheet = document.querySelector('[data-appf]');
 if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) fill(sheet);
 
 function fill(sheet) {
   const all = (q, el = sheet) => [...el.querySelectorAll(q)];
-  const photos = all('.appf__photo', sheet.closest('.appf'));
-  const stacked = () => photos.length && photos[0].getBoundingClientRect().bottom <= sheet.getBoundingClientRect().top;
+  const pics = sheet.closest('.appf').querySelector('.appf__photos');
+  const stacked = pics.getBoundingClientRect().bottom <= sheet.getBoundingClientRect().top;
   const caret = document.createElement('i'); caret.className = 'appf__caret';
   const steps = []; // [ms before it, what happens]
 
   // a line of text: the typed part, and the rest, which keeps its place but does not show
-  function type(el, box, ms, count, grown) {
+  function type(el, box, ms, count) {
     const s = el.textContent, w = document.createElement('span'), on = document.createElement('span'), off = document.createElement('span');
-    const set = n => { on.textContent = s.slice(0, n); off.textContent = s.slice(n); if (count) count.textContent = count.dataset.of.replace('#', n); if (grown && !stacked()) grown.style.setProperty('--g', n / s.length); };
+    const set = n => { on.textContent = s.slice(0, n); off.textContent = s.slice(n); if (count) count.textContent = count.dataset.of.replace('#', n); };
     if (count) count.dataset.of = count.textContent.replace(/^\d+/, '#');
     off.className = 'appf__rest'; w.append(on, off); el.replaceChildren(w); set(0);
     steps.push([150, () => { box.classList.add('is-focus'); on.after(caret); }]);
@@ -34,15 +35,34 @@ function fill(sheet) {
   }
   const tick = (opts, ms) => opts.forEach(o => { o.classList.add('is-wait'); steps.push([ms, () => o.classList.remove('is-wait')]); });
 
-  photos.forEach(p => p.classList.add('is-wait'));
-  if (photos[0]) steps.push([0, () => photos[0].classList.remove('is-wait')]);
+  // the photographs: the box keeps the height it ends with, so nothing under it moves
+  let still = false, praf = 0;
+  const wide = innerWidth;
+  const settle = () => { if (still) return; still = true; cancelAnimationFrame(praf); pics.classList.remove('is-growing'); pics.style.cssText = ''; removeEventListener('resize', turned); };
+  const turned = () => { if (innerWidth !== wide) settle(); };
+  function grow(ms) {
+    let from = 0;
+    const f = now => {
+      if (still) return;
+      from ||= now;
+      const t = Math.min(1, (now - from) / ms), g = 0.5 - Math.cos(Math.PI * t) / 2;
+      pics.style.setProperty('--g', g.toFixed(4));
+      if (t < 1) praf = requestAnimationFrame(f); else settle();
+    };
+    praf = requestAnimationFrame(f);
+  }
+  pics.style.setProperty('--h', pics.getBoundingClientRect().height + 'px');
+  pics.classList.add('is-growing');
+  addEventListener('resize', turned);
   for (const f of all('.appf__open .appf__field')) {
     if (!f.offsetHeight) continue; // the phone leaves one field out
     const box = f.querySelector('.appf__in');
     const long = box && box.textContent.length > 60;
-    if (box) type(box, box, f.classList.contains('appf__field--select') ? 26 : long ? 13 : 18, f.querySelector('.appf__max > :last-child'), long && photos[1]);
+    const from = steps.length;
+    if (box) type(box, box, f.classList.contains('appf__field--select') ? 26 : long ? 13 : box.textContent.length < 4 ? 60 : 18, f.querySelector('.appf__max > :last-child'));
     else tick(all('.is-on', f), 240);
-    if (long && photos[1]) steps.push([0, () => photos[1].classList.remove('is-wait')]);
+    // the photographs take as long as the description does
+    if (long && !stacked) { const ms = steps.slice(from).reduce((n, s) => n + s[0], 0); steps.splice(from, 0, [0, () => grow(Math.max(2400, ms))]); }
   }
   for (const row of all('.appf__shut')) { type(row.querySelector('.appf__name'), row, 11); tick(all('.is-on', row), 90); }
 
@@ -55,15 +75,15 @@ function fill(sheet) {
   const io = new IntersectionObserver(es => {
     const e = es[es.length - 1];
     if (!begun && e.intersectionRatio >= 0.3) { begun = true; raf = requestAnimationFrame(run); }
-    else if (begun ? !e.isIntersecting : e.boundingClientRect.bottom < 0) { cancelAnimationFrame(raf); while (k < steps.length) steps[k++][1](); io.disconnect(); }
+    else if (begun ? !e.isIntersecting : e.boundingClientRect.bottom < 0) { cancelAnimationFrame(raf); while (k < steps.length) steps[k++][1](); if (!stacked || e.boundingClientRect.bottom < 0) settle(); io.disconnect(); }
   }, { threshold: [0, 0.3] });
   io.observe(sheet);
 
   // photographs above the sheet do not wait for it
-  const po = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && stacked()) { const i = photos.indexOf(e.target); setTimeout(() => e.target.classList.remove('is-wait'), i * 450); po.unobserve(e.target); }
-  }), { threshold: 0.35 });
-  photos.forEach(p => po.observe(p));
+  if (stacked) {
+    const po = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { po.disconnect(); setTimeout(() => grow(2400), 250); } }, { threshold: 0.6 });
+    po.observe(pics);
+  }
 }
 
 function init(sec) {

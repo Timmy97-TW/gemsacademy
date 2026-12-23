@@ -1046,6 +1046,7 @@ main > #application.appf { height: auto; min-height: 0; }
 .appf__col { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
 .appf__q { font-size: 14px; line-height: 1.45; }
 .appf__q > i { color: #c0392b; font-style: normal; }
+.appf__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: end; }
 .appf__max { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .appf__in { margin-top: 6px; padding: 9px 12px; background: #fff; border: 1px solid var(--f-line); border-radius: 4px; font-size: 15px; line-height: 1.5; }
 .appf__field--select .appf__in { display: flex; justify-content: space-between; align-items: center; }
@@ -1099,7 +1100,7 @@ main > #application.appf { height: auto; min-height: 0; }
   .appf__photo { display: flex; flex-direction: column; }
   .appf__photo > img { flex: 1 1 0; height: 0; min-height: 200px; aspect-ratio: auto; }
 }
-/* 滑到時表單自己填一次（js/growth.js）：打字的那一格像被點選，勾選框一個個勾上，照片由下往上長出來 */
+/* 滑到時表單自己填一次（js/growth.js）：打字的那一格像被點選，勾選框一個個勾上；照片由一張打開成兩張 */
 .appf__in, .appf__opt::before { transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease); }
 .appf__in.is-focus { border-color: #12808a; box-shadow: 0 0 0 1px #12808a; }
 .appf__rest { color: transparent; }
@@ -1108,10 +1109,11 @@ main > #application.appf { height: auto; min-height: 0; }
 .appf__opt.is-on.is-wait::after { opacity: 0; scale: .4; }
 .appf__opt--check.is-on.is-wait::before { background: #fff; border-color: var(--f-line); }
 .appf__opt--radio.is-on.is-wait::before { border-color: var(--f-line); }
-.appf__photo { border-radius: var(--r-md); transition: background-color 1s var(--ease); }
-.appf__photo.is-wait { background: #f4f5f5; }
-.appf__photo > img { clip-path: inset(0 round var(--r-md)); transition: clip-path 1.4s var(--ease); }
-.appf__photo.is-wait > img { clip-path: inset(calc((1 - var(--g, 0)) * 100%) 0 0 0 round var(--r-md)); transition: none; }
+.appf__photos.is-growing { height: var(--h); grid-template-rows: minmax(0, 1fr); gap: calc(var(--g, 0) * var(--s-3)); grid-template-columns: calc(100% - var(--g, 0) * (50% + var(--s-3) / 2)) minmax(0, 1fr); }
+.appf__photos.is-growing > .appf__photo { position: relative; overflow: hidden; border-radius: var(--r-md); }
+.appf__photos.is-growing > .appf__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; }
+.appf__photos.is-growing > .appf__photo + .appf__photo > img { scale: calc(1.18 - .18 * var(--g, 0)); opacity: calc(var(--g, 0) * 12); }
+@media (min-width: 1280px) { .appf__photos.is-growing { height: auto; min-height: 200px; } } /* 這個寬度的高度由表單決定 */
 
 /* the stills */
 .growth:not(.is-live) .gr__stage { display: none; }
