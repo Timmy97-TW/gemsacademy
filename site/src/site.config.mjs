@@ -37,7 +37,7 @@ export default {
     // The Google Apps Script web-app URL (see ops/apps-script/README.md). While this is empty the
     // form cannot send: it says so plainly and never shows a success message.
     endpoint: '',
-    consentVersion: '2026-12',
+    consentVersion: '2026-12-23',
     // A submission faster than this many seconds after the page loaded is treated as a bot.
     minSeconds: 4,
   },
@@ -47,6 +47,6 @@ export default {
     // the number a parent can look up on a government register, written as it should appear,
     // e.g. '立案字號：北市教…字第…號' or '統一編號 12345678'. Shown beside the name in the footer and the privacy notice.
     registration: null,
-    privacyContact: null // who to write to about personal data (defaults to contact.email)
+    privacyContact: 'gems.taiwan@gems.com.tw' // who to write to about personal data; shown on the privacy page only
   },
 };

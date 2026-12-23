@@ -1030,6 +1030,7 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
 .enqf__ways > a::before { content: ""; position: absolute; inset: -11px 0; }
 .enqf__text { white-space: pre-line; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 .enqf .wizard__consent > .field__line:empty { display: none; }
+.prose a.mailto { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (min-width: 360px) and (max-width: 639px) { .enqf [data-field="contact_times"] .chips__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .enqf [data-field="contact_times"] .chip { padding-inline: 4px; white-space: nowrap; } }
 @media (max-width: 639px) { .enqf__fail > .btn { width: 100%; height: 48px; } }
 
