@@ -52,7 +52,12 @@ function init() {
     return any && ['school', 'parent_name', 'phone', 'contact_times', 'message'].some(n => d.values[n]?.length);
   }
   const savedNote = form.querySelector('[data-saved]');
+  // the message is folded away until it is asked for: one thing less to look at for most parents
+  const more = form.querySelector('[data-more]'), moreBox = form.querySelector('[data-more-box]');
+  function unfold(open) { more.hidden = open; more.setAttribute('aria-expanded', String(open)); moreBox.hidden = !open; }
+  more.addEventListener('click', () => { unfold(true); moreBox.querySelector('textarea').focus(); });
   if (restore()) savedNote.hidden = false;
+  if (get('message')) unfold(true);
   const clearBtn = form.querySelector('[data-clear]');
   clearBtn.addEventListener('click', () => {
     // the first tap asks, the second clears: one slip of the thumb must not empty the form
@@ -63,7 +68,7 @@ function init() {
     }
     delete clearBtn.dataset.armed; clearBtn.textContent = T.clear;
     try { localStorage.removeItem(KEY); } catch {}
-    form.reset(); tried.clear(); savedNote.hidden = true; hideFail();
+    form.reset(); tried.clear(); savedNote.hidden = true; hideFail(); unfold(false);
     form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__line').forEach(l => { l.textContent = l.dataset.hint || ''; l.classList.remove('is-error'); });
     go(1, -1);

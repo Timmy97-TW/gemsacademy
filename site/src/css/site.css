@@ -1014,11 +1014,13 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
 .enqf .wizard[hidden], .enqf .wizard__done[hidden], .enqf__fail[hidden], .enqf__text[hidden] { display: none; }
 .enqf .wizard__bar { background: var(--line); }
 .enqf .wizard__bar > i { background: #137080; }
+.enqf__more { justify-self: start; min-height: 44px; margin-block: calc(-1 * var(--s-3)); }
+.enqf__more[hidden], .enqf [data-more-box][hidden] { display: none; }
 .enqf__use { margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
 .enqf .wizard__consent { padding-top: 0; gap: var(--s-3); }
 .enqf .wizard__status:empty { position: absolute; min-height: 0; margin: 0; }
 .enqf .field__line[data-error=""] { display: none; }
-@media (min-width: 640px) { .enqf :is([data-field="contact_times"], [data-field="message"]) { margin-bottom: var(--s-4); } }
+@media (min-width: 640px) { .enqf [data-field="contact_times"] { margin-bottom: var(--s-2); } }
 .enqf__fail { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .enqf__fail > p { margin: 0; }
 .enqf__fail > [data-fail-text] { color: var(--error); font-weight: 500; }
@@ -1027,6 +1029,8 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
 .enqf__ways > a { position: relative; }
 .enqf__ways > a::before { content: ""; position: absolute; inset: -11px 0; }
 .enqf__text { white-space: pre-line; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.enqf .wizard__consent > .field__line:empty { display: none; }
+@media (min-width: 360px) and (max-width: 639px) { .enqf [data-field="contact_times"] .chips__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .enqf [data-field="contact_times"] .chip { padding-inline: 4px; white-space: nowrap; } }
 @media (max-width: 639px) { .enqf__fail > .btn { width: 100%; height: 48px; } }
 
 /* ---------- home: the link under the four groups ---------- */

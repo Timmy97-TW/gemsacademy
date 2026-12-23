@@ -204,8 +204,8 @@ export default {
   // 原本這裡的兩整段文案隨之刪除；舊網址留成轉址頁（src/pages/redirect.mjs）。
 
   // ───────────── 諮詢表單（/enquire/） ─────────────
-  // 預約諮詢（/enquire/）。2026-12-11 業主定案：兩步。第一步學校（一格文字加建議清單）、年級、方向；
-  // 第二步稱呼、手機、方便聯絡的時間（選填，2026-12-23 加）、想先讓我們知道的（選填）、個資同意一行。只標「選填」，必填不加標籤。
+  // 預約諮詢（/enquire/）。2026-12-11 業主定案：兩步。第一步年級、方向、學校（先點選，最後才打字）；
+  // 第二步稱呼、手機、方便聯絡的時間（選填，2026-12-23 加）、想先讓我們知道的（選填，按了才展開）、個資同意一行。只標「選填」，必填不加標籤。
   // 送出的欄位與 ops/apps-script/Code.gs 對應：school、grade、interests、parent_name、phone、contact_times、message。
   // 改了方向、時段、「怎麼知道 GEMS」的選項，Code.gs 的 LABELS 要跟著改。
   form: {
@@ -245,7 +245,8 @@ export default {
     phone: { label: '手機', error: '請填 09 開頭的 10 碼手機，海外號碼請加國碼。' },
     times: { label: '方便聯絡的時間', options: [['weekday-day', '平日白天'], ['weekday-eve', '平日晚上'], ['weekend', '週末']] },
     message: { label: '想先讓我們知道的' },
-    use: '這些內容只用來聯絡您、安排諮詢，以及內部統計件數。資料存在 GEMS 的 Google 帳號，由負責的同仁處理。',
+    more: '補充一句（選填）',
+    use: '只用來聯絡您、安排諮詢和內部統計。',
     consent: { pre: '我已讀過', post: '，同意 GEMS 為這次諮詢聯絡我。', error: '請先勾選同意。' },
     fix: '還有 {n} 個欄位要再看一下。',
     sending: '送出中…',

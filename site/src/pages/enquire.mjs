@@ -128,10 +128,10 @@ export function render(ctx) {
 
             <section class="wizard__step is-current" data-step="1" aria-labelledby="s1-h">
               <h2 id="s1-h" tabindex="-1">${esc(f.steps[0].title)}</h2>
-              ${text(f, 'school', f.school, { required: true, maxlength: 80, attrs: 'list="school-list" spellcheck="false"' })}
-              <datalist id="school-list">${f.school.suggest.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
               ${chips(f, 'grade', grades, { required: true })}
               ${chips(f, 'interests', f.interests, { type: 'checkbox', required: true })}
+              ${text(f, 'school', f.school, { required: true, maxlength: 80, attrs: 'list="school-list" spellcheck="false"' })}
+              <datalist id="school-list">${f.school.suggest.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
               <div class="wizard__actions">
                 <button class="btn btn--primary" type="button" data-next>${esc(f.steps[0].next)}${arrow}</button>
               </div>
@@ -144,7 +144,8 @@ export function render(ctx) {
                 ${text(f, 'phone', f.phone, { type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', maxlength: 20 })}
               </div>
               ${chips(f, 'contact_times', f.times, { type: 'checkbox' })}
-              ${text(f, 'message', f.message, { textarea: true, maxlength: 1000, enterkeyhint: 'enter' })}
+              <button class="linklike enqf__more" type="button" data-more aria-controls="message-box" aria-expanded="false">${esc(f.more)}</button>
+              <div id="message-box" data-more-box hidden>${text(f, 'message', f.message, { textarea: true, maxlength: 1000, enterkeyhint: 'enter' })}</div>
               <div class="wizard__consent" data-field="consent" data-kind="check" data-required>
                 <p class="enqf__use">${esc(f.use)}</p>
                 <label class="check"><input type="checkbox" name="consent" value="yes" aria-describedby="f-consent-line"><span>${esc(f.consent.pre)}<a href="${ctx.href('privacy')}" target="_blank" rel="noopener">${esc(f.privacyLink)}</a>${esc(f.consent.post)}</span></label>
