@@ -4995,5 +4995,16 @@
   "fallback": 1200,
   "color": "rgb(216,216,232)",
   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABkAPwFsslGrJaSisBgIAWAgCWUAwzQK8lTbAfdq6hk8fA9dI4G5T7QAAP3tM4Tw8alvFoZZ5LxHSY2xc5q6LFlrjNLIfeyw1o1bjm2q5IhKajnze/61P2Drt3fd1/qx+ykQdOhxIo6XWBUAL336nWt9yUAA"
+ },
+ "prog-calc-back": {
+  "w": 1520,
+  "h": 1900,
+  "widths": [
+   480,
+   800
+  ],
+  "fallback": 800,
+  "color": "rgb(56,56,56)",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQBACdASoUABkAPwF2r1MrJyQiqAqpYCAJYwDI1Aqmd1g853Ggm5Y1toxNEyeRAADON1uBCRul9NRcpChgA1K2lXDImKxLldpZESyIZIvc+iJfX6kpDYmWOIz6IUMZRbNVXJaanZTfgyz6VfDRwWtLIoS5d/MjWiACmIAA"
  }
 }

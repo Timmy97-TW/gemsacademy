@@ -30,7 +30,7 @@ const groups = {
       h2: '學科競賽',
       p: 'GEMS Clubs：讀原文、|解難題、互相講解，|參加國際競賽。',
       list: ['生物', '物理', '化學', '經濟'],
-      link: '看學科競賽的獎項', photo: 'board-pair-backs', at: '50% 100%', tone: 'saturate(.8)', alt: '兩個人的背影站在白板前一起推敲，一人拿著白板筆',
+      link: '看學科競賽的獎項', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: '從身後看，學生坐在木桌前按計算機，手邊是寫著筆記的紙',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
@@ -66,7 +66,7 @@ const groups = {
       h2: 'Academic competitions',
       p: 'In GEMS Clubs, students read original texts, solve hard problems, explain ideas to each other and enter international competitions.',
       list: ['Biology', 'Physics', 'Chemistry', 'Economics'],
-      link: 'See subject competition awards', photo: 'board-pair-backs', at: '50% 100%', tone: 'saturate(.8)', alt: 'Two people seen from behind at a whiteboard, working something out together, one holding a marker',
+      link: 'See subject competition awards', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: 'Seen from behind, a student at a wooden table uses a calculator beside a sheet of handwritten notes',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
