@@ -201,18 +201,18 @@ function proof(ctx) {
 }
 
 // 點・線・面 (#portfolio). Five round photographs are the points (a mentor and the four foundations); they shrink to
-// beads at the start of a line that climbs through four larger photographs (research, publication, competitions, iGEM);
+// beads at the start of a line that climbs through four larger photographs (research, publication, competitions, an award);
 // then every photograph, with those of earlier years, opens into one surface that runs to the edges of the window.
 // js/growth.js moves the one stage of photographs through the three as the page scrolls (the section is pinned for its
 // length). Without script, or with reduced motion, each step stands with a still of its own under its words.
 export function portfolio(ctx) {
   const t = ctx.t.portfolio, g = ctx.t.growth;
-  const tiles = g.tiles.map(x => ({ ...x, ar: shape(ctx, x.slug).ar }));
+  const tiles = g.tiles.map(x => ({ ...x, ar: x.ar || shape(ctx, x.slug).ar }));
   const dots = tiles.filter(x => x.role === 'dot'), stops = tiles.filter(x => x.role === 'stop');
   const idx = slug => tiles.findIndex(x => x.slug === slug);
   const planes = Object.fromEntries(Object.entries(g.planes).map(([k, n]) => [k, [n.cols, n.rows, Object.entries(n.at).map(([s, [c, r, w = 1, q = 1]]) => [idx(s), c, r, w, q])]]));
   const cell = slug => { const [c, r, w = 1, q = 1] = g.planes.side.at[slug]; return `;grid-area:${r + 1}/${c + 1}/span ${q}/span ${w}`; };
-  const cls = x => `${x.slug === 'paper-title' ? ' is-paper' : ''}${/^(paper-title|protein-variant)$/.test(x.slug) ? ' is-pale' : ''}${x.key ? ' is-key' : ''}`;
+  const cls = x => `${x.slug === 'paper-title' ? ' is-paper' : ''}`;
   const still = (x, sizes, word) => `<figure class="gr__f${cls(x)}" style="--ar:${x.ar}${word ? '' : cell(x.slug)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes })}${credit(x.slug)}${word ? `<figcaption>${esc(x.word)}</figcaption>` : ''}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${dots.map(x => still(x, '(min-width:1024px) 220px, 40vw', true)).join('')}</div>`,
@@ -220,7 +220,7 @@ export function portfolio(ctx) {
     `<div class="gr__still gr__still--plane">${tiles.map(x => still(x, '(min-width:1024px) 260px, 33vw')).join('')}</div>`,
   ];
   // the widest each photograph is ever shown
-  const sizes = x => x === dots[0] ? '(min-width:1024px) 600px, 60vw' : x.slug === 'jam-cheer-backs' ? '(min-width:1024px) 440px, 56vw' : '(min-width:1024px) 320px, 45vw';
+  const sizes = x => x === dots[0] ? '(min-width:1024px) 600px, 60vw' : x === stops[stops.length - 1] ? '(min-width:1024px) 620px, 76vw' : '(min-width:1024px) 320px, 45vw';
   const stage = `<div class="gr__stage" data-glass-skip role="group" aria-label="${esc(g.stage)}" data-planes="${esc(JSON.stringify(planes))}">
         <svg class="gr__thread" aria-hidden="true" focusable="false"><path/></svg>
         ${tiles.map(x => `<figure class="gr__tile${cls(x)}"${x.role ? ` data-role="${x.role}"` : ''} data-ar="${x.ar}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: sizes(x) })}${credit(x.slug)}</figure>`).join('\n        ')}
@@ -409,9 +409,9 @@ export function render(ctx) {
 
   ${portfolio(ctx)}
 
-  ${paths(ctx)}
-
   ${admit(ctx)}
+
+  ${paths(ctx)}
 
   ${programmes(ctx)}
 

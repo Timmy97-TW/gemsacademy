@@ -3,7 +3,7 @@
 //   線  the five shrink to beads at the start of a line; the line climbs across the window and each photograph
 //       on it opens from a point as the line reaches it, the last one the largest
 //   面  every photograph loses its corners and settles into one grid that runs to the window's edges, the earlier
-//       years' opening from points of their own; the grid takes one tone, and the key photographs keep their colours
+//       years' opening from points of their own; every photograph keeps its own colours
 // A photograph's box and its corner radius are set in px each frame. The section is pinned for its length (CSS,
 // .is-live); the inline script in home.mjs adds .is-live only where motion is welcome, otherwise the stills show.
 const sec = document.querySelector('[data-growth].is-live');
@@ -92,28 +92,30 @@ function init(sec) {
       const left = Math.max(W * c[0][0] - U * c[0][2] / 2, Tl + bead * 7 + 36);
       const gap = (W * c[3][0] + U * c[3][2] / 2 - left - U * c.reduce((s, v) => s + v[2], 0)) / 3;
       stops.forEach((t, i) => {
-        const wd = U * c[i][2], h = wd / t.ar;
-        const y = i === 0 ? Math.max(H * c[i][1], Tb + 16 + h / 2) : i === 3 ? Math.max(H * c[i][1], top + h / 2) : H * c[i][1];
-        const x = left + c.slice(0, i).reduce((s, v) => s + v[2] * U + gap, 0) + wd / 2;
+        // the last one is a landscape: it may grow to the left, over the smaller ones that stand lower
+        const end = i === 3, wd = U * (end ? 0.345 : c[i][2]), h = wd / t.ar;
+        const y = i === 0 ? Math.max(H * c[i][1], Tb + 16 + h / 2) : end ? Math.max(H * 0.27, top + h / 2) : H * c[i][1];
+        const x = left + c.slice(0, i).reduce((s, v) => s + v[2] * U + gap, 0) + (end ? U * c[3][2] - wd / 2 : wd / 2);
         t.L = card(x, Math.min(y, H - LAB - 10 - h / 2), wd, t.ar, 14);
       });
-      const e = mid(stops[3].L);
-      pts = [{ x: -40, y: base + 14 }, ...named.map(t => mid(t.L)), { x: W + 40, y: e.y - H * 0.16 }];
+      // (the line comes up under the left of the last photograph, clear of the word below its middle)
+      const e = { x: stops[3].L.x + stops[3].L.w * 0.35, y: mid(stops[3].L).y };
+      pts = [{ x: -40, y: base + 14 }, ...named.slice(0, -1).map(t => mid(t.L)), e, { x: W + 40, y: e.y - H * 0.16 }];
       // 面: the words keep their side; the rest of the window is the grid, its top row running up under the header
       const nav = 62;
       place(planes.side, X + 4, nav, W - X - 4, H - nav);
       for (const t of tiles) if (t.P.y === nav) { t.P.y = 0; t.P.h += nav; }
     } else {
       const y0 = Tb + (W < 640 ? 14 : 24), h = H - y0, m = W < 640 ? 14 : 34;
-      const D = Math.min(W * (W < 370 ? 0.44 : 0.54), h * 0.6), u = Math.min(W, h * 1.05);
+      const D = Math.min(W * (W < 370 ? 0.4 : 0.54), h * 0.6), u = Math.min(W, h * 1.05);
       const spots = [[0.5, W < 370 ? 0.55 : 0.47, D], [0.17, 0.17, u * 0.25], [0.85, 0.19, u * 0.21], [0.86, 0.74, u * 0.24], [0.14, 0.76, u * 0.2]];
       dots.forEach((t, i) => { const [x, y, d] = spots[i]; t.D = round(clamp(W * x, m + d / 2, W - m - d / 2), clamp(y0 + h * y, y0 + d / 2, H - d / 2 - 26), d); });
       const bead = u * 0.07;
       dots.forEach((t, i) => { t.L = round(m + bead * 0.7 + i * bead * 1.36, y0 + h * 0.93 - i * 1.5, i ? bead : bead * 1.3); });
-      const c = [[0.77, 0.8, 0.34], [0.22, 0.65, 0.24], [0.78, 0.44, 0.21], [0.33, 0.2, 0.34]], k = W < 640 ? 1 : 0.84;
+      const c = [[0.77, 0.8, 0.34], [0.22, 0.65, 0.24], [0.78, W < 370 ? 0.37 : 0.44, 0.21], [0.33, 0.2, 0.54]], k = W < 640 ? 1 : 0.84;
       stops.forEach((t, i) => {
         const wd = u * c[i][2] * k, hh = wd / t.ar;
-        t.L = card(clamp(W * c[i][0], m + wd / 2, W - m - wd / 2), Math.max(y0 + h * c[i][1], y0 + hh / 2), wd, t.ar, 10);
+        t.L = card(clamp(W * c[i][0], m + wd / 2, W - m - wd / 2), Math.min(Math.max(y0 + h * c[i][1], y0 + hh / 2), H - LAB - hh / 2), wd, t.ar, 10);
       });
       const e = mid(stops[3].L);
       pts = [{ x: -30, y: y0 + h * 0.96 }, ...named.map(t => mid(t.L)), { x: W * 0.86, y: y0 + h * 0.06 }, { x: W + 30, y: y0 - 6 }];
@@ -145,8 +147,6 @@ function init(sec) {
       const t2 = ease(clamp(r2 / 0.62)), gone = clamp(r2 * 5);
       path.style.strokeDashoffset = (line.len - head).toFixed(1);
       thread.style.opacity = (1 - gone).toFixed(3);
-      // the surface settles into one tone; only the key photographs keep their own colours (CSS, --tone)
-      stage.style.setProperty('--tone', ease(clamp((r2 - 0.3) / 0.6)).toFixed(3));
       const put = (t, R, o) => {
         const s = t.el.style;
         s.width = R.w.toFixed(2) + 'px'; s.height = R.h.toFixed(2) + 'px';
