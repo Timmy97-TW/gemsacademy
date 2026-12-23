@@ -9,6 +9,7 @@
 // grounds: the page is white; #programmes (what is offered) and #field (people) are plates laid on it, never beside another ground; #proof and the closing stand on the deep ground
 import { esc, ph, plain, img, shape, arrow, credit } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
+import { publication } from '../lib/publication.mjs';
 import { crest } from './admissions.mjs';
 import { WALL } from '../content/pages/admissions.mjs';
 
@@ -201,18 +202,18 @@ function proof(ctx) {
 }
 
 // 點・線・面 (#portfolio). Five round photographs are the points (a mentor and the four foundations); they shrink to
-// beads at the start of a line that climbs through four larger photographs (research, publication, competitions, iGEM);
+// beads at the start of a line that climbs through four larger photographs (research, publication, competitions, an award);
 // then every photograph, with those of earlier years, opens into one surface that runs to the edges of the window.
 // js/growth.js moves the one stage of photographs through the three as the page scrolls (the section is pinned for its
 // length). Without script, or with reduced motion, each step stands with a still of its own under its words.
 export function portfolio(ctx) {
   const t = ctx.t.portfolio, g = ctx.t.growth;
-  const tiles = g.tiles.map(x => ({ ...x, ar: shape(ctx, x.slug).ar }));
+  const tiles = g.tiles.map(x => ({ ...x, ar: x.ar || shape(ctx, x.slug).ar }));
   const dots = tiles.filter(x => x.role === 'dot'), stops = tiles.filter(x => x.role === 'stop');
   const idx = slug => tiles.findIndex(x => x.slug === slug);
   const planes = Object.fromEntries(Object.entries(g.planes).map(([k, n]) => [k, [n.cols, n.rows, Object.entries(n.at).map(([s, [c, r, w = 1, q = 1]]) => [idx(s), c, r, w, q])]]));
   const cell = slug => { const [c, r, w = 1, q = 1] = g.planes.side.at[slug]; return `;grid-area:${r + 1}/${c + 1}/span ${q}/span ${w}`; };
-  const cls = x => `${x.slug === 'paper-title' ? ' is-paper' : ''}${/^(paper-title|protein-variant)$/.test(x.slug) ? ' is-pale' : ''}${x.key ? ' is-key' : ''}`;
+  const cls = x => `${x.slug === 'paper-title' ? ' is-paper' : ''}`;
   const still = (x, sizes, word) => `<figure class="gr__f${cls(x)}" style="--ar:${x.ar}${word ? '' : cell(x.slug)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes })}${credit(x.slug)}${word ? `<figcaption>${esc(x.word)}</figcaption>` : ''}</figure>`;
   const stills = [
     `<div class="gr__still gr__still--dot">${dots.map(x => still(x, '(min-width:1024px) 220px, 40vw', true)).join('')}</div>`,
@@ -220,7 +221,7 @@ export function portfolio(ctx) {
     `<div class="gr__still gr__still--plane">${tiles.map(x => still(x, '(min-width:1024px) 260px, 33vw')).join('')}</div>`,
   ];
   // the widest each photograph is ever shown
-  const sizes = x => x === dots[0] ? '(min-width:1024px) 600px, 60vw' : x.slug === 'jam-cheer-backs' ? '(min-width:1024px) 440px, 56vw' : '(min-width:1024px) 320px, 45vw';
+  const sizes = x => x === dots[0] ? '(min-width:1024px) 600px, 60vw' : x === stops[stops.length - 1] ? '(min-width:1024px) 620px, 76vw' : '(min-width:1024px) 320px, 45vw';
   const stage = `<div class="gr__stage" data-glass-skip role="group" aria-label="${esc(g.stage)}" data-planes="${esc(JSON.stringify(planes))}">
         <svg class="gr__thread" aria-hidden="true" focusable="false"><path/></svg>
         ${tiles.map(x => `<figure class="gr__tile${cls(x)}"${x.role ? ` data-role="${x.role}"` : ''} data-ar="${x.ar}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: sizes(x) })}${credit(x.slug)}</figure>`).join('\n        ')}
@@ -249,6 +250,7 @@ export function portfolio(ctx) {
 // 第一項攤開，後兩項收合；勾選的年級由 9 年級的實驗課、四年的學科競賽，到 10、11 年級的研究。純展示，不是可以填的表單。
 const FORM = {
   type: 'Academic', role: 'Project Lead, Plant Lead', org: 'GEMS Academy, iGEM team', grades: [10, 11],
+  hours: '10', weeks: '40', // 示範值，不是任何一位學生的紀錄（2026-12-23 業主要加時數）
   // 數字出自 2026 wiki 的 Plant 頁（set 6：0、75、100、150 mM 各 9 株；100 mM 平均根長由 74.95 降到 11.00 mm，少 85%）與 Drylab notebook 頁（Hill 擬合半效濃度 73.1 mM），獎項同 /igem/ 的 2026
   text: 'Designed a 4-level NaCl assay, traced 36 Arabidopsis roots: length halved at 73 mM and fell 85% at 100 mM. iGEM Gold, Top 10, Best Measurement.',
   more: [['Biology, GEMS Clubs', [9, 10, 11, 12]], ['Academic Publication, GEMS Academy', [11, 12]]],
@@ -261,7 +263,7 @@ function applicationForm(ctx) {
     <div class="wrap appf__grid">
       <div class="appf__side">
         <div class="section-head"><h2 id="appf-h">${ph(c.h2)}</h2><p>${ph(c.p)}</p></div>
-        <div class="appf__photos">${c.photos.map(x => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1024px) 240px, (min-width:640px) 200px, 50vw' })}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
+        <div class="appf__photos">${c.photos.map((x, i) => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: i ? '(min-width:1024px) 280px, (min-width:640px) 220px, 50vw' : '(min-width:1024px) 480px, (min-width:640px) 50vw, 100vw' })}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
       </div>
       <figure class="appf__fig" aria-label="${esc(c.label)}">
         <div class="appf__sheet" lang="en" data-appf>
@@ -276,6 +278,7 @@ function applicationForm(ctx) {
               <div class="appf__col">
                 ${field('What was your role?', f.role, { req: true, max: 50 })}
                 <div class="appf__field"><p class="appf__q">When did you participate?<i aria-hidden="true">*</i></p><ul class="appf__opts">${[9, 10, 11, 12].map((g, i) => opt(`${g}th grade`, f.grades.includes(g), 'check', i)).join('')}</ul></div>
+                <div class="appf__pair">${field('Hours spent per week', f.hours, { req: true })}${field('Weeks spent per year', f.weeks, { req: true })}</div>
                 <div class="appf__field"><p class="appf__q">Do you plan on participating in this activity in college?<i aria-hidden="true">*</i></p><ul class="appf__opts appf__opts--row">${['Yes', 'No', 'Not sure'].map((s, i) => opt(s, !i, 'radio', 4)).join('')}</ul></div>
               </div>
             </div>
@@ -302,12 +305,7 @@ function paths(ctx) {
       <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
       <ul class="paths__list">
         ${t.items.map(i => `<li><a class="paths__item paths__item--${i.to} m-nolift" href="${ctx.href(i.to)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(shape(ctx, i.photo).ar) })}<span class="paths__text"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></span></a>${credit(i.photo)}</li>`).join('\n        ')}
-      </ul>${t.paper ? `
-      <div class="paths__paper">
-        <h3>${ph(t.paper.h3)}</h3>
-        <div><p class="paths__ptitle" lang="en">${t.paper.title}</p><p>${ph(t.paper.p)}</p></div>
-        <p><a class="link" href="${esc(t.paper.url)}" target="_blank" rel="noopener">${esc(t.paper.link)}<span class="sr-only">${esc(t.paper.out)}</span>${arrow}</a></p>
-      </div>` : ''}
+      </ul>
     </div>
   </section>`;
 }
@@ -414,9 +412,11 @@ export function render(ctx) {
 
   ${portfolio(ctx)}
 
+  ${admit(ctx)}
+
   ${paths(ctx)}
 
-  ${admit(ctx)}
+  ${publication(ctx, { plain: true })}
 
   ${programmes(ctx)}
 

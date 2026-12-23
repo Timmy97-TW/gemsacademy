@@ -178,6 +178,8 @@ export default {
       tag: '第一單位：GEMS Academy', coverCap: 'Front. Syst. Biol. 6:1914536，CC BY 授權。作者姓名已模糊，單位為後製標示。',
       stats: [['1,601', '次閱讀'], ['48', '天，從投稿到接受'], ['14.3', '倍，最佳酵素變異體在預處理網布上的效果，與原始酵素相比']],
       mapH: '讀者分布', map: 'paper-readers', mapAlt: '世界地圖上的讀者分布：北美、南美、歐洲、非洲、亞洲與大洋洲都有標記', mapCap: 'Frontiers 後台統計，2026 年 11 月 26 日。',
+      // 首頁不寫期刊名稱（業主 2026-12-23）：同一段換這三句，論文圖裁掉頁首的期刊標誌
+      plain: { p: '2025 年的題目 Textile Fighters，賽後由學生與老師補做近半年的實驗，通過兩輪審查，刊登於國際期刊。', coverCap: '論文首頁局部，CC BY 授權。作者姓名已模糊，單位為後製標示。', mapCap: '期刊後台統計，2026 年 11 月 26 日。' },
     },
     // 第七十九批（2026-12-18，業主）：2021 之後加 Advisor 一段。內容取自業主的「GEMS-Taiwan 2027 iGEM Advisor 參與同意書」第一、二、四節；
     // 時數、考核門檻、strike、費用、保密與升學的敘述是內部條款，不寫上來。照片用業主指定的那位 Advisor，圖說不寫名字。
@@ -309,6 +311,7 @@ export default {
       tag: 'Affiliation: GEMS Academy', coverCap: 'Front. Syst. Biol. 6:1914536, CC BY. Authors’ names blurred and affiliation highlighted by us.',
       stats: [['1,601', 'views'], ['48', 'days from submission to acceptance'], ['14.3', 'times the original enzyme: the best variant, on pretreated mesh textile']],
       mapH: 'Where the readers are', map: 'paper-readers', mapAlt: 'A world map of readers, with markers in North and South America, Europe, Africa, Asia and Oceania', mapCap: 'Frontiers statistics, 26 November 2026.',
+      plain: { p: 'Students and mentors added nearly six months of experiments to the 2025 project, Textile Fighters. The paper passed two rounds of review and was published in an international journal.', coverCap: 'Part of the paper’s first page, CC BY. Authors’ names blurred and affiliation highlighted by us.', mapCap: 'Journal statistics, 26 November 2026.' },
     },
     advisor: {
       kicker: 'Student advisors',

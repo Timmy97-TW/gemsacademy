@@ -5066,5 +5066,71 @@
   "fallback": 800,
   "color": "rgb(232,232,232)",
   "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQBACdASoUABQAPvFqqE6ppqQiN/VYATAeCWUAygAQ794SVhaw4Z4gAAD+7TcdEFlJlB0JVYvAVbdagYVfiM7M/MwAAAAA"
+ },
+ "grow-reactor-case": {
+  "w": 3770,
+  "h": 3998,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(24,24,24)",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoUABUAPwFqr08rJiSiKA1RYCAJZQC/cYCAUsXllIgwQpjXEPSams7e3SpgYADiVaKyVnIuS5NE+CZiMJXdbKm2L1UHzJuHpYhiscKAIzxGJ/boLTkMy4raxf+k7NDuFjONIVWmDXSxNSUzr/XzwAAA"
+ },
+ "grow-reactor-first": {
+  "w": 2160,
+  "h": 2189,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(88,88,88)",
+  "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoUABQAPwF4s1QrJySjKAgBYCAJZwDIXAquMr7zIMTKgr7iPIL6JTVgAO/iYVlvjo1ekGSjArmeactidC/EozirDPYcZAZj+269D/odUWk8g5IyybMnAAAA"
+ },
+ "grow-board-plan": {
+  "w": 1987,
+  "h": 2304,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(200,200,200)",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoUABcAPwFwsFGrJiSisBgIAWAgCWMAxNg0JrqwFI1o1kxsxCFPtpISVoAA/uc4ApQVCdKBfXZoJIahqYdU7qBwQM7A4cei7T4StzfCbqxy2IGDH27SKfl6rszkyz3fQEiAwDUAAAA="
+ },
+ "tube-pipette-hand": {
+  "w": 1872,
+  "h": 1805,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fallback": 1200,
+  "color": "rgb(168,168,168)",
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwBACdASoUABMAPwFssFGrJaSisBgIAWAgCWMAyNQ0bx9vXHrhi/sLEjRGmVowAP7EnfNVoZp9q4W6nsUe2eTryyTMeZArOH3qg5c873QWQJaFLAKawkAA"
+ },
+ "grow-hardware-award": {
+  "w": 2948,
+  "h": 2614,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "fallback": 1200,
+  "color": "rgb(8,8,8)",
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwBACdASoUABIAPwFir06rJSSiMBgMAWAgCWMAAC4lOS2HNOZaeJJHth7NAAD+8MjpDn4pBI6p6uXrZnkav8nflL5f4JpyjO5vnYFl8JMFF1nQdkmivG25lQHbGPYc8RZiZKSAAAA="
  }
 }

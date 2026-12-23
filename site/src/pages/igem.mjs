@@ -18,6 +18,7 @@
 //   九個獎隨線依序亮起（1.05–2.75 秒）。全部是 transform、opacity 與顏色，不改版面（CLS 0）；數字的格子寬度固定。
 // 首屏照片是滿版背景，會依視窗比例裁到邊：這是參考頁做法本身的性質，業主指定要學（規則 5 的例外，見方案2.md）。
 import { esc, ph, img, shape, credit } from '../lib/h.mjs';
+import { publication } from '../lib/publication.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 
 // iGEM 官方的獎項圖示、標誌與字體（Hubot Sans）在 src/brand/igem，2026-12-10 業主同意從 static.igem.org 下載（來源.md）。
@@ -148,37 +149,6 @@ function year(ctx, y) {
   </section>`;
 }
 
-// 第八十二批（業主）：論文。上面標題、說明與三個數字，下面一列兩張同高：論文首頁（作者姓名已模糊、GEMS 標黃）與讀者地圖（2026-12-20 縮短，原本地圖自成一段）（投稿時程業主 12-18「這個不用 show 出來」，拿掉）
-function pub(ctx) {
-  const t = ctx.t.igem.pub, ar = k => shape(ctx, k).ar, both = ar(t.cover) + ar(t.map);
-  const figSz = k => `(min-width:1440px) ${Math.round(1260 * ar(k) / both)}px, (min-width:768px) ${Math.round(90 * ar(k) / both)}vw, calc(100vw - 48px)`;
-  return `<section class="section section--flow ig-pub" id="publication" aria-labelledby="pub-h">
-    <div class="wrap">
-      <header class="ig-pub__top">
-        <div>
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><span lang="en">${esc(t.kicker)}</span></p>
-          <h2 id="pub-h">${ph(t.h2)}</h2>
-        </div>
-        <div class="ig-pub__say">
-          <p>${esc(t.p)}</p>
-          <dl class="ig-pub__stats">${t.stats.map(([n, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>
-          <p><a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.link)}<span class="sr-only">${esc(t.out)}</span>${arrow}</a></p>
-        </div>
-      </header>
-      <div class="ig-pub__figs">
-        <figure class="ig-pub__cover" style="--ar:${ar(t.cover)}">
-          <div>${img(ctx, t.cover, { alt: t.coverAlt, sizes: figSz(t.cover) })}<span class="ig-pub__tag" aria-hidden="true">${esc(t.tag)}</span></div>
-          <figcaption>${esc(t.coverCap)}</figcaption>
-        </figure>
-        <figure class="ig-pub__map" style="--ar:${ar(t.map)}">
-          <div>${img(ctx, t.map, { alt: t.mapAlt, sizes: figSz(t.map) })}</div>
-          <figcaption><b>${esc(t.mapH)}</b>${esc(t.mapCap)}</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>`;
-}
-
 // 第七十九批（業主）：2021 之後的 Advisor 一段。左邊一句話與說明、右邊兩張等高照片，下面五個階段的時間軸（和「iGEM 的一年」同一種畫法，白底）
 function advisor(ctx) {
   const a = ctx.t.igem.advisor, ars = a.photos.map(p => shape(ctx, p.slug).ar), sum = ars.reduce((x, y) => x + y, 0);
@@ -261,7 +231,7 @@ export function render(ctx) {
   <h2 class="ig-sr">${esc(t.yearsH)}</h2>
   ${t.years.map(y => year(ctx, y)).join('\n\n  ')}
 
-  ${pub(ctx)}
+  ${publication(ctx)}
 
   ${advisor(ctx)}
 </main>
