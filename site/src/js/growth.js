@@ -3,18 +3,87 @@
 //   線  the five shrink to beads at the start of a line; the line climbs across the window and each photograph
 //       on it opens from a point as the line reaches it, the last one the largest
 //   面  every photograph loses its corners and settles into one grid that runs to the window's edges, the earlier
-//       years' opening from points of their own; the grid takes one tone, and the key photographs keep their colours
+//       years' opening from points of their own; every photograph keeps its own colours
 // A photograph's box and its corner radius are set in px each frame. The section is pinned for its length (CSS,
 // .is-live); the inline script in home.mjs adds .is-live only where motion is welcome, otherwise the stills show.
 const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
 
-// 申請表：進到畫面時年級依序勾上（只有允許動態時；沒有這段程式也看得到勾好的樣子）
+// 申請表 (#application)：滑到時，表單自己填一次。游標走過每一格，字逐一打出來（字數跟著跑），年級與選項依序勾上；
+// 旁邊的照片由一張變兩張：先是種幼苗那張佔滿整塊；打活動描述的那幾秒，鏡頭慢慢拉遠、讓出右邊，開花的植株從中間打開（CSS 的 --g，0 到 1）。
+// 照片在表單上面的寬度（手機、平板），照片進到畫面就開始。
+// 只動一次；滑走就直接填完。沒有這段程式，或系統設定減少動態時，看到的就是填好的樣子。版面從頭到尾不動：還沒打到的字先佔著位置，只是透明。
 const sheet = document.querySelector('[data-appf]');
-if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) {
-  sheet.classList.add('is-wait');
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sheet.classList.remove('is-wait'); io.disconnect(); } }, { threshold: 0.35 });
+if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.getBoundingClientRect().top > innerHeight) fill(sheet);
+
+function fill(sheet) {
+  const all = (q, el = sheet) => [...el.querySelectorAll(q)];
+  const pics = sheet.closest('.appf').querySelector('.appf__photos');
+  const stacked = pics.getBoundingClientRect().bottom <= sheet.getBoundingClientRect().top;
+  const caret = document.createElement('i'); caret.className = 'appf__caret';
+  const steps = []; // [ms before it, what happens]
+
+  // a line of text: the typed part, and the rest, which keeps its place but does not show
+  function type(el, box, ms, count) {
+    const s = el.textContent, w = document.createElement('span'), on = document.createElement('span'), off = document.createElement('span');
+    const set = n => { on.textContent = s.slice(0, n); off.textContent = s.slice(n); if (count) count.textContent = count.dataset.of.replace('#', n); };
+    if (count) count.dataset.of = count.textContent.replace(/^\d+/, '#');
+    off.className = 'appf__rest'; w.append(on, off); el.replaceChildren(w); set(0);
+    steps.push([150, () => { box.classList.add('is-focus'); on.after(caret); }]);
+    for (let n = 1; n <= s.length; n++) steps.push([/[.,:]/.test(s[n - 2] || '') ? ms * 4 : ms, () => set(n)]);
+    steps.push([90, () => { box.classList.remove('is-focus'); caret.remove(); }]);
+  }
+  const tick = (opts, ms) => opts.forEach(o => { o.classList.add('is-wait'); steps.push([ms, () => o.classList.remove('is-wait')]); });
+
+  // the photographs: the box keeps the height it ends with, so nothing under it moves
+  let still = false, praf = 0;
+  const wide = innerWidth;
+  const settle = () => { if (still) return; still = true; cancelAnimationFrame(praf); pics.classList.remove('is-growing'); pics.style.cssText = ''; removeEventListener('resize', turned); };
+  const turned = () => { if (innerWidth !== wide) settle(); };
+  function grow(ms) {
+    let from = 0;
+    const f = now => {
+      if (still) return;
+      from ||= now;
+      const t = Math.min(1, (now - from) / ms), g = 0.5 - Math.cos(Math.PI * t) / 2;
+      pics.style.setProperty('--g', g.toFixed(4));
+      if (t < 1) praf = requestAnimationFrame(f); else settle();
+    };
+    praf = requestAnimationFrame(f);
+  }
+  pics.style.setProperty('--h', pics.getBoundingClientRect().height + 'px');
+  pics.classList.add('is-growing');
+  addEventListener('resize', turned);
+  for (const f of all('.appf__open .appf__field')) {
+    if (!f.offsetHeight) continue; // the phone leaves one field out
+    const box = f.querySelector('.appf__in');
+    const long = box && box.textContent.length > 60;
+    const from = steps.length;
+    if (box) type(box, box, f.classList.contains('appf__field--select') ? 26 : long ? 13 : box.textContent.length < 4 ? 60 : 18, f.querySelector('.appf__max > :last-child'));
+    else tick(all('.is-on', f), 240);
+    // the photographs take as long as the description does
+    if (long && !stacked) { const ms = steps.slice(from).reduce((n, s) => n + s[0], 0); steps.splice(from, 0, [0, () => grow(Math.max(2400, ms))]); }
+  }
+  for (const row of all('.appf__shut')) { type(row.querySelector('.appf__name'), row, 11); tick(all('.is-on', row), 90); }
+
+  let k = 0, due = 0, raf = 0, begun = false;
+  const run = now => {
+    if (!due) due = now + steps[0][0];
+    while (k < steps.length && now >= due) { steps[k][1](); k++; if (k < steps.length) due = Math.max(due, now - 50) + steps[k][0]; }
+    if (k < steps.length) raf = requestAnimationFrame(run); else io.disconnect();
+  };
+  const io = new IntersectionObserver(es => {
+    const e = es[es.length - 1];
+    if (!begun && e.intersectionRatio >= 0.3) { begun = true; raf = requestAnimationFrame(run); }
+    else if (begun ? !e.isIntersecting : e.boundingClientRect.bottom < 0) { cancelAnimationFrame(raf); while (k < steps.length) steps[k++][1](); if (!stacked || e.boundingClientRect.bottom < 0) settle(); io.disconnect(); }
+  }, { threshold: [0, 0.3] });
   io.observe(sheet);
+
+  // photographs above the sheet do not wait for it
+  if (stacked) {
+    const po = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { po.disconnect(); setTimeout(() => grow(2400), 250); } }, { threshold: 0.6 });
+    po.observe(pics);
+  }
 }
 
 function init(sec) {
@@ -92,28 +161,30 @@ function init(sec) {
       const left = Math.max(W * c[0][0] - U * c[0][2] / 2, Tl + bead * 7 + 36);
       const gap = (W * c[3][0] + U * c[3][2] / 2 - left - U * c.reduce((s, v) => s + v[2], 0)) / 3;
       stops.forEach((t, i) => {
-        const wd = U * c[i][2], h = wd / t.ar;
-        const y = i === 0 ? Math.max(H * c[i][1], Tb + 16 + h / 2) : i === 3 ? Math.max(H * c[i][1], top + h / 2) : H * c[i][1];
-        const x = left + c.slice(0, i).reduce((s, v) => s + v[2] * U + gap, 0) + wd / 2;
+        // the last one is a landscape: it may grow to the left, over the smaller ones that stand lower
+        const end = i === 3, wd = U * (end ? 0.345 : c[i][2]), h = wd / t.ar;
+        const y = i === 0 ? Math.max(H * c[i][1], Tb + 16 + h / 2) : end ? Math.max(H * 0.27, top + h / 2) : H * c[i][1];
+        const x = left + c.slice(0, i).reduce((s, v) => s + v[2] * U + gap, 0) + (end ? U * c[3][2] - wd / 2 : wd / 2);
         t.L = card(x, Math.min(y, H - LAB - 10 - h / 2), wd, t.ar, 14);
       });
-      const e = mid(stops[3].L);
-      pts = [{ x: -40, y: base + 14 }, ...named.map(t => mid(t.L)), { x: W + 40, y: e.y - H * 0.16 }];
+      // (the line comes up under the left of the last photograph, clear of the word below its middle)
+      const e = { x: stops[3].L.x + stops[3].L.w * 0.35, y: mid(stops[3].L).y };
+      pts = [{ x: -40, y: base + 14 }, ...named.slice(0, -1).map(t => mid(t.L)), e, { x: W + 40, y: e.y - H * 0.16 }];
       // 面: the words keep their side; the rest of the window is the grid, its top row running up under the header
       const nav = 62;
       place(planes.side, X + 4, nav, W - X - 4, H - nav);
       for (const t of tiles) if (t.P.y === nav) { t.P.y = 0; t.P.h += nav; }
     } else {
       const y0 = Tb + (W < 640 ? 14 : 24), h = H - y0, m = W < 640 ? 14 : 34;
-      const D = Math.min(W * (W < 370 ? 0.44 : 0.54), h * 0.6), u = Math.min(W, h * 1.05);
+      const D = Math.min(W * (W < 370 ? 0.4 : 0.54), h * 0.6), u = Math.min(W, h * 1.05);
       const spots = [[0.5, W < 370 ? 0.55 : 0.47, D], [0.17, 0.17, u * 0.25], [0.85, 0.19, u * 0.21], [0.86, 0.74, u * 0.24], [0.14, 0.76, u * 0.2]];
       dots.forEach((t, i) => { const [x, y, d] = spots[i]; t.D = round(clamp(W * x, m + d / 2, W - m - d / 2), clamp(y0 + h * y, y0 + d / 2, H - d / 2 - 26), d); });
       const bead = u * 0.07;
       dots.forEach((t, i) => { t.L = round(m + bead * 0.7 + i * bead * 1.36, y0 + h * 0.93 - i * 1.5, i ? bead : bead * 1.3); });
-      const c = [[0.77, 0.8, 0.34], [0.22, 0.65, 0.24], [0.78, 0.44, 0.21], [0.33, 0.2, 0.34]], k = W < 640 ? 1 : 0.84;
+      const c = [[0.77, 0.8, 0.34], [0.22, 0.65, 0.24], [0.78, W < 370 ? 0.37 : 0.44, 0.21], [0.33, 0.2, 0.54]], k = W < 640 ? 1 : 0.84;
       stops.forEach((t, i) => {
         const wd = u * c[i][2] * k, hh = wd / t.ar;
-        t.L = card(clamp(W * c[i][0], m + wd / 2, W - m - wd / 2), Math.max(y0 + h * c[i][1], y0 + hh / 2), wd, t.ar, 10);
+        t.L = card(clamp(W * c[i][0], m + wd / 2, W - m - wd / 2), Math.min(Math.max(y0 + h * c[i][1], y0 + hh / 2), H - LAB - hh / 2), wd, t.ar, 10);
       });
       const e = mid(stops[3].L);
       pts = [{ x: -30, y: y0 + h * 0.96 }, ...named.map(t => mid(t.L)), { x: W * 0.86, y: y0 + h * 0.06 }, { x: W + 30, y: y0 - 6 }];
@@ -145,8 +216,6 @@ function init(sec) {
       const t2 = ease(clamp(r2 / 0.62)), gone = clamp(r2 * 5);
       path.style.strokeDashoffset = (line.len - head).toFixed(1);
       thread.style.opacity = (1 - gone).toFixed(3);
-      // the surface settles into one tone; only the key photographs keep their own colours (CSS, --tone)
-      stage.style.setProperty('--tone', ease(clamp((r2 - 0.3) / 0.6)).toFixed(3));
       const put = (t, R, o) => {
         const s = t.el.style;
         s.width = R.w.toFixed(2) + 'px'; s.height = R.h.toFixed(2) + 'px';
