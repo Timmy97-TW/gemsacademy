@@ -5,10 +5,10 @@ export default {
   // 2026-12-11（G4）：內文的聯絡按鈕（關於、研究頁、頁尾結尾那一屏）用「先和我們談一次」，連到 enquire/；導覽列、首頁（首屏與內文）、頁尾連結照舊用 cta
   talk: '先和我們談一次',
   meta: {
-    title: 'GEMS Academy｜台北內湖 G5–G12 的研究、實驗、學科競賽與升學課程',
+    title: 'GEMS Academy｜台北內湖 G5–G12 的研究、實驗、學術競賽與升學課程',
     // 2026-12-11（polish iGEM 用法第 3 條）：先講四類課程，iGEM 只是其中一項的成績
     // 2026-12-16（Lika WEB-005 第 1、4 點）：先講四類課程，實驗室改寫成大學等級的科研實驗室
-    description: 'GEMS Academy 在台北內湖，G5–G12 的學生來自不同學校。課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，上課用的是大學等級的科研實驗室。2021 到 2026 年參加 iGEM，六年都拿到金牌。',
+    description: 'GEMS Academy 在台北內湖，G5–G12 的學生來自不同學校。課程分四類：研究與專題、實驗課程、學術競賽、升學考試與學科，上課用的是大學等級的科研實驗室。2021 到 2026 年參加 iGEM，六年都拿到金牌。',
   },
   nav: {
     skip: '跳到主要內容', aria: '主選單', menu: '選單', expand: '展開「%s」選單',
@@ -39,7 +39,7 @@ export default {
     // 2026-12-16（Lika WEB-005 第 1 點）：不只定位在科學研究，首屏改成四類課程；原為「科學研究|孵化中心」／A Science Research Incubator
     h1: '研究、實驗、|競賽與學科',
     h1sub: 'Research, Labs, Competitions & Subjects',
-    lead: '不同學校的學生，|在這裡做研究、上實驗課、|準備學科競賽，|也顧好升學考試與學科。',
+    lead: '不同學校的學生，|在這裡做研究、上實驗課、|準備學術競賽，|也顧好升學考試與學科。',
     alt: '三位穿實驗衣的學生在實驗桌前一起操作燒杯',
     altWide: '十位學生圍著實驗桌做電泳實驗，螢幕上是實驗步驟',
     float: { label: 'iGEM 2021–2026', title: '六年六面金牌' },
@@ -66,8 +66,8 @@ export default {
     rows: [
       { key: 'research', name: '研究與專題', line: '從讀文獻、做實驗，到把結果寫出來、講出來。', photo: 'lab-bench-backs', alt: '實驗室裡，穿實驗衣的學生沿著實驗台操作' },
       { key: 'lab', name: '實驗課程', line: '在實驗室學操作、觀察和記錄。', photo: 'pipette-hands', alt: '戴手套的手拿著微量吸管，把樣本點到試紙上' },
-      { key: 'clubs', name: '學科競賽', line: 'GEMS Clubs：|生物、物理、|化學、經濟。', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
-      { key: 'tests', name: '升學考試與學科', line: '大學申請測驗，|和學校的學科。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
+      { key: 'clubs', name: '學術競賽', line: 'GEMS Clubs：|生物、物理、化學、|經濟、數據科學。', photo: 'class-lesson', alt: '大教室上課中，學生坐在木桌前的背影' },
+      { key: 'tests', name: '升學考試與學科', line: 'SAT、AP、IB，|和國際課程的|學科 GPA。', photo: 'class-lecture-wide', alt: '坐滿的大教室，學生在木桌前聽課，桌上是筆電' },
     ],
   },
   lab: {
@@ -91,7 +91,7 @@ export default {
       ],
       [
         { photo: 'out-forum-dadaocheng-wide', where: '公開論壇', alt: '座談會現場，坐滿的聽眾背對鏡頭，面向講者與投影幕' },
-        { photo: 'out-school-yonghe', where: '回學校教學', alt: '國中教室裡，兩位隊員站在黑板前講解，台下的學生背對鏡頭' },
+        { photo: 'out-school-yonghe', where: '放大實質影響力', alt: '國中教室裡，兩位隊員站在黑板前講解，台下的學生背對鏡頭' },
       ],
     ],
   },
@@ -147,6 +147,8 @@ export default {
       { to: 'works', name: '研究成果', line: '學生做出來的論文、裝置、軟體與教材。', photo: 'lpa-incubator-green', alt: '2026 年隊伍自製的光照板放在培養箱裡，試管發出綠光' },
       { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過的大學、研究機構、企業與農民。', photo: 'textile-visit', alt: '2025 年隊伍拜訪舊衣回收業者，穿隊服的隊員背對鏡頭坐著聽' }, // 2026-12-11 晚業主：原為「走出實驗室」
     ],
+    // 2026-12-22（Jason WEB-007）：論文發表。期刊名稱只寫在消息頁與 iGEM 頁；事實同 igem.mjs 的 pub
+    paper: { h3: '學生的論文，|刊登於國際期刊', title: 'Engineering <i>Thermobifida fusca</i> cutinase variants for the sustainable recycling of PET from cotton-blended textiles', p: '2025 年的題目，|賽後補做近半年的實驗，|通過兩輪審查。', link: '讀這篇論文', out: '（另開分頁）', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full' },
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
@@ -239,7 +241,7 @@ export default {
       suggest: ['TAS 台北美國學校', 'TES 台北歐洲學校', 'KCIS 康橋・秀岡', 'KCIS 康橋・林口', 'KCIS 康橋・青山', 'AAIA 亞美', 'DIS 道明', 'FHJH 復興', 'WEGO 薇閣', '再興', '靜心', '立人', '奎山 KSS', 'GCA 恩慈', 'Morrison 馬禮遜', '南山', 'KCIS 康橋・新竹', 'IBSH 竹科實中雙語部', 'NEHS 竹科實中', 'PAS 亞太美國學校', 'HIS 新竹國際學校', 'HCAS 新竹縣美國學校', '公立國中／高中', '自學'] },
     grade: { label: '孩子現在的年級', error: '請選年級。' },
     interests: { label: '想了解的方向', error: '請至少選一項。',
-      options: [['research', '研究與專題'], ['lab', '實驗課程'], ['competition', '學科競賽'], ['tests', '升學考試與學科'], ['advise', '還不確定']] },
+      options: [['research', '研究與專題'], ['lab', '實驗課程'], ['competition', '學術競賽'], ['tests', '升學考試與學科'], ['advise', '還不確定']] },
     parentName: { label: '怎麼稱呼您', error: '請填怎麼稱呼您。' },
     phone: { label: '手機', error: '請填 09 開頭的 10 碼手機，海外號碼請加國碼。' },
     message: { label: '想先讓我們知道的' },

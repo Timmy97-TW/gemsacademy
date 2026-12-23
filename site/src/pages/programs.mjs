@@ -63,7 +63,7 @@ const one = (ctx, g) => `<section class="pgm" id="${g.id}" aria-labelledby="${g.
         <div class="pgm__photo" style="--at:${g.at || '50% 50%'}${g.tone ? `;--tone:${g.tone}` : ''}">${img(ctx, g.photo, { alt: g.alt, sizes: '(min-width:1440px) 411px, (min-width:720px) 30vw, 100vw' })}</div>
         <h2 id="${g.id}-h">${ph(g.h2)}</h2>
         <p class="pgm__p">${ph(g.p)}</p>
-        <ul class="pgm__list">${g.list.map(x => `<li>${ph(x)}</li>`).join('')}</ul>
+        <ul class="pgm__list">${g.list.map(x => Array.isArray(x) ? `<li class="pgm__kv"><span>${esc(x[0])}</span><span>${ph(x[1])}</span></li>` : `<li>${ph(x)}</li>`).join('')}</ul>
         ${go(ctx, g)}
       </section>`;
 

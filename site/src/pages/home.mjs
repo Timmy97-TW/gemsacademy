@@ -302,7 +302,12 @@ function paths(ctx) {
       <div class="section-head"><h2 id="paths-h">${ph(t.h2)}</h2></div>
       <ul class="paths__list">
         ${t.items.map(i => `<li><a class="paths__item paths__item--${i.to} m-nolift" href="${ctx.href(i.to)}">${img(ctx, i.photo, { alt: i.alt, sizes: sizes(shape(ctx, i.photo).ar) })}<span class="paths__text"><span class="paths__name">${esc(i.name)}${arrow}</span><span class="paths__line">${esc(i.line)}</span></span></a>${credit(i.photo)}</li>`).join('\n        ')}
-      </ul>
+      </ul>${t.paper ? `
+      <div class="paths__paper">
+        <h3>${ph(t.paper.h3)}</h3>
+        <div><p class="paths__ptitle" lang="en">${t.paper.title}</p><p>${ph(t.paper.p)}</p></div>
+        <p><a class="link" href="${esc(t.paper.url)}" target="_blank" rel="noopener">${esc(t.paper.link)}<span class="sr-only">${esc(t.paper.out)}</span>${arrow}</a></p>
+      </div>` : ''}
     </div>
   </section>`;
 }

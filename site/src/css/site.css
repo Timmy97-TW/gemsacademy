@@ -1788,3 +1788,24 @@ footer.closing.closing--soft > .wrap { position: static; display: grid; grid-tem
   .footer--soft .closing__links > .footer__legal { flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); }
 }
 @media print { .closing__bg { display: none; } }
+
+/* 頁尾社群連結（2026-12-22，Jason WEB-006）：標誌與說明下面一列，圖示加名稱 */
+.footer .closing__links .footer__social { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-flow: row wrap; gap: 0 20px; font-size: 15px; }
+.footer .footer__social > li { margin: 0; }
+.footer__social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: none; opacity: .86; }
+.footer__social svg { flex: none; }
+@media (hover: hover) and (pointer: fine) { .footer__social a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; } }
+@media (max-width: 1023px) {
+  .footer--soft .closing__links > .grid > :first-child, .closing__links > .grid > :first-child { flex-wrap: wrap; }
+  .footer--soft .closing__links > .grid > :first-child > .footer__social { flex: 1 0 100%; margin: -8px 0 0; }
+  .footer--soft .closing__links > .grid > :first-child > .footer__lede { flex: 1 1 0; }
+}
+@media (max-width: 374px) { .footer .closing__links .footer__social { font-size: 13px; column-gap: 12px; } .footer__social a { gap: 5px; } .footer__social svg { width: 17px; height: 17px; } }
+
+/* 學生的研究：論文一列（2026-12-22，Jason WEB-007） */
+.paths__paper { display: grid; gap: var(--s-3); margin-top: clamp(28px, 3vw, 44px); }
+.paths__paper > h3 { margin: 0; font: var(--display-weight) clamp(22px, .8vw + 14px, 26px)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+.paths__paper p { margin: 0; color: var(--muted); line-height: 1.7; }
+.paths__paper .paths__ptitle { margin-bottom: 4px; color: var(--ink); font-size: 17px; line-height: 1.5; text-wrap: balance; }
+.paths__paper .link { white-space: nowrap; }
+@media (min-width: 1024px) { .paths__paper { grid-template-columns: minmax(0, 3.6fr) minmax(0, 6.4fr) auto; column-gap: var(--gutter); align-items: start; } .paths__paper > p { padding-top: 2px; } }

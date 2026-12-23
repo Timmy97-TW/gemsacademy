@@ -25,19 +25,19 @@ const groups = {
     },
     {
       // 2026-12-11（polish iGEM 用法第 1 條）：講學科競賽，獎項在升學與競賽成果頁；iGEM 不放這一段（它屬於研究與專題）
-      id: 'clubs', href: 'admissions', hash: 'awards', title: '學科競賽', grades: { from: 7, to: 12, label: '國一到高三' },
-      line: 'GEMS Clubs（學科競賽社團）：生物、物理、化學、經濟。',
-      h2: '學科競賽',
+      id: 'clubs', href: 'admissions', hash: 'awards', title: '學術競賽', grades: { from: 7, to: 12, label: '國一到高三' },
+      line: 'GEMS Clubs（學術競賽社團）：生物、物理、化學、經濟、數據科學。',
+      h2: '學術競賽',
       p: 'GEMS Clubs：讀原文、|解難題、互相講解，|參加國際競賽。',
-      list: ['生物', '物理', '化學', '經濟'],
-      link: '看學科競賽的獎項', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: '從身後看，學生坐在木桌前按計算機，手邊是寫著筆記的紙',
+      list: ['生物', '物理', '化學', '經濟', '數據科學'],
+      link: '看學術競賽的獎項', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: '從身後看，學生坐在木桌前按計算機，手邊是寫著筆記的紙',
     },
     {
       id: 'tests', href: 'faq', title: '升學考試與學科', grades: { from: 6, to: 12, label: '小六到高三' },
-      line: '大學申請測驗，和學校的學科。',
+      line: 'SAT、AP、IB，和國際課程的學科 GPA。',
       h2: '升學考試|與學科',
-      p: '依申請需要與時程，|安排學科與考試的順序。',
-      list: ['國際課程|學科', '申請測驗', '一對一|或小班'],
+      p: '依申請需要與時程|安排順序，|一對一或小班上課。',
+      list: [['標準考試', 'SAT、|AP、|IB'], ['國際課程 GPA', '生物、|化學、|物理、|數學、|英文']],
       link: '看升學與競賽成果', linkTo: 'admissions',
       photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
     },
@@ -62,18 +62,18 @@ const groups = {
     },
     {
       id: 'clubs', href: 'admissions', hash: 'awards', title: 'Academic competitions', grades: { from: 7, to: 12, label: 'Grades 7 to 12' },
-      line: 'GEMS Clubs: biology, physics, chemistry and economics.',
+      line: 'GEMS Clubs: biology, physics, chemistry, economics and data science.',
       h2: 'Academic competitions',
       p: 'In GEMS Clubs, students read original texts, solve hard problems, explain ideas to each other and enter international competitions.',
-      list: ['Biology', 'Physics', 'Chemistry', 'Economics'],
-      link: 'See subject competition awards', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: 'Seen from behind, a student at a wooden table uses a calculator beside a sheet of handwritten notes',
+      list: ['Biology', 'Physics', 'Chemistry', 'Economics', 'Data science'],
+      link: 'See academic competition awards', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: 'Seen from behind, a student at a wooden table uses a calculator beside a sheet of handwritten notes',
     },
     {
       id: 'tests', href: 'faq', title: 'Tests & school subjects', grades: { from: 6, to: 12, label: 'Grades 6 to 12' },
-      line: 'Tests for university applications, and school subjects.',
+      line: 'SAT, AP and IB, and GPA in international curriculum subjects.',
       h2: 'Tests & school subjects',
-      p: 'We plan the order of subjects and tests around each student’s applications and timeline.',
-      list: ['International curricula', 'Admissions tests', 'One-to-one or small groups'],
+      p: 'Planned around each student’s applications and timeline, one-to-one or in small groups.',
+      list: [['Standardised tests', 'SAT, AP, IB'], ['International curriculum GPA', 'Biology, Chemistry, Physics, Math, English']],
       link: 'See admissions and competition results', linkTo: 'admissions',
       photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
     },
@@ -83,8 +83,8 @@ const groups = {
 export default {
   zh: {
     meta: {
-      title: '課程：研究專題、生物實驗、學科競賽與升學考試｜GEMS Academy',
-      description: 'GEMS Academy 在台北內湖的課程分四類：研究與專題、實驗課程、學科競賽、升學考試與學科，適合小五到高三（G5–G12）。',
+      title: '課程：研究專題、生物實驗、學術競賽與升學考試｜GEMS Academy',
+      description: 'GEMS Academy 在台北內湖的課程分四類：研究與專題、實驗課程、學術競賽、升學考試與學科，適合小五到高三（G5–G12）。',
     },
     hero: {
       kicker: '培訓課程・G5–G12',
