@@ -274,12 +274,11 @@ export default {
       { h: 'Who collects it', p: ['{entity} (“we”), {district}.'] },
       { h: 'Why', p: ['To answer your enquiry, arrange a conversation and follow up on this enquiry, and to count enquiries internally (for example, how many for each grade or area).'] },
       { h: 'What we collect', p: ['The name you would like us to call you, your mobile number and good times to reach you (optional); the student’s school and grade; the areas of interest you chose and your message (optional); how you heard of us (optional); and the record needed to handle the enquiry: the time sent, the language used and the version of this notice you agreed to. The seconds spent filling in the form are used only to stop bots and are not kept.', 'The form does not ask for ID numbers, transcripts or health information; please do not add them to your message.'] },
+      { h: 'How we keep it', p: ['The data is used in Taiwan and kept in Google cloud services (their servers may be outside Taiwan) with no set end date. Only the staff who handle enquiries and teaching can see it, and we contact you on the mobile number you left. To ask about your data, see it, get a copy, correct it, stop its use or have it deleted, write to {email}. If a required field is left empty, we cannot arrange a consultation.'] },
       { h: 'Students under 18', p: ['A student who fills in the form should fill in the contact details together with a parent. We contact the parent first, say where the details came from, and arrange anything further only with the parent’s agreement.'] },
       { h: 'Photographs on this site', p: ['Every photograph on this site is a real record of GEMS students and teachers in courses and activities. Some of the iGEM competition photographs are official ones published by iGEM; in the others, students are mostly shown from behind, in profile or with their faces blurred. If you or your child appear in one and would like it taken down, please contact us.'] },
       { h: 'Cookies and third-party services', p: ['This site uses no advertising or tracking cookies. A half-finished form is kept only on your own device (the browser’s local storage) and is removed when you send it or press “Clear and start again”. After you send it, your name, mobile number and good times to reach you stay in this browser tab so you can book for another child; closing the tab clears them.', 'Web fonts are served by Google Fonts; loading them connects your browser to Google’s servers.'] },
     ],
-    contactSet: 'Write to {email}; we answer within the period the law sets.',
-    contactUnset: 'Tell us when we contact you; we answer within the period the law sets.',
     back: 'Back to the home page',
   },
 };

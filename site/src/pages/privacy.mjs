@@ -8,7 +8,7 @@ export function render(ctx) {
   const fill = s => s
     .replace('{entity}', (config.legal.entity || 'GEMS Academy') + (config.legal.registration ? (lang.code === 'zh' ? `（${config.legal.registration}）` : ` (${config.legal.registration})`) : ''))
     .replace('{district}', c.address?.[lang.code] || c.district[lang.code])
-    .replace('{contact}', email ? p.contactSet.replace('{email}', email) : p.contactUnset);
+    .replace('{email}', email);
   const mail = s => email ? s.replace(email, `<a class="mailto" href="mailto:${email}">${email}</a>`) : s;
   const main = `<main id="top" class="page page--text">
   <section class="section section--flow" aria-labelledby="privacy-h">
