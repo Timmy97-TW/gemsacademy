@@ -40,12 +40,13 @@ const ROWS = {
 };
 // 2026-12-15（第三十四批，提案-1215-record 第 2 項）：中文頁的 Top 10 原本沒有中文小字，補「高中組前十名」；出處見檔頭第 6–7 行
 // （competition.igem.org/results 2023–2026 的高中組 Top 10）。英文頁照下面第 60 行只取英文，不受影響。
+// 2026-12-22（Jason WEB-010）：Top 10 與單項獎排在金牌前面
 const AWARDS = {
-  2026: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名'], ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測']],
-  2025: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名']],
-  2024: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10', '高中組前十名'], ['Gold Medal', '金牌'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件']],
-  2023: [['Gold Medal', '金牌'], ['Top 10', '高中組前十名'], ['iGEMers Prize', '參賽者票選']],
-  2022: [['Gold Medal', '金牌'], ['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型']],
+  2026: [['Top 10', '高中組前十名'], ['Best Integrated Human Practices', '最佳整合人類實踐'], ['Best Hardware', '最佳硬體'], ['Best Measurement', '最佳量測'], ['Gold Medal', '金牌']],
+  2025: [['Top 10', '高中組前十名'], ['Gold Medal', '金牌']],
+  2024: [['Grand Prize Winner', '高中組總冠軍'], ['Finalist', '決賽隊伍'], ['Top 10', '高中組前十名'], ['Best Wiki', '最佳 wiki'], ['Best Project Promotion Video', '最佳專題影片'], ['Best New Basic Part', '最佳新基礎元件'], ['Gold Medal', '金牌']],
+  2023: [['Top 10', '高中組前十名'], ['iGEMers Prize', '參賽者票選'], ['Gold Medal', '金牌']],
+  2022: [['Best Supporting Entrepreneurship', '最佳創業支持'], ['Best Model', '最佳模型'], ['Gold Medal', '金牌']],
   2021: [['Gold Medal', '金牌']],
 };
 const NOMS = {
@@ -54,6 +55,9 @@ const NOMS = {
   2024: ['Best Presentation', 'Best Education', 'Best Model'],
   2022: ['Safety and Security Award', 'Best Wiki', 'Best Education'],
 };
+// 首屏的提名列：各年提名合起來的獎名（不重複），項數是各年相加
+const NOMS_ALL = [...new Set(Object.values(NOMS).reverse().flat())];
+if (Object.values(NOMS).flat().length !== 14) throw new Error('igem: 提名項數和首屏寫的 14 不一樣');
 const year = (y, L, name, d) => ({
   year: y, name, d,
   awards: L === 'zh' ? AWARDS[y] : AWARDS[y].map(([a]) => [a, '']),
@@ -71,7 +75,8 @@ export default {
     hero: {
       alt: 'Grand Jamboree 會場入口：發著綠光的 iGEM 立體標誌，穿各隊隊服的人從旁邊走過',
       gp: '2024 年，iGEM 高中組總冠軍',
-      nums: [['6', '面金牌', '2021–2026，每一年'], ['4', '年 Top 10', '2023–2026，連續四年'], ['9', '個單項獎', '2022–2026']],
+      nums: [['4', '年 Top 10', '2023–2026，連續四年'], ['9', '個單項獎', '2022–2026'], ['6', '面金牌', '2021–2026，每一年']],
+      nomsH: '另有 14 項提名', noms: NOMS_ALL,
       awardsH: '歷年累積特殊獎',
       awards: AW9_ZH,
     },
@@ -210,7 +215,8 @@ export default {
     hero: {
       alt: 'The Grand Jamboree entrance: the green iGEM sign lit up, people in team shirts walking past',
       gp: 'iGEM 2024, High School Grand Prize',
-      nums: [['6', 'gold medals', '2021–2026, every year'], ['4', 'years in the Top 10', '2023–2026, running'], ['9', 'special awards', '2022–2026']],
+      nums: [['4', 'years in the Top 10', '2023–2026, running'], ['9', 'special awards', '2022–2026'], ['6', 'gold medals', '2021–2026, every year']],
+      nomsH: 'And 14 nominations', noms: NOMS_ALL,
       awardsH: 'Special awards, all years',
       awards: AW9_EN,
     },

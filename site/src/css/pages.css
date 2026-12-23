@@ -1166,6 +1166,7 @@ main.page--co > .section.co-reach > .wrap { display: grid; grid-template-columns
 .ab-vpm__n { font: 400 13px/1 var(--font-text); letter-spacing: .06em; color: var(--muted); }
 .ab-vpm__text h3 { margin: 0; font: var(--display-weight, 400) clamp(1.5rem, .8vw + 1.2rem, 1.9rem)/1.15 var(--font-display); }
 .ab-vpm__text p { grid-column: 2; margin: 8px 0 0; font-size: 1rem; line-height: 1.75; max-width: 22em; }
+.ab-vpm__text > .ab-vpm__sub { margin-top: 10px; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
 /* about/「有幾件事，我們不做」：四條各兩行，沒有框線，靠留白分開。業主確認前預設不顯示（SHOW_NOTDO）。 */
 .ab-nots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
 .ab-nots > li { display: grid; gap: var(--s-2); align-content: start; }
@@ -1287,6 +1288,12 @@ main.page--igem > .ig-hero > .ig-hero__wrap { position: relative; z-index: 3; di
 /* 獎名固定兩行高：Hubot Sans 載入前後換行數不同，底部這一條的高度不能跟著變，否則首屏內容會重新置中（CLS） */
 .ig-aw__en { min-height: 2.6em; font: 600 13px/1.3 var(--ig-font); color: #fff; }
 .ig-aw__zh { margin-top: -4px; font-size: 12px; line-height: 1.35; color: rgba(255, 255, 255, .66); }
+/* 提名（2026-12-22，Jason WEB-010）：獎項下面一列 */
+.ig-band__noms { margin: 22px 0 0; font: 400 13px/1.7 var(--font-text); color: rgba(255, 255, 255, .8); }
+.ig-band__noms > span { display: inline-block; }
+.ig-band__noms > span:first-child { margin-right: 14px; font-weight: 600; color: #fff; }
+.ig-band__noms > span + span:not(:last-child)::after { content: "・"; }
+html:lang(en) .ig-band__noms > span + span:not(:last-child)::after { content: ","; margin-right: .35em; }
 
 /* ── iGEM 是什麼（12-12 業主）：不再隨捲動切換底色。底色取照片（igem-entrance-welcome）四周的深灰 #15191e，
    上緣由首屏的夜藍漸到這個顏色，下緣漸到舞台段的黑，都是靜態的。 ── */
@@ -1405,6 +1412,7 @@ html.ig-nav-dark .nav:not(.is-open) .lang__opt:not(.is-on) { color: rgb(255 255 
   .ig-nums b { font-size: 50px; }
   .ig-nums__u { font-size: 13px; }
   .ig-nums__u small { display: none; }
+  html:lang(en) .ig-nums { gap: 10px 14px; flex-wrap: nowrap; } html:lang(en) .ig-nums li { align-content: start; } html:lang(en) .ig-nums__u { text-wrap: balance; }
   .ig-note { margin-top: 12px; font-size: 12px; }
   .ig-band__h { margin-bottom: 10px; }
   .ig-aw { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
@@ -1574,7 +1582,7 @@ html:lang(en) .ig-adv__top > header > p { line-height: 1.6; }
 .ig-res__en { font: 600 14px/1.3 var(--ig-font); color: var(--ink); }
 .ig-res li.is-gp .ig-res__en { color: var(--ig-teal); }
 .ig-res__zh { font-size: 12px; line-height: 1.35; color: var(--muted); }
-.ig-noms { margin: 20px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.ig-noms { margin: 20px 0 0; font-size: 14px; line-height: 1.7; color: #4d6570; }
 .ig-noms span:first-child { margin-right: 6px; color: var(--ink); }
 .ig-noms span + span:not(:last-child)::after { content: "・"; }
 html:lang(en) .ig-noms span + span:not(:last-child)::after { content: ", "; }
@@ -1962,6 +1970,9 @@ main.page--programs .pgm > h2 { margin: 28px 0 0; font-size: clamp(26px, 2.1vw, 
 main.page--programs .pgm > .pgm__p { margin-top: 10px; }
 .pgm__list { list-style: none; margin: 16px -22px 0 0; padding: 0; text-wrap: balance; font: var(--display-weight) 18px/1.65 var(--font-display); letter-spacing: var(--display-tracking); color: #4d6570; }
 .pgm__list > li { display: inline-block; margin-right: 22px; }
+.pgm__list > .pgm__kv { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9em; }
+.pgm__kv > span:first-child { color: var(--ink); }
+html:lang(en) .pgm__list > .pgm__kv { grid-template-columns: minmax(0, 1fr); margin-bottom: 4px; }
 .pgm > .pgm__go { margin-top: 6px; }
 
 @media (min-width: 720px) {

@@ -150,7 +150,7 @@ function motto(ctx) {
       <ol class="ab-vpm__list"${cols}>
         ${t.facts.map((f, i) => `<li class="ab-vpm__item">
           <figure class="ab-vpm__shot${f.native ? ' ab-vpm__shot--native' : ''}"${f.native ? ` style="--ar:${ars[i]}"` : ''}>${img(ctx, f.slug, { alt: f.alt, sizes: '(min-width:1440px) 420px, (min-width:640px) 31vw, calc(100vw - 48px)' })}</figure>
-          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">0${i + 1}</span><h3 lang="en">${esc(f.k)}</h3><p>${esc(f.v)}</p></div>
+          <div class="ab-vpm__text"><span class="ab-vpm__n" aria-hidden="true">0${i + 1}</span><h3 lang="en">${esc(f.k)}</h3>${f.sub ? `<p class="ab-vpm__sub">${esc(f.sub)}</p>` : ''}<p>${esc(f.v)}</p></div>
         </li>`).join('\n        ')}
       </ol>
     </div>

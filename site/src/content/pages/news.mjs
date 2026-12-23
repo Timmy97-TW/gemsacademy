@@ -7,7 +7,7 @@ export default {
   zh: {
     meta: {
       title: 'GEMS 消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
-      description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇、每一年 iGEM 的成績，以及國際學科競賽的得獎。',
+      description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇、每一年 iGEM 的成績，以及國際學術競賽的得獎。',
     },
     kicker: 'GEMS 消息',
     h1: '比賽、報告|與活動',
@@ -97,10 +97,10 @@ export default {
       // 2026-12-11（polish iGEM 用法第 5 條）：學科競賽。事實只取自 admissions 頁（2026 生物、物理、化學；經濟 2024、2025），
       // 只寫年份與學科，不寫獎名（中譯名還沒和業主對過）
       {
-        date: '2026', tag: '學科競賽', said: true,
-        title: '國際學科競賽：|生物、物理與化學',
+        date: '2026', tag: '學術競賽', said: true,
+        title: '國際學術競賽：|生物、物理與化學',
         p: '三科都有學生得獎；2024、2025 年另有經濟科。',
-        href: 'admissions', hash: 'awards', link: '看學科競賽的獎項',
+        href: 'admissions', hash: 'awards', link: '看學術競賽的獎項',
       },
       {
         // 第六十三批（w2）：官方公告 28–31 October, 2025（https://jamboree.igem.org/2025/home ，2026-12-18 查）
@@ -199,7 +199,7 @@ export default {
   en: {
     meta: {
       title: 'GEMS News: student research, teaching and competitions | GEMS Academy',
-      description: 'What GEMS students have been doing: iGEM results, published research, lessons in schools, trade shows, public forums and subject competition awards.',
+      description: 'What GEMS students have been doing: iGEM results, published research, lessons in schools, trade shows, public forums and academic competition awards.',
     },
     kicker: 'GEMS News',
     h1: 'Competitions, talks and events',
@@ -278,10 +278,10 @@ export default {
         p: 'Pests and disease came up most often, so the team added them to its research goals.',
       },
       {
-        date: '2026', tag: 'Subject competitions', said: true,
-        title: 'International subject competitions: biology, physics and chemistry',
+        date: '2026', tag: 'Academic competitions', said: true,
+        title: 'International academic competitions: biology, physics and chemistry',
         p: 'Students won awards in all three, and in economics in 2024\u00a0and\u00a02025.',
-        href: 'admissions', hash: 'awards', link: 'See subject competition awards',
+        href: 'admissions', hash: 'awards', link: 'See academic competition awards',
       },
       {
         // 第六十三批（w2）：官方公告 28–31 October, 2025（https://jamboree.igem.org/2025/home ，2026-12-18 查）

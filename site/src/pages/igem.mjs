@@ -63,6 +63,7 @@ function hero(ctx) {
         <ol class="ig-aw">
           ${h.awards.map(([en, zh], i) => `<li style="--i:${i}">${ico(ctx, en, 'ig-aw__ico', 40)}<span class="ig-aw__en" lang="en">${soft(esc(en))}</span>${zh ? `<span class="ig-aw__zh">${esc(zh)}</span>` : ''}</li>`).join('\n          ')}
         </ol>
+        <p class="ig-band__noms"><span>${esc(h.nomsH)}</span>${h.noms.map(x => `<span lang="en">${soft(esc(x))}</span>`).join('')}</p>
       </div>
     </div>
   </section>`;

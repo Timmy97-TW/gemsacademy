@@ -165,6 +165,13 @@ const startLinks = ctx => links(ctx, [
   ['enquire', ctx.t.cta, 'enquire'],
 ]);
 
+// 社群連結（Jason WEB-006）：圖示加名稱，兩個 Instagram 才分得出來
+const SOC = {
+  fb: '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.500c0-.9.3-1.500 1.500-1.500h1.600V4.300c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H8v3h2.500V21z" fill="currentColor"/>',
+  ig: '<g fill="none" stroke="currentColor" stroke-width="1.700"><rect x="4" y="4" width="16" height="16" rx="4.600"/><circle cx="12" cy="12" r="3.700"/></g><circle cx="16.600" cy="7.400" r="1.100" fill="currentColor"/>',
+};
+const social = ctx => { const s = ctx.config.contact.social; return s?.length ? `<ul class="footer__social">${s.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${SOC[x.icon]}</svg>${esc(x.label)}</a></li>`).join('')}</ul>` : ''; };
+
 function footerLinks(ctx) {
   const { t, rel, lang, config } = ctx;
   const home = ctx.page.id === 'home' ? '' : ctx.href('');
@@ -177,6 +184,7 @@ function footerLinks(ctx) {
         <div class="span-4 stack-4">
           <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">${ph(t.footer.lede)}</p>
+          ${social(ctx)}
         </div>
         ${col(ctx, t.footer.who, whoLinks(ctx))}
         ${col(ctx, t.footer.what, whatLinks(ctx))}
