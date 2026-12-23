@@ -1,5 +1,5 @@
 // 點・線・面（首頁 #portfolio）的照片。2026-12-23 業主：照片要一眼看出一個學生的特點和成長歷程；「面」用照片原本的顏色，要和諧，選片要全面（要有硬體）。
-//   點：主角是一位學生，低頭組裝自己做的生物反應器；旁邊四個圓是「探索與扎根」的四項基本功。
+//   點：主角是一位學生的背影，在培養箱前接反應器的管線（業主 2026-12-23 指定）；旁邊四個圓是「探索與扎根」的四項基本功。
 //   線：五個圓縮成線頭的珠子，線往上接到長期研究、期刊發表、學術競賽，最後是全隊站上國際競賽的頒獎台（業主指定的照片，螢幕上寫著 GEMS-Taiwan）。
 //   面：四欄六列，格子一樣大、間距一樣，不加任何濾色；主角在左上、得獎在右下，各佔一大塊，其餘照顏色相近的排在一起：
 //       第一列依年份 2021 到 2024；綠色（田間、蛋白質）與光照板排在主角右邊，白色的實驗照接到得獎的藍，木桌的課堂照在主角下面。
@@ -7,7 +7,7 @@
 // role：dot（點，第一張是主角）、stop（線上的一站）、沒有的只在「面」出現。pos 是裁切時保留的位置。
 // ar：線上那一站改用這個長寬比裁切（「面」照格子裁）。
 const tiles = [
-  { slug: 'grow-reactor-case', role: 'dot', pos: '40% 40%' },
+  { slug: 'grow-reactor-first', role: 'dot', pos: '50% 50%' },
   { slug: 'tube-pipette-hand', role: 'dot', pos: '50% 32%' },
   { slug: 'res-notebook-hands', role: 'dot', pos: '58% 40%' },
   { slug: 'protein-variant', role: 'dot', pos: '50% 50%' },
@@ -29,21 +29,21 @@ const tiles = [
 const planes = {
   side: { cols: 4, rows: 6, at: {
     'igem21-class-talk': [0, 0], 'tbri-plantlets': [1, 0], 'igem23-beach-cleanup': [2, 0], 'igem-grand-prize-brick': [3, 0],
-    'grow-reactor-case': [0, 1, 2, 3], 'field-okra-light': [2, 1], 'protein-variant': [2, 2], 'lpa-first-light': [3, 1, 1, 2],
+    'grow-reactor-first': [0, 1, 2, 3], 'field-okra-light': [2, 1], 'protein-variant': [2, 2], 'lpa-first-light': [3, 1, 1, 2],
     'cabinet-over-shoulder': [2, 3], 'tube-pipette-hand': [3, 3],
     'res-notebook-hands': [0, 4], 'prog-calc-back': [1, 4], 'small-class-table': [0, 5], 'paper-title': [1, 5],
     'jam-winners-screen': [2, 4, 2, 2],
   } },
   phone: { cols: 3, rows: 4, at: {
     'igem21-class-talk': [0, 0], 'igem23-beach-cleanup': [1, 0], 'igem-grand-prize-brick': [2, 0],
-    'grow-reactor-case': [0, 1, 2, 2], 'lpa-first-light': [2, 1], 'field-okra-light': [2, 2],
+    'grow-reactor-first': [0, 1, 2, 2], 'lpa-first-light': [2, 1], 'field-okra-light': [2, 2],
     'cabinet-over-shoulder': [0, 3], 'jam-winners-screen': [1, 3, 2, 1],
   } },
 };
 
 // [alt, 圓或線上的一個詞]
 const zh = {
-  'grow-reactor-case': ['學生站在木桌前，低頭組裝生物反應器的機殼，旁邊攤開一盒工具', '動手做反應器'],
+  'grow-reactor-first': ['學生的背影：穿實驗衣、戴手套，在打開的培養箱前接好反應器的管線，瓶裡是黃色的菌液', '在反應器裡養菌'],
   'tube-pipette-hand': ['戴手套的手把藍色的液體吸進微量離心管，前面是一盒藍色的吸管尖', '實驗操作'],
   'res-notebook-hands': ['木桌上，學生在記錄本上寫字，只看得到手', '研究方法'],
   'protein-variant': ['2025 年隊伍設計的酵素變體結構，紅色標出要改動的位置', '數據科學'],
@@ -60,7 +60,7 @@ const zh = {
   'lpa-first-light': ['學生做的光照裝置：一排排紅色與綠色的 LED 亮起，電線接到麵包板上'],
 };
 const en = {
-  'grow-reactor-case': ['A student at a wooden table, head down, assembling the case of a bioreactor beside an open tool kit', 'Building a bioreactor'],
+  'grow-reactor-first': ['A student seen from behind in a lab coat and gloves, connecting the tubing of a bioreactor in an open incubator, a yellow culture in the bottle', 'Running a bioreactor'],
   'tube-pipette-hand': ['A gloved hand pipetting blue liquid into a small tube, a box of blue tips in front', 'Lab technique'],
   'res-notebook-hands': ['A student’s hands writing in a notebook on a wooden table', 'Research methods'],
   'protein-variant': ['The structure of an enzyme variant designed by the 2025 team, the changed positions in red', 'Data science'],
