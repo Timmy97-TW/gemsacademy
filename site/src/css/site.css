@@ -1838,10 +1838,44 @@ footer.closing.closing--soft > .wrap { position: static; display: grid; grid-tem
 }
 @media (max-width: 374px) { .footer .closing__links .footer__social { font-size: 13px; column-gap: 12px; } .footer__social a { gap: 5px; } .footer__social svg { width: 17px; height: 17px; } }
 
-/* 學生的研究：論文一列（2026-12-22，Jason WEB-007） */
-.paths__paper { display: grid; gap: var(--s-3); margin-top: clamp(28px, 3vw, 44px); }
-.paths__paper > h3 { margin: 0; font: var(--display-weight) clamp(22px, .8vw + 14px, 26px)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
-.paths__paper p { margin: 0; color: var(--muted); line-height: 1.7; }
-.paths__paper .paths__ptitle { margin-bottom: 4px; color: var(--ink); font-size: 17px; line-height: 1.5; text-wrap: balance; }
-.paths__paper .link { white-space: nowrap; }
-@media (min-width: 1024px) { .paths__paper { grid-template-columns: minmax(0, 3.6fr) minmax(0, 6.4fr) auto; column-gap: var(--gutter); align-items: start; } .paths__paper > p { padding-top: 2px; } }
+/* 論文段（#publication）：iGEM 頁與首頁共用，HTML 在 lib/publication.mjs（2026-12-23 從 pages.css 搬來） */
+@font-face { font-family: "Hubot Sans"; src: url(../brand/igem/hubot-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+.ig-pub { --ig-font: "Hubot Sans", var(--font-text); }
+main:not(.page) > .section.section--flow.ig-pub { min-height: 0; padding-block: 0 var(--s-9); scroll-margin-top: var(--nav); }
+@media (max-width: 767px) { main:not(.page) > .section.section--flow.ig-pub { padding-bottom: var(--s-8); } }
+/* 2026-12-20：標題與說明在上，論文首頁和讀者地圖同高並排在下（原本地圖自成一段，多一個螢幕） */
+.ig-pub__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.ig-pub__top > :first-child { grid-column: 1 / span 5; }
+.ig-pub__say { grid-column: 6 / -1; }
+.ig-pub h2 { margin: var(--s-3) 0 0; font-size: var(--t-h2); line-height: 1.15; }
+html:lang(zh) .ig-pub h2 { line-height: 1.3; }
+.ig-pub__say p { margin: 0; max-width: 40em; line-height: 1.8; }
+html:lang(en) .ig-pub__say p { line-height: 1.6; }
+.ig-pub__stats { margin: var(--s-4) 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s-3) var(--s-6); }
+.ig-pub__stats > div { display: grid; align-content: start; }
+.ig-pub__stats dd { margin: 0; font: 700 clamp(30px, 2.6vw, 40px)/1.1 var(--ig-font); letter-spacing: -.02em; color: #0d5f6b; }
+.ig-pub__stats dt { order: 2; margin-top: 4px; max-width: 22em; font-size: 13px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 768px) { .ig-pub__stats > div:nth-child(2) dt { max-width: 11em; } }
+.ig-pub__figs { margin-top: clamp(28px, 3.4vw, 52px); display: flex; gap: 20px; align-items: flex-start; }
+.ig-pub__figs figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
+.ig-pub__figs figure > div { position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 14px; container-type: inline-size; background: #fff; box-shadow: 0 0 0 1px rgb(14 44 58 / .1); }
+.ig-pub__figs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ig-pub__tag { position: absolute; left: 58.6%; top: 74.1%; padding: .4em .95em; border-radius: 999px; background: #ffd84d; color: #3b2f14; font-size: max(11px, 2.05cqw); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.ig-pub figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ig-pub figcaption b { margin-right: .8em; font-weight: 600; color: var(--ink); }
+/* 圖窄於 540px 時標籤靠右，才不會被切掉 */
+@container (max-width: 540px) { .ig-pub__tag { left: auto; right: 8px; } }
+@media (max-width: 1023px) {
+  .ig-pub__top > :first-child, .ig-pub__say { grid-column: 1 / -1; }
+  .ig-pub__say { margin-top: var(--s-4); }
+}
+@media (max-width: 767px) {
+  .ig-pub__figs { flex-direction: column; gap: 18px; }
+  .ig-pub__figs figure { flex: none; width: 100%; }
+  .ig-pub__figs figure > div { border-radius: 10px; }
+  .ig-pub__tag { left: auto; right: 10px; top: auto; bottom: 10px; padding: 4px 11px; font-size: 13px; }
+  /* 手機：數字在左、說明在右，一行一個 */
+  .ig-pub__stats { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ig-pub__stats > div { grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .ig-pub__stats dt { margin: 0; max-width: none; }
+}

@@ -142,7 +142,6 @@ export default {
       { to: 'works', name: 'Research output', line: 'Papers, devices, software and teaching materials made by students.', photo: 'lpa-incubator-green', alt: 'The light plate the 2026 team built, in an incubator, its tubes glowing green' },
       { to: 'collaborate', name: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted.', photo: 'textile-visit', alt: 'The 2025 team visiting a textile recycler, members in team shirts seen from behind' },
     ],
-    paper: { h3: 'Student research, published', title: 'Engineering <i>Thermobifida fusca</i> cutinase variants for the sustainable recycling of PET from cotton-blended textiles', p: 'The 2025 project, with nearly six more months of experiments and two rounds of review, in an international journal.', link: 'Read the paper', out: ' (opens in a new tab)', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full' },
   },
   admit: {
     h2: 'Where GEMS students were admitted',

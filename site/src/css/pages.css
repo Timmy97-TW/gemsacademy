@@ -1230,7 +1230,6 @@ main.page--about > section#motto.ab-vpm { min-height: 0; }
    黑底只在這一頁：首屏、「iGEM 是什麼」（隨捲動由白轉黑）、舞台段；舞台段最後由黑轉回白，接六年。
    舊版的 .ig-top / .ig-sum / .ig-pz / .ig-basics / .ig-prow / .ig-fig / .ig-jump / .ig-threads 等規則隨改版刪掉。 */
 /* 第六十七批：342 KB 的 ttf 換成 woff2，只留寬度 100%、正體與拉丁字元，字重軸不動（tools/hubot.py；來源 ttf 留在 src） */
-@font-face { font-family: "Hubot Sans"; src: url(../brand/igem/hubot-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
 .page--igem { --ig-font: "Hubot Sans", var(--font-text); --ig-teal: #12808a; }
 .page--igem { --night: #020A22; --g1: #B8FBE3; --g2: #6FE3F2; --g3: #8FA8FF; --sky: #61ABFE; --mint: #00D492; }
 .ig-gt { background: linear-gradient(160deg, var(--g1) 0%, var(--g2) 40%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -1483,42 +1482,7 @@ main.page--igem > .section.section--flow.ig-year { padding-block: clamp(44px, 5v
 /* 第八十二批：Publication。白底；下緣直線，Advisor 的照片往上跨過來（第八十五批） */
 main.page--igem { --adv-up: clamp(56px, 7vw, 104px); }
 main.page--igem > .section.section--flow.ig-pub { min-height: 0; padding-block: clamp(56px, 6vw, 96px) calc(var(--adv-up) + clamp(36px, 4vw, 60px)); background: #fff; }
-/* 2026-12-20：標題與說明在上，論文首頁和讀者地圖同高並排在下（原本地圖自成一段，多一個螢幕） */
-.ig-pub__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-.ig-pub__top > :first-child { grid-column: 1 / span 5; }
-.ig-pub__say { grid-column: 6 / -1; }
-.ig-pub h2 { margin: var(--s-3) 0 0; font-size: var(--t-h2); line-height: 1.15; }
-html:lang(zh) .ig-pub h2 { line-height: 1.3; }
-.ig-pub__say p { margin: 0; max-width: 40em; line-height: 1.8; }
-html:lang(en) .ig-pub__say p { line-height: 1.6; }
-.ig-pub__stats { margin: var(--s-4) 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s-3) var(--s-6); }
-.ig-pub__stats > div { display: grid; align-content: start; }
-.ig-pub__stats dd { margin: 0; font: 700 clamp(30px, 2.6vw, 40px)/1.1 var(--ig-font); letter-spacing: -.02em; color: #0d5f6b; }
-.ig-pub__stats dt { order: 2; margin-top: 4px; max-width: 22em; font-size: 13px; line-height: 1.55; color: var(--muted); }
-@media (min-width: 768px) { .ig-pub__stats > div:nth-child(2) dt { max-width: 11em; } }
-.ig-pub__figs { margin-top: clamp(28px, 3.4vw, 52px); display: flex; gap: 20px; align-items: flex-start; }
-.ig-pub__figs figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; }
-.ig-pub__figs figure > div { position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 14px; container-type: inline-size; background: #fff; box-shadow: 0 0 0 1px rgb(14 44 58 / .1); }
-.ig-pub__figs img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ig-pub__tag { position: absolute; left: 58.6%; top: 74.1%; padding: .4em .95em; border-radius: 999px; background: #ffd84d; color: #3b2f14; font-size: max(11px, 2.05cqw); font-weight: 600; line-height: 1.4; white-space: nowrap; }
-.ig-pub figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
-.ig-pub figcaption b { margin-right: .8em; font-weight: 600; color: var(--ink); }
-/* 圖窄於 540px 時標籤靠右，才不會被切掉 */
-@container (max-width: 540px) { .ig-pub__tag { left: auto; right: 8px; } }
-@media (max-width: 1023px) {
-  .ig-pub__top > :first-child, .ig-pub__say { grid-column: 1 / -1; }
-  .ig-pub__say { margin-top: var(--s-4); }
-}
-@media (max-width: 767px) {
-  .ig-pub__figs { flex-direction: column; gap: 18px; }
-  .ig-pub__figs figure { flex: none; width: 100%; }
-  .ig-pub__figs figure > div { border-radius: 10px; }
-  .ig-pub__tag { left: auto; right: 10px; top: auto; bottom: 10px; padding: 4px 11px; font-size: 13px; }
-  /* 手機：數字在左、說明在右，一行一個 */
-  .ig-pub__stats { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .ig-pub__stats > div { grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
-  .ig-pub__stats dt { margin: 0; max-width: none; }
-}
+/* 論文段其餘的樣式在 site.css（首頁也用） */
 
 /* 第七十九批：Advisor。第八十二批（業主：「背景顏色也要轉換 tone，昇華到 advisor，做出區隔」）：深青底接到頁尾同一個顏色，
    兩團薄荷與天藍的光隨捲動升起（支援 scroll-driven animation 的瀏覽器才動；其他與減少動態的設定直接顯示）。 */

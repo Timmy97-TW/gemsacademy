@@ -148,7 +148,6 @@ export default {
       { to: 'collaborate', name: '合作紀錄', line: '隊伍請教過的大學、研究機構、企業與農民。', photo: 'textile-visit', alt: '2025 年隊伍拜訪舊衣回收業者，穿隊服的隊員背對鏡頭坐著聽' }, // 2026-12-11 晚業主：原為「走出實驗室」
     ],
     // 2026-12-22（Jason WEB-007）：論文發表。期刊名稱只寫在消息頁與 iGEM 頁；事實同 igem.mjs 的 pub
-    paper: { h3: '學生的論文，|刊登於國際期刊', title: 'Engineering <i>Thermobifida fusca</i> cutinase variants for the sustainable recycling of PET from cotton-blended textiles', p: '2025 年的題目，|賽後補做近半年的實驗，|通過兩輪審查。', link: '讀這篇論文', out: '（另開分頁）', url: 'https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.1914536/full' },
   },
   // 首頁的升學成果區塊（2026-12-10，業主選 A 案：一句話加一面校徽牆）。數字不手寫：{n}、由 home.mjs 從
   // content/pages/admissions.mjs 的名單算出來。事實只取自那一頁；不列姓名、科系、年份。
