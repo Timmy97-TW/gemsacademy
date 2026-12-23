@@ -5,7 +5,6 @@
 import { esc, ph, img, arrow } from '../lib/h.mjs';
 import { layout, closing } from '../lib/layout.mjs';
 import { icon } from '../lib/course-icons.mjs';
-import { art } from '../lib/subject-art.mjs';
 import { NAV_SCRIPT } from './igem.mjs';
 
 const SCALE = [5, 6, 7, 8, 9, 10, 11, 12];
@@ -68,12 +67,12 @@ const one = (ctx, g) => `<section class="pgm" id="${g.id}" aria-labelledby="${g.
       </section>`;
 
 // 學科與考試（業主 2026-12-23：「每個學科課程或考試，都幫我找一些 icon visual」）：三類底下的項目集中成兩列，
-// 每項一張小圖。桌機一列八格，實驗 3＋競賽 5、考試 3＋學科 5，剛好對齊。
-const subjects = groups => `<div class="section section--flow pgm-art">
+// 每項一件立體物件（業主同日：「做的更有質感和 impressive」；英文不用字母）。桌機一列八格，實驗 3＋競賽 5、考試 3＋學科 5。
+const subjects = (ctx, groups) => `<div class="section section--flow pgm-art">
     <div class="wrap">
       ${groups.flatMap(g => g.kinds).map(([h, items]) => `<section class="pgm-kind" style="--n:${items.length}">
         <h3>${esc(h)}</h3>
-        <ul>${items.map(([k, name]) => `<li>${art(k)}<span>${esc(name)}</span></li>`).join('')}</ul>
+        <ul>${items.map(([k, name]) => `<li><img src="${ctx.rel}brand/subjects/${k}.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span>${esc(name)}</span></li>`).join('')}</ul>
       </section>`).join('\n      ')}
     </div>
   </div>`;
@@ -91,7 +90,7 @@ export function render(ctx) {
     </div>
   </div>
 
-  ${subjects(rest)}
+  ${subjects(ctx, rest)}
 </main>
 ${NAV_SCRIPT}`;
   const foot = closing({ ...ctx, t: { ...ctx.t, close: t.close } });

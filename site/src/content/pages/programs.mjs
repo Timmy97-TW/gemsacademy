@@ -4,7 +4,7 @@
 // 第四十八批（w3）：grades 拆成 from／to（數字，G5–G12 之間）與 label（中文寫國小國中高中的說法，英文寫 Grades x to y）。
 // 2026-12-19：年級只在首屏的「課程 × 年級」圖出現一次，label 給螢幕閱讀器讀。
 // 2026-12-23：四類的欄位一致：h2、p、link、photo（at＝裁切重心，tone＝調色，讓三張照片的光線成一組）、alt。
-// 研究的 list 是四個步驟；其他三類的 kinds 是［分類, [[小圖, 名稱]…]］，小圖在 lib/subject-art.mjs，四組合起來是下面那兩列圖。
+// 研究的 list 是四個步驟；其他三類的 kinds 是［分類, [[小圖, 名稱]…]］，圖在 src/brand/subjects/（tools/subject-render 算的），四組合起來是下面那兩列。
 const groups = {
   zh: [
     {
@@ -30,7 +30,7 @@ const groups = {
       line: 'GEMS Clubs（學術競賽社團）：生物、物理、化學、經濟、數據科學。',
       h2: '學術競賽',
       p: 'GEMS Clubs：讀原文、|解難題、互相講解，|參加國際競賽。',
-      kinds: [['學術競賽', [['helix', '生物'], ['pendulum', '物理'], ['caffeine', '化學'], ['market', '經濟'], ['scatter', '數據科學']]]],
+      kinds: [['學術競賽', [['helix', '生物'], ['cradle', '物理'], ['caffeine', '化學'], ['market', '經濟'], ['data', '數據科學']]]],
       link: '看學術競賽的獎項', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: '從身後看，學生坐在木桌前按計算機，手邊是寫著筆記的紙',
     },
     {
@@ -38,7 +38,7 @@ const groups = {
       line: 'SAT、AP、IB，和國際課程的學科 GPA。',
       h2: '升學考試|與學科',
       p: '依申請需要與時程|安排順序，|一對一或小班上課。',
-      kinds: [['標準考試', [['sat', 'SAT'], ['ap', 'AP'], ['ib', 'IB']]], ['國際課程 GPA', [['leaf', '生物'], ['flask', '化學'], ['prism', '物理'], ['circle', '數學'], ['letters', '英文']]]],
+      kinds: [['標準考試', [['sat', 'SAT'], ['ap', 'AP'], ['ib', 'IB']]], ['國際課程 GPA', [['leaf', '生物'], ['flask', '化學'], ['prism', '物理'], ['ico', '數學'], ['book', '英文']]]],
       link: '看升學與競賽成果', linkTo: 'admissions',
       photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: '傍晚的教室，夕陽從窗外照進來，木桌上放著書本',
     },
@@ -66,7 +66,7 @@ const groups = {
       line: 'GEMS Clubs: biology, physics, chemistry, economics and data science.',
       h2: 'Academic competitions',
       p: 'In GEMS Clubs, students read original texts, solve hard problems, explain ideas to each other and enter international competitions.',
-      kinds: [['Academic competitions', [['helix', 'Biology'], ['pendulum', 'Physics'], ['caffeine', 'Chemistry'], ['market', 'Economics'], ['scatter', 'Data science']]]],
+      kinds: [['Academic competitions', [['helix', 'Biology'], ['cradle', 'Physics'], ['caffeine', 'Chemistry'], ['market', 'Economics'], ['data', 'Data science']]]],
       link: 'See academic competition awards', photo: 'prog-calc-back', at: '50% 50%', tone: 'saturate(.88)', alt: 'Seen from behind, a student at a wooden table uses a calculator beside a sheet of handwritten notes',
     },
     {
@@ -74,7 +74,7 @@ const groups = {
       line: 'SAT, AP and IB, and GPA in international curriculum subjects.',
       h2: 'Tests & school subjects',
       p: 'Planned around each student’s applications and timeline, one-to-one or in small groups.',
-      kinds: [['Standardised tests', [['sat', 'SAT'], ['ap', 'AP'], ['ib', 'IB']]], ['International curriculum GPA', [['leaf', 'Biology'], ['flask', 'Chemistry'], ['prism', 'Physics'], ['circle', 'Math'], ['letters', 'English']]]],
+      kinds: [['Standardised tests', [['sat', 'SAT'], ['ap', 'AP'], ['ib', 'IB']]], ['International curriculum GPA', [['leaf', 'Biology'], ['flask', 'Chemistry'], ['prism', 'Physics'], ['ico', 'Math'], ['book', 'English']]]],
       link: 'See admissions and competition results', linkTo: 'admissions',
       photo: 'prog-dusk-classroom', at: '58% 50%', tone: 'saturate(.85) brightness(1.12)', alt: 'A classroom at dusk, low sun through the window, books on a wooden table',
     },
