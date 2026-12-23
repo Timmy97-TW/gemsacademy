@@ -1,13 +1,11 @@
-// 點・線・面 (#portfolio): one stage of photographs moved by the page's scroll through three arrangements.
-//   點  one dated photograph, large, with its date on a single point under it
-//   線  the four other dates of the same study join it, above and below a line drawn out from its point
-//   面  the row's photographs settle in date order among the year's others on a wall: rows and columns pieced
-//       from the photographs' own shapes (the stage's data-wall, data-wallm on a phone), two lead photographs the
-//       largest. The line lets go; each of its five photographs keeps its point, in its corner. Only the two leads
-//       carry words (a month and what it is).
-// Every arrangement shows each photograph's own shape: nothing is cut (2026-12-11; the wall used to be a regular
-// grid that cut them to its cells). A tile's box is set in px each frame rather than scaled. The section is pinned for its length (CSS, .is-live), and
-// the inline script in home.mjs adds .is-live only where motion is welcome; without it the stills show instead.
+// 點・線・面 (#portfolio): one stage of photographs, as large as the window, moved by the page's scroll.
+//   點  five round photographs: a mentor, the largest, and the four foundations around it
+//   線  the five shrink to beads at the start of a line; the line climbs across the window and each photograph
+//       on it opens from a point as the line reaches it, the last one the largest
+//   面  every photograph loses its corners and settles into one grid that runs to the window's edges, the earlier
+//       years' opening from points of their own; the grid takes one tone, and the key photographs keep their colours
+// A photograph's box and its corner radius are set in px each frame. The section is pinned for its length (CSS,
+// .is-live); the inline script in home.mjs adds .is-live only where motion is welcome, otherwise the stills show.
 const sec = document.querySelector('[data-growth].is-live');
 if (sec) init(sec);
 
@@ -20,121 +18,114 @@ if (sheet && !matchMedia('(prefers-reduced-motion: reduce)').matches && sheet.ge
 }
 
 function init(sec) {
-  const stage = sec.querySelector('.gr__stage');
-  const tiles = [...stage.querySelectorAll('.gr__tile')].map((el, i) => ({
-    el, i, ar: +el.dataset.ar, stop: el.dataset.stop == null ? -1 : +el.dataset.stop,
-    at: el.dataset.at ? el.dataset.at.split(',').map(Number) : null, atm: el.dataset.atm ? el.dataset.atm.split(',').map(Number) : null,
-    cap: !!el.querySelector('.gr__chip'),
-  }));
-  const stops = tiles.filter(t => t.stop >= 0).sort((a, b) => a.stop - b.stop);
-  const others = tiles.filter(t => t.stop < 0);
-  const dot = stops[0];
-  const labels = [...stage.querySelectorAll('.gr__label')];
-  const svg = stage.querySelector('.gr__thread');
-  const line = svg.querySelector('polyline');
-  const marks = [...svg.querySelectorAll('circle')];
+  const pin = sec.querySelector('.gr__pin'), stage = sec.querySelector('.gr__stage'), text = sec.querySelector('.gr__text');
   const steps = [...sec.querySelectorAll('.gr__step')];
+  const labels = [...stage.querySelectorAll('.gr__label')];
+  const thread = stage.querySelector('.gr__thread'), path = thread.querySelector('path');
+  const tiles = [...stage.querySelectorAll('.gr__tile')].map((el, i) => ({ el, i, ar: +el.dataset.ar, role: el.dataset.role || '' }));
+  const dots = tiles.filter(t => t.role === 'dot'), stops = tiles.filter(t => t.role === 'stop'), rest = tiles.filter(t => !t.role);
+  const named = [...dots, ...stops];
+  const planes = JSON.parse(stage.dataset.planes);
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
   const lerp = (a, b, t) => a + (b - a) * t;
-  const mix = (A, B, t) => ({ x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), w: lerp(A.w, B.w, t), h: lerp(A.h, B.h, t) });
-  // a rect shrunk about its own centre (where a photograph waits before it appears)
-  const shrink = (R, k) => ({ x: R.x + R.w * (1 - k) / 2, y: R.y + R.h * (1 - k) / 2, w: R.w * k, h: R.h * k });
+  const mix = (A, B, t) => ({ x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), w: lerp(A.w, B.w, t), h: lerp(A.h, B.h, t), r: lerp(A.r, B.r, t) });
+  // a box about a centre
+  const round = (cx, cy, d) => ({ x: cx - d / 2, y: cy - d / 2, w: d, h: d, r: d / 2 });
+  const card = (cx, cy, w, ar, r) => ({ x: cx - w / 2, y: cy - w / ar / 2, w, h: w / ar, r });
+  const mid = R => ({ x: R.x + R.w / 2, y: R.y + R.h / 2 });
 
   // where the reading pauses (the middle of each hold), for a click on a step
-  const HOLD = [0.04, 0.5, 0.97];
-  let W = 0, H = 0, top = 0, gap = 8, vertical = false, dotPt = null, last = -1, pin = 16;
+  const HOLD = [0.04, 0.52, 0.97];
+  const GAP = 4;
+  let W = 0, H = 0, last = -1, line = null, wide = [];
 
-  // the wall of the year: a tree of rows ('H', one height, widths by shape) and columns ('V', one width, heights by
-  // shape) with the photographs as leaves (their index). A node's width is a × its height + b (b: the gaps inside).
-  // The same reckoning builds the still in home.mjs (wallLayout). The wall keeps the box the old grid took (4 × 4
-  // cells, 3 × 5 on a phone, each cell no taller than 0.86 of its width): too tall for it, the whole wall is scaled
-  // down, its right edge where the grid's was (a phone: centred).
-  const trees = { wall: JSON.parse(stage.dataset.wall), wallm: JSON.parse(stage.dataset.wallm) };
-  function measure(n) {
-    if (!Array.isArray(n)) return { a: tiles[n].ar, b: 0 };
-    const k = n.slice(1).map(measure);
-    if (n[0] === 'H') return { a: k.reduce((s, c) => s + c.a, 0), b: k.reduce((s, c) => s + c.b, 0) + (k.length - 1) * gap };
-    const a = 1 / k.reduce((s, c) => s + 1 / c.a, 0);
-    return { a, b: a * (k.reduce((s, c) => s + c.b / c.a, 0) - (k.length - 1) * gap) };
+  // the surface: one grid of equal cells and equal gaps; a photograph takes one cell or a block of them
+  function place([cols, rows, at], x, y, w, h) {
+    const cw = (w - (cols - 1) * GAP) / cols, ch = (h - (rows - 1) * GAP) / rows;
+    for (const [i, c, r, a, b] of at) tiles[i].P = { x: x + c * (cw + GAP), y: y + r * (ch + GAP), w: a * cw + (a - 1) * GAP, h: b * ch + (b - 1) * GAP, r: 0 };
   }
-  function place(n, x, y, w, h, out) {
-    if (!Array.isArray(n)) { out.set(tiles[n], { x, y, w, h }); return; }
-    for (const c of n.slice(1)) {
-      const m = measure(c);
-      if (n[0] === 'H') { const cw = m.a * h + m.b; place(c, x, y, cw, h, out); x += cw + gap; }
-      else { const ch = (w - m.b) / m.a; place(c, x, y, w, ch, out); y += ch + gap; }
+
+  // the line: a smooth curve through the points, sampled so that any length along it can be found
+  function curve(pts) {
+    const q = [pts[0], ...pts, pts[pts.length - 1]], xs = [pts[0]], at = [0];
+    let len = 0; const cum = [0];
+    for (let i = 1; i < q.length - 2; i++) {
+      const [a, b, c, d] = [q[i - 1], q[i], q[i + 1], q[i + 2]];
+      for (let s = 1; s <= 20; s++) {
+        const t = s / 20, f = k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t);
+        const p = { x: f('x'), y: f('y') }, o = xs[xs.length - 1];
+        len += Math.hypot(p.x - o.x, p.y - o.y); xs.push(p); cum.push(len);
+      }
+      at.push(len);
     }
-  }
-  function wall(w, h, y0) {
-    const phone = w < 560, cols = phone ? 3 : 4, rows = phone ? 5 : 4;
-    const cw = (w - gap * (cols - 1)) / cols;
-    const boxH = rows * Math.min((h - gap * (rows - 1)) / rows, cw * 0.86) + (rows - 1) * gap;
-    const tree = phone ? trees.wallm : trees.wall, m = measure(tree);
-    let ww = w, wh = (ww - m.b) / m.a;
-    if (wh > boxH) { wh = boxH; ww = m.a * wh + m.b; }
-    const out = new Map();
-    place(tree, phone ? (w - ww) / 2 : w - ww, y0, ww, wh, out);
-    return out;
+    path.setAttribute('d', 'M' + xs.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L'));
+    path.style.strokeDasharray = `${len} ${len}`;
+    return { len, at };
   }
 
   function layout() {
-    const r = stage.getBoundingClientRect();
-    W = r.width; H = r.height;
+    const s = pin.getBoundingClientRect(), r = text.getBoundingClientRect();
+    W = s.width; H = s.height;
     if (!W || !H) return;
-    gap = W < 560 ? 5 : 8;
-    top = stage.querySelector('.gr__legend').offsetHeight + (W < 560 ? 10 : 18);
-    const h = H - top;
-    const sy = top;
-    const half = W < 560 ? 26 : 34; // between a photograph and the line: room for its date
-    // 點: the one photograph, large, with its point under it
-    const ds = Math.min(W * (W < 560 ? 0.84 : 0.62) / dot.ar, (h - half) * 0.84);
-    const D = { x: (W - ds * dot.ar) / 2, y: sy + (h - half - ds) / 2, w: ds * dot.ar, h: ds };
-    // 線: a timeline with the study's five dates evenly spaced on it, the photographs on either side of it in
-    // turn, so each can be as large as two tiers allow (the largest size at which no two on one side meet).
-    // A wide stage runs it across, the photographs above and below; a tall one (a phone) runs it down, the
-    // photographs left and right, each with its date under it.
-    vertical = h > W * 1.15;
-    const L = new Map(), n = stops.length;
-    const fit = (lo, hi, make) => { lo = Math.min(lo, hi); for (let it = 0; it < 24; it++) { const m = (lo + hi) / 2; if (make(m)) lo = m; else hi = m; } return make(lo); };
-    if (!vertical) {
-      const axis = sy + h / 2;
-      const R = fit(20, (h - 2 * half) / 2, rh => {
-        const ws = stops.map(t => rh * t.ar);
-        const c0 = ws[0] / 2, d = (W - ws[n - 1] / 2 - c0) / (n - 1);
-        const R = stops.map((t, i) => ({ x: c0 + i * d - ws[i] / 2, y: i % 2 ? axis + half : axis - half - rh, w: ws[i], h: rh, A: { x: c0 + i * d, y: axis } }));
-        for (let i = 2; i < n; i++) if (R[i - 2].x + R[i - 2].w + gap * 2 > R[i].x) return null;
-        return R;
+    thread.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    for (const t of tiles) t.D = t.L = t.P = null;
+    const Tl = r.left - s.left, Tb = r.bottom - s.top, side = innerWidth >= 1024;
+    const LAB = 30; // room for a word under a photograph
+    let pts;
+    if (side) {
+      const X = r.right - s.left + 36, w = W - X, top = 92;
+      // 點: the mentor in the middle of the open side, three foundations about it, the fourth under the words
+      const D = Math.min(H * 0.59, w * 0.6), cx = X + w * 0.47, cy = top + (H - top - LAB) * 0.49;
+      const about = (deg, d, gap) => { const a = deg * Math.PI / 180, R = D / 2 + d / 2 + gap; return [clamp(cx + R * Math.cos(a), X + d / 2, W - d / 2 - 20), clamp(cy + R * Math.sin(a), top + d / 2, H - d / 2 - LAB - 8), d]; };
+      const u = Math.min(H, w * 1.05);
+      const foot = H - Tb - LAB - 24, d4 = clamp(foot * 0.72, 60, u * 0.22);
+      dots.forEach((t, i) => { t.D = round(...[[cx, cy, D], about(-34, u * 0.225, 26), about(37, u * 0.185, 24), about(148, u * 0.2, 14), [Tl + (r.width) * 0.46, Tb + 20 + foot * 0.5, d4]][i]); });
+      // 線: the beads under the words, then the climb across the whole window
+      // (U: the measure of the photographs on it, so that all four stand clear of the beads and of each other)
+      const U = Math.min(W, H * 1.8, (W * 0.862 - Tl - 36) / 0.774), base = H * 0.885;
+      const bead = U * 0.032;
+      dots.forEach((t, i) => { t.L = round(Tl + bead * 0.7 + i * bead * 1.32, base - i * i * 1.2, i ? bead : bead * 1.4); });
+      const c = [[0.37, 0.8, 0.15], [0.532, 0.735, 0.12], [0.672, 0.635, 0.112], [0.862, 0.33, 0.24]];
+      const left = Math.max(W * c[0][0] - U * c[0][2] / 2, Tl + bead * 7 + 36);
+      const gap = (W * c[3][0] + U * c[3][2] / 2 - left - U * c.reduce((s, v) => s + v[2], 0)) / 3;
+      stops.forEach((t, i) => {
+        const wd = U * c[i][2], h = wd / t.ar;
+        const y = i === 0 ? Math.max(H * c[i][1], Tb + 16 + h / 2) : i === 3 ? Math.max(H * c[i][1], top + h / 2) : H * c[i][1];
+        const x = left + c.slice(0, i).reduce((s, v) => s + v[2] * U + gap, 0) + wd / 2;
+        t.L = card(x, Math.min(y, H - LAB - 10 - h / 2), wd, t.ar, 14);
       });
-      R.forEach((r, i) => L.set(stops[i], r));
+      const e = mid(stops[3].L);
+      pts = [{ x: -40, y: base + 14 }, ...named.map(t => mid(t.L)), { x: W + 40, y: e.y - H * 0.16 }];
+      // 面: the words keep their side; the rest of the window is the grid, its top row running up under the header
+      const nav = 62;
+      place(planes.side, X + 4, nav, W - X - 4, H - nav);
+      for (const t of tiles) if (t.P.y === nav) { t.P.y = 0; t.P.h += nav; }
     } else {
-      const ax = W / 2, lab = 24;
-      const R = fit(20, ax - half / 2, tw => {
-        const hs = stops.map(t => tw / t.ar);
-        const c0 = hs[0] / 2, d = (h - lab - hs[n - 1] / 2 - c0) / (n - 1);
-        const R = stops.map((t, i) => ({ x: i % 2 ? ax + half / 2 : ax - half / 2 - tw, y: sy + c0 + i * d - hs[i] / 2, w: tw, h: hs[i], A: { x: ax, y: sy + c0 + i * d } }));
-        for (let i = 2; i < n; i++) if (R[i - 2].y + hs[i - 2] + lab + gap > R[i].y) return null;
-        return R;
+      const y0 = Tb + (W < 640 ? 14 : 24), h = H - y0, m = W < 640 ? 14 : 34;
+      const D = Math.min(W * (W < 370 ? 0.44 : 0.54), h * 0.6), u = Math.min(W, h * 1.05);
+      const spots = [[0.5, W < 370 ? 0.55 : 0.47, D], [0.17, 0.17, u * 0.25], [0.85, 0.19, u * 0.21], [0.86, 0.74, u * 0.24], [0.14, 0.76, u * 0.2]];
+      dots.forEach((t, i) => { const [x, y, d] = spots[i]; t.D = round(clamp(W * x, m + d / 2, W - m - d / 2), clamp(y0 + h * y, y0 + d / 2, H - d / 2 - 26), d); });
+      const bead = u * 0.07;
+      dots.forEach((t, i) => { t.L = round(m + bead * 0.7 + i * bead * 1.36, y0 + h * 0.93 - i * 1.5, i ? bead : bead * 1.3); });
+      const c = [[0.77, 0.8, 0.34], [0.22, 0.65, 0.24], [0.78, 0.44, 0.21], [0.33, 0.2, 0.34]], k = W < 640 ? 1 : 0.84;
+      stops.forEach((t, i) => {
+        const wd = u * c[i][2] * k, hh = wd / t.ar;
+        t.L = card(clamp(W * c[i][0], m + wd / 2, W - m - wd / 2), Math.max(y0 + h * c[i][1], y0 + hh / 2), wd, t.ar, 10);
       });
-      R.forEach((r, i) => L.set(stops[i], r));
+      const e = mid(stops[3].L);
+      pts = [{ x: -30, y: y0 + h * 0.96 }, ...named.map(t => mid(t.L)), { x: W * 0.86, y: y0 + h * 0.06 }, { x: W + 30, y: y0 - 6 }];
+      place(planes.phone, 0, y0, W, h);
     }
-    // 面: the year
-    const P = wall(W, h, sy);
-    pin = W < 560 ? 12 : 16;
-    for (const t of tiles) {
-      t.L = L.get(t); t.P = P.get(t);
-      // where a photograph waits before it appears: its own place, smaller
-      t.D = t === dot ? D : t.L ? shrink(t.L, 0.4) : t.P ? shrink(t.P, 0.7) : null;
-    }
-    dotPt = { x: D.x + D.w / 2, y: D.y + D.h + half };
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    line = curve(pts);
+    wide = labels.map(l => l.offsetWidth / 2 + 8);
     last = -1; frame();
   }
 
   function progress() {
-    const r = sec.getBoundingClientRect();
-    const run = r.height - innerHeight;
+    const r = sec.getBoundingClientRect(), run = r.height - innerHeight;
     return run > 0 ? clamp(-r.top / run) : 0;
   }
 
@@ -144,58 +135,47 @@ function init(sec) {
     if (p === last) return;
     last = p;
     stage.classList.add('is-moving'); clearTimeout(idle); idle = setTimeout(() => stage.classList.remove('is-moving'), 160);
-    // hold the dot, draw the line, hold it, lay the plane, hold it. Each move is in two beats, so nothing
-    // arrives on top of something still moving: first what is already there takes its new place, then the
-    // new photographs come in, one after another in date order.
-    const r1 = clamp((p - 0.08) / 0.32), r2 = clamp((p - 0.56) / 0.32);
-    const t1 = ease(clamp(r1 / 0.45)), t2 = ease(clamp(r2 / 0.45));
-    const step = p < 0.31 ? 0 : p < 0.73 ? 1 : 2;
-    const n = stops.length, N = others.length;
-
-    // 第三十三批：舞台高 0 時（195 寬的手機放大 200%，標題與三步的字就占滿一屏）layout() 不排照片，這裡也不畫，
-    // 只更新下面的進度與三步。原本照樣畫，pts 是空的，讀 d[i].x 時出錯（growth.js:178，每次捲動都報一次）。
-    if (W && H) {
-      const pts = [];
-      for (const t of tiles) {
+    // hold the points; draw the line; hold it; open the surface; hold it
+    const r1 = clamp((p - 0.08) / 0.36), r2 = clamp((p - 0.58) / 0.32);
+    const step = p < 0.22 ? 0 : p < 0.70 ? 1 : 2;
+    if (W && H && line) {
+      // how far the line is drawn: to the last bead as the points settle, then on through the photographs
+      const n = dots.length, bead = line.at[n];
+      const head = lerp(0, bead, ease(clamp((r1 - 0.12) / 0.3))) + (line.len - bead) * clamp((r1 - 0.38) / 0.58);
+      const t2 = ease(clamp(r2 / 0.62)), gone = clamp(r2 * 5);
+      path.style.strokeDashoffset = (line.len - head).toFixed(1);
+      thread.style.opacity = (1 - gone).toFixed(3);
+      // the surface settles into one tone; only the key photographs keep their own colours (CSS, --tone)
+      stage.style.setProperty('--tone', ease(clamp((r2 - 0.3) / 0.6)).toFixed(3));
+      const put = (t, R, o) => {
         const s = t.el.style;
-        if (!t.D) { s.opacity = 0; continue; } // no place on this screen's grid
-        let R, o = 1;
-        if (t === dot) R = mix(mix(t.D, t.L, t1), t.P, t2);
-        else if (t.stop >= 0) {
-          // the four other dates of the study, one after another, once the dot has taken its place on the line
-          const a = clamp((r1 - 0.5 - (t.stop - 1) * 0.11) / 0.17);
-          R = mix(mix(t.D, t.L, ease(a)), t.P, t2); o = a;
-        } else {
-          // the year's other photographs, in date order, once the study's five have taken their cells
-          const j = others.indexOf(t);
-          const a = clamp((r2 - 0.48 - j / N * 0.34) / 0.18);
-          R = mix(t.D, t.P, ease(a)); o = a;
-        }
         s.width = R.w.toFixed(2) + 'px'; s.height = R.h.toFixed(2) + 'px';
         s.transform = `translate3d(${R.x.toFixed(2)}px,${R.y.toFixed(2)}px,0)`;
-        s.opacity = o.toFixed(3);
-        // a lead photograph's words, once the wall is laid
-        if (t.cap) s.setProperty('--chip', clamp((r2 - 0.86) / 0.14).toFixed(3));
-        if (t.stop >= 0) {
-          // its point: on the line (the dot's starts under the dot), then in the corner of its photograph on the wall
-          const A = t === dot ? { x: lerp(dotPt.x, t.L.A.x, t1), y: lerp(dotPt.y, t.L.A.y, t1) } : t.L.A;
-          pts[t.stop] = { x: lerp(A.x, R.x + pin, t2), y: lerp(A.y, R.y + pin, t2), o, R };
-        }
-      }
-      // the thread: from the dot, out through each point as it arrives; it lets go as the wall is laid
-      const d = pts.map((q, i) => i === 0 ? q : { x: lerp(pts[0].x, q.x, i ? clamp(q.o * 1.4) : 1), y: lerp(pts[0].y, q.y, clamp(q.o * 1.4)), o: q.o });
-      line.setAttribute('points', d.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '));
-      line.style.opacity = (1 - clamp(t2 * 2.5)).toFixed(3);
-      marks.forEach((m, i) => { m.setAttribute('cx', d[i].x.toFixed(1)); m.setAttribute('cy', d[i].y.toFixed(1)); m.style.opacity = ((i ? clamp(d[i].o * 2) : 1) * (1 - clamp(t2 * 2.5))).toFixed(3); });
-      // the dates on the line: each once its photograph has arrived, all gone as soon as the line starts to move
-      labels.forEach((l, i) => {
-        // across: a photograph above the line has its date just above its point, one below just under it;
-        // down: the date under its photograph, on the side nearer the line
-        const R = pts[i].R;
-        l.style.transform = vertical
-          ? `translate3d(${(i % 2 ? R.x : R.x + R.w).toFixed(1)}px,${(R.y + R.h + 4).toFixed(1)}px,0) translateX(${i % 2 ? 0 : '-100%'})`
-          : `translate3d(${d[i].x.toFixed(1)}px,${d[i].y.toFixed(1)}px,0) translate(-50%,${i % 2 ? '9px' : 'calc(-100% - 9px)'})`;
-        l.style.opacity = ((i ? clamp(d[i].o * 4 - 3) : 1) * (1 - clamp(t2 * 5))).toFixed(3);
+        s.borderRadius = Math.max(0, R.r).toFixed(1) + 'px'; s.opacity = o.toFixed(3);
+      };
+      // a word under its photograph
+      const word = (i, R, o) => { const l = labels[i].style; l.transform = `translate3d(${clamp(R.x + R.w / 2, wide[i], W - wide[i]).toFixed(1)}px,${(R.y + R.h + 8).toFixed(1)}px,0) translateX(-50%)`; l.opacity = o.toFixed(3); };
+      dots.forEach((t, i) => {
+        // to the line: it shrinks first and travels after, so it never crosses the words at its full size.
+        // To the surface: it closes to a point on the line and opens again in its own place
+        const q = clamp((r1 / 0.42 - i * 0.05) / 0.8), D = mid(t.D), L = mid(t.L), m = ease(clamp((q - 0.12) / 0.88)), d = lerp(t.D.w, t.L.w, out(q));
+        const a = round(lerp(D.x, L.x, m), lerp(D.y, L.y, m), d);
+        word(i, a, 1 - clamp(r1 * 9));
+        const off = clamp(r2 / 0.16), on = t.P ? clamp((r2 - 0.16 - i * 0.04) / 0.42) : 0;
+        if (!on) put(t, off ? round(L.x, L.y, lerp(t.L.w, 6, off)) : a, 1 - clamp(off * 4 - 3));
+        else { const c = mid(t.P); put(t, mix(round(c.x, c.y, 10), t.P, ease(on)), clamp(on * 6)); }
+      });
+      stops.forEach((t, i) => {
+        // it opens from a point when the line's head arrives
+        const a = clamp((head - line.at[n + 1 + i] + 30) / (line.len * 0.13)), c = mid(t.L);
+        const b = mix(round(c.x, c.y, 10), t.L, out(a));
+        put(t, t.P ? mix(b, t.P, t2) : b, t.P ? clamp(a * 6) : clamp(a * 6) * (1 - clamp(r2 * 3)));
+        word(n + i, t.L, clamp(a * 3 - 2) * (1 - gone));
+      });
+      rest.forEach((t, i) => {
+        if (!t.P) { t.el.style.opacity = 0; return; }
+        const a = clamp((r2 - 0.3 - i / rest.length * 0.32) / 0.34), c = mid(t.P);
+        put(t, mix(round(c.x, c.y, 10), t.P, ease(a)), clamp(a * 6));
       });
     }
     sec.style.setProperty('--gp', p.toFixed(4));
@@ -208,14 +188,14 @@ function init(sec) {
   let raf = 0;
   const tick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
   addEventListener('scroll', tick, { passive: true });
-  new ResizeObserver(() => layout()).observe(stage);
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(pin); ro.observe(text);
 
   // a step's words take the reader to where it holds
   steps.forEach((el, i) => el.addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const r = sec.getBoundingClientRect();
-    const y = scrollY + r.top + HOLD[i] * (r.height - innerHeight);
-    scrollTo({ top: y, behavior: 'smooth' });
+    scrollTo({ top: scrollY + r.top + HOLD[i] * (r.height - innerHeight), behavior: 'smooth' });
   }));
 
   sec.classList.add('is-ready');

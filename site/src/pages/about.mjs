@@ -255,7 +255,6 @@ export function renderTeam(ctx) {
     <div class="team-hero__coats">${img(ctx, 'labcoats-cut', { alt: t.alt, sizes: '(min-width:1560px) 780px, (min-width:1024px) 50vw, 88vw', eager: true, lqip: false })}</div>
     <div class="wrap">
       <header class="team-hero__text">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>${esc(t.kicker)}</p>
         <h1 id="hero-h">${ph(t.h1)}</h1>
         ${t.lead ? `<p class="t-lead">${ph(t.lead)}</p>` : ''}
         ${t.intro ? `<p class="team__intro">${ph(t.intro)}</p>` : ''}

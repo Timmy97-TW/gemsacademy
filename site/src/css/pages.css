@@ -145,9 +145,8 @@ main > .section.section--flow.team-hero { position: relative; isolation: isolate
 .team-hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: radial-gradient(38% 58% at 72% 30%, rgb(143 224 205 / .42), transparent 72%), radial-gradient(30% 46% at 94% 78%, rgb(217 192 138 / .16), transparent 72%); }
 .team-hero > .wrap { flex: none; }
 .team-hero__text { max-width: 12.2em; font-size: var(--t-page); }
-.team-hero__text h1 { margin: var(--s-4) 0 0; font-size: 1em; line-height: var(--lh-page); color: #fff; text-shadow: 0 2px 30px rgb(10 34 45 / .6); }
+.team-hero__text h1 { margin: 0; font-size: 1em; line-height: var(--lh-page); color: #fff; text-shadow: 0 2px 30px rgb(10 34 45 / .6); }
 html:lang(en) .team-hero__text { max-width: 10.6em; }
-.team-hero .hero__kicker { color: #8fe0cd; }
 .team-hero__coats { position: absolute; z-index: -1; bottom: calc(var(--coat-h) * (var(--coat-cut) - 1)); right: max(16px, calc((100vw - 1440px) / 2 + 16px)); width: var(--coat-w); pointer-events: none; filter: drop-shadow(0 16px 18px rgb(6 30 38 / .22)); }
 .team-hero__coats img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {

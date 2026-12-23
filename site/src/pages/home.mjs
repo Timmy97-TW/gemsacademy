@@ -200,93 +200,46 @@ function proof(ctx) {
   </section>`;
 }
 
-// 「面」的拼法（2026-12-11）：一棵 H／V 樹，每張照片照自己的比例，不裁切。js/growth.js 裡有同一段算法（動態版），
-// 這裡算的是沒有動畫時的靜態版（.gr__still--plane）。一個節點的寬 = a × 高 + b（b 是裡面的間距），
-// 一列（H）把子節點的 a、b 相加；一欄（V）是 1 / Σ(1/a)。整面牆放進 boxW × boxH 的框：太高就等比縮小；
-// 桌機靠右（右緣對齊版心，和原本的格子牆一樣），手機置中（align = 'center'）。
-const wallMeasure = (n, ar, g) => {
-  if (!Array.isArray(n)) return { a: ar[n], b: 0 };
-  const k = n.slice(1).map(c => wallMeasure(c, ar, g));
-  if (n[0] === 'H') return { a: k.reduce((s, c) => s + c.a, 0), b: k.reduce((s, c) => s + c.b, 0) + (k.length - 1) * g };
-  const a = 1 / k.reduce((s, c) => s + 1 / c.a, 0);
-  return { a, b: a * (k.reduce((s, c) => s + c.b / c.a, 0) - (k.length - 1) * g) };
-};
-const wallPlace = (n, ar, g, x, y, w, h, out) => {
-  if (!Array.isArray(n)) { out.set(n, { x, y, w, h }); return out; }
-  for (const c of n.slice(1)) {
-    const m = wallMeasure(c, ar, g);
-    if (n[0] === 'H') { const cw = m.a * h + m.b; wallPlace(c, ar, g, x, y, cw, h, out); x += cw + g; }
-    else { const ch = (w - m.b) / m.a; wallPlace(c, ar, g, x, y, w, ch, out); y += ch + g; }
-  }
-  return out;
-};
-export function wallLayout(tree, ar, boxW, boxH, g, align = 'end') {
-  const m = wallMeasure(tree, ar, g);
-  let w = boxW, h = (w - m.b) / m.a;
-  if (h > boxH) { h = boxH; w = m.a * h + m.b; }
-  return wallPlace(tree, ar, g, align === 'center' ? (boxW - w) / 2 : boxW - w, 0, w, h, new Map());
-}
-
-// 點・線・面 (#portfolio, on the home page and on /research/): one dated photograph is a dot; the four dates of
-// the same study it belongs to draw a line from it; the line's photographs then settle among the year's others,
-// in date order, into a plane: a regular grid with two lead photographs, the study's five each keeping its point. js/growth.js moves one stage of the
-// photographs through the three as the page scrolls (the section is pinned for its length). Without script, or
-// with reduced motion, each step stands as a still of its own beside its words: one photograph, a row of five,
-// a wall of the year. The dates are the photographs' own (src/content/pages/growth.mjs).
-// photographs: the dot and the line show each photograph's own shape (shape() from the manifest); the wall cuts them to its cells
+// 點・線・面 (#portfolio). Five round photographs are the points (a mentor and the four foundations); they shrink to
+// beads at the start of a line that climbs through four larger photographs (research, publication, competitions, iGEM);
+// then every photograph, with those of earlier years, opens into one surface that runs to the edges of the window.
+// js/growth.js moves the one stage of photographs through the three as the page scrolls (the section is pinned for its
+// length). Without script, or with reduced motion, each step stands with a still of its own under its words.
 export function portfolio(ctx) {
   const t = ctx.t.portfolio, g = ctx.t.growth;
   const tiles = g.tiles.map(x => ({ ...x, ar: shape(ctx, x.slug).ar }));
-  const stops = tiles.filter(x => x.stop);
-  const dot = stops[0];
-  const md = d => d.slice(5).replace('-', '.');
-  const ymd = d => d.replace(/-/g, '.');
-  const ym = d => d.slice(0, 7).replace('-', '.');
-  const time = (d, s = md(d)) => `<time datetime="${d}">${s}</time>`;
-  // the year is told in months: the wall carries no day
-  const ranges = [ymd(dot.date), `${ymd(stops[0].date)} – ${md(stops[stops.length - 1].date)}`, `${ym(tiles[0].date)} – ${tiles[tiles.length - 1].date.slice(5, 7)}`];
-  const legend = [[dot], stops, tiles].map((list, i) => `<p class="gr__legend-row" data-for="${i}"><span>${ranges[i]}</span><span>${esc(g.legend[i].replace('{n}', list.length))}</span>${i === 2 ? `<span class="gr__key">${esc(g.key)}</span>` : ''}</p>`).join('');
-  // 2026-12-10：使用者要求拿掉日期、月份標籤與照片角落的圓點，線上只留一個詞
-  const label = x => x.stop ? `<span class="gr__stop">${esc(x.stop)}</span>` : '';
-  // a lead photograph's one line on the wall: its month and what it is
-  const cap = x => `<span class="gr__date"><time datetime="${x.date.slice(0, 7)}">${esc(g.month(+x.date.slice(5, 7)))}</time></span><span>${esc(x.cap)}</span>`;
-  // the stills (no script, reduced motion): a photograph, a row of five, the wall of the year
-  const fig = (x, sizes) => `<figure class="gr__f" style="--ar:${x.ar}">${img(ctx, x.slug, { alt: x.alt, sizes })}<figcaption>${label(x)}</figcaption></figure>`;
-  // the wall (面): each photograph at its own shape, placed by g.wall (desktop, tablet) and g.wallm (phone); see wallLayout()
+  const dots = tiles.filter(x => x.role === 'dot'), stops = tiles.filter(x => x.role === 'stop');
   const idx = slug => tiles.findIndex(x => x.slug === slug);
-  const tree = t => Array.isArray(t) ? [t[0], ...t.slice(1).map(tree)] : idx(t);
-  const wallT = tree(g.wall), wallM = tree(g.wallm), ars = tiles.map(x => x.ar);
-  // the still plane keeps its box (4:3, a phone 4:5) and its gap (8px of about 737, 5px of about 327)
-  const PD = wallLayout(wallT, ars, 1, 3 / 4, 0.011), PM = wallLayout(wallM, ars, 1, 5 / 4, 0.0153, 'center');
-  const pct = (r, bh, k) => r ? `--x${k}:${(r.x * 100).toFixed(3)}%;--y${k}:${(r.y / bh * 100).toFixed(3)}%;--w${k}:${(r.w * 100).toFixed(3)}%;--h${k}:${(r.h / bh * 100).toFixed(3)}%` : '';
-  const cell = (x, i) => `<figure class="gr__f${x.stop ? ' is-stop' : ''}${PM.has(i) ? '' : ' is-wide'}${PD.has(i) ? '' : ' is-narrow'}" style="${[pct(PD.get(i), 3 / 4, ''), pct(PM.get(i), 5 / 4, 'm')].filter(Boolean).join(';')}">${img(ctx, x.slug, { alt: x.alt, sizes: x.cap ? '(min-width:1024px) 300px, 40vw' : '(min-width:1024px) 240px, 33vw' })}</figure>`;
+  const planes = Object.fromEntries(Object.entries(g.planes).map(([k, n]) => [k, [n.cols, n.rows, Object.entries(n.at).map(([s, [c, r, w = 1, q = 1]]) => [idx(s), c, r, w, q])]]));
+  const cell = slug => { const [c, r, w = 1, q = 1] = g.planes.side.at[slug]; return `;grid-area:${r + 1}/${c + 1}/span ${q}/span ${w}`; };
+  const cls = x => `${x.slug === 'paper-title' ? ' is-paper' : ''}${/^(paper-title|protein-variant)$/.test(x.slug) ? ' is-pale' : ''}${x.key ? ' is-key' : ''}`;
+  const still = (x, sizes, word) => `<figure class="gr__f${cls(x)}" style="--ar:${x.ar}${word ? '' : cell(x.slug)}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes })}${credit(x.slug)}${word ? `<figcaption>${esc(x.word)}</figcaption>` : ''}</figure>`;
   const stills = [
-    `<div class="gr__still gr__still--dot">${fig(dot, '(min-width:1024px) 360px, 80vw')}</div>`,
-    `<div class="gr__still gr__still--line">${stops.map(x => fig(x, '(min-width:1024px) 220px, 40vw')).join('')}</div>`,
-    `<div class="gr__still gr__still--plane">${tiles.map(cell).join('')}</div>`,
+    `<div class="gr__still gr__still--dot">${dots.map(x => still(x, '(min-width:1024px) 220px, 40vw', true)).join('')}</div>`,
+    `<div class="gr__still gr__still--line">${stops.map(x => still(x, '(min-width:1024px) 300px, 45vw', true)).join('')}</div>`,
+    `<div class="gr__still gr__still--plane">${tiles.map(x => still(x, '(min-width:1024px) 260px, 33vw')).join('')}</div>`,
   ];
-  // the stage: every photograph once; the dot is the largest it is ever shown, the leads and the line's next, the rest a cell of the wall
-  const tileSizes = x => x === dot ? '(min-width:1024px) 520px, 85vw' : x.cap ? '(min-width:1024px) 420px, 66vw' : x.stop ? '(min-width:1024px) 280px, 45vw' : x.at && x.at[3] > 1 ? '(min-width:1024px) 240px, 33vw' : '(min-width:1024px) 210px, 33vw';
-  const stage = `<div class="gr__stage" role="group" aria-label="${esc(g.stage)}" data-wall="${esc(JSON.stringify(wallT))}" data-wallm="${esc(JSON.stringify(wallM))}">
-          <div class="gr__legend" aria-hidden="true"></div>
-          ${tiles.map(x => `<figure class="gr__tile${x.stop ? ' is-stop' : ''}" data-ar="${x.ar}"${x.at ? ` data-at="${x.at}"` : ''}${x.atm ? ` data-atm="${x.atm}"` : ''}${x.stop ? ` data-stop="${stops.indexOf(x)}"` : ''}>${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: tileSizes(x) })}</figure>`).join('\n          ')}
-          <svg class="gr__thread" aria-hidden="true" focusable="false"><polyline class="gr__line"/>${stops.map(() => '<circle r="5"/>').join('')}</svg>
-          ${stops.map(x => `<p class="gr__label" aria-hidden="true">${label(x)}</p>`).join('\n          ')}
-        </div>`;
+  // the widest each photograph is ever shown
+  const sizes = x => x === dots[0] ? '(min-width:1024px) 600px, 60vw' : x.slug === 'jam-cheer-backs' ? '(min-width:1024px) 440px, 56vw' : '(min-width:1024px) 320px, 45vw';
+  const stage = `<div class="gr__stage" data-glass-skip role="group" aria-label="${esc(g.stage)}" data-planes="${esc(JSON.stringify(planes))}">
+        <svg class="gr__thread" aria-hidden="true" focusable="false"><path/></svg>
+        ${tiles.map(x => `<figure class="gr__tile${cls(x)}"${x.role ? ` data-role="${x.role}"` : ''} data-ar="${x.ar}">${img(ctx, x.slug, { alt: x.alt, pos: x.pos, sizes: sizes(x) })}${credit(x.slug)}</figure>`).join('\n        ')}
+        ${[...dots, ...stops].map(x => `<p class="gr__label" aria-hidden="true">${esc(x.word)}</p>`).join('\n        ')}
+      </div>`;
   return `<section class="section growth" id="portfolio" data-growth aria-labelledby="portfolio-h">
-    <div class="gr__pin"><div class="wrap gr">
-      <div class="gr__text">
+    <div class="gr__pin">
+      ${stage}
+      <div class="wrap gr"><div class="gr__text">
         <div class="section-head gr__head"><h2 id="portfolio-h">${ph(t.h2)}</h2><p>${ph(t.p)}</p></div>
         <ol class="gr__steps">
           ${t.steps.map((s, i) => `<li class="gr__step${i ? '' : ' is-on'}" data-step="${i}">
             <h3><span class="gr__mark">${esc(s.mark)}</span><span class="gr__name">${esc(s.h3)}</span></h3>
-            <div class="gr__more"><div><p class="gr__name2">${esc(s.h3)}</p><p>${esc(s.p)}</p>${s.note ? `<p class="gr__note">${esc(s.note)}</p>` : ''}</div></div>
+            <div class="gr__more"><p class="gr__name2" aria-hidden="true">${esc(s.h3)}</p><p>${esc(s.p)}</p>${s.note ? `<p class="gr__note">${esc(s.note)}</p>` : ''}</div>
             ${stills[i]}
           </li>`).join('\n          ')}
         </ol>
-      </div>
-      ${stage}
-    </div></div>
+      </div></div>
+    </div>
   </section>
   <script>(function(s){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('is-live')})(document.currentScript.previousElementSibling)</script>
   ${applicationForm(ctx)}`;
@@ -308,7 +261,7 @@ function applicationForm(ctx) {
     <div class="wrap appf__grid">
       <div class="appf__side">
         <div class="section-head"><h2 id="appf-h">${ph(c.h2)}</h2><p>${ph(c.p)}</p></div>
-        <div class="appf__photos">${c.photos.map(x => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1024px) 240px, (min-width:640px) 200px, 50vw' })}<figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>
+        <div class="appf__photos">${c.photos.map(x => `<figure class="appf__photo">${img(ctx, x.slug, { alt: x.alt, sizes: '(min-width:1024px) 240px, (min-width:640px) 200px, 50vw' })}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
       </div>
       <figure class="appf__fig" aria-label="${esc(c.label)}">
         <div class="appf__sheet" lang="en" data-appf>

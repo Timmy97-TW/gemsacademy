@@ -120,7 +120,7 @@ export default {
     steps: [
       { mark: 'Point', h3: 'Foundations', p: 'Lab technique, research methods, data science and advanced coursework, taught step by step.', note: 'Each piece of hands-on work is a chance to find an interest.' },
       { mark: 'Line', h3: 'Projects & competitions', p: 'Separate skills become one direction: long-term research, journal publication, iGEM and international subject competitions.', note: 'Students prepare together in GEMS Clubs and help lead others.' },
-      { mark: 'Whole picture', h3: 'Applications', p: 'Years of research and competitions, with SAT and AP preparation, brought together in one personal portfolio.' },
+      { mark: 'Whole picture', h3: 'Applications', p: 'Years of research and competitions, with SAT and AP preparation, brought together in one personal portfolio.', note: 'Photographs from 2021 to 2026.' },
     ],
     // a filled-in application form (2026-12-23); the form's own wording and fields are in home.mjs
     form: {
@@ -129,8 +129,8 @@ export default {
       label: 'The activities part of a university application, filled in with sample content',
       note: 'Sample content, not a real student’s record',
       photos: [
-        { slug: 'grow-pot-june', alt: 'Hands around a red pot, planting small seedlings in soil', cap: 'June: just planted' },
-        { slug: 'grow-stakes-aug', alt: 'Two hands staking tall, flowering Arabidopsis plants', cap: 'August: in flower' },
+        { slug: 'grow-pot-june', alt: 'Hands around a red pot, planting small seedlings in soil' },
+        { slug: 'grow-stakes-aug', alt: 'Two hands staking tall, flowering Arabidopsis plants' },
       ],
     },
   },
