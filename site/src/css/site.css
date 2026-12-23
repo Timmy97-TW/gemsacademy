@@ -328,7 +328,7 @@ main > .section.section--flow > .wrap { height: auto; }
 .wizard__top { display: grid; gap: var(--s-2); }
 .wizard__progress { font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
 .wizard__bar { height: 2px; border-radius: 2px; overflow: hidden; background: var(--line-strong); }
-.wizard__bar > i { display: block; height: 100%; background: var(--ink); transform-origin: left center; transform: scaleX(.3333); transition: transform 200ms cubic-bezier(.22, 1, .36, 1); }
+.wizard__bar > i { display: block; height: 100%; background: var(--ink); transform-origin: left center; transform: scaleX(.5); transition: transform 200ms cubic-bezier(.22, 1, .36, 1); }
 .wizard__saved, .wizard__note, .wizard__preview { font-size: var(--t-small); color: var(--muted); }
 .wizard__preview { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--p-bg); color: var(--ink); }
 .linklike { padding: 10px 0; margin: -10px 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; cursor: pointer; }
@@ -1007,6 +1007,27 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
     mask-image: linear-gradient(90deg, transparent, #000 24%), linear-gradient(transparent 10%, #000 34%, #000 70%, transparent 98%); mask-composite: intersect; }
 }
 @media (max-width: 639px) { .enqo__pic { right: -112px; top: 4px; width: 230px; height: 283px; } html:lang(en) .enqo__head h1 { max-width: 6.6em; } }
+
+/* 2026-12-23：線上表單（兩步）放進同一張白卡片。卡片的底色、圓角、內距由 .enqo__panel 給，表單本身不再有自己的底。 */
+.page--enquire-form .enqf { gap: 0; }
+.enqf .wizard, .enqf .wizard__done { padding: 0; border-radius: 0; background: none; }
+.enqf .wizard[hidden], .enqf .wizard__done[hidden], .enqf__fail[hidden], .enqf__text[hidden] { display: none; }
+.enqf .wizard__bar { background: var(--line); }
+.enqf .wizard__bar > i { background: #137080; }
+.enqf__use { margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+.enqf .wizard__consent { padding-top: 0; gap: var(--s-3); }
+.enqf .wizard__status:empty { position: absolute; min-height: 0; margin: 0; }
+.enqf .field__line[data-error=""] { display: none; }
+@media (min-width: 640px) { .enqf :is([data-field="contact_times"], [data-field="message"]) { margin-bottom: var(--s-4); } }
+.enqf__fail { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.enqf__fail > p { margin: 0; }
+.enqf__fail > [data-fail-text] { color: var(--error); font-weight: 500; }
+.enqf__ways { display: flex; flex-wrap: wrap; column-gap: var(--s-5); font-variant-numeric: tabular-nums; }
+.enqf__ways { row-gap: var(--s-4); padding-block: var(--s-2); }
+.enqf__ways > a { position: relative; }
+.enqf__ways > a::before { content: ""; position: absolute; inset: -11px 0; }
+.enqf__text { white-space: pre-line; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+@media (max-width: 639px) { .enqf__fail > .btn { width: 100%; height: 48px; } }
 
 /* ---------- home: the link under the four groups ---------- */
 .programmes__go { margin: var(--s-6) 0 0; }

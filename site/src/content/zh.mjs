@@ -205,13 +205,14 @@ export default {
 
   // ───────────── 諮詢表單（/enquire/） ─────────────
   // 預約諮詢（/enquire/）。2026-12-11 業主定案：兩步。第一步學校（一格文字加建議清單）、年級、方向；
-  // 第二步稱呼、手機、想先讓我們知道的（選填）、個資同意一行。只標「選填」，必填不加標籤。
-  // 送出的欄位與 ops/apps-script/Code.gs 對應：school、grade、interests、parent_name、phone、message。
+  // 第二步稱呼、手機、方便聯絡的時間（選填，2026-12-23 加）、想先讓我們知道的（選填）、個資同意一行。只標「選填」，必填不加標籤。
+  // 送出的欄位與 ops/apps-script/Code.gs 對應：school、grade、interests、parent_name、phone、contact_times、message。
+  // 改了方向、時段、「怎麼知道 GEMS」的選項，Code.gs 的 LABELS 要跟著改。
   form: {
     title: '預約諮詢：小五到高三的科學研究與課程｜GEMS Academy',
     description: '兩個步驟預約 GEMS Academy（台北內湖）的諮詢：先認識孩子，再留聯絡方式。不用準備成績單。',
     h1: '預約諮詢',
-    intro: '先認識孩子，再留聯絡方式；不用準備成績單，還不確定孩子喜歡什麼也沒關係。',
+    intro: '不用準備成績單。',
     reach: { title: '直接聯絡', line: 'LINE ID', phone: '電話諮詢', address: '地址', map: '在 Google 地圖上看' },
     // 第六十二批：還沒有表單網址時，這一頁是一段可以直接傳 LINE 的訊息（依年級與方向組好），加 LINE ID、電話與地址
     off: {
@@ -223,7 +224,7 @@ export default {
     },
     privacyLink: '個資告知',
     progress: '步驟 {n} / 2',
-    optional: '選填', multi: '可複選',
+    optional: '選填', multi: '可複選', optionalMulti: '選填，可複選',
     back: '上一步',
     saved: '已保留上次填寫的內容',
     clear: '清除重填', clearConfirm: '再按一次，確定清除',
@@ -242,26 +243,27 @@ export default {
       options: [['research', '研究與專題'], ['lab', '實驗課程'], ['competition', '學科競賽'], ['tests', '升學考試與學科'], ['advise', '還不確定']] },
     parentName: { label: '怎麼稱呼您', error: '請填怎麼稱呼您。' },
     phone: { label: '手機', error: '請填 09 開頭的 10 碼手機，海外號碼請加國碼。' },
+    times: { label: '方便聯絡的時間', options: [['weekday-day', '平日白天'], ['weekday-eve', '平日晚上'], ['weekend', '週末']] },
     message: { label: '想先讓我們知道的' },
+    use: '這些內容只用來聯絡您、安排諮詢，以及內部統計件數。資料存在 GEMS 的 Google 帳號，由負責的同仁處理。',
     consent: { pre: '我已讀過', post: '，同意 GEMS 為這次諮詢聯絡我。', error: '請先勾選同意。' },
     fix: '還有 {n} 個欄位要再看一下。',
     sending: '送出中…',
-    failed: '連線不穩，沒有送出。填好的內容都還在，請再試一次。',
-    notConnected: '表單暫時無法送出，填好的內容已幫您留著。',
+    failed: '沒有送出。填好的內容都還在，請再試一次。',
+    unsure: '沒有收到系統的確認，可能沒有送到。填好的內容都還在，請再按一次「送出預約」，不會重複登記。',
+    invalid: '沒有送出。有欄位系統讀不懂，請檢查年級、手機等內容後再試一次。',
+    failReach: '也可以複製填好的內容，用 LINE 傳給我們，或直接打電話。',
+    copyForm: '複製填好的內容',
+    copyText: { hello: '您好，想預約諮詢。', child: '孩子：G{grade}，{school}', interests: '想了解：{v}', name: '稱呼：{v}', phone: '手機：{v}', times: '方便聯絡的時間：{v}', message: '留言：{v}', join: '、' },
     preview: '預覽模式：這次沒有真的送出資料。',
     done: {
       h2: '已收到，謝謝您',
       next: '我們會打您留的手機，和您約諮詢的時間。',
       nextDays: '我們會在 {n} 個工作天內打您留的手機，和您約諮詢的時間。',
       another: '再為另一個孩子預約',
-      line: '想快一點，也可以直接加我們的 LINE（ID：{id}）。',
-      lineBtn: '加 LINE 好友',
-      lineText: '您好，我剛填了 GEMS Academy 的諮詢表單（{summary}）。',
-      heard: { label: '您是怎麼知道 GEMS 的', hint: '', thanks: '謝謝，已記下。',
+      heard: { label: '您是怎麼知道 GEMS 的', thanks: '謝謝，已記下。', failed: '這一題沒有記到，不影響您的預約。',
         options: [['friend', '親友介紹'], ['school', '學校或老師'], ['search', '網路搜尋'], ['social', '社群媒體'], ['event', '活動或論壇'], ['other', '其他']] },
-      home: '回到首頁',
     },
-    summary: { grade: 'G{g}', sep: '・', join: '、', interests: '想了解：' },
   },
 
   // 第三十二批：dist/404.html（GitHub Pages 找不到網址時顯示）。一頁中英並列，en 的文字在 en.mjs 的 notFound。

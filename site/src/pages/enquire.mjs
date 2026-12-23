@@ -1,9 +1,8 @@
-// The enquiry wizard: two short steps (2026-12-11, owner): the child first, all of it tapped except the school,
-// then how to reach the parent. Everything the staff need to route a lead arrives structured (see ops/apps-script).
-// Works from the keyboard and a screen reader; nothing is sent until the visitor presses the last button, and a
-// success message is only ever shown after the endpoint has answered. Each step fits one screen at 375×812 and
-// 1440×900, from "Step N of 2" to its button.
-import { esc, ph, img, arrow, lineUrl, phone, phoneHref } from '../lib/h.mjs';
+// The enquiry page. With an endpoint (config.form.endpoint) it is a form in two short steps: the child first, then how
+// to reach the parent; the answers go to a Google Sheet (ops/apps-script). Without one it falls back to off(): a
+// message to copy into LINE. Nothing is sent until the visitor presses the last button, and a success message is only
+// ever shown after the endpoint has confirmed the row was written. Both states share one layout (.enqo).
+import { esc, ph, img, arrow, phone, phoneHref } from '../lib/h.mjs';
 import { layout, footer } from '../lib/layout.mjs';
 import fs from 'node:fs';
 
@@ -18,7 +17,7 @@ const line = (id, def) => `<p class="field__line" id="${id}-line" data-hint="" d
 function chips(f, name, def, { type = 'radio', required = false, options = def.options } = {}) {
   const id = `f-${name}`;
   return `<fieldset class="chips" id="${id}" data-field="${name}" data-kind="${type}"${required ? ' data-required' : ''} role="${type === 'radio' ? 'radiogroup' : 'group'}" aria-describedby="${id}-line">
-            <legend>${esc(def.label)}${type === 'checkbox' ? `<span class="opt">${esc(f.multi)}</span>` : ''}</legend>
+            <legend>${esc(def.label)}${type === 'checkbox' ? `<span class="opt">${esc(required ? f.multi : f.optionalMulti)}</span>` : ''}</legend>
             <div class="chips__row${name === 'grade' ? ' chips__row--grades' : ''}">${options.map(([v, l]) => `<label class="chip"><input type="${type}" name="${name}" value="${v}"><span>${esc(l)}</span></label>`).join('')}</div>
             ${line(id, def)}
           </fieldset>`;
@@ -38,15 +37,28 @@ function text(f, name, def, { type = 'text', required = false, autocomplete = 'o
 // 按鈕複製；左邊是 LINE ID（可複製）、電話與地址。選擇只留在這台裝置（和首頁那兩題同一份），不送出、不進網址。
 // 沒有 JavaScript 時訊息那一塊不出現（它要靠程式組字與複製），LINE ID、電話、地址照樣看得到。
 // LINE ID 只寫出來、不做連結：這個 ID 能不能用網址加好友沒有確認過。
+const pic = (ctx, alt) => `<div class="enqo__pic">${img(ctx, 'enquire-cup', { alt, sizes: '(min-width:1280px) 530px, (min-width:1024px) 430px, (min-width:640px) 330px, 230px', eager: true, lqip: false })}</div>`;
+const copyId = o => `<button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button>`;
+function reachBlock(ctx) {
+  const { t, config, lang } = ctx; const f = t.form; const o = f.off; const c = config.contact;
+  const where = c.address?.[lang.code];
+  return `<div class="enqo__reach" id="reach">
+          <h2 class="t-label muted">${esc(f.reach.title)}</h2>
+          <dl class="reach">
+            ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> ${copyId(o)}</dd></div>` : ''}
+            ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
+            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${lang.code === 'zh' ? ph(where.replace(/(區|段)(?=.)/g, '$1|')) : esc(where)}<br><a class="link" href="${ctx.href('faq')}#way">${esc(o.way)}${arrow}</a></dd></div>` : ''}
+          </dl>
+        </div>`;
+}
 const enquireJs = () => fs.readFileSync(new URL('../js/enquire.js', import.meta.url), 'utf8');
 function off(ctx) {
-  const { t, config, lang } = ctx; const f = t.form; const o = f.off; const c = config.contact;
+  const { t } = ctx; const f = t.form; const o = f.off;
   const chip = (name, [value, label], type = 'radio') => `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span>${esc(label)}</span></label>`;
-  const where = c.address?.[lang.code];
   const i18n = { msg: o.msg, labels: Object.fromEntries(f.interests.options), copied: o.copied, copyFailed: o.copyFailed };
   return `<main id="top" class="page page--enquire page--enquire-off">
   <section class="section section--flow enqo-sec" aria-labelledby="enq-h">
-    <div class="enqo__pic">${img(ctx, 'enquire-cup', { alt: o.alt, sizes: '(min-width:1280px) 530px, (min-width:1024px) 430px, (min-width:640px) 330px, 230px', eager: true, lqip: false })}</div>
+    ${pic(ctx, o.alt)}
     <div class="wrap">
       <div class="enqo">
         <div class="enqo__head">
@@ -68,14 +80,7 @@ function off(ctx) {
             </div>
           </div>
         </div>
-        <div class="enqo__reach" id="reach">
-          <h2 class="t-label muted">${esc(f.reach.title)}</h2>
-          <dl class="reach">
-            ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><span data-line-id>${esc(c.lineId)}</span> <button class="linklike enqo__copy" type="button" data-copy-id data-label="${esc(o.copyId)}" aria-label="${esc(o.copyIdLabel)}" hidden><span data-copy-label>${esc(o.copyId)}</span></button></dd></div>` : ''}
-            ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
-            ${where ? `<div><dt>${esc(f.reach.address)}</dt><dd>${lang.code === 'zh' ? ph(where.replace(/(區|段)(?=.)/g, '$1|')) : esc(where)}<br><a class="link" href="${ctx.href('faq')}#way">${esc(o.way)}${arrow}</a></dd></div>` : ''}
-          </dl>
-        </div>
+        ${reachBlock(ctx)}
         <p class="sr-only" role="status" data-copy-status></p>
       </div>
     </div>
@@ -86,44 +91,34 @@ function off(ctx) {
 }
 
 export function render(ctx) {
-  const { t, config, lang } = ctx; const f = t.form; const c = config.contact;
-  const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
-  const i18n = {
-    progress: f.progress, fix: f.fix, optional: f.optional, clear: f.clear, clearConfirm: f.clearConfirm, sending: f.sending, failed: f.failed, notConnected: f.notConnected, preview: f.preview,
-    lineText: f.done.lineText, heardThanks: f.done.heard.thanks,
-    summary: f.summary, steps: f.steps.map(s => s.title),
-    labels: { interests: Object.fromEntries(f.interests.options) },
-  };
-  const done = f.done;
-  // "or contact us directly" is only said when there is a way to: whatever the academy has confirmed
-  const reach = [c.phone, c.email, c.lineId && `LINE ${c.lineId}`].filter(Boolean).join(' · ');
-  // 第三十四批：還沒有表單網址（form.endpoint）時，這一頁不放表單：一句說明，接著 LINE 與電話。
-  // 在建置時判斷（不在網頁載入後才換，畫面不會跳）；網址一填、重新建置，就是原本的表單頁。
-  // 本機要看表單時：GEMS_FORM_PREVIEW=1 node build.mjs（表單照舊，送出只在本機假裝成功），
+  const { t, config, lang } = ctx; const f = t.form; const c = config.contact; const done = f.done;
+  // 沒有表單網址（form.endpoint）時不放表單，在建置時判斷。
+  // 本機要看表單：GEMS_FORM_PREVIEW=1 node build.mjs（送出只在本機假裝成功），
   // 或 GEMS_FORM_ENDPOINT=<網址> node build.mjs（build.mjs 讀這兩個環境變數）。
   const ready = Boolean(String(config.form.endpoint || '').trim()) || Boolean(config.form.preview);
-  const reachBlock = (c.phone || c.lineId) ? `<div class="enq__reach" id="reach">
-            <h2 class="t-label muted">${esc(f.reach.title)}</h2>
-            <dl class="reach">
-              ${c.lineId ? `<div><dt>${esc(f.reach.line)}</dt><dd><a href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(c.lineId)}</a></dd></div>` : ''}
-              ${c.phone ? `<div><dt>${esc(f.reach.phone)}</dt><dd><a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a></dd></div>` : ''}
-            </dl>
-          </div>` : '';
   if (!ready) return layout(ctx, { title: f.title, description: f.off.description, bodyClass: 'is-inner', foot: footer(ctx), main: off(ctx) });
-  const main =`<main id="top" class="page page--enquire">
-  <section class="section section--flow" aria-labelledby="enq-h">
+  const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
+  const i18n = {
+    progress: f.progress, fix: f.fix, clear: f.clear, clearConfirm: f.clearConfirm,
+    failed: f.failed, unsure: f.unsure, invalid: f.invalid, heardThanks: done.heard.thanks, heardFailed: done.heard.failed,
+    copied: f.off.copied, copyFailed: f.off.copyFailed, message: f.copyText,
+    labels: { interests: Object.fromEntries(f.interests.options), contact_times: Object.fromEntries(f.times.options) },
+  };
+  // the ways to reach the academy without the form: said in the failure note and when JavaScript is off
+  const reach = [c.lineId && `LINE ID ${c.lineId}`, c.phone && phone(ctx)].filter(Boolean).join(' · ');
+  const main = `<main id="top" class="page page--enquire page--enquire-off page--enquire-form">
+  <section class="section section--flow enqo-sec" aria-labelledby="enq-h">
+    ${pic(ctx, f.off.alt)}
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 enq__side">
+      <div class="enqo">
+        <div class="enqo__head">
           <h1 id="enq-h">${esc(f.h1)}</h1>
-          <p class="t-lead">${ph(f.intro)}</p>
-          ${reachBlock}
+          <p class="t-lead" data-intro>${ph(f.intro)}</p>
         </div>
-
-        <div class="span-6 start-7 enq__main">
-          <noscript><p class="wizard__noscript">${esc(f.noscript)}${reach ? ' ' + esc(f.noscriptContact.replace('{contact}', reach)) : ''}</p></noscript>
-          <form class="wizard" data-wizard novalidate
-                data-endpoint="${esc(config.form.endpoint)}" data-line-id="${esc(c.lineId || '')}" data-min-seconds="${config.form.minSeconds}"
+        <div class="enqo__panel enqf">
+          <noscript><p>${esc(f.noscript)}${reach ? ' ' + esc(f.noscriptContact.replace('{contact}', reach)) : ''}</p></noscript>
+          <form class="wizard" data-wizard novalidate hidden method="post"
+                data-endpoint="${esc(config.form.endpoint)}" data-min-seconds="${config.form.minSeconds}"
                 data-consent-version="${esc(config.form.consentVersion)}" data-lang="${lang.code}">
             <div class="wizard__top">
               <p class="wizard__progress" data-progress>${esc(f.progress.replace('{n}', '1'))}</p>
@@ -145,11 +140,13 @@ export function render(ctx) {
             <section class="wizard__step" data-step="2" aria-labelledby="s2-h">
               <h2 id="s2-h" tabindex="-1">${esc(f.steps[1].title)}</h2>
               <div class="wizard__pair">
-                ${text(f, 'parent_name', f.parentName, { required: true, autocomplete: 'name', maxlength: 80 })}
+                ${text(f, 'parent_name', f.parentName, { required: true, autocomplete: 'name', maxlength: 60 })}
                 ${text(f, 'phone', f.phone, { type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', maxlength: 20 })}
               </div>
+              ${chips(f, 'contact_times', f.times, { type: 'checkbox' })}
               ${text(f, 'message', f.message, { textarea: true, maxlength: 1000, enterkeyhint: 'enter' })}
               <div class="wizard__consent" data-field="consent" data-kind="check" data-required>
+                <p class="enqf__use">${esc(f.use)}</p>
                 <label class="check"><input type="checkbox" name="consent" value="yes" aria-describedby="f-consent-line"><span>${esc(f.consent.pre)}<a href="${ctx.href('privacy')}" target="_blank" rel="noopener">${esc(f.privacyLink)}</a>${esc(f.consent.post)}</span></label>
                 <p class="field__line" id="f-consent-line" data-hint="" data-error="${esc(f.consent.error)}"></p>
               </div>
@@ -157,6 +154,13 @@ export function render(ctx) {
               <div class="wizard__actions">
                 <button class="btn btn--secondary" type="button" data-back>${esc(f.back)}</button>
                 <button class="btn btn--primary wizard__send" type="submit" data-send><span data-send-label>${esc(f.steps[1].next)}</span><span data-send-busy aria-hidden="true">${esc(f.sending)}</span></button>
+              </div>
+              <div class="enqf__fail" data-fail role="alert" hidden>
+                <p data-fail-text></p>
+                <p>${esc(f.failReach)}</p>
+                <p class="enqf__ways">${c.lineId ? `<span>${esc(f.reach.line)} ${esc(c.lineId)}</span>` : ''}${c.phone ? `<a href="${phoneHref(ctx)}">${esc(phone(ctx))}</a>` : ''}</p>
+                <button class="btn btn--secondary" type="button" data-copy-form data-label="${esc(f.copyForm)}"><span data-copy-label>${esc(f.copyForm)}</span></button>
+                <p class="enqf__text" data-copy-text hidden></p>
               </div>
             </section>
 
@@ -167,18 +171,16 @@ export function render(ctx) {
             <p class="wizard__preview" data-preview hidden>${esc(f.preview)}</p>
             <h2 id="done-h" tabindex="-1">${esc(done.h2)}</h2>
             <p class="done__next">${esc(c.replyDays ? done.nextDays.replace('{n}', c.replyDays) : done.next)}</p>
-            ${c.lineId ? `<div class="done__line"><p>${esc(done.line.replace('{id}', c.lineId))}</p><a class="btn btn--primary" data-line href="${lineUrl(c.lineId)}" target="_blank" rel="noopener">${esc(done.lineBtn)}${arrow}</a></div>` : ''}
-            <div class="done__more">
-              <button class="btn btn--secondary" type="button" data-another>${esc(done.another)}</button>
-            </div>
             <fieldset class="chips done__heard" data-heard>
               <legend>${esc(done.heard.label)}${opt(f)}</legend>
               <div class="chips__row">${done.heard.options.map(([v, l]) => `<label class="chip"><input type="radio" name="heard" value="${v}"><span>${esc(l)}</span></label>`).join('')}</div>
-              <p class="field__line" data-heard-line>${esc(done.heard.hint)}</p>
+              <p class="field__line" role="status" data-heard-line></p>
             </fieldset>
-            <p><a class="link" href="${ctx.href('')}">${esc(done.home)}</a></p>
+            <div class="done__more"><button class="btn btn--secondary" type="button" data-another>${esc(done.another)}</button></div>
           </div>
         </div>
+        ${reachBlock(ctx)}
+        <p class="sr-only" role="status" data-copy-status></p>
       </div>
     </div>
   </section>

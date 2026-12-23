@@ -2,17 +2,20 @@
 //  - two steps (2026-12-11); each is checked when its "next" is pressed, then field by field as it is corrected
 //  - answers are saved on this device as they are typed and restored on return (cleared after sending)
 //  - the home page's two questions (grade, interests) are written to the same draft and arrive filled in
-//  - sends one JSON document to the configured endpoint; success is shown only after it answers
-//  - a honeypot field and a minimum time on the page stop most bots without a CAPTCHA
+//  - sends one JSON document to the configured endpoint; success is shown only after it confirms this very enquiry
+//  - when that confirmation does not come, the page says so and offers the answers to copy, the LINE ID and the phone
+//  - a hidden field and a minimum time on the page stop most bots without a CAPTCHA (the endpoint checks both again)
 const KEY = 'gems.enquiry.v2'; // v1 was the three-step form (2026-12-10); its drafts are not read
 const form = document.querySelector('[data-wizard]');
-if (form) init();
+if (form) { init(); form.hidden = false; }
 
 function init() {
   const T = JSON.parse(document.getElementById('wizard-i18n').textContent);
   const cfg = form.dataset;
   const loadedAt = Date.now();
   const steps = [...form.querySelectorAll('.wizard__step')];
+  const fail = form.querySelector('[data-fail]'), copyText = form.querySelector('[data-copy-text]');
+  const hideFail = () => { fail.hidden = true; copyText.hidden = true; };
   const done = document.querySelector('[data-done]');
   const status = form.querySelector('[data-status]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,9 +35,8 @@ function init() {
     else els[0].value = v;
   }
   // what the form sends (ops/apps-script/Code.gs reads the same names)
-  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'message'];
+  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'contact_times', 'message'];
   const values = () => Object.fromEntries(NAMES.map(n => [n, get(n)]));
-  const sendable = values;
 
   // ------------------------------------------------------------ autosave (consent is never restored)
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ values: values(), step, ts: Date.now() })); } catch {} }
@@ -47,7 +49,7 @@ function init() {
     for (const n of NAMES) { const v = d.values[n]; if (v && (!Array.isArray(v) || v.length)) { set(n, v); any = true; } }
     savedStep = steps.map((_, i) => i + 1).includes(d.step) ? d.step : 1;
     // the home page's two answers alone are not "your earlier answers": the note shows only for what was typed here
-    return any && ['school', 'parent_name', 'phone', 'message'].some(n => d.values[n]);
+    return any && ['school', 'parent_name', 'phone', 'contact_times', 'message'].some(n => d.values[n]?.length);
   }
   const savedNote = form.querySelector('[data-saved]');
   if (restore()) savedNote.hidden = false;
@@ -61,7 +63,7 @@ function init() {
     }
     delete clearBtn.dataset.armed; clearBtn.textContent = T.clear;
     try { localStorage.removeItem(KEY); } catch {}
-    form.reset(); tried.clear(); savedNote.hidden = true;
+    form.reset(); tried.clear(); savedNote.hidden = true; hideFail();
     form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__line').forEach(l => { l.textContent = l.dataset.hint || ''; l.classList.remove('is-error'); });
     go(1, -1);
@@ -127,8 +129,14 @@ function init() {
   });
   form.addEventListener('focusout', e => {
     const f = e.target.closest('[data-field][data-kind="text"]'); if (!f) return;
-    const n = f.dataset.field; if (get(n)) { tried.add(n); mark(n); }
+    const n = f.dataset.field; if (get(n)) later(() => { tried.add(n); mark(n); });
   });
+  // leaving a field by pressing a button: the error line waits until the press is over. Shown at once it would push
+  // the button away from under the finger, and the press would land on nothing
+  let pressed = false;
+  document.addEventListener('pointerdown', () => { pressed = true; }, true);
+  for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, () => { pressed = false; }, true);
+  function later(fn) { setTimeout(() => (pressed ? later(fn) : fn()), 250); }
 
   // ------------------------------------------------------------ steps
   const progress = form.querySelector('[data-progress]'), bar = form.querySelector('[data-bar]');
@@ -143,7 +151,7 @@ function init() {
     steps.forEach((s, i) => s.classList.toggle('is-current', i === n - 1));
     progress.textContent = T.progress.replace('{n}', n);
     bar.style.transform = `scaleX(${n / steps.length})`;
-    status.textContent = ''; delete status.dataset.kind;
+    status.textContent = ''; delete status.dataset.kind; hideFail();
     const s = steps[n - 1];
     place(s);
     anim?.cancel();
@@ -175,6 +183,7 @@ function init() {
     if (step < steps.length) { e.preventDefault(); if (checkStep(step)) go(step + 1, 1); return; }
     // the last step: the keyboard's "next" goes to the next blank to fill, then to the consent box, then to Send.
     // It never sends a half-filled form (four red fields for pressing "next" once)
+    if (e.target.closest('.chips')) { e.preventDefault(); return; } // Enter on a chip would press Send
     if (e.target.type === 'checkbox' || e.target.type === 'radio') return;
     e.preventDefault();
     const f = lastStepInputs(), nx = f[f.indexOf(e.target) + 1];
@@ -194,91 +203,121 @@ function init() {
     const r = crypto.getRandomValues(new Uint8Array(4));
     return `GEMS-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(b => ALPHA[b % ALPHA.length]).join('')}`;
   }
-  function summary(v) {
-    const S = T.summary, L = T.labels;
-    return [S.grade.replace('{g}', v.grade), v.school, S.interests + v.interests.map(i => L.interests[i]).join(S.join || '、')].filter(Boolean).join(S.sep);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // The endpoint answers { ok: true, ref_id } once the row is written. Anything else (an error page, a time-out, an
+  // answer about something else) is not a success. "rejected": it said no. "unsure": nobody said yes.
+  async function post(body, ms) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+    let out;
+    try {
+      // text/plain keeps this a "simple" request, which a Google Apps Script web app accepts cross-origin
+      const res = await fetch(cfg.endpoint.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: stop.signal });
+      out = await res.json();
+    } catch { throw new Error('unsure'); } finally { clearTimeout(timer); }
+    if (out?.ok === true && out.ref_id === body.ref_id) return out;
+    throw new Error(out?.ok === false ? (out.error === 'invalid' ? 'invalid' : 'rejected') : 'unsure');
   }
+  // the same answers sent again keep their code, so the endpoint can tell a second try from a second enquiry
+  let last = { ref: '', key: '' };
+  let sending = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     for (let n = 1; n <= steps.length; n++) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
-    const v = sendable();
-    if (v.phone) v.phone = tidyPhone(v.phone);
-    const ref = refCode();
-    const payload = {
-      action: 'enquiry', ref_id: ref, lang: cfg.lang, ...v,
-      summary: summary(v), consent: 'yes', consent_version: cfg.consentVersion, consent_at: new Date().toISOString(),
-      page_url: location.origin + location.pathname, referrer: document.referrer ? new URL(document.referrer).hostname : '',
-      utm_source: new URLSearchParams(location.search).get('utm_source') || '',
-      elapsed_s: Math.round((Date.now() - loadedAt) / 1000), website: form.querySelector('[name="website"]').value,
-    };
-    const endpoint = (cfg.endpoint || '').trim();
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-    if (!endpoint && !local) { status.textContent = T.notConnected; return; }
-    // a bot fills the hidden field or sends within seconds: answer as if sent, send nothing
-    const bot = payload.website || payload.elapsed_s < Number(cfg.minSeconds || 0);
-    sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true'); status.textContent = '';
+    const v = values();
+    v.phone = tidyPhone(v.phone);
+    const key = JSON.stringify(v);
+    if (key !== last.key) last = { ref: refCode(), key };
+    const ref = last.ref;
+    sending = true; sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true'); status.textContent = ''; hideFail();
     try {
-      if (endpoint && !bot) {
-        // text/plain keeps this a "simple" request, which a Google Apps Script web app accepts cross-origin
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
-        if (!res.ok) throw new Error(String(res.status));
-        const out = await res.json().catch(() => ({}));
-        if (out.ok === false) throw new Error(out.error || 'rejected');
-      } else if (!endpoint) {
-        await new Promise(r => setTimeout(r, 500)); // local preview only: nothing is sent
-      }
+      // faster than a person fills it in (or a saved draft sent at once): hold it for the rest of the minimum time
+      const early = Number(cfg.minSeconds || 0) * 1000 - (Date.now() - loadedAt);
+      if (early > 0) await wait(early);
+      const preview = !cfg.endpoint.trim();
+      if (preview) await wait(500); // built with GEMS_FORM_PREVIEW: nothing is sent, and the next screen says so
+      else await post({
+        action: 'enquiry', ref_id: ref, lang: cfg.lang, ...v, consent: 'yes', consent_version: cfg.consentVersion,
+        elapsed_s: Math.round((Date.now() - loadedAt) / 1000), website: form.querySelector('[name="website"]').value,
+      }, 45000);
       try { localStorage.removeItem(KEY); } catch {}
-      finish(ref, payload, !endpoint);
-    } catch {
-      status.textContent = T.failed;
+      finish(ref, { parent_name: v.parent_name, phone: v.phone, contact_times: v.contact_times }, preview);
+    } catch (err) {
+      fail.querySelector('[data-fail-text]').textContent = err.message === 'invalid' ? T.invalid : err.message === 'rejected' ? T.failed : T.unsure;
+      fail.hidden = false;
+      fail.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     } finally {
-      sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy');
+      sending = false; sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy');
     }
   });
+
+  // ------------------------------------------------------------ copying (the answers, when sending failed; the LINE ID)
+  const copyStatus = document.querySelector('[data-copy-status]');
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* older browsers, or no permission */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { /* nothing more to try */ }
+    ta.remove(); return ok;
+  }
+  function wireCopy(btn, text, failed) {
+    if (!btn) return; let timer;
+    const label = btn.querySelector('[data-copy-label]');
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const ok = await copy(text());
+      if (!ok) failed?.();
+      label.textContent = ok ? T.copied : btn.dataset.label;
+      copyStatus.textContent = '';
+      setTimeout(() => { copyStatus.textContent = ok ? T.copied : T.copyFailed; copyStatus.toggleAttribute('data-failed', !ok); }, 60);
+      clearTimeout(timer); timer = setTimeout(() => { label.textContent = btn.dataset.label; }, 2400);
+    });
+  }
+  function answers() {
+    const v = values(), M = T.message, names = n => v[n].map(x => T.labels[n][x]).join(M.join);
+    const put = (line, x) => x ? line.replace('{v}', () => x) : '';
+    return [M.hello, M.child.replace('{grade}', v.grade).replace('{school}', () => v.school), put(M.interests, names('interests')), put(M.name, v.parent_name),
+      put(M.phone, v.phone), put(M.times, names('contact_times')), put(M.message, v.message)].filter(Boolean).join('\n');
+  }
+  wireCopy(form.querySelector('[data-copy-form]'), answers, () => { copyText.textContent = answers(); copyText.hidden = false; });
+  wireCopy(document.querySelector('[data-copy-id]'), () => document.querySelector('[data-line-id]').textContent);
 
   place(steps[step - 1]);
 
   // ------------------------------------------------------------ confirmation
   const DONE = 'gems.enquiry.done';
-  function finish(ref, payload, preview, again = false) {
+  function finish(ref, contact, preview, again = false) {
     // a reload of this screen shows it again (kept for this tab only). The ref is internal: it keys the
     // spreadsheet row and the "how did you hear of us" answer, and is never shown to the parent (owner, 2026-12-10).
-    // what a second child's form can start from: who is asking and how to reach them, nothing about the first child
-    const contact = payload.contact || Object.fromEntries(['parent_name', 'phone'].map(n => [n, payload[n]]));
-    if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, summary: payload.summary, contact })); } catch {} }
+    // `contact` is what a second child's form starts from: who is asking and how to reach them, nothing about the first child
+    if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, contact })); } catch {} }
     form.hidden = true; done.hidden = false;
     // the page's opening line ("tell us about your child, then how to reach you") is over once the form is sent
-    document.querySelector('.enq__side .t-lead')?.setAttribute('hidden', '');
+    document.querySelector('[data-intro]')?.setAttribute('hidden', '');
     done.querySelector('[data-preview]').hidden = !preview;
-    const line = done.querySelector('[data-line]');
-    if (line && cfg.lineId) {
-      const text = T.lineText.replace('{summary}', payload.summary);
-      // an Official Account (@id) opens with the message written; a personal LINE ID opens its add-friend page,
-      // and the message is put on the clipboard so the parent only has to paste it
-      if (cfg.lineId.startsWith('@')) line.href = `https://line.me/R/oaMessage/${encodeURIComponent(cfg.lineId)}/?${encodeURIComponent(text)}`;
-      else line.addEventListener('click', () => { try { navigator.clipboard.writeText(text); } catch {} });
-    }
     if (!reduce && !again) [...done.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: Math.min(i, 3) * 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
     done.querySelector('h2').focus({ preventScroll: true });
     window.scrollTo({ top: Math.max(0, window.scrollY + done.getBoundingClientRect().top - 96), behavior: 'auto' });
 
-    done.querySelector('[data-another]')?.addEventListener('click', () => {
+    done.querySelector('[data-another]').addEventListener('click', () => {
       try { localStorage.setItem(KEY, JSON.stringify({ values: contact, step: 1, ts: Date.now() })); sessionStorage.removeItem(DONE); } catch {}
       location.assign(location.pathname);
     });
-    // "how did you hear of us" is asked after sending, so it never holds up the form
-    const heard = done.querySelector('[data-heard]');
-    heard.addEventListener('change', e => {
-      done.querySelector('[data-heard-line]').textContent = T.heardThanks;
-      const endpoint = (cfg.endpoint || '').trim();
-      if (endpoint) fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'heard', ref_id: ref, heard_from: e.target.value }), keepalive: true }).catch(() => {});
+    // "how did you hear of us" is asked after sending, so it never holds up the form; thanks only once it is noted
+    const heardLine = done.querySelector('[data-heard-line]');
+    done.querySelector('[data-heard]').addEventListener('change', async e => {
+      heardLine.textContent = ''; const picked = e.target.value;
+      let ok = true;
+      if (!preview) { try { await post({ action: 'heard', ref_id: ref, heard_from: picked }, 45000); } catch { ok = false; } }
+      if (done.querySelector('[name="heard"]:checked')?.value === picked) heardLine.textContent = ok ? T.heardThanks : T.heardFailed;
     });
   }
   // reloading the confirmation shows it again; arriving any other way starts a fresh form
   try {
     const kept = JSON.parse(sessionStorage.getItem(DONE) || 'null');
     const nav = performance.getEntriesByType('navigation')[0]?.type;
-    if (kept?.ref && (nav === 'reload' || nav === 'back_forward')) finish(kept.ref, { summary: kept.summary || '', contact: kept.contact || {} }, !!kept.preview, true);
+    if (kept?.ref && (nav === 'reload' || nav === 'back_forward')) finish(kept.ref, kept.contact || {}, !!kept.preview, true);
     else sessionStorage.removeItem(DONE);
   } catch {}
 }
