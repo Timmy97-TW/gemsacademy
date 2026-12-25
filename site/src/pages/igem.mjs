@@ -199,7 +199,7 @@ export const NAV_SCRIPT = `<script>
   if (!bar) return;
   root.classList.add('page-igem-nav');
   var lsrc = logo && logo.getAttribute('src'), lset = logo && logo.getAttribute('srcset');
-  var inv = function (v) { return v.replace(/logo(-[0-9]+)?[.]png/g, function (m, n) { return 'logo-inverse' + (n || '') + '.png'; }); };
+  var inv = function (v) { return v.replace('gems-logo.svg', 'gems-logo-inverse.svg'); };
   var on = null, white = null, queued = false, head = bar.closest('.nav');
   function tone() {
     queued = false;

@@ -52,8 +52,8 @@ function hero(ctx) {
   // headline large on the left seven columns, the lead and the one button on the right four, and
   // under them a row of photographs at one height, each at its own width, so none of them is cropped.
   // 2026-12-10：使用者要求拿掉首屏的 iGEM 徽章卡；之後又要求把右邊的說明與按鈕換成一個大的 GEMS Academy logo
-  // （brand/logo-1094.png 是原 547px logo 放大後收緊邊緣的版本）。同日再改：logo 縮小，寶石那一筆改用 SVG 照原圖描線，
-  // 進場時一筆畫出來，之後每隔幾秒有一道亮光沿線走一圈；字標仍是原圖（用 clip-path 蓋掉原圖裡的寶石）。
+  // 。同日再改：logo 縮小，寶石那一筆改用 SVG 照原圖描線，
+  // 進場時一筆畫出來，之後每隔幾秒有一道亮光沿線走一圈。
   return `<section class="hero hero--intro" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head intro">
@@ -356,14 +356,11 @@ function faq(ctx) {
 // are kept on the device (never in the URL) and the wizard page opens with them filled in. It is a
 // group of choices and a link, not a form: nothing is sent from here.
 // GEMS Academy 的動態 logo（首屏右側與頁尾諮詢區塊共用）：字標是原圖，寶石是照原圖描的一筆線。
-// sizes 照 site.css 的 .hero__logo、.door__logo 實際寬度（2026-12-20）：原本兩顆都寫 300px，手機只顯示 172px 卻抓 1094w（61 KB）。
-const PHONE_LOGO = '(min-width:500px) 220px, (min-width:341px) 44vw, 150px';
-const HERO_LOGO = `(min-width:1450px) 290px, (min-width:1024px) 20vw, ${PHONE_LOGO}`;
-const DOOR_LOGO = `(min-width:1530px) 260px, (min-width:1059px) 17vw, (min-width:1024px) 180px, ${PHONE_LOGO}`;
+// 2026-12-25：字標和寶石都換成註冊版（brand/gems-logo-word.svg；寶石多一層細的深灰底影，跟著一起畫出來）。
 function logoMark(ctx, cls = '') {
   return `<div class="hero__logo${cls}" role="img" aria-label="GEMS Academy" data-logo>
-            <img class="hero__logo-word" src="${ctx.rel}brand/logo-1094.png" srcset="${ctx.rel}brand/logo.png 547w, ${ctx.rel}brand/logo-1094.png 1094w" sizes="${cls ? DOOR_LOGO : HERO_LOGO}" alt="" width="1641" height="480" decoding="async">
-            <svg class="hero__logo-gem" viewBox="0 0 270 270" aria-hidden="true" focusable="false"><path class="hero__logo-line" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/><path class="hero__logo-glint" pathLength="1" d="M135,226 L12,97 L56,45 L214,45 L258,97 L153,205 L88,138 C74,122 82,88 108,88 C121,88 130,95 134,103 C139,95 148,88 161,88 C186,88 194,120 178,138 L153,168"/></svg>
+            <img class="hero__logo-word" src="${ctx.rel}brand/gems-logo-word.svg" alt="" width="547" height="160" decoding="async">
+            <svg class="hero__logo-gem" viewBox="0 0 547 160" aria-hidden="true" focusable="false"><path class="hero__logo-line hero__logo-shade" pathLength="1" transform="translate(0 2.98)" d="M480.95 96.02L418.72 33.85L440.98 11.63L517.83 11.63L539.98 33.83L488.61 85.2L460.15 56.84C447 44.92 457.81 30.14 468.13 30.14C468.41 30.14 474.12 29.29 479.3 34.37C484.49 29.29 490.29 30.14 491.17 30.14C499.37 30.14 513.19 43.9 497.27 58.14L488 67.38"/><path class="hero__logo-line" pathLength="1" d="M480.95 96.02L418.72 33.85L440.98 11.63L517.83 11.63L539.98 33.83L488.61 85.2L460.15 56.84C447 44.92 457.81 30.14 468.13 30.14C468.41 30.14 474.12 29.29 479.3 34.37C484.49 29.29 490.29 30.14 491.17 30.14C499.37 30.14 513.19 43.9 497.27 58.14L488 67.38"/><path class="hero__logo-glint" pathLength="1" d="M480.95 96.02L418.72 33.85L440.98 11.63L517.83 11.63L539.98 33.83L488.61 85.2L460.15 56.84C447 44.92 457.81 30.14 468.13 30.14C468.41 30.14 474.12 29.29 479.3 34.37C484.49 29.29 490.29 30.14 491.17 30.14C499.37 30.14 513.19 43.9 497.27 58.14L488 67.38"/></svg>
           </div>`;
 }
 

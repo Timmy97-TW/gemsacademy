@@ -1477,10 +1477,11 @@ main > #paths.section > .wrap { height: auto; flex: none; }
    桌機靠右、底緣對齊標題最後一行；手機在標題下面靠左。prefers-reduced-motion 時全部靜止。 */
 .hero--intro .intro__side--logo { display: flex; justify-content: flex-end; align-items: flex-end; align-self: end; padding-bottom: .55em; }
 .hero__logo { position: relative; flex: none; width: clamp(200px, 20vw, 290px); aspect-ratio: 547 / 160; }
-.hero__logo-word { display: block; width: 100%; height: 100%; clip-path: polygon(0 0, 73% 0, 73% 68%, 100% 68%, 100% 100%, 0 100%); }
-.hero__logo-gem { position: absolute; left: 75.2%; top: -8.75%; width: 24.06%; height: auto; overflow: visible; }
-.hero__logo-gem path { fill: none; stroke: #2ba1a8; stroke-width: 11.5; stroke-linejoin: round; stroke-linecap: butt; }
-.hero__logo-gem .hero__logo-glint { stroke: #c9f3f1; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .09 .91; stroke-dashoffset: .09; opacity: 0; }
+.hero__logo-word { display: block; width: 100%; height: 100%; }
+.hero__logo-gem { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero__logo-gem path { fill: none; stroke: #00b6cc; stroke-width: 5.35; stroke-linejoin: miter; stroke-miterlimit: 10; stroke-linecap: butt; }
+.hero__logo-gem .hero__logo-shade { stroke: #4c4948; }
+.hero__logo-gem .hero__logo-glint { stroke: #d3f7fb; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: .09 .91; stroke-dashoffset: .09; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__logo-word { animation: logo-word 900ms cubic-bezier(.2, .7, .2, 1) 120ms both; }
   .hero__logo-line { stroke-dasharray: 1; animation: logo-draw 1800ms cubic-bezier(.6, 0, .2, 1) 350ms both; }

@@ -106,11 +106,12 @@ export function nav(ctx) {
   // 那時 src 已經換好），只抓顯示的那一版；head 那段收照片的 script 不收它（data-lz-skip）。黑色版在讀者開始捲動時先抓進快取
   // （data-lz-warm），捲到白色段換回來時不會閃。其他頁不變。
   const darkTop = ctx.page.id === 'igem';
-  const logoSet = `${rel}brand/logo-160.png 160w, ${rel}brand/logo-320.png 320w, ${rel}brand/logo.png 547w`;
+  // 2026-12-25：換成註冊版 logo（向量檔，重描自 tools/logo-source）。
+  const logo = `${rel}brand/gems-logo.svg`;
   return `<header class="nav${ctx.page.id === 'home' ? ' nav--hold' : ''}">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t.nav.skip)}</a>
-    <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-320.png" srcset="${logoSet}" sizes="104px" alt="GEMS Academy" width="547" height="160"${darkTop ? ` loading="lazy" data-lz-skip data-lz-warm="${logoSet}"` : ''}></a>
+    <a class="nav__logo" href="${home}#top"><img src="${logo}" alt="GEMS Academy" width="547" height="160"${darkTop ? ` loading="lazy" data-lz-skip data-lz-warm="${logo}"` : ''}></a>
     <nav class="nav__links" aria-label="${esc(t.nav.aria)}"${t.nav.expand ? ` data-expand="${esc(t.nav.expand)}"` : ''}>
       ${t.nav.items.map(item).join('\n      ')}
     </nav>
@@ -182,7 +183,7 @@ function footerLinks(ctx) {
   return `<div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="${home}#top"><img src="${rel}brand/logo-inverse-320.png" srcset="${rel}brand/logo-inverse-160.png 160w, ${rel}brand/logo-inverse-320.png 320w, ${rel}brand/logo-inverse.png 547w" sizes="150px" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
+          <a class="nav__logo" href="${home}#top"><img src="${rel}brand/gems-logo-inverse.svg" alt="GEMS Academy" width="547" height="160" loading="lazy"></a>
           <p class="footer__lede">${ph(t.footer.lede)}</p>
           ${social(ctx)}
         </div>
@@ -282,7 +283,7 @@ export function layout(ctx, { title, description, main, foot, moments = [], ente
 <meta property="og:image:height" content="630">${/* 第三十九批（w3 QA-11）：分享圖固定 1200×630（tools/share.mjs）。先寫尺寸，Facebook 第一次分享就能排大圖，不必等抓完圖。
   og:url 和 og:image 用絕對網址；相對路徑的圖 LINE、Facebook 抓不到。 */''}${!lost ? `\n<meta property="og:url" content="${url(lang)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/favicon.mjs，1.3 KB），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
+<link rel="icon" href="${rel}brand/gem-32.png" type="image/png" sizes="32x32">${/* 第二十七批 b：分頁圖示改用 32px 小檔（tools/logo.mjs），原本每頁抓 26 KB 的 gem.png；apple-touch-icon 照舊 */''}
 <link rel="apple-touch-icon" href="${rel}brand/gem.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">${/* 第三十二批（巡檢-1215-二 第 5 節）：Android Chrome「網頁內容自動深色」、三星瀏覽器的強制深色不反轉這個站，全站維持白底 */''}
