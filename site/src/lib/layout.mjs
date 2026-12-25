@@ -156,7 +156,7 @@ const whoLinks = ctx => links(ctx, [
   ['news', navItem(ctx, 'news')?.label || ctx.t.news?.navLabel, 'news'],
 ]);
 const whatLinks = ctx => links(ctx, [
-  sub(ctx, 'research', 'igem'), ['research', ctx.t.footer.research, 'research'], sub(ctx, 'research', 'works'),
+  ['igem', navItem(ctx, 'igem')?.label, 'igem'], ['research', ctx.t.footer.research, 'research'], sub(ctx, 'research', 'works'),
   sub(ctx, 'research', 'collaborate'), // outreach（走出實驗室）12-12 先拿掉
 ]);
 const startLinks = ctx => links(ctx, [

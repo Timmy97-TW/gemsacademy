@@ -21,13 +21,13 @@ export default {
         { id: 'team', href: 'about/team', title: 'GEMS team', line: 'The teachers who lead research, and the staff here every day.' },
         { id: 'join', href: 'join', title: 'Join us', line: 'Researchers, teachers, competition coaches, administrators and admissions advisers.' },
       ] },
+      { href: 'igem', label: 'iGEM' }, // 2026-12-25 業主：iGEM 獨立，順序為關於、iGEM、課程、研究
+      { href: 'programs', label: 'Programmes' },
       { href: 'research', label: 'Research', cols: [
-        { id: 'igem', href: 'igem', title: 'Six years of iGEM', line: 'Six projects and six gold medals, 2021 to 2026.' },
         { id: 'works', href: 'works', title: 'Research output', line: 'Six years of papers, devices, software and teaching materials.' },
         { id: 'collaborate', href: 'collaborate', title: 'Collaborations', line: 'The universities, institutes, companies and farmers the teams have consulted and visited.' },
       ] },
-      { href: 'programs', label: 'Programmes' },
-      { href: 'news', label: 'GEMS News' },
+      { href: 'news', label: 'News' },
       { href: 'faq', label: 'FAQ' },
     ],
   },

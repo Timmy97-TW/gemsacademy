@@ -200,17 +200,21 @@ export const NAV_SCRIPT = `<script>
   root.classList.add('page-igem-nav');
   var lsrc = logo && logo.getAttribute('src'), lset = logo && logo.getAttribute('srcset');
   var inv = function (v) { return v.replace(/logo(-[0-9]+)?[.]png/g, function (m, n) { return 'logo-inverse' + (n || '') + '.png'; }); };
-  var on = null, queued = false;
+  var on = null, white = null, queued = false, head = bar.closest('.nav');
   function tone() {
     queued = false;
     var r = bar.getBoundingClientRect(), y = r.top + r.height / 2;
     var d = [].slice.call(document.querySelectorAll('[data-ig-dark], .footer--dark')).some(function (el) { var b = el.getBoundingClientRect(); return b.top <= y && b.bottom >= y; });
-    if (d === on) return;
-    on = d; root.classList.toggle('ig-nav-dark', d);
-    if (logo) { logo.setAttribute('src', d ? inv(lsrc) : lsrc); if (lset) logo.setAttribute('srcset', d ? inv(lset) : lset); }
+    if (d !== on) { on = d; root.classList.toggle('ig-nav-dark', d); }
+    /* 手機展開選單時底是白的，logo 用回深色版（2026-12-25） */
+    var w = d && !(head && head.classList.contains('is-open'));
+    if (w === white) return;
+    white = w;
+    if (logo) { logo.setAttribute('src', w ? inv(lsrc) : lsrc); if (lset) logo.setAttribute('srcset', w ? inv(lset) : lset); }
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tone); } }, { passive: true });
   addEventListener('resize', tone);
+  if (head) new MutationObserver(tone).observe(head, { attributes: true, attributeFilter: ['class'] });
   tone();
   document.addEventListener('DOMContentLoaded', tone);
   }

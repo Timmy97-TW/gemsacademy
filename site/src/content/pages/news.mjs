@@ -1,4 +1,4 @@
-// GEMS 消息（/news/；2026-12-11 業主改名）。只記有日期、查得到的事：首頁「成果」那份紀錄（2026.09 學術研討會、2026.11 iGEM Grand Jamboree）
+// 新消息（/news/；2026-12-25 業主改名）。只記有日期、查得到的事：首頁「成果」那份紀錄（2026.09 學術研討會、2026.11 iGEM Grand Jamboree）
 // 與 iGEM 頁寫過的事（2026 年的公開論壇）。2021–2025 各年的題目沿用 iGEM 頁的內容（t.igem.years）。
 // 要加一則消息：在 items 最前面加一筆（date 寫 'YYYY.MM' 或 'YYYY.MM.DD'），中英各一份。不要寫業主沒給過的事。
 // size（2026-12-19）：'lead' 大照片配文字，'card' 同一年幾則並排、照片在上；不寫就是一列細列，只有文字。一年挑一到四則有照片，其餘不寫 size。
@@ -6,10 +6,10 @@
 export default {
   zh: {
     meta: {
-      title: 'GEMS 消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
+      title: '新消息：學生的研究、教學與比賽紀錄｜GEMS Academy',
       description: 'GEMS 學生最近做的事：在中興大學的國際研討會上報告研究海報、到五所學校上課、到農民市集向小農請教、辦公開論壇、每一年 iGEM 的成績，以及國際學術競賽的得獎。',
     },
-    kicker: 'GEMS 消息',
+    kicker: '新消息',
     h1: '比賽、報告|與活動',
     lead: '', // 第五十九批：原為「GEMS 學生最近做的事。」
     items: [
@@ -198,10 +198,10 @@ export default {
   },
   en: {
     meta: {
-      title: 'GEMS News: student research, teaching and competitions | GEMS Academy',
+      title: 'News: student research, teaching and competitions | GEMS Academy',
       description: 'What GEMS students have been doing: iGEM results, published research, lessons in schools, trade shows, public forums and academic competition awards.',
     },
-    kicker: 'GEMS News',
+    kicker: 'News',
     h1: 'Competitions, talks and events',
     lead: '',
     items: [

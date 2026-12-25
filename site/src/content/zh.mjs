@@ -22,13 +22,13 @@ export default {
         { id: 'team', href: 'about/team', title: 'GEMS 團隊', line: '帶研究的老師，和每天在這裡的同仁。' },
         { id: 'join', href: 'join', title: '加入我們', line: '研究員、課程老師、競賽帶隊老師、行政與升學輔導。' },
       ] },
+      { href: 'igem', label: 'iGEM' }, // 2026-12-25 業主：iGEM 獨立，順序為關於、iGEM、課程、研究
+      { href: 'programs', label: '課程' },
       { href: 'research', label: '研究', cols: [
-        { id: 'igem', href: 'igem', title: 'iGEM 六年', line: '2021 到 2026，六個題目，六面金牌。' },
         { id: 'works', href: 'works', title: '研究成果', line: '六年做出來的論文、裝置、軟體與教材。' },
         { id: 'collaborate', href: 'collaborate', title: '合作紀錄', line: '隊伍請教過、拜訪過的大學、研究機構、企業與農民。' },
       ] },
-      { href: 'programs', label: '課程' },
-      { href: 'news', label: 'GEMS 消息' }, // 2026-12-11 業主改名
+      { href: 'news', label: '新消息' }, // 2026-12-25 業主改名（原為「GEMS 消息」）
       { href: 'faq', label: '常見問題' },
     ],
   },

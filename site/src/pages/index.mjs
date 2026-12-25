@@ -29,7 +29,7 @@ export const pages = [
   { id: 'admissions', nav: 'about', path: 'admissions', render: admissions },
   // 2026-12-19：加入我們（研究員、課程老師、競賽帶隊老師、行政）
   { id: 'join', nav: 'about', path: 'join', render: join },
-  { id: 'igem', nav: 'research', path: 'igem', render: igem },
+  { id: 'igem', path: 'igem', render: igem },
   { id: 'research', path: 'research', render: research },
   { id: 'works', nav: 'research', path: 'works', render: works },
   // 2026-12-12 業主決定先不放「走出實驗室」：原始檔留著（pages/outreach.mjs、content/pages/outreach.mjs），舊網址轉到合作紀錄

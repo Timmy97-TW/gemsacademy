@@ -91,21 +91,18 @@
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="../../en/igem/" aria-current="false">iGEM</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../en/programs/" aria-current="false">Programmes</a></div>
       <div class="nav__item">
         <a class="nav__link" href="../../en/research/" aria-current="true" aria-expanded="false" aria-controls="menu-research">Research <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu nav__menu--cols" id="menu-research">
           <div class="wrap grid">
-            <div class="menu-col span-4">
-              <a class="menu-col__title" href="../../en/igem/">Six years of iGEM<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <p class="menu-col__line">Six projects and six gold medals, 2021 to 2026.</p>
-              
-            </div>
-            <div class="menu-col span-4">
+            <div class="menu-col span-6">
               <a class="menu-col__title" href="../../en/works/">Research output<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
               <p class="menu-col__line">Six years of papers, devices, software and teaching materials.</p>
               
             </div>
-            <div class="menu-col span-4">
+            <div class="menu-col span-6">
               <a class="menu-col__title" href="../../en/collaborate/" aria-current="page">Collaborations<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
               <p class="menu-col__line">The universities, institutes, companies and farmers the teams have consulted and visited.</p>
               
@@ -113,8 +110,7 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="../../en/programs/" aria-current="false">Programmes</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../en/news/" aria-current="false">GEMS News</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../en/news/" aria-current="false">News</a></div>
       <div class="nav__item"><a class="nav__link" href="../../en/faq/" aria-current="false">FAQ</a></div>
     </nav>
     <div class="nav__actions">
@@ -250,7 +246,7 @@
     </div>
   </section>
 </main>
-<script>(function(){var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;var nums=document.querySelectorAll(".ig-nums b[data-to]");if(!calm&&nums.length){nums.forEach(function(el){el.textContent="0"});setTimeout(function(){var t0=performance.now(),dur=900;(function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(function(el){el.textContent=String(Math.round(e*+el.dataset.to))});if(p<1)requestAnimationFrame(step)})(t0)},700)}navTone();function navTone(){var root=document.documentElement,bar=document.querySelector(".nav__bar"),logo=document.querySelector(".nav__logo img");if(!bar)return;root.classList.add("page-igem-nav");var lsrc=logo&&logo.getAttribute("src"),lset=logo&&logo.getAttribute("srcset");var inv=function(v){return v.replace(/logo(-[0-9]+)?[.]png/g,function(m,n){return"logo-inverse"+(n||"")+".png"})};var on=null,queued=false;function tone(){queued=false;var r=bar.getBoundingClientRect(),y=r.top+r.height/2;var d=[].slice.call(document.querySelectorAll("[data-ig-dark], .footer--dark")).some(function(el){var b=el.getBoundingClientRect();return b.top<=y&&b.bottom>=y});if(d===on)return;on=d;root.classList.toggle("ig-nav-dark",d);if(logo){logo.setAttribute("src",d?inv(lsrc):lsrc);if(lset)logo.setAttribute("srcset",d?inv(lset):lset)}}addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(tone)}},{passive:true});addEventListener("resize",tone);tone();document.addEventListener("DOMContentLoaded",tone)}})();</script>
+<script>(function(){var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;var nums=document.querySelectorAll(".ig-nums b[data-to]");if(!calm&&nums.length){nums.forEach(function(el){el.textContent="0"});setTimeout(function(){var t0=performance.now(),dur=900;(function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(function(el){el.textContent=String(Math.round(e*+el.dataset.to))});if(p<1)requestAnimationFrame(step)})(t0)},700)}navTone();function navTone(){var root=document.documentElement,bar=document.querySelector(".nav__bar"),logo=document.querySelector(".nav__logo img");if(!bar)return;root.classList.add("page-igem-nav");var lsrc=logo&&logo.getAttribute("src"),lset=logo&&logo.getAttribute("srcset");var inv=function(v){return v.replace(/logo(-[0-9]+)?[.]png/g,function(m,n){return"logo-inverse"+(n||"")+".png"})};var on=null,white=null,queued=false,head=bar.closest(".nav");function tone(){queued=false;var r=bar.getBoundingClientRect(),y=r.top+r.height/2;var d=[].slice.call(document.querySelectorAll("[data-ig-dark], .footer--dark")).some(function(el){var b=el.getBoundingClientRect();return b.top<=y&&b.bottom>=y});if(d!==on){on=d;root.classList.toggle("ig-nav-dark",d)}var w=d&&!(head&&head.classList.contains("is-open"));if(w===white)return;white=w;if(logo){logo.setAttribute("src",w?inv(lsrc):lsrc);if(lset)logo.setAttribute("srcset",w?inv(lset):lset)}}addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(tone)}},{passive:true});addEventListener("resize",tone);if(head)new MutationObserver(tone).observe(head,{attributes:true,attributeFilter:["class"]});tone();document.addEventListener("DOMContentLoaded",tone)}})();</script>
 
 <footer class="footer closing footer--dark ground-inverse footer--soft closing--soft" id="contact" aria-labelledby="close-h">
   <figure class="closing__bg" style="--cb-pos:50% 43%;--cb-pos-m:50% 43%;--cb-light:1.35"><img src="../../img/close-sesame-field-1200.jpg" srcset="../../img/close-sesame-field-480.webp 480w, ../../img/close-sesame-field-800.webp 800w, ../../img/close-sesame-field-1200.webp 1200w, ../../img/close-sesame-field-1600.webp 1600w, ../../img/close-sesame-field-2000.webp 2000w" sizes="(min-width:1024px) 62vw, 100vw" alt="Rows of plants in white flower, with bamboo behind them" width="2160" height="2880" loading="lazy" decoding="async"></figure>
@@ -270,8 +266,8 @@
           <p class="footer__lede">Research and school subjects for Grades 5 to 12 in Neihu, Taipei</p>
           <ul class="footer__social"><li><a href="https://www.facebook.com/profile.php?id=100083182389754" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.500c0-.9.3-1.500 1.500-1.500h1.600V4.300c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H8v3h2.500V21z" fill="currentColor"/></svg>Facebook</a></li><li><a href="https://www.instagram.com/gems.academy_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.700"><rect x="4" y="4" width="16" height="16" rx="4.600"/><circle cx="12" cy="12" r="3.700"/></g><circle cx="16.600" cy="7.400" r="1.100" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.instagram.com/gems_taiwan/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.700"><rect x="4" y="4" width="16" height="16" rx="4.600"/><circle cx="12" cy="12" r="3.700"/></g><circle cx="16.600" cy="7.400" r="1.100" fill="currentColor"/></svg>iGEM Instagram</a></li></ul>
         </div>
-        <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/about/team/">GEMS team</a></li><li><a href="../../en/join/">Join us</a></li><li><a href="../../en/news/">GEMS News</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">Six years of iGEM</a></li><li><a href="../../en/research/">Research process</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/" aria-current="page">Collaborations</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Who we are</h3><ul><li><a href="../../en/about/">GEMS</a></li><li><a href="../../en/admissions/">Admissions &amp; competitions</a></li><li><a href="../../en/about/team/">GEMS team</a></li><li><a href="../../en/join/">Join us</a></li><li><a href="../../en/news/">News</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>The research</h3><ul><li><a href="../../en/igem/">iGEM</a></li><li><a href="../../en/research/">Research process</a></li><li><a href="../../en/works/">Research output</a></li><li><a href="../../en/collaborate/" aria-current="page">Collaborations</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Getting started</h3><ul><li><a href="../../en/programs/">Programmes</a></li><li><a href="../../en/faq/">FAQ</a></li><li><a href="../../en/enquire/">Book a consultation</a></li></ul></div>
         <div class="span-2 footer__col footer__col--contact"><h3>Contact</h3><ul><li><a href="https://line.me/ti/p/~0931050195" rel="noopener">LINE ID 0931050195</a></li><li><a href="tel:+886287924755">+886 2 8792 4755</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%88%90%E5%8A%9F%E8%B7%AF%E4%B8%89%E6%AE%B5174%E5%B7%B715%E8%99%9F" rel="noopener">2F-1, No. 15, Ln. 174, Sec. 3, Chenggong Rd., Neihu Dist., Taipei</a></li></ul></div>
       </div>
