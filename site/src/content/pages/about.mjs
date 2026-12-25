@@ -133,7 +133,7 @@ export default {
     team: {
       meta: {
         title: 'GEMS 團隊：帶學生做研究的老師與同仁｜GEMS Academy',
-        description: 'GEMS Academy 的團隊：創辦人、專案總監、研究院長與研究員。',
+        description: 'GEMS Academy 的團隊：創辦人、營運總監、專案總監、研究院長與研究員。',
       },
       // 方案 A（ops/about/團隊頁-需要的資料.md）的欄位，業主給資料前一律留空：空的就不會出現在頁面上。
       // intro：整體介紹兩三句。photo／photoAlt：教職員合照（照原比例，不裁切；沒有就維持牆上實驗衣那張）。
@@ -150,6 +150,7 @@ export default {
       groups: [
         { h2: '經營與規劃', p: '規劃 GEMS 的方向與每一年的研究。', people: [
           { name: 'Jason', role: '創辦人' },
+          { name: 'Lika', role: '營運總監' },
           { name: 'Timmy', role: '專案總監' },
           { name: 'Pak', role: '研究院長' },
         ] },
@@ -261,7 +262,7 @@ export default {
     team: {
       meta: {
         title: 'GEMS team: the teachers and staff behind the research | GEMS Academy',
-        description: 'The GEMS Academy team: founder, programme director, dean of research and researchers.',
+        description: 'The GEMS Academy team: founder, operations director, programme director, dean of research and researchers.',
       },
       intro: '', photo: '', photoAlt: '',
       helpers: null,
@@ -273,6 +274,7 @@ export default {
       groups: [
         { h2: 'Direction and planning', p: 'They set the direction of GEMS and plan each year’s research.', people: [
           { name: 'Jason', role: 'Founder' },
+          { name: 'Lika', role: 'Operations Director' },
           { name: 'Timmy', role: 'Programme Director' },
           { name: 'Pak', role: 'Dean of Research' },
         ] },

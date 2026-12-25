@@ -576,8 +576,10 @@ html:lang(zh) .news__item h3 { line-height: 1.4; }
 .team__group > h2 { margin: 0; }
 .team__group > p { margin: 12px 0 0; color: var(--muted); }
 .team__group > .team__list { margin-top: 32px; }
+/* 2026-12-25：第一組四人排成一列，第二組用同一組欄線對齊；手機兩組都是兩欄 */
+@media (min-width: 768px) { .team__group > .team__list, .team__group > .team__list:has(> .person:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .team__group + .team__group { margin-top: 72px; }
-@media (min-width: 340px) and (max-width: 767px) { .team__group > .team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } .team__group .person__role { font-size: 14px; line-height: 1.45; } .team__group + .team__group { margin-top: 56px; } }
+@media (min-width: 340px) and (max-width: 767px) { .team__group > .team__list { column-gap: 12px; } .team__group .person__role { font-size: 14px; line-height: 1.45; } .team__group + .team__group { margin-top: 56px; } }
 
 /* 2026-12-10 — 走出實驗室 /outreach/ (src/pages/outreach.mjs；/join/ 2026-12-11 刪除前也用這一套)。紀錄頁，照內容高度。 */
 main > .section.section--flow:is(.out-hero, .out-why, .out-year, .out-note) { min-height: 0; scroll-margin-top: 0; }
