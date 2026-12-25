@@ -100,9 +100,9 @@ export function render(ctx) {
   const grades = { ...f.grade, options: [5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), 'G' + g]) };
   const i18n = {
     progress: f.progress, fix: f.fix, clear: f.clear, clearConfirm: f.clearConfirm,
-    failed: f.failed, unsure: f.unsure, invalid: f.invalid, heardThanks: done.heard.thanks, heardFailed: done.heard.failed,
+    failed: f.failed, unsure: f.unsure, invalid: f.invalid,
     copied: f.off.copied, copyFailed: f.off.copyFailed, message: f.copyText,
-    labels: { interests: Object.fromEntries(f.interests.options), contact_times: Object.fromEntries(f.times.options) },
+    labels: { interests: Object.fromEntries(f.interests.options), contact_times: Object.fromEntries(f.times.options), heard_from: Object.fromEntries(f.heard.options) },
   };
   // the ways to reach the academy without the form: said in the failure note and when JavaScript is off
   const reach = [c.lineId && `LINE ID ${c.lineId}`, c.phone && phone(ctx)].filter(Boolean).join(' · ');
@@ -144,8 +144,8 @@ export function render(ctx) {
                 ${text(f, 'phone', f.phone, { type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', maxlength: 20 })}
               </div>
               ${chips(f, 'contact_times', f.times, { type: 'checkbox' })}
-              <button class="linklike enqf__more" type="button" data-more aria-controls="message-box" aria-expanded="false">${esc(f.more)}</button>
-              <div id="message-box" data-more-box hidden>${text(f, 'message', f.message, { textarea: true, maxlength: 1000, enterkeyhint: 'enter' })}</div>
+              ${text(f, 'message', f.message, { textarea: true, maxlength: 1000, enterkeyhint: 'enter' })}
+              ${chips(f, 'heard_from', f.heard, { required: true })}
               <div class="wizard__consent" data-field="consent" data-kind="check" data-required>
                 <p class="enqf__use">${esc(f.use)}</p>
                 <label class="check"><input type="checkbox" name="consent" value="yes" aria-describedby="f-consent-line"><span>${esc(f.consent.pre)}<a href="${ctx.href('privacy')}" target="_blank" rel="noopener">${esc(f.privacyLink)}</a>${esc(f.consent.post)}</span></label>
@@ -172,11 +172,6 @@ export function render(ctx) {
             <p class="wizard__preview" data-preview hidden>${esc(f.preview)}</p>
             <h2 id="done-h" tabindex="-1">${esc(done.h2)}</h2>
             <p class="done__next">${esc(c.replyDays ? done.nextDays.replace('{n}', c.replyDays) : done.next)}</p>
-            <fieldset class="chips done__heard" data-heard>
-              <legend>${esc(done.heard.label)}${opt(f)}</legend>
-              <div class="chips__row">${done.heard.options.map(([v, l]) => `<label class="chip"><input type="radio" name="heard" value="${v}"><span>${esc(l)}</span></label>`).join('')}</div>
-              <p class="field__line" role="status" data-heard-line></p>
-            </fieldset>
             <div class="done__more"><button class="btn btn--secondary" type="button" data-another>${esc(done.another)}</button></div>
           </div>
         </div>

@@ -395,7 +395,6 @@ main.page--enquire > .section.section--flow { min-height: 0; }
 .done__line { display: grid; gap: var(--s-3); justify-items: start; }
 .done__more { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 @media (max-width: 479px) { .done__more > .btn { flex: 1 1 100%; } }
-.done__heard { padding-top: var(--s-5); }
 
 /* ------------------------------------------------------------------ privacy text */
 .prose { display: grid; gap: var(--s-7); }
@@ -1014,13 +1013,16 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
 .enqf .wizard[hidden], .enqf .wizard__done[hidden], .enqf__fail[hidden], .enqf__text[hidden] { display: none; }
 .enqf .wizard__bar { background: var(--line); }
 .enqf .wizard__bar > i { background: #137080; }
-.enqf__more { justify-self: start; min-height: 44px; margin-block: calc(-1 * var(--s-3)); }
-.enqf__more[hidden], .enqf [data-more-box][hidden] { display: none; }
 .enqf__use { margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
 .enqf .wizard__consent { padding-top: 0; gap: var(--s-3); }
 .enqf .wizard__status:empty { position: absolute; min-height: 0; margin: 0; }
 .enqf .field__line[data-error=""] { display: none; }
 @media (min-width: 640px) { .enqf [data-field="contact_times"] { margin-bottom: var(--s-2); } }
+/* 2026-12-25：「怎麼知道 GEMS」六個選項排成整齊的格子：手機兩欄，寬一點三欄 */
+.enqf [data-field="heard_from"] .chips__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.enqf [data-field="heard_from"] .chip { padding-inline: 6px; }
+@media (min-width: 640px) { .enqf [data-field="message"] { margin-bottom: var(--s-2); } }
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1280px) { .enqf [data-field="heard_from"] .chips__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .enqf__fail { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .enqf__fail > p { margin: 0; }
 .enqf__fail > [data-fail-text] { color: var(--error); font-weight: 500; }

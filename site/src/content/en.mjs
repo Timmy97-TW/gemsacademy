@@ -197,7 +197,7 @@ export default {
 
   // ───────────── About (/about/) ─────────────
   // The enquiry form (/enquire/). 2026-12-11 (owner): two steps. Step 1: school (a text field with suggestions), grade,
-  // interests. Step 2: name, mobile, anything to tell us first (optional), one line of consent.
+  // interests. Step 2: name, mobile, good times, anything to tell us first (both optional), how they heard of us, one line of consent.
   form: {
     title: 'Book a consultation | GEMS Academy',
     description: 'Book a consultation with GEMS Academy in two steps: tell us about your child, then how to reach you. No school reports needed.',
@@ -233,7 +233,8 @@ export default {
     phone: { label: 'Mobile', error: 'Please enter a 10-digit number starting 09, or add a country code.' },
     times: { label: 'Good times to reach you', options: [['weekday-day', 'Weekdays'], ['weekday-eve', 'Evenings'], ['weekend', 'Weekends']] },
     message: { label: 'Anything you would like us to know first' },
-    more: 'Add a note (optional)',
+    heard: { label: 'How did you hear about GEMS', error: 'Please choose one.',
+      options: [['friend', 'Friend or family'], ['school', 'School or teacher'], ['search', 'Web search'], ['social', 'Social media'], ['event', 'Event or forum'], ['other', 'Other']] },
     use: 'Used only to contact you, arrange the consultation and keep internal counts.',
     consent: { pre: 'I have read the ', post: ' and agree to be contacted about this enquiry.', error: 'Please tick the consent box.' },
     fix: 'Please check the fields marked below ({n}).',
@@ -243,15 +244,13 @@ export default {
     invalid: 'It was not sent. One of the answers could not be read; please check the grade, mobile number and other fields, then try again.',
     failReach: 'You can also copy your answers and send them to us on LINE, or call us.',
     copyForm: 'Copy my answers',
-    copyText: { hello: 'Hello. We would like to book a consultation.', child: 'Child: G{grade}, {school}', interests: 'Interested in: {v}', name: 'Name: {v}', phone: 'Mobile: {v}', times: 'Good times to reach me: {v}', message: 'Message: {v}', join: ', ' },
+    copyText: { hello: 'Hello. We would like to book a consultation.', child: 'Child: G{grade}, {school}', interests: 'Interested in: {v}', name: 'Name: {v}', phone: 'Mobile: {v}', times: 'Good times to reach me: {v}', message: 'Message: {v}', heard: 'Heard about GEMS from: {v}', join: ', ' },
     preview: 'Preview mode: nothing was actually sent this time.',
     done: {
       h2: 'Thank you, we have it',
       next: 'We will call the mobile you left and find a time for the consultation together.',
       nextDays: 'We will call the mobile you left within {n} working days and find a time for the consultation together.',
       another: 'Book for another child',
-      heard: { label: 'How did you hear about GEMS', thanks: 'Thank you, noted.', failed: 'This answer was not saved. Your booking is not affected.',
-        options: [['friend', 'Friend or family'], ['school', 'School or teacher'], ['search', 'Web search'], ['social', 'Social media'], ['event', 'Event or forum'], ['other', 'Other']] },
     },
   },
 
@@ -272,7 +271,7 @@ export default {
     sections: [
       { h: 'Who collects it', p: ['{entity} (“we”), {district}.'] },
       { h: 'Why', p: ['To answer your enquiry, arrange a conversation and follow up on this enquiry, and to count enquiries internally (for example, how many for each grade or area).'] },
-      { h: 'What we collect', p: ['The name you would like us to call you, your mobile number and good times to reach you (optional); the student’s school and grade; the areas of interest you chose and your message (optional); how you heard of us (optional); and the record needed to handle the enquiry: the time sent, the language used and the version of this notice you agreed to. The seconds spent filling in the form are used only to stop bots and are not kept.', 'The form does not ask for ID numbers, transcripts or health information; please do not add them to your message.'] },
+      { h: 'What we collect', p: ['The name you would like us to call you, your mobile number and good times to reach you (optional); the student’s school and grade; the areas of interest you chose and your message (optional); how you heard of us; and the record needed to handle the enquiry: the time sent, the language used and the version of this notice you agreed to. The seconds spent filling in the form are used only to stop bots and are not kept.', 'The form does not ask for ID numbers, transcripts or health information; please do not add them to your message.'] },
       { h: 'How we keep it', p: ['The data is used in Taiwan and kept in Google cloud services (their servers may be outside Taiwan) with no set end date. Only the staff who handle enquiries and teaching can see it, and we contact you on the mobile number you left. To ask about your data, see it, get a copy, correct it, stop its use or have it deleted, write to {email}. If a required field is left empty, we cannot arrange a consultation.'] },
       { h: 'Students under 18', p: ['A student who fills in the form should fill in the contact details together with a parent. We contact the parent first, say where the details came from, and arrange anything further only with the parent’s agreement.'] },
       { h: 'Photographs on this site', p: ['Every photograph on this site is a real record of GEMS students and teachers in courses and activities. Some of the iGEM competition photographs are official ones published by iGEM; in the others, students are mostly shown from behind, in profile or with their faces blurred. If you or your child appear in one and would like it taken down, please contact us.'] },

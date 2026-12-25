@@ -35,7 +35,7 @@ function init() {
     else els[0].value = v;
   }
   // what the form sends (ops/apps-script/Code.gs reads the same names)
-  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'contact_times', 'message'];
+  const NAMES = ['school', 'grade', 'interests', 'parent_name', 'phone', 'contact_times', 'message', 'heard_from'];
   const values = () => Object.fromEntries(NAMES.map(n => [n, get(n)]));
 
   // ------------------------------------------------------------ autosave (consent is never restored)
@@ -49,15 +49,10 @@ function init() {
     for (const n of NAMES) { const v = d.values[n]; if (v && (!Array.isArray(v) || v.length)) { set(n, v); any = true; } }
     savedStep = steps.map((_, i) => i + 1).includes(d.step) ? d.step : 1;
     // the home page's two answers alone are not "your earlier answers": the note shows only for what was typed here
-    return any && ['school', 'parent_name', 'phone', 'contact_times', 'message'].some(n => d.values[n]?.length);
+    return any && ['school', 'parent_name', 'phone', 'contact_times', 'message', 'heard_from'].some(n => d.values[n]?.length);
   }
   const savedNote = form.querySelector('[data-saved]');
-  // the message is folded away until it is asked for: one thing less to look at for most parents
-  const more = form.querySelector('[data-more]'), moreBox = form.querySelector('[data-more-box]');
-  function unfold(open) { more.hidden = open; more.setAttribute('aria-expanded', String(open)); moreBox.hidden = !open; }
-  more.addEventListener('click', () => { unfold(true); moreBox.querySelector('textarea').focus(); });
   if (restore()) savedNote.hidden = false;
-  if (get('message')) unfold(true);
   const clearBtn = form.querySelector('[data-clear]');
   clearBtn.addEventListener('click', () => {
     // the first tap asks, the second clears: one slip of the thumb must not empty the form
@@ -68,7 +63,7 @@ function init() {
     }
     delete clearBtn.dataset.armed; clearBtn.textContent = T.clear;
     try { localStorage.removeItem(KEY); } catch {}
-    form.reset(); tried.clear(); savedNote.hidden = true; hideFail(); unfold(false);
+    form.reset(); tried.clear(); savedNote.hidden = true; hideFail();
     form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     form.querySelectorAll('.field__line').forEach(l => { l.textContent = l.dataset.hint || ''; l.classList.remove('is-error'); });
     go(1, -1);
@@ -195,9 +190,9 @@ function init() {
     const consent = form.querySelector('[name="consent"]');
     (nx || (consent.checked ? sendBtn : consent)).focus();
   });
-  const lastStepInputs = () => [...steps[steps.length - 1].querySelectorAll('.field input')].filter(i => !i.closest('[hidden]'));
+  const lastStepInputs = () => [...steps[steps.length - 1].querySelectorAll('.field :is(input, textarea)')].filter(i => !i.closest('[hidden]'));
   // the key on a phone's keyboard says what it will do: "next" until the last blank, then "done"
-  function hints() { const f = lastStepInputs(); f.forEach((i, k) => { i.enterKeyHint = k === f.length - 1 ? 'done' : 'next'; }); }
+  function hints() { const f = lastStepInputs(); f.forEach((i, k) => { if (i.tagName === 'INPUT') i.enterKeyHint = k === f.length - 1 ? 'done' : 'next'; }); }
   hints(); form.addEventListener('change', hints);
 
   // ------------------------------------------------------------ send
@@ -216,11 +211,16 @@ function init() {
     let out;
     try {
       // text/plain keeps this a "simple" request, which a Google Apps Script web app accepts cross-origin
-      const res = await fetch(cfg.endpoint.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: stop.signal });
+      const res = await fetch(cfg.endpoint.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', keepalive: true, signal: stop.signal });
       out = await res.json();
     } catch { throw new Error('unsure'); } finally { clearTimeout(timer); }
     if (out?.ok === true && out.ref_id === body.ref_id) return out;
     throw new Error(out?.ok === false ? (out.error === 'invalid' ? 'invalid' : 'rejected') : 'unsure');
+  }
+  // "how did you hear of us" is added to the row just written. The parent is not kept waiting for it, and is not told if
+  // it fails: the booking itself is in. Tried three times
+  async function note(ref, heard) {
+    for (let i = 0; i < 3; i++) { try { await post({ action: 'heard', ref_id: ref, heard_from: heard }, 45000); return; } catch { await wait(2000 * (i + 1)); } }
   }
   // the same answers sent again keep their code, so the endpoint can tell a second try from a second enquiry
   let last = { ref: '', key: '' };
@@ -229,7 +229,7 @@ function init() {
     e.preventDefault();
     if (sending) return;
     for (let n = 1; n <= steps.length; n++) { if (!checkStep(n)) { if (n !== step) { go(n, -1); checkStep(n); } return; } }
-    const v = values();
+    const { heard_from: heard, ...v } = values(); // goes in a message of its own (note), once the enquiry is in
     v.phone = tidyPhone(v.phone);
     const key = JSON.stringify(v);
     if (key !== last.key) last = { ref: refCode(), key };
@@ -245,6 +245,7 @@ function init() {
         action: 'enquiry', ref_id: ref, lang: cfg.lang, ...v, consent: 'yes', consent_version: cfg.consentVersion,
         elapsed_s: Math.round((Date.now() - loadedAt) / 1000), website: form.querySelector('[name="website"]').value,
       }, 45000);
+      if (heard && !preview) note(ref, heard);
       try { localStorage.removeItem(KEY); } catch {}
       finish(ref, { parent_name: v.parent_name, phone: v.phone, contact_times: v.contact_times }, preview);
     } catch (err) {
@@ -283,7 +284,7 @@ function init() {
     const v = values(), M = T.message, names = n => v[n].map(x => T.labels[n][x]).join(M.join);
     const put = (line, x) => x ? line.replace('{v}', () => x) : '';
     return [M.hello, M.child.replace('{grade}', v.grade).replace('{school}', () => v.school), put(M.interests, names('interests')), put(M.name, v.parent_name),
-      put(M.phone, v.phone), put(M.times, names('contact_times')), put(M.message, v.message)].filter(Boolean).join('\n');
+      put(M.phone, v.phone), put(M.times, names('contact_times')), put(M.message, v.message), put(M.heard, T.labels.heard_from[v.heard_from])].filter(Boolean).join('\n');
   }
   wireCopy(form.querySelector('[data-copy-form]'), answers, () => { copyText.textContent = answers(); copyText.hidden = false; });
   wireCopy(document.querySelector('[data-copy-id]'), () => document.querySelector('[data-line-id]').textContent);
@@ -294,7 +295,7 @@ function init() {
   const DONE = 'gems.enquiry.done';
   function finish(ref, contact, preview, again = false) {
     // a reload of this screen shows it again (kept for this tab only). The ref is internal: it keys the
-    // spreadsheet row and the "how did you hear of us" answer, and is never shown to the parent (owner, 2026-12-10).
+    // spreadsheet row and is never shown to the parent (owner, 2026-12-10).
     // `contact` is what a second child's form starts from: who is asking and how to reach them, nothing about the first child
     if (!again) { try { sessionStorage.setItem(DONE, JSON.stringify({ ref, preview, contact })); } catch {} }
     form.hidden = true; done.hidden = false;
@@ -308,14 +309,6 @@ function init() {
     done.querySelector('[data-another]').addEventListener('click', () => {
       try { localStorage.setItem(KEY, JSON.stringify({ values: contact, step: 1, ts: Date.now() })); sessionStorage.removeItem(DONE); } catch {}
       location.assign(location.pathname);
-    });
-    // "how did you hear of us" is asked after sending, so it never holds up the form; thanks only once it is noted
-    const heardLine = done.querySelector('[data-heard-line]');
-    done.querySelector('[data-heard]').addEventListener('change', async e => {
-      heardLine.textContent = ''; const picked = e.target.value;
-      let ok = true;
-      if (!preview) { try { await post({ action: 'heard', ref_id: ref, heard_from: picked }, 45000); } catch { ok = false; } }
-      if (done.querySelector('[name="heard"]:checked')?.value === picked) heardLine.textContent = ok ? T.heardThanks : T.heardFailed;
     });
   }
   // reloading the confirmation shows it again; arriving any other way starts a fresh form
