@@ -3,6 +3,7 @@
 //   node build.mjs --serve    build, then serve dist/ on http://localhost:4321 and rebuild on change
 // No framework: pages are template functions in src/pages, copy lives in src/content/<lang>.mjs,
 // site-wide facts (contacts, form endpoint) live in src/site.config.mjs.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import fss from 'node:fs';
 import path from 'node:path';
@@ -63,6 +64,16 @@ async function slim() {
       await fs.writeFile(path.join(DIST, dir, f), code);
     }
   }
+}
+// 2026-12-25：樣式檔和 js/ 的網址帶上內容的版本碼（site.css?v=1a2b3c4d）。內容一改網址就換，瀏覽器和 Cloudflare 不會再拿舊檔配新頁面
+// （換 logo 那次，留著舊樣式的瀏覽器把首頁寶石畫得很小）。assets/ 的 js 互相 import，網址要一致，所以不加。
+function versioned(html, rel) {
+  return html.replace(/((?:href|src)=")([^"?]+\.(?:css|js))"/g, (all, attr, url) => {
+    if (!url.startsWith(rel)) return all;
+    const file = url.slice(rel.length);
+    if (!file.endsWith('.css') && !file.startsWith('js/')) return all;
+    return `${attr}${url}?v=${createHash('sha256').update(fss.readFileSync(path.join(DIST, file))).digest('hex').slice(0, 8)}"`;
+  });
 }
 const slimmed = new Map();
 async function slimInline(html) {
@@ -148,7 +159,7 @@ export async function build() {
         href: (p = '') => rel + [lang.prefix, p].filter(Boolean).map(s => s + '/').join(''),
         alt: (other) => rel + [other.prefix, page.path].filter(Boolean).map(s => s + '/').join(''),
       };
-      const html = await slimInline(page.render(ctx));
+      const html = versioned(await slimInline(page.render(ctx)), rel);
       const out = path.join(DIST, dir, 'index.html');
       await fs.mkdir(path.dirname(out), { recursive: true });
       await fs.writeFile(out, html);
@@ -165,7 +176,7 @@ export async function build() {
       href: (p = '') => rel + [lang.prefix, p].filter(Boolean).map(s => s + '/').join(''),
       alt: (other) => rel + [other.prefix].filter(Boolean).map(s => s + '/').join(''),
     };
-    const html = await slimInline(render(ctx));
+    const html = versioned(await slimInline(render(ctx)), rel);
     await fs.writeFile(path.join(DIST, '404.html'), html);
     for (const m of html.matchAll(/img\/([a-z0-9-]+\.(?:webp|jpe?g|png))/g)) used.add(m[1]);
   }
