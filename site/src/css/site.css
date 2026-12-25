@@ -1017,12 +1017,68 @@ main.page--enquire-off > .section.section--flow.enqo-sec { position: relative; i
 .enqf .wizard__consent { padding-top: 0; gap: var(--s-3); }
 .enqf .wizard__status:empty { position: absolute; min-height: 0; margin: 0; }
 .enqf .field__line[data-error=""] { display: none; }
-@media (min-width: 640px) { .enqf [data-field="contact_times"] { margin-bottom: var(--s-2); } }
-/* 2026-12-25：「怎麼知道 GEMS」六個選項排成整齊的格子：手機兩欄，寬一點三欄 */
+/* 2026-12-25（業主）：兩頁都要在一個視窗裡看完，不用捲。卡片加寬，欄位左右並排；錯誤訊息那一行沒有字時不佔高度 */
+.enqf .field__line:empty { min-height: 0; margin: 0; }
+.enqf .wizard { gap: var(--s-4); }
+.enqf .wizard__pair { align-items: start; }
 .enqf [data-field="heard_from"] .chips__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .enqf [data-field="heard_from"] .chip { padding-inline: 6px; }
-@media (min-width: 640px) { .enqf [data-field="message"] { margin-bottom: var(--s-2); } }
-@media (min-width: 640px) and (max-width: 1023px), (min-width: 1280px) { .enqf [data-field="heard_from"] .chips__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .enqf .wizard__step { gap: var(--s-4); }
+  .enqf .chips > legend { margin-bottom: var(--s-2); }
+  .enqf .field textarea { min-height: 48px; height: 48px; }
+}
+@media (min-width: 360px) and (max-width: 639px) {
+  html:not(:lang(en)) .enqf .wizard__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  html:not(:lang(en)) .enqf [data-field="heard_from"] .chips__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html:not(:lang(en)) .enqf [data-field="heard_from"] .chip { padding-inline: 2px; font-size: 15px; white-space: nowrap; }
+}
+@media (min-width: 640px) {
+  .enqf .wizard__step.is-current { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .enqf .wizard__step > * { grid-column: 1 / -1; }
+  .enqf .wizard__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .enqf .wizard__step > :is([data-field="contact_times"], [data-field="message"]) { grid-column: span 3; }
+  .enqf .chips > legend { margin-bottom: var(--s-2); }
+  .enqf [data-field="heard_from"] .chips__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .enqf .wizard__actions { padding-top: 0; }
+}
+@media (min-width: 1024px) {
+  main.page--enquire-form > .section.section--flow.enqo-sec { padding-top: calc(var(--nav) + var(--s-6)); }
+  .page--enquire-form .enqo { grid-template-columns: 290px minmax(0, 1fr); column-gap: var(--s-6); }
+  .page--enquire-form :is(.enqo__head, .enqo__reach) { grid-column: 1; }
+  .page--enquire-form .enqo__panel { grid-column: 2; padding: var(--s-6); }
+  .page--enquire-form .chips__row--grades { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .page--enquire-form .enqo { grid-template-columns: minmax(0, 1fr) minmax(0, 820px); }
+  /* 六個選項一排；同意那兩行和按鈕也排在同一列 */
+  .enqf [data-field="heard_from"] .chips__row { display: flex; flex-wrap: nowrap; }
+  .enqf [data-field="heard_from"] .chip { flex: 1 1 auto; padding-inline: 10px; white-space: nowrap; }
+  .enqf .wizard__step[data-step="2"] > .wizard__consent { grid-column: 1 / span 4; grid-row: 5; }
+  .enqf .wizard__step[data-step="2"] > .wizard__actions { grid-column: 5 / span 2; grid-row: 5; align-self: end; justify-self: end; }
+}
+/* 小一點的電腦與直放的平板：時段三顆同一排；同意和按鈕也排在同一列 */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .enqf [data-field="contact_times"] .chips__row { flex-wrap: nowrap; gap: 6px; }
+  .enqf [data-field="contact_times"] .chip { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }
+  html:lang(en) .enqf [data-field="contact_times"] .chip { font-size: 15px; padding-inline: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .page--enquire-form .enqo { grid-template-columns: 262px minmax(0, 1fr); column-gap: var(--s-5); }
+  .page--enquire-form .enqo__panel { padding: var(--s-5); }
+  .page--enquire-form .reach > div { grid-template-columns: 76px minmax(0, 1fr); }
+  .enqf .wizard__step.is-current { gap: var(--s-4); }
+  .enqf .wizard__step[data-step="2"] > .wizard__consent { grid-column: 1 / span 4; grid-row: 5; margin-right: 52px; }
+  html:lang(en) .enqf .wizard__step[data-step="2"] > .wizard__consent { margin-right: 78px; }
+  .enqf .wizard__pair { gap: var(--s-4); }
+  .enqf .wizard__step[data-step="2"] > .wizard__actions { grid-column: 5 / span 2; grid-row: 5; align-self: end; justify-self: end; }
+}
+/* 卡片加寬後，紙杯移到左欄聯絡方式的下面 */
+@media (min-width: 1024px) {
+  .page--enquire-form .enqo__pic { left: max(24px, calc(50% - 664px)); top: 444px; width: 230px; height: 283px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 5%, #000 11%), radial-gradient(58% 33% at 42% 50%, #000 42%, rgb(0 0 0 / .6) 66%, rgb(0 0 0 / .18) 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 5%, #000 11%), radial-gradient(58% 33% at 42% 50%, #000 42%, rgb(0 0 0 / .6) 66%, rgb(0 0 0 / .18) 86%, transparent); mask-composite: intersect; }
+  html:lang(en) .page--enquire-form .enqo__pic { top: 494px; }
+}
 .enqf__fail { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .enqf__fail > p { margin: 0; }
 .enqf__fail > [data-fail-text] { color: var(--error); font-weight: 500; }
